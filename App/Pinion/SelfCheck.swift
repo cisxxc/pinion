@@ -40,6 +40,7 @@ enum SelfCheck {
                 let address = URL(string: "http://127.0.0.1:8177/apps.json")!
                 _ = await model.sources.add(address.absoluteString)
                 _ = await model.sources.add("http://127.0.0.1:8177/more.json")
+                await model.sources.refresh()
                 guard let app = model.sources[address]?.feed?.apps.first else { return print("demo failed: no source") }
                 model.page = screen == "updates" ? .library : .sources
                 if screen == "source-apps" { model.sourcePath = [.source(address)] }
