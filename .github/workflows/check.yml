@@ -62,7 +62,7 @@ jobs:
           retention-days: 14
       - name: Check the app in a simulator
         if: ${{ !cancelled() }}
-        run: PICTURES="${{ !inputs.quick && format('{0}/pictures', runner.temp) || '' }}" scripts/check-app.sh "$RUNNER_TEMP/files"
+        run: PICTURES="${{ !inputs.quick && format('{0}/pictures', runner.temp) || '' }}" ROUNDS=${{ inputs.quick && 20 || 4 }} scripts/check-app.sh "$RUNNER_TEMP/files"
       - name: Print the pictures, small enough for the log
         if: ${{ !cancelled() }}
         run: |

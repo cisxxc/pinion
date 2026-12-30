@@ -88,8 +88,9 @@ final class Appearance {
         Color(uiColor: Self.dynamic(accent) { $0.needsDarkText ? Accent(red: 0, green: 0, blue: 0) : Accent(red: 1, green: 1, blue: 1) })
     }
 
-    private static func dynamic(_ accent: Accent, _ change: @escaping @Sendable (Accent) -> Accent) -> UIColor {
-        UIColor { traits in
+    /// iOS asks for the colour from whichever thread it's drawing on, so none of this may expect the main one.
+    private nonisolated static func dynamic(_ accent: Accent, _ change: @escaping @Sendable (Accent) -> Accent) -> UIColor {
+        UIColor { @Sendable traits in
             let shown = change(accent.readable(inDark: traits.userInterfaceStyle == .dark))
             return UIColor(red: shown.red, green: shown.green, blue: shown.blue, alpha: 1)
         }

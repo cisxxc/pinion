@@ -154,7 +154,7 @@ python3 -m http.server 8177 --bind 127.0.0.1 --directory $web > /dev/null 2>&1 &
 server=$!
 curl -s --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:8177/apps.json
 # More than once, as what goes wrong with downloads and sheets doesn't go wrong every time.
-for round in 1 2 3 4; do
+for round in $(seq ${ROUNDS:-4}); do
     if ! launch --sources-check | tee /dev/stderr | grep "SOURCES PASSED" > /dev/null; then
         tail -40 .build/said
         sleep 15
