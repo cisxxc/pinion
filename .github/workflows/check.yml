@@ -29,7 +29,17 @@ jobs:
         run: KEEP="$RUNNER_TEMP/files" scripts/check-signature.sh
       - name: Build the app
         if: ${{ !cancelled() }}
-        run: xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error|warning|BUILD" | sort -u; test "${PIPESTATUS[0]}" = 0
+        run: xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Release -destination 'generic/platform=iOS' -derivedDataPath .build/release-app CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error|warning|BUILD" | sort -u; test "${PIPESTATUS[0]}" = 0
+      - name: Pack it as an unsigned IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R .build/release-app/Build/Products/Release-iphoneos/Pinion.app "$RUNNER_TEMP/ipa/Payload"
+          cd "$RUNNER_TEMP/ipa" && zip -qry Pinion.ipa Payload
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Pinion-unsigned
+          path: ${{ runner.temp }}/ipa/Pinion.ipa
+          retention-days: 14
       - name: Check the app in a simulator
         if: ${{ !cancelled() }}
         run: scripts/check-app.sh "$RUNNER_TEMP/files"
