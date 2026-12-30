@@ -147,8 +147,26 @@ END
 python3 -m http.server 8177 --bind 127.0.0.1 --directory $web > /dev/null 2>&1 &
 server=$!
 curl -s --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:8177/apps.json
-xcrun simctl launch --console-pty --terminate-running-process "$device" $id --sources-check | tr -d '\r' | grep self-check | tee /dev/stderr .build/said > /dev/null
-grep -q "SOURCES PASSED" .build/said
+# More than once, as what goes wrong with downloads and sheets doesn't go wrong every time.
+for round in 1 2 3 4; do
+    xcrun simctl launch --console-pty --terminate-running-process "$device" $id --sources-check 2>&1 | tr -d '\r' > .build/said || true
+    grep self-check .build/said || true
+    if ! grep -q "SOURCES PASSED" .build/said; then
+        tail -40 .build/said
+        sleep 5
+        report=$(ls -t ~/Library/Logs/DiagnosticReports/Pinion*.ips 2>/dev/null | head -1)
+        [ -z "$report" ] || python3 - "$report" <<'END'
+import json, sys
+body = json.loads(open(sys.argv[1]).read().split("\n", 1)[1])
+print("crash:", body.get("exception"), body.get("termination"), body.get("asi"))
+thread = next(t for t in body["threads"] if t.get("triggered"))
+print("on", thread.get("queue") or thread.get("name"))
+for frame in thread["frames"][:45]:
+    print("  ", body["usedImages"][frame["imageIndex"]].get("name"), frame.get("symbol"), frame.get("sourceFile", ""), frame.get("sourceLine", ""))
+END
+        exit 1
+    fi
+done
 
 # Set PICTURES to a folder to see what the app looks like. Nothing depends on these working.
 picture() {

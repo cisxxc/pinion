@@ -43,7 +43,7 @@ final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
         guard Self.isEnabled else { return BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: Self.taskID) }
         let request = BGAppRefreshTaskRequest(identifier: Self.taskID)
         request.earliestBeginDate = Date(timeIntervalSinceNow: 3 * 3600)
-        BGTaskScheduler.shared.submitTaskRequest(request) { _ in }
+        BGTaskScheduler.shared.submitTaskRequest(request) { @Sendable _ in }
     }
 
     /// - Parameter isSeen: They're on screen already, so there's no need for a notification.
