@@ -57,6 +57,8 @@ import XCTest
         mark("start")
         pause(1)
         XCUIDevice.shared.press(.home)
+        // The page with the usual apps, as the next one has the app that runs this.
+        springboard.swipeRight()
         let banner = springboard.staticTexts.containing(NSPredicate(format: "label CONTAINS 'available'")).firstMatch
         XCTAssert(banner.waitForExistence(timeout: 20), "no notification")
         pause(1.8)

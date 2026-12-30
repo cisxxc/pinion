@@ -37,6 +37,6 @@ for name in ("onboarding", "update", "appearance"):
     colours = "split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle"
     subprocess.run([
         "ffmpeg", "-v", "error", "-y", "-ss", str(start), "-to", str(end), "-i", f"{source}/{name}.mp4",
-        "-vf", f"fps=15,scale=300:-1:flags=lanczos,{colours}", "-loop", "0", f"{target}/{name}.gif",
+        "-vf", f"setpts=PTS/1.6,fps=15,scale=300:-1:flags=lanczos,{colours}", "-loop", "0", f"{target}/{name}.gif",
     ], check=True)
 for name in sorted(os.listdir(target)): print(f"{os.path.getsize(os.path.join(target, name)) // 1024:6} KB  {name}")

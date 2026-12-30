@@ -40,8 +40,11 @@ enum Tour {
             )
         }
         _ = await model.sources.add("\(address.absoluteString) http://127.0.0.1:8177/more.json")
-        for (name, days) in [("Reader", 329), ("Podcasts", 329), ("Arcade", 21), ("Sketchpad", nil), ("Timer", nil)] as [(String, Int?)] where !model.library.apps.contains(where: { $0.name == name }) {
-            let app = try await model.library.add(documents.appendingPathComponent("\(name).ipa"))
+        for (name, days) in [("Reader", 329), ("Podcasts", 329), ("Arcade", 21), ("Sketchpad", nil), ("Timer", nil)] as [(String, Int?)] {
+            // Reader is there already after the first recording, but not as something that's installed.
+            let existing = model.library.apps.first { $0.name == name }
+            if let existing, existing.following != nil { continue }
+            let app = if let existing { existing } else { try await model.library.add(documents.appendingPathComponent("\(name).ipa")) }
             let listing = model.sources[address]?.feed?.apps.first { $0.name == name }
             model.library.update(app.id) {
                 $0.lastInstall = days.map {

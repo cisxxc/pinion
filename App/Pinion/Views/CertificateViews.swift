@@ -108,6 +108,8 @@ struct NewCertificateView: View {
             }
         }
         .presentationDetents([.medium, .large])
+        // Not any sooner, or it would be seen to empty itself.
+        .onDisappear { model.newCertificate = NewCertificate() }
     }
 
     private func file(_ title: LocalizedStringKey, _ value: String) -> some View {
@@ -118,7 +120,6 @@ struct NewCertificateView: View {
         guard let p12 = certificate.p12, let profile = certificate.profile else { return }
         do {
             try model.certificates.add(p12: p12, password: certificate.password, profile: profile)
-            model.newCertificate = NewCertificate()
             dismiss()
         } catch {
             problem = error.localizedDescription
