@@ -14,6 +14,7 @@ func fail(_ message: String) -> Never {
 
 let usage = """
     usage: pinion sign --ipa <in.ipa> --p12 <file> --profile <file> --out <out.ipa> [--bundle-id <id>]
+                       [--mods <file,file,…>] [--hooks <ElleKit.zip>]
 
     The password for the .p12 is asked for, or read from PINION_PASSWORD.
     """
@@ -74,13 +75,20 @@ do {
 
     let work = FileManager.default.temporaryDirectory.appendingPathComponent("pinion-\(UUID().uuidString)")
     defer { try? FileManager.default.removeItem(at: work) }
-    let app = try AppSigner(identity: identity, profile: profile)
-        .sign(ipa: ipa, in: work, options: .init(bundleID: options["bundle-id"]))
+    let mods = try (options["mods"] ?? "").split(separator: ",").enumerated().map { index, path in
+        try Mod(importing: URL(fileURLWithPath: String(path)), into: work.appendingPathComponent("mod\(index)"))
+    }
+    let app = try AppSigner(identity: identity, profile: profile).sign(
+        ipa: ipa, in: work.appendingPathComponent("app"), options: .init(bundleID: options["bundle-id"]),
+        mods: mods, hooks: options["hooks"].map { URL(fileURLWithPath: $0) }
+    )
     let clock = ContinuousClock()
     let packaging = try clock.measure { try StoredPackage(folder: app.folder, digests: app.digests).write(to: out) }
 
     print("\(app.name) \(app.version) (\(app.bundleID))")
     print("Signed with \(identity.certificate.commonName), \(profile.kind.rawValue) profile \"\(profile.name)\"")
+    for mod in mods { print("With \(mod.contents.name): \(mod.contents.items.map(\.name).joined(separator: ", "))") }
+    for problem in Mod.problems(with: mods.map(\.contents), bundleID: app.bundleID) { print("Note: \(problem)") }
     for timing in app.timings + [.init(step: "Write IPA", seconds: packaging.seconds)] {
         print("\(timing.step): \(String(format: "%.3f", timing.seconds)) s")
     }

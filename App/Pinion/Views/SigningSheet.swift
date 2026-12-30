@@ -23,11 +23,15 @@ struct SigningSheet: View {
     private var certificate: SavedCertificate? { model.certificates[certificateID] ?? model.certificates.preferred }
     private var step: Installer.Step? { model.installer.step(for: app.id) }
 
+    private var current: LibraryApp { model.library[app.id] ?? app }
+    private var needsFix: Bool { model.needsFilePickerFix(app, options: options, with: certificate) }
+    private var fixes: Bool { current.fixesFilePicker ?? needsFix }
+
     private var checks: [SigningCheck] {
         SigningCheck.run(
             app.details, with: certificate?.profile, options: options, expires: certificate?.expires,
             osVersion: UIDevice.current.systemVersion, isPad: UIDevice.current.userInterfaceIdiom == .pad
-        )
+        ).filter { $0.kind != .otherBundleID || !fixes }
     }
 
     var body: some View {
@@ -49,6 +53,7 @@ struct SigningSheet: View {
                     }
                 }
                 certificateSection
+                modsSection
                 optionsSection
                 updatesSection
             }
@@ -116,6 +121,11 @@ struct SigningSheet: View {
             if app.details.extensionCount > 0 {
                 Toggle("Remove Extensions", isOn: $options.removesExtensions)
             }
+            if needsFix {
+                Toggle("Fix File Picking", isOn: Binding(get: { fixes }, set: { isOn in
+                    model.library.update(app.id) { $0.fixesFilePicker = isOn }
+                }))
+            }
         } header: {
             Text("Options")
         } footer: {
@@ -123,6 +133,22 @@ struct SigningSheet: View {
                 Text("An app under a different bundle ID installs beside the original, and starts with none of its data.")
             } else if app.details.extensionCount > 0 {
                 Text("Extensions are widgets, share sheets and the like. This app has \(app.details.extensionCount).")
+            }
+        }
+    }
+
+    // MARK: Mods
+
+    private var modsSection: some View {
+        let mods = model.mods(of: current)
+        return Section("Mods") {
+            ForEach(Mod.problems(with: mods.map(\.contents), bundleID: app.details.bundleID), id: \.self) { problem in
+                Label { Text(problem) } icon: { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange) }.font(.subheadline)
+            }
+            NavigationLink { ModChoiceView(app: app) } label: {
+                LabeledContent("Mods") {
+                    Text(mods.isEmpty ? "None" : mods.map(\.name).formatted(.list(type: .and))).lineLimit(1)
+                }
             }
         }
     }
@@ -145,7 +171,6 @@ struct SigningSheet: View {
     }
 
     @ViewBuilder private var updatesSection: some View {
-        let current = model.library[app.id] ?? app
         let choices = choices
         if !choices.isEmpty {
             let chosen = choices.first { $0.source.url == current.following?.source && $0.app.name == current.following?.name && $0.app.bundleID == current.following?.bundleID }
@@ -197,7 +222,7 @@ struct SigningSheet: View {
                 Button("Stop", role: .cancel) { model.installer.finish() }.buttonStyle(.glass)
             } else {
                 Button(action: install) {
-                    Text((model.library[app.id] ?? app).lastInstall == nil ? "Sign and Install" : "Sign and Install Again")
+                    Text(current.lastInstall == nil ? "Sign and Install" : "Sign and Install Again")
                         .foregroundStyle(canInstall ? AnyShapeStyle(Color.onPinion) : AnyShapeStyle(.secondary))
                         .frame(maxWidth: .infinity)
                 }
@@ -241,10 +266,55 @@ struct SigningSheet: View {
         guard let certificate, let authority = model.localCertificate.authority else { return }
         keep()
         guard let current = model.library[app.id] else { return }
+        let mods: [Mod]
+        do { mods = try model.modsToSign(current, with: certificate) } catch { return model.problem = error.localizedDescription }
         Task {
             await model.installer.install(
-                current, ipa: model.library.ipa(for: app.id), with: certificate, authority: authority, library: model.library
+                current, ipa: model.library.ipa(for: app.id), mods: mods, with: certificate, authority: authority, library: model.library
             )
         }
     }
+}
+
+/// Which mods go into one app.
+private struct ModChoiceView: View {
+    @Environment(AppModel.self) private var model
+    let app: LibraryApp
+    @State private var isPicking = false
+    @State private var problem: String?
+
+    var body: some View {
+        let chosen = model.library[app.id]?.mods ?? []
+        List {
+            Section {
+                ForEach(model.mods.all.filter(fits) + model.mods.all.filter { !fits($0) }) { mod in
+                    Toggle(isOn: Binding(get: { chosen.contains(mod.id) }, set: { model.use(mod.id, in: app.id, $0) })) {
+                        ModRow(mod: mod, detail: fits(mod) ? "Made for this app" : mod.contents.author ?? mod.fileName)
+                    }
+                }
+                Button("Add Mod", systemImage: "plus") { isPicking = true }
+            } footer: {
+                Text("They’re added again each time the app is signed, updates included.")
+            }
+        }
+        .navigationTitle("Mods")
+        .navigationBarTitleDisplayMode(.inline)
+        .filePicker(isPresented: $isPicking) { url in
+            Task {
+                do {
+                    let mod = try await model.mods.add(url)
+                    model.use(mod.id, in: app.id, true)
+                } catch {
+                    problem = error.localizedDescription
+                }
+            }
+        }
+        .alert("Couldn’t Add It", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
+            Button("OK") {}
+        } message: {
+            Text(problem ?? "")
+        }
+    }
+
+    private func fits(_ mod: SavedMod) -> Bool { mod.contents.apps.contains(app.details.bundleID) }
 }

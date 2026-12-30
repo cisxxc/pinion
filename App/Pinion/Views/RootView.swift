@@ -10,6 +10,7 @@ struct RootView: View {
             Tab("Sources", systemImage: "globe", value: .sources) { SourcesView() }
             Tab("Library", systemImage: "square.grid.2x2", value: .library) { LibraryView() }
                 .badge(model.updates.count)
+            Tab("Mods", systemImage: "puzzlepiece.extension", value: .mods) { ModsView() }
             Tab("Settings", systemImage: "gearshape", value: .settings) { SettingsView() }
         }
         .tabViewStyle(.sidebarAdaptable)

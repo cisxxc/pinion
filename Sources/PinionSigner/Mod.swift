@@ -26,6 +26,21 @@ public struct Mod: Sendable {
         public var needs: [String]
         /// It relies on ElleKit, which Pinion adds.
         public var usesHooks: Bool
+
+        public init(
+            name: String, version: String? = nil, author: String? = nil, about: String? = nil, packageID: String? = nil,
+            items: [Item], apps: [String] = [], needs: [String] = [], usesHooks: Bool = false
+        ) {
+            self.name = name
+            self.version = version
+            self.author = author
+            self.about = about
+            self.packageID = packageID
+            self.items = items
+            self.apps = apps
+            self.needs = needs
+            self.usesHooks = usesHooks
+        }
     }
 
     public struct Item: Codable, Sendable, Equatable, Hashable {
@@ -40,6 +55,11 @@ public struct Mod: Sendable {
         }
         public var name: String
         public var kind: Kind
+
+        public init(name: String, kind: Kind) {
+            self.name = name
+            self.kind = kind
+        }
     }
 
     static let hooksPath = "CydiaSubstrate.framework/CydiaSubstrate"

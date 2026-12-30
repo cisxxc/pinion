@@ -2,7 +2,7 @@
 
 Signs and installs iOS apps on the phone itself, with your own developer certificate. For iOS 27 and later.
 
-It keeps a library of your apps, checks for problems before signing, and can hold several certificates. It also follows sources, and tells you when an app has an update. Mods come next.
+It keeps a library of your apps, checks for problems before signing, and can hold several certificates. It also follows sources, and tells you when an app has an update. It can put mods into apps, and adds them again with every update.
 
 ## Try it
 
@@ -33,6 +33,14 @@ An app you imported from a file isn't followed until you pick a source for it un
 
 iOS decides when Pinion can check in the background, and doesn't let it at all after you swipe it away in the app switcher.
 
+## Mods
+
+Under **Mods**, add a `.dylib`, a `.deb` made for a jailbroken phone, or a `.zip` with any of those or with frameworks and bundles. Then choose the apps it goes into. Adding a newer version of a mod replaces the old one, and the apps keep using it.
+
+Pinion points everything a mod uses at the app's own `Frameworks` folder. Mods that change methods get [ElleKit](https://github.com/tealbathingsuit/ellekit), which `scripts/build-ellekit.sh` builds from its source. Some mods can't work without a jailbreak, such as ones that change system apps or need their own settings page in Settings.
+
+If your profile only names one app, others signed with it can't open the files you choose in them. Pinion adds a small fix for that, which you can turn off for each app.
+
 ## How it's laid out
 
 | Folder | What it does |
@@ -42,10 +50,10 @@ iOS decides when Pinion can check in the background, and doesn't let it at all a
 | `Sources/PinionInstall` | The local certificate and the server that hands apps to iOS |
 | `Sources/PinionSources` | Reads sources and GitHub releases, compares versions and finds updates |
 | `Sources/pinion` | A command line tool, for testing on a Mac |
-| `App` | The iPhone app |
+| `App` | The iPhone app, and the file picker fix it adds to other apps |
 | `design` | The script that draws the app icons |
 
-The only dependency is Apple's [swift-asn1](https://github.com/apple/swift-asn1). On Linux, the tests also use [swift-crypto](https://github.com/apple/swift-crypto).
+It depends on Apple's [swift-asn1](https://github.com/apple/swift-asn1), and has copies of ElleKit and of the decoder from [zstd](https://github.com/facebook/zstd). On Linux, the tests also use [swift-crypto](https://github.com/apple/swift-crypto).
 
 ## Checks
 

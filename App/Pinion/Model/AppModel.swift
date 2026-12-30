@@ -13,6 +13,7 @@ final class AppModel {
     let sources = SourceStore()
     let downloads = Downloads()
     let alerts = UpdateAlerts()
+    let mods = ModStore()
 
     /// One at a time, so a file shared from another app can replace whatever is open.
     enum Sheet: Identifiable {
@@ -30,7 +31,7 @@ final class AppModel {
         }
     }
 
-    enum Page { case sources, library, settings }
+    enum Page { case sources, library, mods, settings }
 
     enum SettingsRoute { case appearance }
 
@@ -44,6 +45,7 @@ final class AppModel {
     var page = Page.library
     var sourcePath: [SourceRoute] = []
     var settingsPath: [SettingsRoute] = []
+    var modPath: [UUID] = []
     /// Finished downloading while Pinion wasn't open, and waits for it to be.
     private var ready: UUID?
     var sheet: Sheet?
@@ -61,7 +63,7 @@ final class AppModel {
         }
         // Whatever was being signed when the app last closed.
         let files = FileManager.default
-        for name in (try? files.contentsOfDirectory(atPath: files.temporaryDirectory.path)) ?? [] where name.hasPrefix("Signing") || name.hasPrefix("details-") {
+        for name in (try? files.contentsOfDirectory(atPath: files.temporaryDirectory.path)) ?? [] where name.hasPrefix("Signing") || name.hasPrefix("details-") || name.hasPrefix("Mod-") {
             try? files.removeItem(at: files.temporaryDirectory.appendingPathComponent(name))
         }
     }
@@ -148,6 +150,52 @@ final class AppModel {
         await alerts.tell(updates, isSeen: UIApplication.shared.applicationState == .active)
     }
 
+    // MARK: Mods
+
+    func mods(of app: LibraryApp) -> [SavedMod] { (app.mods ?? []).compactMap { mods[$0] } }
+
+    func use(_ mod: UUID, in app: UUID, _ isUsed: Bool) {
+        library.update(app) {
+            var chosen = $0.mods ?? []
+            chosen.removeAll { $0 == mod }
+            if isUsed { chosen.append(mod) }
+            $0.mods = chosen.isEmpty ? nil : chosen
+            // What's installed isn't what's here any more.
+            $0.added = .now
+        }
+    }
+
+    func removeMod(_ id: UUID) {
+        for app in library.apps where app.mods?.contains(id) == true { use(id, in: app.id, false) }
+        modPath.removeAll { $0 == id }
+        mods.remove(id)
+    }
+
+    func addMod(_ url: URL, replacing: UUID? = nil) {
+        Task {
+            do {
+                let mod = try await mods.add(url, replacing: replacing)
+                for app in library.apps where app.mods?.contains(mod.id) == true { library.update(app.id) { $0.added = .now } }
+                page = .mods
+                modPath = [mod.id]
+            } catch {
+                problem = error.localizedDescription
+            }
+        }
+    }
+
+    /// iOS keeps chosen files from an app if its profile names a different one.
+    func needsFilePickerFix(_ app: LibraryApp, options: SigningOptions, with certificate: SavedCertificate?) -> Bool {
+        guard let only = certificate?.profile.onlyBundleID else { return false }
+        return only != options.bundleID ?? app.details.bundleID
+    }
+
+    /// Everything to put into an app when it's signed.
+    func modsToSign(_ app: LibraryApp, with certificate: SavedCertificate) throws -> [Mod] {
+        let fixes = app.fixesFilePicker ?? needsFilePickerFix(app, options: app.options, with: certificate)
+        return try (fixes ? [.filePickerFix()] : []) + mods(of: app).map(mods.mod)
+    }
+
     // MARK: Files
 
     func addCertificate() {
@@ -169,8 +217,9 @@ final class AppModel {
             } catch {
                 problem = error.localizedDescription
             }
+        case "dylib", "deb", "zip": addMod(url)
         default:
-            problem = "\(url.lastPathComponent) isn't a file Pinion can use. Choose an .ipa, .p12 or .mobileprovision file."
+            problem = "\(url.lastPathComponent) isn't a file Pinion can use. Choose an .ipa, .p12, .mobileprovision, .dylib, .deb or .zip file."
         }
     }
 }

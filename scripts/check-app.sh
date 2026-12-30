@@ -39,6 +39,86 @@ documents=$(xcrun simctl get_app_container "$device" $id data)/Documents
 mkdir -p "$documents"
 cp "$files"/* "$documents"
 
+echo "== a mod changes how an app works"
+mods=.build/mods && rm -rf $mods && mkdir -p $mods/Payload/Host.app $mods/deb/var/jb/usr/lib/TweakInject $mods/control
+cat > $mods/host.m <<'END'
+#import <UIKit/UIKit.h>
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
+#import <dlfcn.h>
+@interface Greeter : NSObject
+@end
+@implementation Greeter
++ (NSString *)text { return @"plain"; }
+@end
+int main(void) {
+    @autoreleasepool {
+        NSString *text = [Greeter performSelector:@selector(text)];
+        UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc] initForOpeningContentTypes:@[UTTypeItem]];
+        // 0 gives the app copies, and 1 the files themselves.
+        printf("host says %s, picker mode %d\n", text.UTF8String, (int)picker.documentPickerMode);
+        // Mods are optional to an app, so one that doesn't load says nothing by itself.
+        for (NSString *name in @[@"CydiaSubstrate.framework/CydiaSubstrate", @"Tweak.dylib", @"FilePickerFix.dylib"]) {
+            NSString *path = [NSString stringWithFormat:@"%@/Frameworks/%@", NSBundle.mainBundle.bundlePath, name];
+            if ([NSFileManager.defaultManager fileExistsAtPath:path] && !dlopen(path.UTF8String, RTLD_NOW)) printf("host can't load %s\n", dlerror());
+        }
+        fflush(stdout);
+    }
+    return 0;
+}
+END
+cat > $mods/tweak.m <<'END'
+#import <Foundation/Foundation.h>
+#import <objc/runtime.h>
+void MSHookMessageEx(Class type, SEL name, IMP hook, IMP *original);
+static NSString *(*original)(id, SEL);
+static NSString *changed(id self, SEL name) { return [@"modded " stringByAppendingString:original(self, name)]; }
+__attribute__((constructor)) static void start(void) {
+    MSHookMessageEx(object_getClass(objc_getClass("Greeter")), @selector(text), (IMP)changed, (IMP *)&original);
+}
+END
+sim() { xcrun -sdk iphonesimulator clang -arch arm64 -mios-simulator-version-min=16.0 -fobjc-arc -fmodules -Wno-deprecated-declarations "$@"; }
+sim $mods/host.m -framework UIKit -framework UniformTypeIdentifiers -Wl,-headerpad,0x1000 -o $mods/Payload/Host.app/Host
+echo 'void MSHookMessageEx(void) {}' > $mods/stub.c
+# The name it goes by on a jailbroken phone, which is what mods are made with.
+sim -dynamiclib -Wl,-not_for_dyld_shared_cache $mods/stub.c -install_name /Library/Frameworks/CydiaSubstrate.framework/CydiaSubstrate -o $mods/stub.dylib
+sim -dynamiclib -Wl,-not_for_dyld_shared_cache $mods/tweak.m $mods/stub.dylib -framework Foundation -install_name /usr/lib/TweakInject/Tweak.dylib -o $mods/deb/var/jb/usr/lib/TweakInject/Tweak.dylib
+python3 - $mods <<'END'
+import io, plistlib, sys, tarfile
+mods = sys.argv[1]
+info = {"CFBundleIdentifier": "test.host", "CFBundleExecutable": "Host", "CFBundlePackageType": "APPL", "CFBundleShortVersionString": "1.0", "CFBundleVersion": "1", "UILaunchScreen": {}, "MinimumOSVersion": "16.0", "UIDeviceFamily": [1], "CFBundleSupportedPlatforms": ["iPhoneSimulator"]}
+plistlib.dump(info, open(mods + "/Payload/Host.app/Info.plist", "wb"))
+plistlib.dump({"Filter": {"Bundles": ["test.check"]}}, open(mods + "/deb/var/jb/usr/lib/TweakInject/Tweak.plist", "wb"))
+open(mods + "/control/control", "w").write("Package: com.example.greeting\nName: Friendlier Greeting\nVersion: 1.4\nAuthor: Example <me@example.com>\nDescription: Changes what the app says when it starts.\n")
+def tar(folder, kind):
+    out = io.BytesIO()
+    with tarfile.open(fileobj=out, mode="w:" + kind) as archive: archive.add(folder, ".")
+    return out.getvalue()
+with open(mods + "/mod.deb", "wb") as deb:
+    deb.write(b"!<arch>\n")
+    for name, data in ("debian-binary", b"2.0\n"), ("control.tar.gz", tar(mods + "/control", "gz")), ("data.tar.xz", tar(mods + "/deb", "xz")):
+        deb.write(f"{name:<16}{0:<12}{0:<6}{0:<6}{100644:<8}{len(data):<10}`\n".encode() + data + b"\n" * (len(data) % 2))
+END
+# The same ElleKit, marked as made for the simulator.
+unzip -q App/Pinion/ElleKit.zip -d $mods/ellekit
+(cd $mods/ellekit && binary=CydiaSubstrate.framework/CydiaSubstrate && xcrun vtool -set-build-version iossim 16.0 18.0 -replace -output $binary.new $binary && mv $binary.new $binary && zip -qr ../ellekit.zip .)
+cp .build/app/Build/Products/Debug-iphonesimulator/Pinion.app/FilePickerFix.bin $mods/FilePickerFix.dylib
+(cd $mods && zip -qr host.ipa Payload)
+run_host() {
+    # Without the made-up certificate, as a Mac won't run anything that's signed with one.
+    for code in $1/Frameworks/*; do [ ! -e "$code" ] || codesign -f -s - "$code"; done
+    codesign -f -s - $1
+    xcrun simctl install "$device" $1
+    xcrun simctl launch --console-pty --terminate-running-process "$device" test.host | tr -d '\r' || true
+}
+run_host $mods/Payload/Host.app | tee /dev/stderr | grep -q "host says plain, picker mode 1"
+PINION_PASSWORD=test .build/release/pinion sign --ipa $mods/host.ipa --p12 "$files/id.p12" --profile "$files/profile.plist" --out $mods/out.ipa \
+    --mods $mods/mod.deb,$mods/FilePickerFix.dylib --hooks $mods/ellekit.zip
+unzip -q $mods/out.ipa -d $mods/out
+said=$(codesign --verify --strict --deep --verbose=2 $mods/out/Payload/Host.app 2>&1 || true)
+grep "Host.app: valid on disk" <<< "$said"
+run_host $mods/out/Payload/Host.app | tee /dev/stderr | grep -q "host says modded plain, picker mode 0"
+cp $mods/mod.deb "$documents"
+
 launch() { xcrun simctl launch --console-pty --terminate-running-process "$device" $id --self-check | tr -d '\r' | grep self-check; }
 echo "== before the certificate is trusted"
 launch | tee /dev/stderr | grep -q "NOT TRUSTED YET"
@@ -78,10 +158,9 @@ picture() {
 }
 if [ -n "${PICTURES:-}" ]; then
     mkdir -p "$PICTURES"
-    for screen in library sign source-apps certificates appearance custom; do picture $screen $screen; done
+    for screen in library mods mod mod-sign; do picture $screen $screen; done
     xcrun simctl ui "$device" appearance dark || true
-    picture library-dark library
-    picture appearance-dark appearance
+    picture mods-dark mods
     # Leaves the Home Screen, with the icon on it.
     xcrun simctl terminate "$device" $id || true
     sleep 4

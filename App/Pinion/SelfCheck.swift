@@ -50,6 +50,13 @@ enum SelfCheck {
                     model.library.update(mine.id) { $0.following = Following(app, app.versions[1], from: address) }
                 }
             }
+            if screen.hasPrefix("mod"), let app = model.library.apps.first(where: { $0.name == "Reader" }) {
+                let mod = try await model.mods.add(documents.appendingPathComponent("mod.deb"))
+                model.use(mod.id, in: app.id, true)
+                model.page = .mods
+                if screen == "mod" { model.modPath = [mod.id] }
+                if screen == "mod-sign", let app = model.library[app.id] { model.sheet = .signing(app) }
+            }
             // Remembered from one picture to the next otherwise.
             Appearance.shared.accent = screen == "custom" ? Accent(hex: "FFCC00")! : .lavender
             switch screen {
@@ -77,6 +84,12 @@ enum SelfCheck {
             try expect(model.downloads.items.isEmpty, "the download never finished")
         }
         do {
+            if model.certificates.all.isEmpty {
+                try model.certificates.add(
+                    p12: Data(contentsOf: URL.documentsDirectory.appendingPathComponent("id.p12")), password: "test",
+                    profile: Data(contentsOf: URL.documentsDirectory.appendingPathComponent("profile.plist"))
+                )
+            }
             let address = URL(string: "http://127.0.0.1:8177/apps.json")!
             let problems = await model.sources.add(address.absoluteString)
             try expect(problems.isEmpty, "adding: \(problems)")
@@ -92,6 +105,11 @@ enum SelfCheck {
                 $0.options.bundleID = "com.example.mine"
                 $0.lastInstall = .init(date: .now, version: "1.0", bundleID: "com.example.mine", expires: .distantFuture)
             }
+
+            let mod = try await model.mods.add(URL.documentsDirectory.appendingPathComponent("mod.deb"))
+            let again = try await model.mods.add(URL.documentsDirectory.appendingPathComponent("mod.deb"))
+            try expect(mod.id == again.id && model.mods.all.count == 1, "the same mod twice")
+            model.use(mod.id, in: app.id, true)
 
             await model.sources.refresh()
             guard let update = model.updates.first, model.updates.count == 1 else { throw SourceError("no update") }
@@ -110,6 +128,18 @@ enum SelfCheck {
             try expect(updated.following?.version == "2.0" && updated.awaitsInstall && model.updates.isEmpty, "not updated")
             if case .signing(let shown, let installs)? = model.sheet, shown.id == app.id, installs {} else { throw SourceError("the install didn't start") }
 
+            try expect(updated.mods == [mod.id], "the mod is gone")
+            guard let certificate = model.certificates.preferred else { throw SourceError("no certificate") }
+            let mods = try [.filePickerFix()] + model.modsToSign(updated, with: certificate)
+            let signed = try certificate.signer().sign(
+                ipa: model.library.ipa(for: app.id), in: FileManager.default.temporaryDirectory.appendingPathComponent("Signing-check"),
+                options: updated.options, mods: mods, hooks: Bundle.main.url(forResource: "ElleKit", withExtension: "zip")
+            )
+            for name in ["Tweak.dylib", "FilePickerFix.dylib", "CydiaSubstrate.framework/CydiaSubstrate"] {
+                try expect(FileManager.default.fileExists(atPath: signed.app.appendingPathComponent("Frameworks/\(name)").path), "\(name) isn't in the app")
+            }
+
+            model.removeMod(mod.id)
             model.library.remove(app.id)
             model.sources.remove(address)
             finish("SOURCES PASSED")
