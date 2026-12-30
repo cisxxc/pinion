@@ -37,8 +37,16 @@ import Testing
             ln -s /elsewhere files/link
             (cd files && tar cf - .) | \(command) > \(name)
             (cd control && tar cf - ./control) | gzip -c > control.tar.gz
-            ar rc a.deb debian-binary control.tar.gz \(name) 2>/dev/null
             """, in: folder.url)
+        // Not with `ar`, as Apple's leaves out anything that isn't code.
+        var package = Data("!<arch>\n".utf8)
+        for file in ["debian-binary", "control.tar.gz", name] {
+            let data = try Data(contentsOf: folder.url.appendingPathComponent(file))
+            func field(_ text: String, _ width: Int) -> String { text.padding(toLength: width, withPad: " ", startingAt: 0) }
+            package += Data((field(file, 16) + field("0", 12) + field("0", 6) + field("0", 6) + field("100644", 8) + field("\(data.count)", 10) + "`\n").utf8)
+            package += data + (data.count % 2 == 1 ? Data("\n".utf8) : Data())
+        }
+        try folder.write("a.deb", package)
 
         let deb = try DebReader(url: folder.url.appendingPathComponent("a.deb"))
         #expect(deb.fields["Name"] == "A Mod" && deb.fields["Version"] == "1.2" && deb.fields["Description"] == "Does things\nand more")

@@ -44,22 +44,27 @@ mods=.build/mods && rm -rf $mods && mkdir -p $mods/Payload/Host.app $mods/deb/va
 cat > $mods/host.m <<'END'
 #import <UIKit/UIKit.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
+#import <dlfcn.h>
 @interface Greeter : NSObject
 @end
 @implementation Greeter
 + (NSString *)text { return @"plain"; }
 @end
-@interface Host : UIResponder <UIApplicationDelegate>
-@end
-@implementation Host
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)options {
-    UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc] initForOpeningContentTypes:@[UTTypeItem]];
-    // 0 gives the app copies, and 1 the files themselves.
-    printf("host says %s, picker mode %d\n", [Greeter performSelector:@selector(text)] ? [[Greeter performSelector:@selector(text)] UTF8String] : "", (int)picker.documentPickerMode);
-    exit(0);
+int main(void) {
+    @autoreleasepool {
+        NSString *text = [Greeter performSelector:@selector(text)];
+        UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc] initForOpeningContentTypes:@[UTTypeItem]];
+        // 0 gives the app copies, and 1 the files themselves.
+        printf("host says %s, picker mode %d\n", text.UTF8String, (int)picker.documentPickerMode);
+        // Mods are optional to an app, so one that doesn't load says nothing by itself.
+        for (NSString *name in @[@"CydiaSubstrate.framework/CydiaSubstrate", @"Tweak.dylib", @"FilePickerFix.dylib"]) {
+            NSString *path = [NSString stringWithFormat:@"%@/Frameworks/%@", NSBundle.mainBundle.bundlePath, name];
+            if ([NSFileManager.defaultManager fileExistsAtPath:path] && !dlopen(path.UTF8String, RTLD_NOW)) printf("host can't load %s\n", dlerror());
+        }
+        fflush(stdout);
+    }
+    return 0;
 }
-@end
-int main(int count, char **values) { @autoreleasepool { return UIApplicationMain(count, values, nil, @"Host"); } }
 END
 cat > $mods/tweak.m <<'END'
 #import <Foundation/Foundation.h>
@@ -100,10 +105,10 @@ cp .build/app/Build/Products/Debug-iphonesimulator/Pinion.app/FilePickerFix.bin 
 (cd $mods && zip -qr host.ipa Payload)
 run_host() {
     # Without the made-up certificate, as a Mac won't run anything that's signed with one.
-    for code in $1/Frameworks/*; do [ ! -e "$code" ] || codesign -f -s - "$code" 2> /dev/null; done
-    codesign -f -s - $1 2> /dev/null
+    for code in $1/Frameworks/*; do [ ! -e "$code" ] || codesign -f -s - "$code"; done
+    codesign -f -s - $1
     xcrun simctl install "$device" $1
-    xcrun simctl launch --console-pty --terminate-running-process "$device" test.host | tr -d '\r' | grep "host says" || echo "host says nothing"
+    xcrun simctl launch --console-pty --terminate-running-process "$device" test.host | tr -d '\r' || true
 }
 run_host $mods/Payload/Host.app | tee /dev/stderr | grep -q "host says plain, picker mode 1"
 PINION_PASSWORD=test .build/release/pinion sign --ipa $mods/host.ipa --p12 "$files/id.p12" --profile "$files/profile.plist" --out $mods/out.ipa \
