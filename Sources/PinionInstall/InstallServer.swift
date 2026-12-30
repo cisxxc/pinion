@@ -178,8 +178,9 @@ final class LoopbackListener: Sendable {
             let data = try package.read(at: range.lowerBound, count: min(range.count, 1 << 20))
             let next = range.lowerBound + data.count
             let isLast = next == range.upperBound
+            // Every part counts as complete: the last one would otherwise wait forever for the ones before it.
             connection.send(
-                content: data, contentContext: isLast ? .finalMessage : .defaultMessage, isComplete: isLast,
+                content: data, contentContext: isLast ? .finalMessage : .defaultMessage, isComplete: true,
                 completion: .contentProcessed { error in
                     if let error {
                         progress(.failed(error.localizedDescription))
