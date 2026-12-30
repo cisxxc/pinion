@@ -1,0 +1,38 @@
+{
+  "name": "Pinion",
+  "identifier": "io.github.cisxxc.pinion.source",
+  "subtitle": "Signs and installs apps on your iPhone",
+  "website": "https://github.com/cisxxc/pinion",
+  "iconURL": "https://raw.githubusercontent.com/cisxxc/pinion/main/App/Pinion/Assets.xcassets/AppIcon.appiconset/light.png",
+  "tintColor": "B496DC",
+  "apps": [
+    {
+      "name": "Pinion",
+      "bundleIdentifier": "io.github.cisxxc.pinion",
+      "developerName": "cisxxc",
+      "subtitle": "Signs and installs apps on your iPhone",
+      "localizedDescription": "Signs apps with your own developer certificate and installs them, without a computer. Follows sources and GitHub projects for updates, and adds mods. For iOS 27 and later.",
+      "iconURL": "https://raw.githubusercontent.com/cisxxc/pinion/main/App/Pinion/Assets.xcassets/AppIcon.appiconset/light.png",
+      "tintColor": "B496DC",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.5",
+          "buildVersion": "1",
+          "date": "2026-12-30T22:28:31Z",
+          "localizedDescription": "- Add GitHub projects as sources: search for one, or type owner/project\n- Back up everything to an encrypted file and bring it back, or share just your settings\n- Pinion tells you about its own updates and installs them\n- Private GitHub projects work with a token\n- Fixes a crash that could happen at any time since 0.3",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.5/Pinion.ipa",
+          "size": 2133260,
+          "minOSVersion": "27.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Lets you add sources that are on your own network."
+        }
+      }
+    }
+  ],
+  "news": []
+}
