@@ -24,7 +24,9 @@ let package = Package(
     dependencies: dependencies,
     targets: [
         .systemLibrary(name: "CZlib"),
-        .target(name: "PinionArchive", dependencies: ["CZlib"] + cryptoDependencies),
+        .systemLibrary(name: "CBzip2"),
+        .target(name: "CZstd", exclude: ["LICENSE"]),
+        .target(name: "PinionArchive", dependencies: ["CZlib", "CBzip2", "CZstd"] + cryptoDependencies),
         .target(
             name: "PinionSigner",
             dependencies: ["PinionArchive", .product(name: "SwiftASN1", package: "swift-asn1")] + cryptoDependencies

@@ -16,7 +16,8 @@ jobs:
       - run: |
           export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
           scripts/build-ellekit.sh "$RUNNER_TEMP/ElleKit.zip"
-          echo "file $(base64 < "$RUNNER_TEMP/ElleKit.zip" | tr -d '\n' | fold -w 4000 | tr '\n' ' ')"
+          # Where downloads are blocked, it can be put together again from the log.
+          base64 < "$RUNNER_TEMP/ElleKit.zip" | fold -w 3000 | sed 's/^/part /'
       - uses: actions/upload-artifact@v7
         with:
           path: ${{ runner.temp }}/ElleKit.zip
