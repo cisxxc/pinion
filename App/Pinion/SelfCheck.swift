@@ -230,7 +230,8 @@ enum SelfCheck {
     }
 
     private static func finish(_ result: String) -> Never {
-        print("self-check \(result)")
+        // What's printed just before leaving can get lost on its way to the script, so that reads this.
+        try? Data("self-check \(result)\n".utf8).write(to: URL.documentsDirectory.appendingPathComponent("result.txt"))
         exit(0)
     }
 }

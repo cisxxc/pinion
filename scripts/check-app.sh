@@ -119,12 +119,18 @@ grep "Host.app: valid on disk" <<< "$said"
 run_host $mods/out/Payload/Host.app | tee /dev/stderr | grep -q "host says modded plain, picker mode 0"
 cp $mods/mod.deb "$documents"
 
-launch() { xcrun simctl launch --console-pty --terminate-running-process "$device" $id --self-check | tr -d '\r' | grep self-check; }
+# Runs one of the app's own checks, and gives what it came to.
+launch() {
+    rm -f "$documents/result.txt"
+    xcrun simctl launch --console-pty --terminate-running-process "$device" $id "$1" 2>&1 | tr -d '\r' > .build/said || true
+    grep self-check .build/said >&2 || true
+    cat "$documents/result.txt" 2>/dev/null || echo "self-check never finished"
+}
 echo "== before the certificate is trusted"
-launch | tee /dev/stderr | grep -q "NOT TRUSTED YET"
+launch --self-check | tee /dev/stderr | grep "NOT TRUSTED YET" > /dev/null
 xcrun simctl keychain "$device" add-root-cert "$documents/authority.cer"
 echo "== after"
-launch | tee /dev/stderr | grep -q PASSED
+launch --self-check | tee /dev/stderr | grep PASSED > /dev/null
 
 rm -rf .build/served && mkdir -p .build/served
 unzip -q "$documents/served.ipa" -d .build/served
@@ -149,11 +155,10 @@ server=$!
 curl -s --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:8177/apps.json
 # More than once, as what goes wrong with downloads and sheets doesn't go wrong every time.
 for round in 1 2 3 4; do
-    xcrun simctl launch --console-pty --terminate-running-process "$device" $id --sources-check 2>&1 | tr -d '\r' > .build/said || true
-    grep self-check .build/said || true
-    if ! grep -q "SOURCES PASSED" .build/said; then
+    if ! launch --sources-check | tee /dev/stderr | grep "SOURCES PASSED" > /dev/null; then
         tail -40 .build/said
-        sleep 5
+        sleep 15
+        xcrun simctl spawn "$device" log show --last 1m --style compact --predicate 'eventMessage CONTAINS "io.github.cisxxc.pinion" AND (eventMessage CONTAINS "exit" OR eventMessage CONTAINS "terminat")' | tail -15 || true
         report=$(ls -t ~/Library/Logs/DiagnosticReports/Pinion*.ips 2>/dev/null | head -1)
         [ -z "$report" ] || python3 - "$report" <<'END'
 import json, sys
