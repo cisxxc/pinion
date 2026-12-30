@@ -44,7 +44,7 @@ struct AppearanceView: View {
                 if let problem {
                     Text(problem).foregroundStyle(.red)
                 } else {
-                    Text("Each icon has light, dark and tinted versions, and follows your Home Screen.")
+                    Text("Each icon has light, dark and tinted versions. To have them change with dark mode, hold your Home Screen, tap Edit, then Customise, and choose Auto.")
                 }
             }
         }

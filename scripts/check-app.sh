@@ -27,6 +27,14 @@ xcrun simctl install "$device" .build/app/Build/Products/Debug-iphonesimulator/P
 for icon in Turbine Letter; do
     plutil -extract "CFBundleIcons.CFBundleAlternateIcons.$icon" xml1 -o /dev/null .build/app/Build/Products/Debug-iphonesimulator/Pinion.app/Info.plist
 done
+# Each of the three has to come in dark and tinted as well.
+xcrun assetutil --info .build/app/Build/Products/Debug-iphonesimulator/Pinion.app/Assets.car | python3 -c '
+import json, sys
+found = {(i.get("Name"), i.get("Appearance")) for i in json.load(sys.stdin) if "Icon" in i.get("AssetType", "")}
+print("icons:", sorted(f"{n} {a}" for n, a in found))
+for name in ("AppIcon", "Turbine", "Letter"):
+    looks = " ".join(str(a) for n, a in found if n == name).lower()
+    assert "dark" in looks and "tint" in looks, name + " has only: " + looks'
 documents=$(xcrun simctl get_app_container "$device" $id data)/Documents
 mkdir -p "$documents"
 cp "$files"/* "$documents"
@@ -75,10 +83,7 @@ if [ -n "${PICTURES:-}" ]; then
     picture library-dark library
     picture appearance-dark appearance
     # Leaves the Home Screen, with the icon on it.
-    for look in dark light; do
-        xcrun simctl ui "$device" appearance $look || true
-        xcrun simctl terminate "$device" $id || true
-        sleep 4
-        xcrun simctl io "$device" screenshot "$PICTURES/home-$look.png" || true
-    done
+    xcrun simctl terminate "$device" $id || true
+    sleep 4
+    xcrun simctl io "$device" screenshot "$PICTURES/home.png" || true
 fi

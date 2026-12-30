@@ -43,6 +43,7 @@ iOS decides when Pinion can check in the background, and doesn't let it at all a
 | `Sources/PinionSources` | Reads sources and GitHub releases, compares versions and finds updates |
 | `Sources/pinion` | A command line tool, for testing on a Mac |
 | `App` | The iPhone app |
+| `design` | The script that draws the app icons |
 
 The only dependency is Apple's [swift-asn1](https://github.com/apple/swift-asn1). On Linux, the tests also use [swift-crypto](https://github.com/apple/swift-crypto).
 
