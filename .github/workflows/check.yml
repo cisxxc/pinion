@@ -16,7 +16,7 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Use the newest Xcode
         run: |
           newest=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
