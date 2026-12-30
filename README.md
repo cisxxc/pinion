@@ -2,7 +2,7 @@
 
 Signs and installs iOS apps on the phone itself, with your own developer certificate. For iOS 27 and later.
 
-It's at **phase 0**: proving that a signer written in Swift makes apps that iOS installs and opens. The app is one plain screen for now. Updates, mods and the real design come later.
+**Phase 0 is done**: a signer written in Swift makes apps that iOS installs and opens. The app is one plain screen for now. Updates, mods and the real design come later.
 
 ## Try it
 
@@ -43,7 +43,13 @@ KEEP=/tmp/pinion scripts/check-signature.sh   # signs an app and has Apple's cod
 scripts/check-app.sh /tmp/pinion              # runs the app in a simulator
 ```
 
-GitHub runs all three and builds an unsigned `Pinion.ipa` when code reaches `main`, or from **Actions › Check › Run workflow**. A run takes about 6 minutes of Mac time.
+Every push runs all three on your own Mac, and builds an unsigned `Pinion.ipa`. That needs GitHub's runner app, set up once:
+
+1. On GitHub, open **Settings › Actions › Runners › New self-hosted runner** and choose **macOS**, **ARM64**.
+2. Run the commands it shows in Terminal, and accept the defaults.
+3. Start it with `./run.sh` whenever you want checks to run. They wait until it's on.
+
+Keep the repository private while it's connected, as a runner does whatever the repository's workflows say. Without it, use **Actions › Check › Run workflow** and choose `github`, which takes about 6 minutes from your monthly allowance.
 
 ## Limits for now
 

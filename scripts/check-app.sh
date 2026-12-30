@@ -8,12 +8,16 @@ cd "$(dirname "$0")/.."
 files=$1
 id=io.github.cisxxc.pinion
 
-device=$(xcrun simctl list devices available -j | plutil -convert json -o - - | python3 -c '
+# A simulator of its own, so that a test certificate is never trusted by one you use.
+read -r kind runtime <<< "$(xcrun simctl list devices available -j | python3 -c '
 import json, sys
 devices = json.load(sys.stdin)["devices"]
-phones = [(r, d["udid"]) for r, l in devices.items() if "iOS-27" in r for d in l if d["name"].startswith("iPhone")]
-print(max(phones)[1])')
-xcrun simctl boot "$device" 2>/dev/null || true
+phones = [(r, d["deviceTypeIdentifier"]) for r, l in devices.items() if "iOS-27" in r for d in l if d["name"].startswith("iPhone")]
+runtime, kind = max(phones)
+print(kind, runtime)')"
+device=$(xcrun simctl create "Pinion Check" "$kind" "$runtime")
+trap 'xcrun simctl shutdown "$device" 2>/dev/null; xcrun simctl delete "$device"' EXIT
+xcrun simctl boot "$device"
 xcrun simctl bootstatus "$device" -b > /dev/null
 
 xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Debug -destination "id=$device" -derivedDataPath .build/app build > .build/app.log 2>&1 || { grep error: .build/app.log; exit 1; }

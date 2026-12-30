@@ -1,10 +1,16 @@
 name: Check
 
-# Mac time is limited on private repositories, so this only runs for main, or when asked to.
+# Runs on your own Mac, which is free. It needs GitHub's runner app: see the README.
+# "Run workflow" can use one of GitHub's Macs instead, which comes out of the monthly allowance.
 on:
   workflow_dispatch:
+    inputs:
+      where:
+        description: Which Mac to use
+        type: choice
+        options: [my-mac, github]
+        default: my-mac
   push:
-    branches: [main]
     paths: ["Sources/**", "Tests/**", "App/**", "scripts/**", "Package.swift", ".github/workflows/check.yml"]
 
 concurrency:
@@ -16,15 +22,17 @@ permissions:
 
 jobs:
   mac:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.where == 'github' && 'xcode-27' || fromJSON('["self-hosted", "macOS"]') }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - name: Use the newest Xcode
         run: |
           newest=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
-          sudo xcode-select -s "$newest"
-          xcodebuild -version && xcrun --sdk iphoneos --show-sdk-version && ls -d /Applications/Xcode*.app
+          # Only for this run, so it doesn't change which Xcode the Mac uses.
+          echo "DEVELOPER_DIR=$newest/Contents/Developer" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR="$newest/Contents/Developer"
+          xcodebuild -version && xcrun --sdk iphoneos --show-sdk-version
       - name: Test
         run: swift test
       - name: Check signatures with codesign
