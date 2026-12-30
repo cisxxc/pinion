@@ -12,9 +12,24 @@ trap '[ -z "$server" ] || kill $server 2>/dev/null; [ -z "$device" ] || { xcrun 
 
 echo "== made-up apps, and a certificate for them"
 openssl=/usr/bin/openssl
-printf '[req]\ndistinguished_name=n\nprompt=no\n[n]\nCN=Apple Development: Robin Finch\nOU=TESTTEAM01\n[leaf]\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=critical,codeSigning\n' > "$work/id.cnf"
-$openssl req -x509 -newkey rsa:2048 -nodes -days 365 -config "$work/id.cnf" -extensions leaf -keyout "$work/key.pem" -out "$work/cert.pem" 2>/dev/null
-$openssl pkcs12 -export -inkey "$work/key.pem" -in "$work/cert.pem" -out "$work/Certificate.p12" -passout pass:wings
+cat > "$work/ids.cnf" <<'CNF'
+[req]
+distinguished_name = name
+prompt = no
+[name]
+CN = Apple Development: Robin Finch
+OU = TESTTEAM01
+[authority]
+basicConstraints = critical,CA:TRUE
+keyUsage = critical,keyCertSign
+[leaf]
+keyUsage = critical,digitalSignature
+extendedKeyUsage = critical,codeSigning
+CNF
+$openssl req -x509 -newkey rsa:2048 -nodes -days 400 -config "$work/ids.cnf" -extensions authority -subj "/CN=Tour Authority" -keyout "$work/ca.key" -out "$work/ca.pem" 2>/dev/null
+$openssl req -newkey rsa:2048 -nodes -config "$work/ids.cnf" -keyout "$work/key.pem" -out "$work/leaf.csr" 2>/dev/null
+$openssl x509 -req -in "$work/leaf.csr" -CA "$work/ca.pem" -CAkey "$work/ca.key" -set_serial 7 -days 365 -extfile "$work/ids.cnf" -extensions leaf -out "$work/cert.pem" 2>/dev/null
+$openssl pkcs12 -export -inkey "$work/key.pem" -in "$work/cert.pem" -certfile "$work/ca.pem" -out "$work/Certificate.p12" -passout pass:wings
 $openssl x509 -in "$work/cert.pem" -outform DER -out "$work/cert.der"
 echo 'int main(void) { return 0; }' | xcrun -sdk iphoneos clang -arch arm64 -miphoneos-version-min=27.0 -x c - -o "$work/app"
 echo 'int night(void) { return 1; }' | xcrun -sdk iphoneos clang -arch arm64 -miphoneos-version-min=27.0 -dynamiclib -x c - -install_name @rpath/NightReader.dylib -o "$work/NightReader.dylib"
@@ -100,7 +115,7 @@ for app in khcrysalis/Feather/2.10.1/Feather.ipa ${BENCH:-}; do
     [ -f "$documents/bench/$project.ipa" ] || echo "no $project to time"
 done
 xcrun simctl launch --console-pty --terminate-running-process "$device" $id --bench > /dev/null || true
-{ sysctl -n machdep.cpu.brand_string hw.ncpu; cat "$documents/bench.txt"; } | tee "$out/bench.txt"
+{ sysctl -n machdep.cpu.brand_string hw.ncpu; cat "$documents/bench.txt"; echo; } | tee "$out/bench.txt"
 rm -rf "$documents/bench"
 
 record() {
