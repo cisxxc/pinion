@@ -120,7 +120,7 @@ final class LoopbackListener: Sendable {
         }
         port = try await withCheckedThrowingContinuation { continuation in
             let waiting = Locked<CheckedContinuation<UInt16, any Error>?>(continuation)
-            func finish(_ result: Result<UInt16, any Error>) {
+            @Sendable func finish(_ result: Result<UInt16, any Error>) {
                 waiting.withLock { value in
                     value?.resume(with: result)
                     value = nil

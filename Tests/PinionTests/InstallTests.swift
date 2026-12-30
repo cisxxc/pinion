@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+@testable import PinionArchive
 @testable import PinionInstall
 @testable import PinionSigner
 
@@ -36,3 +37,32 @@ import Testing
         #expect(root.commonName == "Pinion Local Authority")
     }
 }
+
+#if canImport(Network)
+@Suite struct ServerTests {
+    @Test func servesAnAppWholeAndInParts() async throws {
+        let source = try TemporaryFolder()
+        try source.write("Payload/A.app/data", Data((0..<3_000_000).map { UInt8(truncatingIfNeeded: $0 &* 13) }))
+        let package = try StoredPackage(folder: source.url)
+        let whole = try package.read(at: 0, count: package.size)
+        let listener = try await LoopbackListener(tls: nil, queue: DispatchQueue(label: "test"), progress: { _ in }) {
+            $0.path == "/app.ipa" ? .package(package, for: $0) : .notFound
+        }
+        defer { listener.stop() }
+        let url = URL(string: "http://127.0.0.1:\(listener.port)/app.ipa")!
+
+        let (data, response) = try await URLSession.shared.data(from: url)
+        #expect((response as? HTTPURLResponse)?.statusCode == 200)
+        #expect(data == whole)
+
+        var request = URLRequest(url: url)
+        request.setValue("bytes=1000000-2500000", forHTTPHeaderField: "Range")
+        let (part, partResponse) = try await URLSession.shared.data(for: request)
+        #expect((partResponse as? HTTPURLResponse)?.statusCode == 206)
+        #expect(part == whole[1_000_000...2_500_000])
+
+        let (_, missing) = try await URLSession.shared.data(from: url.deletingLastPathComponent().appendingPathComponent("other"))
+        #expect((missing as? HTTPURLResponse)?.statusCode == 404)
+    }
+}
+#endif

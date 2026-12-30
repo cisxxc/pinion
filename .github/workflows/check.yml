@@ -25,6 +25,8 @@ jobs:
       - name: Test
         run: swift test
       - name: Check signatures with codesign
+        if: ${{ !cancelled() }}
         run: scripts/check-signature.sh
       - name: Build the app
+        if: ${{ !cancelled() }}
         run: xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error|warning|BUILD" | sort -u; test "${PIPESTATUS[0]}" = 0
