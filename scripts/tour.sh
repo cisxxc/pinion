@@ -93,10 +93,10 @@ echo "== timings"
 mkdir -p "$documents/bench"
 for app in khcrysalis/Feather/2.10.1/Feather.ipa ${BENCH:-}; do
     IFS=/ read -r owner project tag file <<< "$app"
-    for name in "v$tag" "$tag" "$project-$tag"; do
+    for name in "v$tag" "$tag"; do
         curl -sfL "https://github.com/$owner/$project/releases/download/$name/$file" -o "$documents/bench/$project.ipa" && break
     done
-    ls -l "$documents/bench/$project.ipa" | awk '{print $5, $NF}'
+    [ -f "$documents/bench/$project.ipa" ] || echo "no $project to time"
 done
 xcrun simctl launch --console-pty --terminate-running-process "$device" $id --bench > /dev/null || true
 { sysctl -n machdep.cpu.brand_string hw.ncpu; cat "$documents/bench.txt"; } | tee "$out/bench.txt"

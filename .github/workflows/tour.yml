@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v7
       - run: |
           echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
-      - run: BENCH="faroukbmiled/RyukSign/4.8.0/RyukSign.ipa aRamadi/risha/3.8.0/Risha.ipa" scripts/tour.sh "$RUNNER_TEMP/tour"
+      - run: BENCH="faroukbmiled/RyukSign/4.8.0/RyukSign.ipa aRamadi/risha/Risha-3.8.0/Risha.ipa" scripts/tour.sh "$RUNNER_TEMP/tour"
       - name: Leave it on a branch
         if: ${{ !cancelled() }}
         run: |
