@@ -32,7 +32,11 @@ jobs:
       - id: run
         run: |
           [[ "$RUN" =~ ^[0-9]*$ ]] || { echo "That isn't the number of a run"; exit 1; }
-          id=${RUN:-$(gh run list --workflow check.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')}
+          id=$RUN
+          # Quick runs don't have one.
+          [ -n "$id" ] || for id in $(gh run list --workflow check.yml --branch main --status success --limit 10 --json databaseId --jq '.[].databaseId'); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[].name' | grep -qx Pinion.ipa && break
+          done
           [ "$(gh run view "$id" --json conclusion,workflowName --jq '.workflowName + " " + .conclusion')" = "Check success" ]
           echo "id=$id" >> "$GITHUB_OUTPUT"
           echo "commit=$(gh run view "$id" --json headSha --jq .headSha)" >> "$GITHUB_OUTPUT"
