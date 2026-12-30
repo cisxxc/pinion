@@ -16,7 +16,7 @@ struct AppUpdate: Identifiable {
 final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
     static let taskID = "io.github.cisxxc.pinion.updates"
     static let enabledKey = "notifiesAboutUpdates"
-    private static let knownKey = "knownUpdates"
+    static let knownKey = "knownUpdates"
 
     private(set) var isAllowed = false
     @ObservationIgnored var onOpen: () -> Void = {}
@@ -43,7 +43,7 @@ final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
         guard Self.isEnabled else { return BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: Self.taskID) }
         let request = BGAppRefreshTaskRequest(identifier: Self.taskID)
         request.earliestBeginDate = Date(timeIntervalSinceNow: 3 * 3600)
-        try? BGTaskScheduler.shared.submit(request)
+        BGTaskScheduler.shared.submitTaskRequest(request) { _ in }
     }
 
     /// - Parameter isSeen: They're on screen already, so there's no need for a notification.

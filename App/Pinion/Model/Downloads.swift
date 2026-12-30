@@ -45,7 +45,7 @@ final class Downloads {
         let configuration = URLSessionConfiguration.background(withIdentifier: Self.sessionID)
         configuration.isDiscretionary = false
         configuration.sessionSendsLaunchEvents = true
-        let delegate = DownloadDelegate { event in Task { @MainActor [weak self] in await self?.handle(event) } }
+        let delegate = DownloadDelegate { [weak self] event in Task { @MainActor in await self?.handle(event) } }
         session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
         // Whatever was still going when Pinion last closed.
         Task {

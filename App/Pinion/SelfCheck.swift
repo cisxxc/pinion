@@ -92,6 +92,8 @@ enum SelfCheck {
             await model.sources.refresh()
             guard let update = model.updates.first, model.updates.count == 1 else { throw SourceError("no update") }
             try expect(update.version.version == "2.0", "the wrong update")
+            // Pinion does the same check when it opens, and counts what it finds as seen.
+            UserDefaults.standard.removeObject(forKey: UpdateAlerts.knownKey)
             let first = await model.alerts.tell(model.updates, isSeen: false)
             let second = await model.alerts.tell(model.updates, isSeen: false)
             try expect(first && !second, "told \(first), then \(second)")
