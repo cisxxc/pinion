@@ -25,7 +25,7 @@ struct LibraryView: View {
                     } description: {
                         Text("Add an IPA from Files to sign and install it.")
                     } actions: {
-                        Button("Add App") { isPicking = true }.buttonStyle(.borderedProminent)
+                        Button { isPicking = true } label: { Text("Add App").foregroundStyle(Color.onPinion) }.buttonStyle(.borderedProminent)
                     }
                 } else if !search.isEmpty, apps.isEmpty {
                     ContentUnavailableView.search(text: search)
@@ -134,11 +134,11 @@ struct AppRow: View {
             Spacer(minLength: 8)
             if app.awaitsInstall {
                 // Updated, but only here so far.
-                Text("Install").font(.subheadline.weight(.semibold)).foregroundStyle(Color.accentColor)
+                Text("Install").font(.subheadline.weight(.semibold)).foregroundStyle(Color.pinion)
             } else if let install = app.lastInstall {
                 DaysLeft(until: install.expires)
             } else {
-                Text("Sign").font(.subheadline.weight(.semibold)).foregroundStyle(Color.accentColor)
+                Text("Sign").font(.subheadline.weight(.semibold)).foregroundStyle(Color.pinion)
             }
         }
         .contentShape(.rect)
@@ -178,9 +178,9 @@ struct AppIcon: View {
             } else {
                 Image(systemName: "app.dashed")
                     .font(.system(size: size * 0.5))
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(Color.pinion)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.accentColor.opacity(0.12))
+                    .background(Color.pinion.opacity(0.12))
             }
         }
         .frame(width: size, height: size)
@@ -218,7 +218,7 @@ struct SetupSection: View {
                 Text(detail).font(.footnote).foregroundStyle(.secondary)
             }
         } icon: {
-            Image(systemName: image).foregroundStyle(Color.accentColor)
+            Image(systemName: image).foregroundStyle(Color.pinion)
         }
     }
 }

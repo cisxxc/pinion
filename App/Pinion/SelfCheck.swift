@@ -50,9 +50,12 @@ enum SelfCheck {
                     model.library.update(mine.id) { $0.following = Following(app, app.versions[1], from: address) }
                 }
             }
+            // Remembered from one picture to the next otherwise.
+            Appearance.shared.accent = screen == "custom" ? Accent(hex: "FFCC00")! : .lavender
             switch screen {
             case "sign": model.library.apps.last.map { model.sheet = .signing($0) }
             case "certificates": model.page = .settings
+            case "appearance", "custom": (model.page, model.settingsPath) = (.settings, [.appearance])
             case "certificate": model.addCertificate()
             default: break
             }

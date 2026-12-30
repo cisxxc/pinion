@@ -41,7 +41,7 @@ struct CertificateRow: View {
             HStack {
                 Text(certificate.profile.name).font(.headline)
                 if isPreferred {
-                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.accentColor).accessibilityLabel("Used for new apps")
+                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.pinion).accessibilityLabel("Used for new apps")
                 }
                 Spacer()
                 DaysLeft(until: certificate.expires)

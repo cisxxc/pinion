@@ -13,12 +13,17 @@ struct RootView: View {
             Tab("Settings", systemImage: "gearshape", value: .settings) { SettingsView() }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .tint(Color.pinion)
+        .onAppear { Appearance.shared.apply() }
         .sheet(item: $model.sheet) { sheet in
-            switch sheet {
-            case .signing(let app, let installs): SigningSheet(app: app, installs: installs)
-            case .newSource: NewSourceView()
-            case .newCertificate: NewCertificateView()
+            Group {
+                switch sheet {
+                case .signing(let app, let installs): SigningSheet(app: app, installs: installs)
+                case .newSource: NewSourceView()
+                case .newCertificate: NewCertificateView()
+                }
             }
+            .tint(Color.pinion)
         }
         .alert("Couldn’t Do That", isPresented: Binding(get: { model.problem != nil }, set: { if !$0 { model.problem = nil } })) {
             Button("OK") {}

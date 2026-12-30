@@ -32,6 +32,8 @@ final class AppModel {
 
     enum Page { case sources, library, settings }
 
+    enum SettingsRoute { case appearance }
+
     enum SourceRoute: Hashable {
         case all
         case source(URL)
@@ -41,6 +43,7 @@ final class AppModel {
 
     var page = Page.library
     var sourcePath: [SourceRoute] = []
+    var settingsPath: [SettingsRoute] = []
     /// Finished downloading while Pinion wasn't open, and waits for it to be.
     private var ready: UUID?
     var sheet: Sheet?

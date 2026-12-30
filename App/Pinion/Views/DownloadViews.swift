@@ -73,8 +73,8 @@ struct DownloadProgress: View {
                 ZStack {
                     if let fraction {
                         Circle().stroke(Color.secondary.opacity(0.25), lineWidth: 3)
-                        Circle().trim(from: 0, to: fraction).stroke(Color.accentColor, style: .init(lineWidth: 3, lineCap: .round)).rotationEffect(.degrees(-90))
-                        Image(systemName: "stop.fill").font(.system(size: 9)).foregroundStyle(Color.accentColor)
+                        Circle().trim(from: 0, to: fraction).stroke(Color.pinion, style: .init(lineWidth: 3, lineCap: .round)).rotationEffect(.degrees(-90))
+                        Image(systemName: "stop.fill").font(.system(size: 9)).foregroundStyle(Color.pinion)
                     } else {
                         ProgressView()
                     }
@@ -113,9 +113,9 @@ struct RemoteIcon: View {
         AsyncImage(url: url) { $0.resizable().scaledToFill() } placeholder: {
             Image(systemName: "app.dashed")
                 .font(.system(size: size * 0.5))
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(Color.pinion)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color.accentColor.opacity(0.12))
+                .background(Color.pinion.opacity(0.12))
         }
         .frame(width: size, height: size)
         .clipShape(.rect(cornerRadius: size * 0.23, style: .continuous))

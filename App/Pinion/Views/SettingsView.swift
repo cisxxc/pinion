@@ -7,8 +7,12 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        NavigationStack {
+        @Bindable var model = model
+        NavigationStack(path: $model.settingsPath) {
             Form {
+                Section {
+                    NavigationLink(value: AppModel.SettingsRoute.appearance) { Label("Appearance", systemImage: "paintpalette") }
+                }
                 Section("Signing") {
                     NavigationLink { CertificatesView() } label: {
                         LabeledContent { Text(model.certificates.all.count, format: .number) } label: {
@@ -53,6 +57,11 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .navigationDestination(for: AppModel.SettingsRoute.self) { route in
+                switch route {
+                case .appearance: AppearanceView()
+                }
+            }
         }
     }
 }

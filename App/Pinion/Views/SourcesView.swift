@@ -12,9 +12,9 @@ struct SourcesView: View {
                     NavigationLink(value: AppModel.SourceRoute.all) {
                         SourceRow(name: "All Apps", detail: count(model.sources.all.reduce(0) { $0 + ($1.feed?.apps.count ?? 0) })) {
                             Image(systemName: "square.stack.3d.up.fill")
-                                .font(.title2).foregroundStyle(.white)
+                                .font(.title2).foregroundStyle(Color.onPinion)
                                 .frame(width: 44, height: 44)
-                                .background(Color.accentColor, in: .rect(cornerRadius: 10, style: .continuous))
+                                .background(Color.pinion, in: .rect(cornerRadius: 10, style: .continuous))
                         }
                     }
                 }
@@ -41,7 +41,7 @@ struct SourcesView: View {
                     } description: {
                         Text("A source is a list of apps on the web. Add one to download its apps, and to hear about updates.")
                     } actions: {
-                        Button("Add Source") { model.sheet = .newSource }.buttonStyle(.borderedProminent)
+                        Button { model.sheet = .newSource } label: { Text("Add Source").foregroundStyle(Color.onPinion) }.buttonStyle(.borderedProminent)
                     }
                 }
             }

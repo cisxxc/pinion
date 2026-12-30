@@ -23,6 +23,10 @@ xcrun simctl bootstatus "$device" -b > /dev/null
 
 xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Debug -destination "id=$device" -derivedDataPath .build/app build > .build/app.log 2>&1 || { grep error: .build/app.log; exit 1; }
 xcrun simctl install "$device" .build/app/Build/Products/Debug-iphonesimulator/Pinion.app
+# The icons that Settings offers have to be in the app under the same names.
+for icon in Turbine Letter; do
+    plutil -extract "CFBundleIcons.CFBundleAlternateIcons.$icon" xml1 -o /dev/null .build/app/Build/Products/Debug-iphonesimulator/Pinion.app/Info.plist
+done
 documents=$(xcrun simctl get_app_container "$device" $id data)/Documents
 mkdir -p "$documents"
 cp "$files"/* "$documents"
@@ -66,7 +70,15 @@ picture() {
 }
 if [ -n "${PICTURES:-}" ]; then
     mkdir -p "$PICTURES"
-    for screen in library updates sources source-apps source-app certificates; do picture $screen $screen; done
+    for screen in library sign source-apps certificates appearance custom; do picture $screen $screen; done
     xcrun simctl ui "$device" appearance dark || true
     picture library-dark library
+    picture appearance-dark appearance
+    # Leaves the Home Screen, with the icon on it.
+    for look in dark light; do
+        xcrun simctl ui "$device" appearance $look || true
+        xcrun simctl terminate "$device" $id || true
+        sleep 4
+        xcrun simctl io "$device" screenshot "$PICTURES/home-$look.png" || true
+    done
 fi

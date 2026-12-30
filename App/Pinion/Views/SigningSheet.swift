@@ -197,7 +197,9 @@ struct SigningSheet: View {
                 Button("Stop", role: .cancel) { model.installer.finish() }.buttonStyle(.glass)
             } else {
                 Button(action: install) {
-                    Text((model.library[app.id] ?? app).lastInstall == nil ? "Sign and Install" : "Sign and Install Again").frame(maxWidth: .infinity)
+                    Text((model.library[app.id] ?? app).lastInstall == nil ? "Sign and Install" : "Sign and Install Again")
+                        .foregroundStyle(canInstall ? AnyShapeStyle(Color.onPinion) : AnyShapeStyle(.secondary))
+                        .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.glassProminent)
                 .controlSize(.large)
