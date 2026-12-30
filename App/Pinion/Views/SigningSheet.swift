@@ -68,8 +68,10 @@ struct SigningSheet: View {
             .safeAreaInset(edge: .bottom) { action.padding(.horizontal, 20).padding(.bottom, 8) }
         }
         .task { if installs, canInstall, step == nil { install() } }
+        // Kept as they're changed, so that closing this can't undo what was changed elsewhere.
+        .onChange(of: options) { model.library.update(app.id) { $0.options = options } }
+        .onChange(of: certificateID) { model.library.update(app.id) { $0.certificateID = certificateID } }
         .onDisappear {
-            keep()
             if step?.isFinished == true { model.installer.finish() }
         }
     }
@@ -255,18 +257,8 @@ struct SigningSheet: View {
         return model.installer.isBusy ? "Another app is being installed." : nil
     }
 
-    private func keep() {
-        // Only what was changed in here, as the app may have been set up differently in the meantime.
-        guard options != app.options || certificateID != app.certificateID else { return }
-        model.library.update(app.id) {
-            if options != app.options { $0.options = options }
-            if certificateID != app.certificateID { $0.certificateID = certificateID }
-        }
-    }
-
     private func install() {
         guard let certificate, let authority = model.localCertificate.authority else { return }
-        keep()
         guard let current = model.library[app.id] else { return }
         let mods: [Mod]
         do { mods = try model.modsToSign(current, with: certificate) } catch { return model.problem = error.localizedDescription }

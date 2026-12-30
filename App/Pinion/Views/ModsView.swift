@@ -61,7 +61,7 @@ struct ModRow: View {
                 .background(Color.pinion.opacity(0.12), in: .rect(cornerRadius: 10, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text([mod.name, mod.contents.version].compactMap(\.self).joined(separator: " ")).font(.headline).lineLimit(1)
+                Text([mod.name, mod.contents.version].compactMap(\.self).joined(separator: " ")).font(.headline).lineLimit(2)
                 Text(detail).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
             }
         }

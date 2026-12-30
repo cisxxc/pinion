@@ -183,6 +183,7 @@ struct DaysLeft: View {
         Text(until < .now ? "Expired" : "\(days) days")
             .font(.footnote.weight(.semibold))
             .monospacedDigit()
+            .lineLimit(1).fixedSize()
             .padding(.horizontal, 10).padding(.vertical, 5)
             .foregroundStyle(color(days))
             .background(color(days).opacity(0.15), in: .capsule)
