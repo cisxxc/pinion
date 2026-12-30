@@ -1,0 +1,23 @@
+name: ElleKit
+
+# Rebuilds the copy of ElleKit that Pinion puts into apps with mods. Only needed for a new version of it.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          scripts/build-ellekit.sh "$RUNNER_TEMP/ElleKit.zip"
+          echo "file $(base64 < "$RUNNER_TEMP/ElleKit.zip" | tr -d '\n' | fold -w 4000 | tr '\n' ' ')"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/ElleKit.zip
+          archive: false
