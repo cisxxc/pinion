@@ -1,0 +1,34 @@
+#!/bin/bash
+# Runs the app in a simulator, where it signs an app and serves it to itself over its own local
+# certificate. Only the last step is missing: simulators can't install apps from a link.
+#
+# usage: scripts/check-app.sh <folder from check-signature.sh, made with KEEP>
+set -euo pipefail
+cd "$(dirname "$0")/.."
+files=$1
+id=io.github.cisxxc.pinion
+
+device=$(xcrun simctl list devices available -j | plutil -convert json -o - - | python3 -c '
+import json, sys
+devices = json.load(sys.stdin)["devices"]
+phones = [(r, d["udid"]) for r, l in devices.items() if "iOS-27" in r for d in l if d["name"].startswith("iPhone")]
+print(max(phones)[1])')
+xcrun simctl boot "$device" 2>/dev/null || true
+xcrun simctl bootstatus "$device" -b > /dev/null
+
+xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Debug -destination "id=$device" -derivedDataPath .build/app build > .build/app.log 2>&1 || { grep error: .build/app.log; exit 1; }
+xcrun simctl install "$device" .build/app/Build/Products/Debug-iphonesimulator/Pinion.app
+documents=$(xcrun simctl get_app_container "$device" $id data)/Documents
+mkdir -p "$documents"
+cp "$files"/* "$documents"
+
+launch() { xcrun simctl launch --console-pty --terminate-running-process "$device" $id --self-check | tr -d '\r' | grep self-check; }
+echo "== before the certificate is trusted"
+launch | tee /dev/stderr | grep -q "NOT TRUSTED YET"
+xcrun simctl keychain "$device" add-root-cert "$documents/authority.cer"
+echo "== after"
+launch | tee /dev/stderr | grep -q PASSED
+
+rm -rf .build/served && mkdir -p .build/served
+unzip -q "$documents/served.ipa" -d .build/served
+codesign --verify --strict --deep --verbose=2 .build/served/Payload/Check.app 2>&1 | grep "Check.app: valid on disk"

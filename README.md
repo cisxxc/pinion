@@ -39,10 +39,11 @@ The only dependency is Apple's [swift-asn1](https://github.com/apple/swift-asn1)
 
 ```bash
 swift test
-scripts/check-signature.sh   # signs an app and has Apple's codesign check it
+KEEP=/tmp/pinion scripts/check-signature.sh   # signs an app and has Apple's codesign check it
+scripts/check-app.sh /tmp/pinion              # runs the app in a simulator
 ```
 
-GitHub runs both, and builds the app, when code is pushed.
+GitHub runs all three, and builds the app, when code is pushed.
 
 ## Limits for now
 

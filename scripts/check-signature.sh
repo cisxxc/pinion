@@ -2,6 +2,8 @@
 # Signs a small iPhone app with Pinion and has Apple's own codesign check the result.
 # Everything it uses is made on the spot and thrown away. Needs a Mac with Xcode.
 #
+# Set KEEP to a folder to keep the files it signed with, for check-app.sh.
+#
 # The certificate is made up, so codesign can't confirm that it came from Apple. It can and does
 # check everything else: every hash, every sealed file, and that nested code is signed properly.
 set -euo pipefail
@@ -103,4 +105,8 @@ codesign -s - -f --generate-entitlement-der --entitlements "$work/entitlements.p
 codesign -d --entitlements "$work/ours.der" --der "$signed" 2>/dev/null
 codesign -d --entitlements "$work/apples.der" --der "$work/reference" 2>/dev/null
 cmp "$work/ours.der" "$work/apples.der"
+if [ -n "${KEEP:-}" ]; then
+    mkdir -p "$KEEP"
+    cp "$work/in.ipa" "$work/id.p12" "$work/profile.plist" "$KEEP"
+fi
 echo "All good"
