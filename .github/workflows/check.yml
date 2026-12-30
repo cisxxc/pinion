@@ -1,0 +1,30 @@
+name: Check
+
+on:
+  push:
+    paths: ["Sources/**", "Tests/**", "App/**", "scripts/**", "Package.swift", ".github/workflows/check.yml"]
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest Xcode
+        run: |
+          newest=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          sudo xcode-select -s "$newest"
+          xcodebuild -version && xcrun --sdk iphoneos --show-sdk-version && ls -d /Applications/Xcode*.app
+      - name: Test
+        run: swift test
+      - name: Check signatures with codesign
+        run: scripts/check-signature.sh
+      - name: Build the app
+        run: xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error|warning|BUILD" | sort -u; test "${PIPESTATUS[0]}" = 0

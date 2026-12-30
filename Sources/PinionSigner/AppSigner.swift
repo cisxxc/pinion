@@ -1,0 +1,270 @@
+import Foundation
+import PinionArchive
+
+public struct SigningOptions: Sendable {
+    /// Signs the app under another identifier, and its extensions to match.
+    public var bundleID: String?
+    public var date = Date()
+
+    public init(bundleID: String? = nil) { self.bundleID = bundleID }
+}
+
+public struct SignedApp: Sendable {
+    /// The folder that holds `Payload`.
+    public let folder: URL
+    public let app: URL
+    public let name: String
+    public let bundleID: String
+    public let version: String
+    /// What's known about the files, by their path in `folder`.
+    public let digests: [String: FileDigest]
+    public let timings: [Timing]
+
+    public struct Timing: Sendable {
+        public let step: String
+        public let seconds: Double
+
+        public init(step: String, seconds: Double) {
+            self.step = step
+            self.seconds = seconds
+        }
+    }
+}
+
+/// Signs an app and everything inside it.
+public struct AppSigner: Sendable {
+    public let identity: any SigningIdentity
+    public let profile: ProvisioningProfile
+
+    /// Throws if these couldn't produce an app that opens.
+    public init(identity: any SigningIdentity, profile: ProvisioningProfile, now: Date = Date()) throws {
+        guard profile.certificates.contains(identity.certificate.der) else {
+            throw SigningError("This provisioning profile is for a different certificate.")
+        }
+        guard identity.certificate.expires > now else { throw SigningError("The certificate has expired.") }
+        guard profile.expires > now else { throw SigningError("The provisioning profile has expired.") }
+        self.identity = identity
+        self.profile = profile
+    }
+
+    /// Unpacks an IPA into `folder` and signs it there.
+    public func sign(ipa: URL, in folder: URL, options: SigningOptions = .init()) throws -> SignedApp {
+        let clock = ContinuousClock()
+        var digests: [String: FileDigest] = [:]
+        let unpacking = try clock.measure { digests = try ZipReader(url: ipa).extract(to: folder) }
+
+        // Anything beside the app isn't part of it, and iOS doesn't want it back.
+        let files = FileManager.default
+        for name in try files.contentsOfDirectory(atPath: folder.path) where name != "Payload" {
+            try files.removeItem(at: folder.appendingPathComponent(name))
+        }
+        let payload = folder.appendingPathComponent("Payload")
+        let apps = ((try? files.contentsOfDirectory(atPath: payload.path)) ?? []).filter { $0.hasSuffix(".app") }
+        guard apps.count == 1 else { throw SigningError("This IPA doesn't have an app in it.") }
+
+        var signing = Signing(signer: self, options: options, root: folder, digests: digests)
+        let app = payload.appendingPathComponent(apps[0])
+        var info: [String: Any] = [:]
+        let time = try clock.measure { info = try signing.run(app) }
+        return SignedApp(
+            folder: folder,
+            app: app,
+            name: info["CFBundleDisplayName"] as? String ?? info["CFBundleName"] as? String ?? apps[0],
+            bundleID: info["CFBundleIdentifier"] as? String ?? "",
+            version: info["CFBundleShortVersionString"] as? String ?? info["CFBundleVersion"] as? String ?? "1.0",
+            digests: signing.digests,
+            timings: [
+                .init(step: "Unpack", seconds: unpacking.seconds),
+                .init(step: "Sign", seconds: time.seconds),
+            ]
+        )
+    }
+}
+
+extension Duration {
+    public var seconds: Double { Double(components.seconds) + Double(components.attoseconds) / 1e18 }
+}
+
+/// One run of the signer over one app.
+private struct Signing {
+    let signer: AppSigner
+    let options: SigningOptions
+    let root: URL
+    var digests: [String: FileDigest]
+    private let files = FileManager.default
+
+    init(signer: AppSigner, options: SigningOptions, root: URL, digests: [String: FileDigest]) {
+        self.signer = signer
+        self.options = options
+        self.root = root
+        self.digests = digests
+    }
+
+    private static let bundleKinds: Set<String> = ["app", "appex", "framework", "xctest"]
+
+    mutating func run(_ app: URL) throws -> [String: Any] {
+        try prepare(app)
+        let paths = try files.subpathsOfDirectory(atPath: app.path)
+
+        // Every bundle, deepest first: each one's signature covers what's inside it.
+        var bundles = paths.filter { path in
+            Self.bundleKinds.contains((path as NSString).pathExtension)
+                && files.fileExists(atPath: app.appendingPathComponent(path).appendingPathComponent("Info.plist").path)
+        }
+        bundles.sort { $0.split(separator: "/").count > $1.split(separator: "/").count }
+
+        var executables = Set<String>()
+        for bundle in bundles + [""] {
+            if let name = try info(app.appendingPathComponent(bundle))["CFBundleExecutable"] as? String {
+                executables.insert(bundle.isEmpty ? name : "\(bundle)/\(name)")
+            }
+        }
+
+        // Loose libraries belong to whichever bundle they're in, so they come before all of them.
+        for path in paths where !executables.contains(path) {
+            let url = app.appendingPathComponent(path)
+            guard isPlainFile(url), MachO.isMachO(url) else { continue }
+            try MachO.thin(url)
+            try signature((path as NSString).lastPathComponent.replacingOccurrences(of: ".dylib", with: "")).sign(url)
+            forget(url)
+        }
+        for bundle in bundles { try sign(app.appendingPathComponent(bundle), isApp: false) }
+        try sign(app, isApp: true)
+        return try info(app)
+    }
+
+    // MARK: Preparing
+
+    private mutating func prepare(_ app: URL) throws {
+        var details = try info(app)
+        guard let original = details["CFBundleIdentifier"] as? String else {
+            throw SigningError("The app doesn't have an identifier.")
+        }
+
+        // Left over from the App Store: the old signatures, profiles and encryption details.
+        for path in try files.subpathsOfDirectory(atPath: app.path) {
+            let name = (path as NSString).lastPathComponent
+            let url = app.appendingPathComponent(path)
+            if name == "_CodeSignature" || name == "SC_Info" || name == "embedded.mobileprovision", files.fileExists(atPath: url.path) {
+                try remove(url)
+            }
+        }
+
+        // Limits the app to certain models, whatever it would run on.
+        details["UISupportedDevices"] = nil
+        if let identifier = options.bundleID, identifier != original {
+            details["CFBundleIdentifier"] = identifier
+            for path in try files.subpathsOfDirectory(atPath: app.path) where ["app", "appex"].contains((path as NSString).pathExtension) {
+                let bundle = app.appendingPathComponent(path)
+                guard var inner = try? info(bundle) else { continue }
+                func renamed(_ value: Any?) -> Any? {
+                    guard let text = value as? String, text == original || text.hasPrefix(original + ".") else { return value }
+                    return identifier + text.dropFirst(original.count)
+                }
+                inner["CFBundleIdentifier"] = renamed(inner["CFBundleIdentifier"])
+                inner["WKCompanionAppBundleIdentifier"] = renamed(inner["WKCompanionAppBundleIdentifier"])
+                try save(inner, to: bundle)
+            }
+        }
+        try save(details, to: app)
+
+        let destination = app.appendingPathComponent("embedded.mobileprovision")
+        try signer.profile.data.write(to: destination)
+        forget(destination)
+    }
+
+    // MARK: Signing
+
+    private mutating func sign(_ bundle: URL, isApp: Bool) throws {
+        let details = try info(bundle)
+        guard let name = details["CFBundleExecutable"] as? String else { return }
+        let executable = bundle.appendingPathComponent(name)
+        guard isPlainFile(executable), MachO.isMachO(executable) else {
+            if isApp { throw SigningError("The app's executable is missing.") }
+            return
+        }
+        // Read before anything changes, as signing replaces it.
+        try MachO.thin(executable)
+        let identifier = details["CFBundleIdentifier"] as? String ?? name
+        let requested = MachO.entitlements(of: executable)
+
+        let resources = try ResourceSeal.make(try contents(of: bundle, except: name), executable: name)
+        let folder = bundle.appendingPathComponent("_CodeSignature")
+        try files.createDirectory(at: folder, withIntermediateDirectories: true)
+        try resources.write(to: folder.appendingPathComponent("CodeResources"))
+        forget(folder.appendingPathComponent("CodeResources"))
+
+        var signature = signature(identifier)
+        signature.infoPlist = try Data(contentsOf: bundle.appendingPathComponent("Info.plist"))
+        signature.resources = resources
+        if ["app", "appex"].contains(bundle.pathExtension) {
+            signature.entitlements = signer.profile.entitlements(for: identifier, requested: requested)
+        }
+        try signature.sign(executable)
+        // Some IPAs are packed without it, and iOS won't open an app that isn't executable.
+        try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: executable.path)
+        forget(executable)
+    }
+
+    private func signature(_ identifier: String) -> CodeSignature {
+        CodeSignature(identifier: identifier, teamID: signer.profile.teamID, identity: signer.identity, date: options.date)
+    }
+
+    /// Everything in a bundle, hashing only the files that have changed since they were unpacked.
+    private mutating func contents(of bundle: URL, except executable: String) throws -> [ResourceSeal.File] {
+        var result: [ResourceSeal.File] = []
+        var missing: [(path: String, url: URL)] = []
+        for path in try files.subpathsOfDirectory(atPath: bundle.path) where path != executable {
+            let url = bundle.appendingPathComponent(path)
+            if let link = try? files.destinationOfSymbolicLink(atPath: url.path) {
+                result.append(.init(path: path, digest: nil, link: link))
+            } else if let digest = digests[key(url)] {
+                result.append(.init(path: path, digest: digest, link: nil))
+            } else if isPlainFile(url) {
+                missing.append((path, url))
+            }
+        }
+        let work = missing
+        let found = Locked<[Int: FileDigest]>([:])
+        try concurrently(work.count) { index in
+            let digest = try FileDigest(contentsOf: work[index].url)
+            found.withLock { $0[index] = digest }
+        }
+        for (index, digest) in found.withLock({ $0 }) {
+            digests[key(work[index].url)] = digest
+            result.append(.init(path: work[index].path, digest: digest, link: nil))
+        }
+        return result
+    }
+
+    // MARK: Files
+
+    private func key(_ url: URL) -> String { String(url.path.dropFirst(root.path.count + 1)) }
+    private mutating func forget(_ url: URL) { digests[key(url)] = nil }
+
+    private mutating func remove(_ url: URL) throws {
+        let prefix = key(url)
+        try files.removeItem(at: url)
+        digests = digests.filter { $0.key != prefix && !$0.key.hasPrefix(prefix + "/") }
+    }
+
+    private func isPlainFile(_ url: URL) -> Bool {
+        (try? files.attributesOfItem(atPath: url.path)[.type]) as? FileAttributeType == .typeRegular
+    }
+
+    private func info(_ bundle: URL) throws -> [String: Any] {
+        guard
+            let data = try? Data(contentsOf: bundle.appendingPathComponent("Info.plist")),
+            let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any]
+        else {
+            throw SigningError("\(bundle.lastPathComponent) doesn't have a readable Info.plist.")
+        }
+        return plist
+    }
+
+    private mutating func save(_ info: [String: Any], to bundle: URL) throws {
+        let url = bundle.appendingPathComponent("Info.plist")
+        try PropertyListSerialization.data(fromPropertyList: info, format: .binary, options: 0).write(to: url)
+        forget(url)
+    }
+}

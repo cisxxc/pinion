@@ -1,0 +1,270 @@
+import Foundation
+import Testing
+@testable import PinionArchive
+@testable import PinionInstall
+@testable import PinionSigner
+
+/// Signs with nothing, for checking everything around the signature. Real ones are checked by scripts/check-signature.sh.
+struct FakeIdentity: SigningIdentity {
+    let certificate: Certificate
+    let chain: [Certificate]
+
+    init() throws {
+        let authority = try LocalAuthority()
+        certificate = try Certificate(der: authority.issueServerCertificate().certificate)
+        chain = [try Certificate(der: authority.certificate)]
+    }
+
+    func signature(for message: Data) throws -> Data { Data(repeating: 7, count: 256) }
+}
+
+enum Fixture {
+    /// The least that counts as an iPhone binary: a header, a page of code, and room for a signature.
+    static func binary(type: UInt32 = 2, codeSize: Int = 0x4000, extra: Int = 100, encrypted: Bool = false) -> Data {
+        func segment(_ name: String, at offset: Int, size: Int) -> [UInt8] {
+            var bytes = [UInt8](repeating: 0, count: 72)
+            bytes.set(UInt32(0x19), at: 0)
+            bytes.set(UInt32(72), at: 4)
+            bytes.replaceSubrange(8..<(8 + name.utf8.count), with: name.utf8)
+            bytes.set(UInt64(offset), at: 40)
+            bytes.set(UInt64(size), at: 48)
+            return bytes
+        }
+        var commands = segment("__TEXT", at: 0, size: codeSize) + segment("__LINKEDIT", at: codeSize, size: extra)
+        var info = [UInt8](repeating: 0, count: 24)
+        info.set(UInt32(0x2C), at: 0)
+        info.set(UInt32(24), at: 4)
+        info.set(UInt32(encrypted ? 1 : 0), at: 16)
+        commands += info
+        var header = [UInt8](repeating: 0, count: 32)
+        for (index, value) in [0xFEED_FACF, MachO.arm64, 0, type, 3, UInt32(commands.count)].enumerated() {
+            header.set(value, at: index * 4)
+        }
+        var file = header + commands
+        file += (file.count..<(codeSize + extra)).map { UInt8(truncatingIfNeeded: $0 &* 7) }
+        // Linkers leave empty space after the commands.
+        file.replaceSubrange((32 + commands.count)..<(32 + commands.count + 64), with: [UInt8](repeating: 0, count: 64))
+        return Data(file)
+    }
+
+    static func profile(for identity: any SigningIdentity, entitlements: [String: Any] = [:], expires: Date = .distantFuture) throws -> ProvisioningProfile {
+        var allowed: [String: Any] = ["application-identifier": "TEAM.*", "get-task-allow": true, "keychain-access-groups": ["TEAM.*"]]
+        allowed.merge(entitlements) { $1 }
+        let plist = try PropertyListSerialization.data(fromPropertyList: [
+            "Name": "Test", "TeamIdentifier": ["TEAM"], "ExpirationDate": expires, "ProvisionedDevices": ["1"],
+            "DeveloperCertificates": [identity.certificate.der], "Entitlements": allowed,
+        ] as [String: Any], format: .xml, options: 0)
+        return try ProvisioningProfile(data: Data([0x30, 0x80]) + plist + Data([0, 0]))
+    }
+
+    static func app(in folder: TemporaryFolder) throws -> URL {
+        func info(_ values: [String: Any]) throws -> Data { try PropertyListSerialization.data(fromPropertyList: values, format: .xml, options: 0) }
+        try folder.write("Payload/Demo.app/Info.plist", info(["CFBundleIdentifier": "com.demo", "CFBundleExecutable": "Demo", "CFBundleName": "Demo", "UISupportedDevices": ["x"]]))
+        try folder.write("Payload/Demo.app/Demo", binary())
+        try folder.write("Payload/Demo.app/en.lproj/a.strings", Data("a".utf8))
+        try folder.write("Payload/Demo.app/_CodeSignature/CodeResources", Data("old".utf8))
+        try folder.write("Payload/Demo.app/Frameworks/Loose.dylib", binary(type: 6))
+        try folder.write("Payload/Demo.app/Frameworks/Kit.framework/Info.plist", info(["CFBundleIdentifier": "com.kit", "CFBundleExecutable": "Kit"]))
+        try folder.write("Payload/Demo.app/Frameworks/Kit.framework/Kit", binary(type: 6))
+        try folder.write("Payload/Demo.app/PlugIns/W.appex/Info.plist", info(["CFBundleIdentifier": "com.demo.widget", "CFBundleExecutable": "W"]))
+        try folder.write("Payload/Demo.app/PlugIns/W.appex/W", binary())
+        let ipa = folder.url.appendingPathComponent("in.ipa")
+        let holder = try TemporaryFolder()
+        let root = holder.url.appendingPathComponent("root")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        try FileManager.default.copyItem(at: folder.url.appendingPathComponent("Payload"), to: root.appendingPathComponent("Payload"))
+        try StoredPackage(folder: root).write(to: ipa)
+        return ipa
+    }
+}
+
+/// Reads a signature back without using any of the code that wrote it.
+struct ReadSignature {
+    var blobs: [UInt32: [UInt8]] = [:]
+    let file: [UInt8]
+    let codeLimit: Int
+
+    init(_ url: URL) throws {
+        file = Array(try Data(contentsOf: url))
+        var offset = 32
+        var found: (Int, Int)?
+        for _ in 0..<file.u32(16) {
+            if file.u32(offset) == 0x1D { found = (Int(file.u32(offset + 8)), Int(file.u32(offset + 12))) }
+            offset += Int(file.u32(offset + 4))
+        }
+        let (start, size) = try #require(found)
+        #expect(start + size == file.count)
+        codeLimit = start
+        #expect(be(start) == 0xFADE_0CC0)
+        for index in 0..<Int(be(start + 8)) {
+            let position = start + Int(be(start + 16 + index * 8))
+            blobs[be(start + 12 + index * 8)] = Array(file[position..<(position + Int(be(position + 4)))])
+        }
+    }
+
+    func be(_ offset: Int) -> UInt32 { file.u32(offset).byteSwapped }
+
+    var directory: [UInt8] { blobs[0]! }
+
+    func special(_ slot: Int) -> [UInt8] {
+        let base = Int(directory.u32(16).byteSwapped) - slot * 32
+        return Array(directory[base..<(base + 32)])
+    }
+
+    func checkPages() {
+        let base = Int(directory.u32(16).byteSwapped)
+        let count = Int(directory.u32(28).byteSwapped)
+        #expect(count == (codeLimit + 4095) / 4096)
+        #expect(directory.count == base + count * 32)
+        for page in 0..<count {
+            let bytes = file[(page * 4096)..<min((page + 1) * 4096, codeLimit)]
+            #expect(Array(directory[(base + page * 32)..<(base + page * 32 + 32)]) == CodeSignature.hash(Data(bytes)))
+        }
+    }
+}
+
+@Suite struct SignerTests {
+    @Test func signsEverythingInAnApp() throws {
+        let identity = try FakeIdentity()
+        let folder = try TemporaryFolder()
+        let ipa = try Fixture.app(in: folder)
+        let output = try TemporaryFolder()
+        let signed = try AppSigner(identity: identity, profile: Fixture.profile(for: identity)).sign(ipa: ipa, in: output.url.appendingPathComponent("o"))
+        #expect(signed.bundleID == "com.demo")
+
+        for (path, isApp) in [("", true), ("Frameworks/Kit.framework", false), ("PlugIns/W.appex", true)] {
+            let bundle = path.isEmpty ? signed.app : signed.app.appendingPathComponent(path)
+            let info = try Data(contentsOf: bundle.appendingPathComponent("Info.plist"))
+            let name = try #require(PropertyListSerialization.propertyList(from: info, format: nil) as? [String: Any])["CFBundleExecutable"] as! String
+            let signature = try ReadSignature(bundle.appendingPathComponent(name))
+            signature.checkPages()
+            #expect(signature.special(1) == CodeSignature.hash(info))
+            #expect(try signature.special(3) == CodeSignature.hash(Data(contentsOf: bundle.appendingPathComponent("_CodeSignature/CodeResources"))))
+            #expect((signature.blobs[5] != nil) == isApp)
+            if isApp {
+                #expect(signature.special(5) == CodeSignature.hash(signature.blobs[5]!))
+                #expect(signature.special(7) == CodeSignature.hash(signature.blobs[7]!))
+            }
+        }
+        try ReadSignature(signed.app.appendingPathComponent("Frameworks/Loose.dylib")).checkPages()
+
+        // Every file is sealed, with the hash it has now.
+        let seal = try #require(PropertyListSerialization.propertyList(
+            from: Data(contentsOf: signed.app.appendingPathComponent("_CodeSignature/CodeResources")), format: nil) as? [String: Any])
+        let entries = try #require(seal["files2"] as? [String: [String: Any]])
+        #expect(Set(entries.keys) == [
+            "embedded.mobileprovision", "en.lproj/a.strings", "Frameworks/Loose.dylib",
+            "Frameworks/Kit.framework/Info.plist", "Frameworks/Kit.framework/Kit", "Frameworks/Kit.framework/_CodeSignature/CodeResources",
+            "PlugIns/W.appex/Info.plist", "PlugIns/W.appex/W", "PlugIns/W.appex/_CodeSignature/CodeResources",
+        ])
+        for (path, entry) in entries {
+            #expect(try entry["hash2"] as? Data == Data(CodeSignature.hash(Data(contentsOf: signed.app.appendingPathComponent(path)))))
+        }
+        #expect(entries["en.lproj/a.strings"]?["optional"] as? Bool == true)
+
+        // What's passed on for the installer has to be true as well.
+        for (path, digest) in signed.digests {
+            #expect(try digest == FileDigest(contentsOf: signed.folder.appendingPathComponent(path)))
+        }
+    }
+
+    @Test func renamesExtensionsWithTheApp() throws {
+        let identity = try FakeIdentity()
+        let folder = try TemporaryFolder()
+        let ipa = try Fixture.app(in: folder)
+        let output = try TemporaryFolder()
+        let signed = try AppSigner(identity: identity, profile: Fixture.profile(for: identity))
+            .sign(ipa: ipa, in: output.url.appendingPathComponent("o"), options: .init(bundleID: "org.mine"))
+        #expect(signed.bundleID == "org.mine")
+        let info = try PropertyListSerialization.propertyList(from: Data(contentsOf: signed.app.appendingPathComponent("PlugIns/W.appex/Info.plist")), format: nil) as? [String: Any]
+        #expect(info?["CFBundleIdentifier"] as? String == "org.mine.widget")
+        #expect(MachO.entitlements(of: signed.app.appendingPathComponent("PlugIns/W.appex/W"))["application-identifier"] as? String == "TEAM.org.mine.widget")
+    }
+
+    @Test func signingTwiceChangesNothingButTheTime() throws {
+        let identity = try FakeIdentity()
+        let folder = try TemporaryFolder()
+        try folder.write("a.dylib", Fixture.binary(type: 6))
+        let url = folder.url.appendingPathComponent("a.dylib")
+        let signature = CodeSignature(identifier: "a", teamID: "TEAM", identity: identity, date: Date(timeIntervalSince1970: 1_800_000_000))
+        try signature.sign(url)
+        let first = try Data(contentsOf: url)
+        try signature.sign(url)
+        #expect(try Data(contentsOf: url) == first)
+    }
+
+    @Test func refusesEncryptedApps() throws {
+        let identity = try FakeIdentity()
+        let folder = try TemporaryFolder()
+        try folder.write("a", Fixture.binary(encrypted: true))
+        #expect(throws: SigningError.self) {
+            try CodeSignature(identifier: "a", teamID: "T", identity: identity, date: Date()).sign(folder.url.appendingPathComponent("a"))
+        }
+    }
+
+    @Test func keepsOnlyThePhonePartOfUniversalBinaries() throws {
+        let phone = Fixture.binary()
+        var header: [UInt8] = []
+        for value in [0xCAFE_BABE, 2, 0x0100_0007, 3, 0x4000, 16, 14, MachO.arm64, 0, 0x8000, UInt32(phone.count), 14] as [UInt32] { header.appendBE(value) }
+        var file = Data(header)
+        file.append(Data(count: 0x8000 - file.count))
+        file.append(phone)
+        let folder = try TemporaryFolder()
+        try folder.write("fat", file)
+        let url = folder.url.appendingPathComponent("fat")
+        #expect(try MachO.thin(url))
+        #expect(try Data(contentsOf: url) == phone)
+        #expect(try !MachO.thin(url))
+    }
+
+    @Test func damagedBinariesAreRefusedNotTrusted() throws {
+        let good = Array(Fixture.binary())
+        let folder = try TemporaryFolder()
+        for offset in stride(from: 16, to: 200, by: 4) {
+            var bytes = good
+            bytes.set(UInt32.max, at: offset)
+            try folder.write("\(offset)", Data(bytes))
+            _ = try? MachO(url: folder.url.appendingPathComponent("\(offset)"))
+        }
+        for length in [0, 7, 31, 40, 100] {
+            try folder.write("short", Data(good.prefix(length)))
+            #expect(throws: (any Error).self) { try MachO(url: folder.url.appendingPathComponent("short")) }
+        }
+    }
+
+    @Test func entitlementsAreWhatIsAskedForAndAllowed() throws {
+        let identity = try FakeIdentity()
+        let profile = try Fixture.profile(for: identity, entitlements: [
+            "aps-environment": "development", "com.apple.developer.associated-domains": "*",
+            "com.apple.developer.ubiquity-kvstore-identifier": "TEAM.*", "com.apple.security.application-groups": ["group.mine"],
+        ])
+        let result = profile.entitlements(for: "com.demo", requested: [
+            "com.apple.developer.associated-domains": ["applinks:a.com"], "com.apple.developer.healthkit": true,
+            "com.apple.developer.ubiquity-kvstore-identifier": "OTHER.com.demo", "com.apple.security.application-groups": ["group.theirs"],
+        ])
+        #expect(result["aps-environment"] == nil)
+        #expect(result["com.apple.developer.healthkit"] == nil)
+        #expect(result["com.apple.developer.associated-domains"] as? [String] == ["applinks:a.com"])
+        #expect(result["com.apple.developer.ubiquity-kvstore-identifier"] as? String == "TEAM.com.demo")
+        #expect(result["com.apple.security.application-groups"] as? [String] == ["group.mine"])
+        #expect(result["application-identifier"] as? String == "TEAM.com.demo")
+        #expect(result["get-task-allow"] as? Bool == true)
+    }
+
+    @Test func expiredOrMismatchedProfilesAreRefused() throws {
+        let identity = try FakeIdentity()
+        #expect(throws: SigningError.self) { try AppSigner(identity: identity, profile: Fixture.profile(for: identity, expires: .distantPast)) }
+        #expect(throws: SigningError.self) { try AppSigner(identity: identity, profile: Fixture.profile(for: FakeIdentity())) }
+    }
+
+    @Test func builtInCertificatesAreApples() throws {
+        #expect(AppleCertificates.root.commonName == "Apple Root CA")
+        #expect(CodeSignature.hash(AppleCertificates.root.der).prefix(4) == [0xB0, 0xB1, 0x73, 0x0E])
+        #expect(AppleCertificates.authorities.allSatisfy { $0.issuer == AppleCertificates.root.subject })
+    }
+
+    @Test(arguments: [(0, [2, 1, 0]), (127, [2, 1, 127]), (128, [2, 2, 0, 128]), (-1, [2, 1, 255]), (65536, [2, 3, 1, 0, 0])] as [(Int, [UInt8])])
+    func integersAreAsShortAsTheyCanBe(value: Int, expected: [UInt8]) {
+        #expect(Der.integer(value) == expected)
+    }
+}
