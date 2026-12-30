@@ -54,6 +54,7 @@ json.dump({"name": "More Examples", "apps": apps[2:]}, open(sys.argv[1] + "/more
 END
 python3 -m http.server 8177 --bind 127.0.0.1 --directory $web > /dev/null 2>&1 &
 server=$!
+curl -s --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:8177/apps.json
 xcrun simctl launch --console-pty --terminate-running-process "$device" $id --sources-check | tr -d '\r' | grep self-check | tee /dev/stderr | grep -q "SOURCES PASSED"
 
 # Set PICTURES to a folder to see what the app looks like. Nothing depends on these working.
