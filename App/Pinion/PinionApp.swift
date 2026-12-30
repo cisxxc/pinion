@@ -2,13 +2,14 @@ import SwiftUI
 
 @main
 struct PinionApp: App {
-    @State private var model = ProofModel()
+    @State private var model = AppModel()
 
     var body: some Scene {
         WindowGroup {
-            ProofView(model: model)
+            RootView()
+                .environment(model)
                 #if DEBUG
-                .task { if SelfCheck.isWanted { await SelfCheck.run() } }
+                .task { await SelfCheck.runIfWanted(model) }
                 #endif
         }
     }

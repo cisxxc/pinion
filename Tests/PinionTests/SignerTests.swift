@@ -59,7 +59,10 @@ enum Fixture {
 
     static func app(in folder: TemporaryFolder) throws -> URL {
         func info(_ values: [String: Any]) throws -> Data { try PropertyListSerialization.data(fromPropertyList: values, format: .xml, options: 0) }
-        try folder.write("Payload/Demo.app/Info.plist", info(["CFBundleIdentifier": "com.demo", "CFBundleExecutable": "Demo", "CFBundleName": "Demo", "UISupportedDevices": ["x"]]))
+        try folder.write("Payload/Demo.app/Info.plist", info(["CFBundleIdentifier": "com.demo", "CFBundleExecutable": "Demo", "CFBundleName": "Demo", "UISupportedDevices": ["x"], "CFBundleIcons": ["CFBundlePrimaryIcon": ["CFBundleIconFiles": ["Icon60x60"]]], "MinimumOSVersion": "15.0", "UIDeviceFamily": [1, 2]]))
+        try folder.write("Payload/Demo.app/Icon60x60@2x.png", Data("small".utf8))
+        try folder.write("Payload/Demo.app/Icon60x60@3x.png", Data("the big one".utf8))
+        try folder.write("Payload/Demo.app/en.lproj/InfoPlist.strings", info(["CFBundleDisplayName": "Demo"]))
         try folder.write("Payload/Demo.app/Demo", binary())
         try folder.write("Payload/Demo.app/en.lproj/a.strings", Data("a".utf8))
         try folder.write("Payload/Demo.app/_CodeSignature/CodeResources", Data("old".utf8))
@@ -153,7 +156,7 @@ struct ReadSignature {
             from: Data(contentsOf: signed.app.appendingPathComponent("_CodeSignature/CodeResources")), format: nil) as? [String: Any])
         let entries = try #require(seal["files2"] as? [String: [String: Any]])
         #expect(Set(entries.keys) == [
-            "embedded.mobileprovision", "en.lproj/a.strings", "Frameworks/Loose.dylib",
+            "embedded.mobileprovision", "en.lproj/a.strings", "en.lproj/InfoPlist.strings", "Icon60x60@2x.png", "Icon60x60@3x.png", "Frameworks/Loose.dylib",
             "Frameworks/Kit.framework/Info.plist", "Frameworks/Kit.framework/Kit", "Frameworks/Kit.framework/_CodeSignature/CodeResources",
             "PlugIns/W.appex/Info.plist", "PlugIns/W.appex/W", "PlugIns/W.appex/_CodeSignature/CodeResources",
         ])
@@ -274,5 +277,59 @@ struct ReadSignature {
     @Test(arguments: [(0, [2, 1, 0]), (127, [2, 1, 127]), (128, [2, 2, 0, 128]), (-1, [2, 1, 255]), (65536, [2, 3, 1, 0, 0])] as [(Int, [UInt8])])
     func integersAreAsShortAsTheyCanBe(value: Int, expected: [UInt8]) {
         #expect(Der.integer(value) == expected)
+    }
+}
+
+@Suite struct DetailsTests {
+    @Test func readsAnAppWithoutUnpackingIt() throws {
+        let folder = try TemporaryFolder()
+        let (details, icon) = try AppDetails.read(from: Fixture.app(in: folder))
+        #expect(details == AppDetails(
+            name: "Demo", bundleID: "com.demo", version: "1.0", minimumOS: "15.0", families: [1, 2],
+            platforms: [], isEncrypted: false, extensionCount: 1, permissions: []
+        ))
+        #expect(icon == Data("the big one".utf8))
+    }
+
+    @Test func appliesANameAndLeavesOutExtensions() throws {
+        let identity = try FakeIdentity()
+        let folder = try TemporaryFolder()
+        let output = try TemporaryFolder()
+        let signed = try AppSigner(identity: identity, profile: Fixture.profile(for: identity)).sign(
+            ipa: Fixture.app(in: folder), in: output.url.appendingPathComponent("o"), options: .init(name: "Mine", removesExtensions: true)
+        )
+        #expect(signed.name == "Mine")
+        #expect(!FileManager.default.fileExists(atPath: signed.app.appendingPathComponent("PlugIns").path))
+        let strings = try PropertyListSerialization.propertyList(from: Data(contentsOf: signed.app.appendingPathComponent("en.lproj/InfoPlist.strings")), format: nil) as? [String: String]
+        #expect(strings == ["CFBundleDisplayName": "Mine"])
+        for (path, digest) in signed.digests {
+            #expect(try digest == FileDigest(contentsOf: signed.folder.appendingPathComponent(path)))
+        }
+    }
+
+    private func checks(_ change: (inout AppDetails) -> Void = { _ in }, profile: ProvisioningProfile? = nil, options: SigningOptions = .init(), isPad: Bool = false) -> [SigningCheck.Kind] {
+        var app = AppDetails(name: "A", bundleID: "com.a", version: "1", minimumOS: "27.0", families: [1], platforms: ["iPhoneOS"], isEncrypted: false, extensionCount: 0, permissions: [])
+        change(&app)
+        return SigningCheck.run(app, with: profile, options: options, osVersion: "27.1", isPad: isPad).map(\.kind)
+    }
+
+    @Test func findsWhatWouldGoWrong() throws {
+        #expect(checks().isEmpty)
+        #expect(checks { $0.isEncrypted = true } == [.encrypted])
+        #expect(checks { $0.platforms = ["AppleTVOS"] } == [.wrongPlatform])
+        #expect(checks { $0.minimumOS = "27.1.1" } == [.needsNewerOS])
+        #expect(checks { $0.minimumOS = "27.1" }.isEmpty)
+        #expect(checks { $0.minimumOS = "9.0" }.isEmpty)
+        #expect(checks { $0.families = [2] } == [.iPadOnly])
+        #expect(checks({ $0.families = [2] }, isPad: true).isEmpty)
+
+        let identity = try FakeIdentity()
+        #expect(try checks(profile: Fixture.profile(for: identity, expires: .distantPast)) == [.expired])
+        #expect(try checks(profile: Fixture.profile(for: identity, expires: Date().addingTimeInterval(86400 * 3))) == [.expiresSoon])
+        let single = try Fixture.profile(for: identity, entitlements: ["application-identifier": "TEAM.com.b"])
+        #expect(checks(profile: single) == [.otherBundleID])
+        #expect(checks(profile: single, options: .init(bundleID: "com.b")).isEmpty)
+        #expect(try checks({ $0.permissions = ["aps-environment", "something-else"] }, profile: Fixture.profile(for: identity)) == [.lostPermissions])
+        #expect(try checks({ $0.permissions = ["aps-environment"] }, profile: Fixture.profile(for: identity, entitlements: ["aps-environment": "production"])).isEmpty)
     }
 }

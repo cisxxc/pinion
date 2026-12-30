@@ -1,12 +1,20 @@
 import Foundation
 import PinionArchive
 
-public struct SigningOptions: Sendable {
+/// How one app is signed. Kept with the app, so that it's signed the same way next time.
+public struct SigningOptions: Sendable, Codable, Equatable {
     /// Signs the app under another identifier, and its extensions to match.
     public var bundleID: String?
-    public var date = Date()
+    /// The name shown under the icon.
+    public var name: String?
+    /// Leaves out widgets, share sheets and other extensions, which often need permissions of their own.
+    public var removesExtensions = false
 
-    public init(bundleID: String? = nil) { self.bundleID = bundleID }
+    public init(bundleID: String? = nil, name: String? = nil, removesExtensions: Bool = false) {
+        self.bundleID = bundleID
+        self.name = name
+        self.removesExtensions = removesExtensions
+    }
 }
 
 public struct SignedApp: Sendable {
@@ -48,7 +56,7 @@ public struct AppSigner: Sendable {
     }
 
     /// Unpacks an IPA into `folder` and signs it there.
-    public func sign(ipa: URL, in folder: URL, options: SigningOptions = .init()) throws -> SignedApp {
+    public func sign(ipa: URL, in folder: URL, options: SigningOptions = .init(), date: Date = Date()) throws -> SignedApp {
         let clock = ContinuousClock()
         var digests: [String: FileDigest] = [:]
         let unpacking = try clock.measure { digests = try ZipReader(url: ipa).extract(to: folder) }
@@ -62,7 +70,7 @@ public struct AppSigner: Sendable {
         let apps = ((try? files.contentsOfDirectory(atPath: payload.path)) ?? []).filter { $0.hasSuffix(".app") }
         guard apps.count == 1 else { throw SigningError("This IPA doesn't have an app in it.") }
 
-        var signing = Signing(signer: self, options: options, root: folder, digests: digests)
+        var signing = Signing(signer: self, options: options, date: date, root: folder, digests: digests)
         let app = payload.appendingPathComponent(apps[0])
         var info: [String: Any] = [:]
         let time = try clock.measure { info = try signing.run(app) }
@@ -89,13 +97,15 @@ extension Duration {
 private struct Signing {
     let signer: AppSigner
     let options: SigningOptions
+    let date: Date
     let root: URL
     var digests: [String: FileDigest]
     private let files = FileManager.default
 
-    init(signer: AppSigner, options: SigningOptions, root: URL, digests: [String: FileDigest]) {
+    init(signer: AppSigner, options: SigningOptions, date: Date, root: URL, digests: [String: FileDigest]) {
         self.signer = signer
         self.options = options
+        self.date = date
         self.root = root
         self.digests = digests
     }
@@ -147,6 +157,28 @@ private struct Signing {
             let url = app.appendingPathComponent(path)
             if name == "_CodeSignature" || name == "SC_Info" || name == "embedded.mobileprovision", files.fileExists(atPath: url.path) {
                 try remove(url)
+            }
+        }
+
+        if options.removesExtensions {
+            for name in ["PlugIns", "Extensions", "Watch"] {
+                let folder = app.appendingPathComponent(name)
+                if files.fileExists(atPath: folder.path) { try remove(folder) }
+            }
+        }
+        if let name = options.name {
+            details["CFBundleDisplayName"] = name
+            // A name for the phone's language would be shown instead.
+            for path in try files.contentsOfDirectory(atPath: app.path) where path.hasSuffix(".lproj") {
+                let url = app.appendingPathComponent(path).appendingPathComponent("InfoPlist.strings")
+                guard
+                    let data = try? Data(contentsOf: url),
+                    var strings = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
+                    strings["CFBundleDisplayName"] != nil
+                else { continue }
+                strings["CFBundleDisplayName"] = name
+                try PropertyListSerialization.data(fromPropertyList: strings, format: .binary, options: 0).write(to: url)
+                forget(url)
             }
         }
 
@@ -207,7 +239,7 @@ private struct Signing {
     }
 
     private func signature(_ identifier: String) -> CodeSignature {
-        CodeSignature(identifier: identifier, teamID: signer.profile.teamID, identity: signer.identity, date: options.date)
+        CodeSignature(identifier: identifier, teamID: signer.profile.teamID, identity: signer.identity, date: date)
     }
 
     /// Everything in a bundle, hashing only the files that have changed since they were unpacked.

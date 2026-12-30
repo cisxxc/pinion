@@ -1,0 +1,160 @@
+import PinionSigner
+import SwiftUI
+
+struct CertificatesView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        List {
+            Section {
+                ForEach(model.certificates.all) { certificate in
+                    Button { model.certificates.prefer(certificate) } label: {
+                        CertificateRow(certificate: certificate, isPreferred: certificate.id == model.certificates.preferred?.id)
+                    }
+                    .tint(.primary)
+                    .swipeActions {
+                        Button("Remove", systemImage: "trash", role: .destructive) { model.certificates.remove(certificate) }
+                    }
+                }
+            } footer: {
+                if model.certificates.all.count > 1 { Text("New apps are signed with the one that’s ticked.") }
+            }
+        }
+        .overlay {
+            if model.certificates.all.isEmpty {
+                ContentUnavailableView("No Certificates", systemImage: "person.text.rectangle", description: Text("Add a .p12 file and its .mobileprovision."))
+            }
+        }
+        .navigationTitle("Certificates")
+        .toolbar {
+            Button("Add Certificate", systemImage: "plus") { model.newCertificate = NewCertificate() }
+        }
+    }
+}
+
+struct CertificateRow: View {
+    let certificate: SavedCertificate
+    let isPreferred: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(certificate.profile.name).font(.headline)
+                if isPreferred {
+                    Image(systemName: "checkmark.circle.fill").foregroundStyle(.tint).accessibilityLabel("Used for new apps")
+                }
+                Spacer()
+                DaysLeft(until: certificate.expires)
+            }
+            Text(certificate.name).font(.subheadline).foregroundStyle(.secondary)
+            Text(kind).font(.footnote).foregroundStyle(.secondary)
+            if certificate.profile.kind == .enterprise {
+                Label("If this one is shared with others, Apple can end it at any time.", systemImage: "exclamationmark.triangle.fill")
+                    .font(.footnote).foregroundStyle(.orange)
+            }
+        }
+        .contentShape(.rect)
+    }
+
+    private var kind: String {
+        let name = switch certificate.profile.kind {
+        case .development: "Development"
+        case .adHoc: "Ad hoc"
+        case .enterprise: "Enterprise"
+        }
+        return "\(name), for \(certificate.profile.onlyBundleID ?? "any app")"
+    }
+}
+
+struct NewCertificateView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State var certificate: NewCertificate
+    @State private var isPicking = false
+    @State private var problem: String?
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    file("Certificate", certificate.p12Name ?? ".p12")
+                    file("Profile", certificate.profileName ?? ".mobileprovision")
+                    SecureField("Password for the .p12", text: $certificate.password)
+                } footer: {
+                    if let problem {
+                        Text(problem).foregroundStyle(.red)
+                    } else {
+                        Text("These stay in this device’s keychain, and are never sent anywhere.")
+                    }
+                }
+            }
+            .navigationTitle("New Certificate")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Add", systemImage: "checkmark", action: add).disabled(certificate.p12 == nil || certificate.profile == nil)
+                }
+            }
+            .sheet(isPresented: $isPicking) {
+                FilePicker { url in
+                    do {
+                        try certificate.take(url)
+                        problem = nil
+                    } catch {
+                        problem = error.localizedDescription
+                    }
+                }
+                .ignoresSafeArea()
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private func file(_ title: LocalizedStringKey, _ value: String) -> some View {
+        Button { isPicking = true } label: { LabeledContent(title) { Text(value) } }.tint(.primary)
+    }
+
+    private func add() {
+        guard let p12 = certificate.p12, let profile = certificate.profile else { return }
+        do {
+            try model.certificates.add(p12: p12, password: certificate.password, profile: profile)
+            dismiss()
+        } catch {
+            problem = error.localizedDescription
+        }
+    }
+}
+
+struct LocalCertificateView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        List {
+            Section {
+                if model.localCertificate.isTrusted {
+                    Label("Local installs are allowed", systemImage: "checkmark.seal.fill").foregroundStyle(.green)
+                } else {
+                    Button("Download Certificate", systemImage: "arrow.down.circle") {
+                        Task { await model.localCertificate.offer() }
+                    }
+                }
+            } footer: {
+                Text(model.localCertificate.problem ?? "iOS only installs apps from servers it trusts. Pinion makes a certificate for its own server, on this device. It only works for this device’s own address, so it can’t be used for any website.")
+            }
+            if !model.localCertificate.isTrusted {
+                Section("After it downloads") {
+                    step(1, "Open Settings and tap **Profile Downloaded**, then **Install**.")
+                    step(2, "Go to **General › About › Certificate Trust Settings**.")
+                    step(3, "Turn on **Pinion Local Authority**, then come back.")
+                }
+            }
+        }
+        .navigationTitle("Local Installs")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
+        Label { Text(text) } icon: { Image(systemName: "\(number).circle") }
+    }
+}

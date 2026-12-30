@@ -38,3 +38,17 @@ unzip -q "$documents/served.ipa" -d .build/served
 # It still objects to who issued the certificate, as check-signature.sh explains.
 said=$(codesign --verify --strict --deep --verbose=2 .build/served/Payload/Check.app 2>&1 || true)
 grep "Check.app: valid on disk" <<< "$said"
+
+# Set PICTURES to a folder to see what the app looks like.
+if [ -n "${PICTURES:-}" ]; then
+    mkdir -p "$PICTURES"
+    for screen in library sign certificate; do
+        xcrun simctl launch --terminate-running-process "$device" $id --demo $screen > /dev/null
+        sleep 8
+        xcrun simctl io "$device" screenshot --type=png "$PICTURES/$screen.png" > /dev/null 2>&1
+    done
+    xcrun simctl ui "$device" appearance dark
+    xcrun simctl launch --terminate-running-process "$device" $id --demo library > /dev/null
+    sleep 6
+    xcrun simctl io "$device" screenshot --type=png "$PICTURES/library-dark.png" > /dev/null 2>&1
+fi

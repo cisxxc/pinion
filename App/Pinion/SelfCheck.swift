@@ -6,14 +6,51 @@ import PinionSigner
 /// Signs and serves an app without asking iOS to install it, which is as far as a simulator can go.
 /// scripts/check-app.sh runs this, and puts the files it needs in the app's Documents folder.
 enum SelfCheck {
-    static var isWanted: Bool { ProcessInfo.processInfo.arguments.contains("--self-check") }
+    @MainActor
+    static func runIfWanted(_ model: AppModel) async {
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--self-check") { await run() }
+        if arguments.contains("--demo") { await showDemo(model, arguments.last ?? "") }
+    }
 
-    static func run() async {
+    /// Fills the app with something to look at, for taking pictures of it.
+    @MainActor
+    private static func showDemo(_ model: AppModel, _ screen: String) async {
+        let documents = URL.documentsDirectory
+        do {
+            if model.certificates.all.isEmpty {
+                let p12 = try Data(contentsOf: documents.appendingPathComponent("id.p12"))
+                let profile = try Data(contentsOf: documents.appendingPathComponent("profile.plist"))
+                try model.certificates.add(p12: p12, password: "test", profile: profile)
+            }
+            if model.library.apps.isEmpty {
+                for (name, days) in [("Reader", 212), ("Podcasts", 21), ("Arcade", 3), ("Sketchpad", nil), ("Timer", nil)] as [(String, Int?)] {
+                    let app = try await model.library.add(documents.appendingPathComponent("in.ipa"))
+                    model.library.update(app.id) {
+                        $0.options.name = name
+                        $0.lastInstall = days.map {
+                            .init(date: .now, version: "1.0", bundleID: "com.example.\(name.lowercased())", expires: .now.addingTimeInterval(Double($0) * 86400 + 3600))
+                        }
+                    }
+                }
+            }
+            switch screen {
+            case "sign": model.signing = model.library.apps.last
+            case "certificate": model.newCertificate = NewCertificate()
+            default: break
+            }
+            print("demo ready")
+        } catch {
+            print("demo failed: \(error)")
+        }
+    }
+
+    private static func run() async {
         do {
             let documents = URL.documentsDirectory
             func file(_ name: String) throws -> Data { try Data(contentsOf: documents.appendingPathComponent(name)) }
 
-            guard let saved = Keychain.read(.authority) else { throw SigningError("The keychain didn't keep the authority.") }
+            guard let saved = Keychain.general.read("authority") else { throw SigningError("The keychain didn't keep the authority.") }
             let authority = try LocalAuthority(saved: saved)
             guard try authority.isTrusted() else {
                 try authority.certificate.write(to: documents.appendingPathComponent("authority.cer"))

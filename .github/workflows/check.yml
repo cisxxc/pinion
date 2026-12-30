@@ -54,4 +54,11 @@ jobs:
           retention-days: 14
       - name: Check the app in a simulator
         if: ${{ !cancelled() }}
-        run: scripts/check-app.sh "$RUNNER_TEMP/files"
+        run: PICTURES="$RUNNER_TEMP/pictures" scripts/check-app.sh "$RUNNER_TEMP/files"
+      - name: Print the pictures, small enough for the log
+        if: ${{ !cancelled() }}
+        run: |
+          for file in "$RUNNER_TEMP"/pictures/*.png; do
+            sips -Z 900 -s format jpeg -s formatOptions 45 "$file" --out "$RUNNER_TEMP/small.jpg" > /dev/null
+            echo "picture $(basename "$file" .png) $(base64 < "$RUNNER_TEMP/small.jpg" | tr -d '\n' | fold -w 4000 | tr '\n' ' ')"
+          done

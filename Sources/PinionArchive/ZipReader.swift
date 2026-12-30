@@ -70,6 +70,25 @@ public struct ZipReader: Sendable {
         return digests.withLock { $0 }
     }
 
+    // MARK: One file at a time
+
+    /// What a file holds, without unpacking the rest. Nil if there's no such file.
+    public func contents(of path: String, limit: Int = 16 << 20) throws -> Data? {
+        guard let entry = entries.first(where: { $0.path == path && !$0.isDirectory && !$0.isLink }) else { return nil }
+        guard entry.size <= limit else { throw ArchiveError("\(path) is bigger than expected.") }
+        var result = Data(capacity: entry.size)
+        try read(entry) { result.append(contentsOf: $0) }
+        guard result.count == entry.size else { throw ArchiveError("\(path) is damaged in the archive.") }
+        return result
+    }
+
+    /// Unpacks a single file. Returns whether there was one.
+    public func extract(_ path: String, to url: URL) throws -> Bool {
+        guard let entry = entries.first(where: { $0.path == path && !$0.isDirectory && !$0.isLink }) else { return false }
+        _ = try extract(entry, to: url)
+        return true
+    }
+
     // MARK: Contents
 
     private func extract(_ entry: Entry, to url: URL) throws -> FileDigest {

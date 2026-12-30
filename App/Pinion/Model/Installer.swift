@@ -1,0 +1,105 @@
+import Foundation
+import Observation
+import PinionInstall
+import PinionSigner
+import UIKit
+
+/// Signs an app and hands it to iOS, one at a time.
+@MainActor @Observable
+final class Installer {
+    enum Step: Equatable {
+        case signing
+        case asking
+        case sending(Double)
+        case sent
+        case failed(String)
+
+        var isFinished: Bool {
+            switch self {
+            case .sent, .failed: true
+            default: false
+            }
+        }
+    }
+
+    private(set) var appID: UUID?
+    private(set) var step: Step?
+    /// What happened during the last install. Names and identifiers, but nothing secret.
+    private(set) var log: [String] = []
+    private var server: InstallServer?
+    private var folder: URL?
+
+    static let compatibleKey = "compatibleInstalls"
+
+    var isBusy: Bool { step.map { !$0.isFinished } ?? false }
+
+    func step(for id: UUID) -> Step? { appID == id ? step : nil }
+
+    func install(_ app: LibraryApp, ipa: URL, with certificate: SavedCertificate, authority: LocalAuthority, library: Library) async {
+        guard !isBusy else { return }
+        finish()
+        appID = app.id
+        step = .signing
+        log = ["\(app.name) \(app.details.version)", "Certificate: \(certificate.name), \(certificate.profile.kind.rawValue)"]
+        // Long enough to finish if the app is left for a moment.
+        let task = UIApplication.shared.beginBackgroundTask()
+        defer { UIApplication.shared.endBackgroundTask(task) }
+
+        do {
+            let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Signing-\(UUID().uuidString)")
+            self.folder = folder
+            let options = app.options
+            let signed = try await Task.detached(priority: .userInitiated) {
+                try certificate.signer().sign(ipa: ipa, in: folder, options: options)
+            }.value
+            for timing in signed.timings {
+                log.append("\(timing.step): \(timing.seconds.formatted(.number.precision(.fractionLength(3)))) s")
+            }
+            log.append("Signed as \(signed.bundleID)")
+
+            let install = LibraryApp.Install(date: .now, version: signed.version, bundleID: signed.bundleID, expires: certificate.expires)
+            let server = try await InstallServer(
+                app: signed, identity: authority.makeServerIdentity(),
+                encrypted: UserDefaults.standard.bool(forKey: Self.compatibleKey)
+            ) { [weak self] event in
+                Task { @MainActor in
+                    self?.handle(event) { library.update(app.id) { $0.lastInstall = install } }
+                }
+            }
+            self.server = server
+            step = .asking
+            log.append("Asking iOS to install it")
+            if await !UIApplication.shared.open(server.installLink) { throw SigningError("iOS didn't open the install link.") }
+        } catch {
+            step = .failed(error.localizedDescription)
+            log.append("Failed: \(error.localizedDescription)")
+        }
+    }
+
+    /// Stops the server and clears up. iOS doesn't say when it has finished, or if someone tapped Cancel.
+    func finish() {
+        server?.stop()
+        server = nil
+        if let folder { try? FileManager.default.removeItem(at: folder) }
+        folder = nil
+        step = nil
+        appID = nil
+    }
+
+    private func handle(_ event: InstallServer.Event, whenSent: () -> Void) {
+        guard step != nil else { return }
+        switch event {
+        case .askedForManifest:
+            log.append("iOS read the install details")
+        case .sending(let fraction):
+            if step != .sent { step = .sending(fraction) }
+        case .sent:
+            if step != .sent { log.append("Sent to iOS") }
+            step = .sent
+            whenSent()
+        case .failed(let message):
+            log.append("Sending stopped: \(message)")
+            if step != .sent { step = .failed("iOS stopped receiving the app. Try again, or turn on Compatible Installs in Settings.") }
+        }
+    }
+}

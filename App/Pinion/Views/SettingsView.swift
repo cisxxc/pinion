@@ -1,0 +1,57 @@
+import SwiftUI
+
+struct SettingsView: View {
+    @Environment(AppModel.self) private var model
+    @AppStorage(Installer.compatibleKey) private var isCompatible = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Signing") {
+                    NavigationLink { CertificatesView() } label: {
+                        LabeledContent { Text(model.certificates.all.count, format: .number) } label: {
+                            Label("Certificates", systemImage: "person.text.rectangle")
+                        }
+                    }
+                }
+                Section {
+                    NavigationLink { LocalCertificateView() } label: {
+                        LabeledContent { Text(model.localCertificate.isTrusted ? "Allowed" : "Not set up") } label: {
+                            Label("Local Installs", systemImage: "checkmark.shield")
+                        }
+                    }
+                    Toggle(isOn: $isCompatible) { Label("Compatible Installs", systemImage: "tortoise") }
+                } header: {
+                    Text("Installing")
+                } footer: {
+                    Text("Compatible Installs is slower. Turn it on if iOS asks to install an app, but the app never appears.")
+                }
+                Section("Help") {
+                    NavigationLink { LogView() } label: { Label("Last Install", systemImage: "text.alignleft") }
+                }
+                Section("About") {
+                    LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
+                    LabeledContent("Licence", value: "GPL-3.0")
+                }
+            }
+            .navigationTitle("Settings")
+        }
+    }
+}
+
+struct LogView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let log = model.installer.log
+        List(Array(log.enumerated()), id: \.offset) { _, line in
+            Text(line).font(.footnote.monospaced()).textSelection(.enabled)
+        }
+        .overlay {
+            if log.isEmpty { ContentUnavailableView("Nothing Yet", systemImage: "text.alignleft", description: Text("What happens during an install shows up here.")) }
+        }
+        .navigationTitle("Last Install")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { if !log.isEmpty { ShareLink(item: log.joined(separator: "\n")) } }
+    }
+}
