@@ -1,7 +1,10 @@
 name: Check
 
+# Mac time is limited on private repositories, so this only runs for main, or when asked to.
 on:
+  workflow_dispatch:
   push:
+    branches: [main]
     paths: ["Sources/**", "Tests/**", "App/**", "scripts/**", "Package.swift", ".github/workflows/check.yml"]
 
 concurrency:

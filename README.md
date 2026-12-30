@@ -8,7 +8,7 @@ It's at **phase 0**: proving that a signer written in Swift makes apps that iOS 
 
 You need a Mac with Xcode 27, an iPhone on iOS 27 with Developer Mode on, and a `.p12` certificate with its `.mobileprovision`.
 
-1. Open `App/Pinion.xcodeproj`, choose your team under **Signing & Capabilities**, and run it on your iPhone.
+1. Open `App/Pinion.xcodeproj`, choose your team under **Signing & Capabilities**, and run it on your iPhone. Or sign the unsigned `Pinion.ipa` with a signer you already have.
 2. In Pinion, choose the `.p12`, the profile and type the password.
 3. Tap **Download local certificate** and allow it in Safari. In Settings, install it under **Profile Downloaded**, then switch it on under **General › About › Certificate Trust Settings**.
 4. Choose an `.ipa` that isn't encrypted, and tap **Sign and install**.
@@ -43,7 +43,7 @@ KEEP=/tmp/pinion scripts/check-signature.sh   # signs an app and has Apple's cod
 scripts/check-app.sh /tmp/pinion              # runs the app in a simulator
 ```
 
-GitHub runs all three, and builds the app, when code is pushed.
+GitHub runs all three and builds an unsigned `Pinion.ipa` when code reaches `main`, or from **Actions › Check › Run workflow**. A run takes about 6 minutes of Mac time.
 
 ## Limits for now
 
