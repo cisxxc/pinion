@@ -39,16 +39,16 @@ unzip -q "$documents/served.ipa" -d .build/served
 said=$(codesign --verify --strict --deep --verbose=2 .build/served/Payload/Check.app 2>&1 || true)
 grep "Check.app: valid on disk" <<< "$said"
 
-# Set PICTURES to a folder to see what the app looks like.
+# Set PICTURES to a folder to see what the app looks like. Nothing depends on these working.
+picture() {
+    xcrun simctl launch --terminate-running-process "$device" $id --demo "$2" || return 0
+    sleep 8
+    xcrun simctl io "$device" screenshot "$PICTURES/$1.png" ||
+        xcrun simctl io "$device" screenshot --type=png - > "$PICTURES/$1.png" || rm -f "$PICTURES/$1.png"
+}
 if [ -n "${PICTURES:-}" ]; then
     mkdir -p "$PICTURES"
-    for screen in library sign certificate; do
-        xcrun simctl launch --terminate-running-process "$device" $id --demo $screen > /dev/null
-        sleep 8
-        xcrun simctl io "$device" screenshot --type=png "$PICTURES/$screen.png" > /dev/null 2>&1
-    done
-    xcrun simctl ui "$device" appearance dark
-    xcrun simctl launch --terminate-running-process "$device" $id --demo library > /dev/null
-    sleep 6
-    xcrun simctl io "$device" screenshot --type=png "$PICTURES/library-dark.png" > /dev/null 2>&1
+    for screen in library sign certificate; do picture $screen $screen; done
+    xcrun simctl ui "$device" appearance dark || true
+    picture library-dark library
 fi
