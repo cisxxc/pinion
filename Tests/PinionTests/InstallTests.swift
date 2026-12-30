@@ -51,17 +51,21 @@ import Testing
         defer { listener.stop() }
         let url = URL(string: "http://127.0.0.1:\(listener.port)/app.ipa")!
 
-        let (data, response) = try await URLSession.shared.data(from: url)
+        let settings = URLSessionConfiguration.ephemeral
+        settings.timeoutIntervalForRequest = 10
+        let session = URLSession(configuration: settings)
+
+        let (data, response) = try await session.data(from: url)
         #expect((response as? HTTPURLResponse)?.statusCode == 200)
         #expect(data == whole)
 
         var request = URLRequest(url: url)
         request.setValue("bytes=1000000-2500000", forHTTPHeaderField: "Range")
-        let (part, partResponse) = try await URLSession.shared.data(for: request)
+        let (part, partResponse) = try await session.data(for: request)
         #expect((partResponse as? HTTPURLResponse)?.statusCode == 206)
         #expect(part == whole[1_000_000...2_500_000])
 
-        let (_, missing) = try await URLSession.shared.data(from: url.deletingLastPathComponent().appendingPathComponent("other"))
+        let (_, missing) = try await session.data(from: url.deletingLastPathComponent().appendingPathComponent("other"))
         #expect((missing as? HTTPURLResponse)?.statusCode == 404)
     }
 }

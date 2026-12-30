@@ -110,8 +110,8 @@ final class LoopbackListener: Sendable {
         } else {
             parameters = .tcp
         }
-        // Names under localhost can lead to either 127.0.0.1 or ::1, and this answers on both.
-        parameters.requiredInterfaceType = .loopback
+        // Only this device can reach this address. The system picks the port.
+        parameters.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
 
         let listener = try NWListener(using: parameters)
         listener.newConnectionHandler = { connection in

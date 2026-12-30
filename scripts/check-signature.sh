@@ -14,21 +14,26 @@ team=TESTTEAM01
 swift build -c release --product pinion
 pinion=$(swift build -c release --show-bin-path)/pinion
 
-# A certificate and a profile
-cat > "$work/leaf.cnf" <<CNF
+# An authority, a certificate from it, and a profile
+cat > "$work/ids.cnf" <<CNF
 [req]
 distinguished_name = name
-x509_extensions = extensions
 prompt = no
 [name]
 CN = Pinion Signature Check
 OU = $team
-[extensions]
+[authority]
+basicConstraints = critical,CA:TRUE
+keyUsage = critical,keyCertSign
+[leaf]
 keyUsage = critical,digitalSignature
 extendedKeyUsage = critical,codeSigning
 CNF
-$openssl req -x509 -newkey rsa:2048 -nodes -days 30 -config "$work/leaf.cnf" -keyout "$work/key.pem" -out "$work/cert.pem" 2>/dev/null
-$openssl pkcs12 -export -inkey "$work/key.pem" -in "$work/cert.pem" -out "$work/id.p12" -passout pass:test
+$openssl req -x509 -newkey rsa:2048 -nodes -days 30 -config "$work/ids.cnf" -extensions authority -subj "/CN=Pinion Check Authority" -keyout "$work/ca.key" -out "$work/ca.pem" 2>/dev/null
+$openssl req -newkey rsa:2048 -nodes -config "$work/ids.cnf" -keyout "$work/key.pem" -out "$work/leaf.csr" 2>/dev/null
+$openssl x509 -req -in "$work/leaf.csr" -CA "$work/ca.pem" -CAkey "$work/ca.key" -set_serial 7 -days 30 -extfile "$work/ids.cnf" -extensions leaf -out "$work/cert.pem" 2>/dev/null
+export_p12() { "$1" pkcs12 -export -inkey "$work/key.pem" -in "$work/cert.pem" -certfile "$work/ca.pem" -out "$2" -passout pass:test; }
+export_p12 $openssl "$work/id.p12"
 der=$($openssl x509 -in "$work/cert.pem" -outform DER | base64)
 cat > "$work/profile.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -72,6 +77,14 @@ check() {
     if grep -qE 'invalid|modified|missing|not signed|malformed|unsealed|added' <<< "$said"; then return 1; fi
     grep -qE 'valid on disk|CSSMERR_TP_NOT_TRUSTED' <<< "$said"
 }
+# OpenSSL 3 protects .p12 files in a newer way, which Apple only learnt to open recently.
+modern=$(brew --prefix openssl@3 2>/dev/null)/bin/openssl
+if [ -x "$modern" ]; then
+    echo "== opens a .p12 from $("$modern" version)"
+    export_p12 "$modern" "$work/modern.p12"
+    PINION_PASSWORD=test "$pinion" sign --ipa "$work/in.ipa" --p12 "$work/modern.p12" --profile "$work/profile.plist" --out "$work/modern.ipa"
+fi
+
 echo "== codesign"
 check "$signed/Frameworks/Kit.framework"
 check "$signed"

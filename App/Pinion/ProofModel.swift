@@ -100,8 +100,7 @@ final class ProofModel {
             let server = try await CertificateServer(certificate: authority.certificate)
             certificateServer = server
             // Safari comes to the front to download it, so this has to keep running behind it for a moment.
-            var task = UIBackgroundTaskIdentifier.invalid
-            task = UIApplication.shared.beginBackgroundTask { UIApplication.shared.endBackgroundTask(task) }
+            let task = UIApplication.shared.beginBackgroundTask()
             await UIApplication.shared.open(server.link)
             try? await Task.sleep(for: .seconds(20))
             UIApplication.shared.endBackgroundTask(task)
@@ -133,8 +132,8 @@ final class ProofModel {
                 log.append("\(timing.step): \(timing.seconds.formatted(.number.precision(.fractionLength(3)))) s")
             }
 
-            let server = try await InstallServer(app: signed, identity: authority.makeServerIdentity(), encrypted: isEncrypted) { event in
-                Task { @MainActor [weak self] in self?.handle(event) }
+            let server = try await InstallServer(app: signed, identity: authority.makeServerIdentity(), encrypted: isEncrypted) { [weak self] event in
+                Task { @MainActor in self?.handle(event) }
             }
             self.server = server
             log.append("Asking iOS to install it")
