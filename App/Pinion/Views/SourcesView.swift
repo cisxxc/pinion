@@ -94,9 +94,15 @@ private struct SourceRow<Icon: View>: View {
 }
 
 struct NewSourceView: View {
+    private enum Kind { case address, project }
+
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @State private var kind = Kind.address
     @State private var text = ""
+    @State private var search = ""
+    @State private var found: [GitHub.Project] = []
+    @State private var includesEarly = false
     @State private var problems: [String] = []
     @State private var isAdding = false
     @FocusState private var isFocused: Bool
@@ -105,21 +111,16 @@ struct NewSourceView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Address", text: $text, axis: .vertical)
-                        .lineLimit(1...8)
-                        .keyboardType(.URL)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .focused($isFocused)
-                    PasteButton(payloadType: String.self) { strings in
-                        text = (text.isEmpty ? "" : text + "\n") + strings.joined(separator: "\n")
+                    Picker("Kind", selection: $kind) {
+                        Text("Address").tag(Kind.address)
+                        Text("GitHub Project").tag(Kind.project)
                     }
-                } footer: {
-                    if problems.isEmpty {
-                        Text("Any AltStore-style source works, and so does a GitHub repository with an IPA in its releases. You can paste several at once.")
-                    } else {
-                        Text(problems.joined(separator: "\n")).foregroundStyle(.red)
-                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                }
+                switch kind {
+                case .address: addressSection
+                case .project: projectSections
                 }
             }
             .disabled(isAdding)
@@ -129,20 +130,105 @@ struct NewSourceView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     if isAdding { ProgressView() } else {
-                        Button("Add", systemImage: "checkmark", action: add).disabled(text.allSatisfy(\.isWhitespace))
+                        Button("Add", systemImage: "checkmark") { if kind == .address { add() } else { addProject(search) } }.disabled(!canAdd)
                     }
                 }
             }
             .onAppear { isFocused = true }
+            .onChange(of: kind) { problems = [] }
         }
         .presentationDetents([.medium, .large])
     }
 
-    private func add() {
+    private var addressSection: some View {
+        Section {
+            TextField("Address", text: $text, axis: .vertical)
+                .lineLimit(1...8)
+                .keyboardType(.URL)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .focused($isFocused)
+            PasteButton(payloadType: String.self) { strings in
+                text = (text.isEmpty ? "" : text + "\n") + strings.joined(separator: "\n")
+            }
+        } footer: {
+            footer("Any AltStore-style source works. You can paste several at once.")
+        }
+    }
+
+    @ViewBuilder private var projectSections: some View {
+        Section {
+            TextField("Search, or owner/project", text: $search)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+            Toggle("Include Pre-releases", isOn: $includesEarly)
+        } footer: {
+            footer("For projects that put an IPA in their releases. Each new release is an update.")
+        }
+        // Waits for a pause in the typing.
+        .task(id: search) {
+            guard search.count >= 3 else { return found = [] }
+            try? await Task.sleep(for: .milliseconds(600))
+            guard !Task.isCancelled else { return }
+            do {
+                let result = try await GitHubAccess.search(search)
+                if !Task.isCancelled { (found, problems) = (result, []) }
+            } catch {
+                if !Task.isCancelled { problems = [error.localizedDescription] }
+            }
+        }
+        if !found.isEmpty {
+            Section("Projects") {
+                ForEach(found) { project in
+                    Button { addProject(project.id) } label: {
+                        HStack(spacing: 12) {
+                            RemoteIcon(url: project.iconURL, size: 40)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(project.id).font(.headline).lineLimit(1).truncationMode(.middle)
+                                if let about = project.about { Text(about).font(.footnote).foregroundStyle(.secondary).lineLimit(2) }
+                            }
+                            Spacer(minLength: 8)
+                            Label(project.stars.formatted(.number.notation(.compactName)), systemImage: "star")
+                                .font(.footnote).foregroundStyle(.secondary)
+                                .accessibilityLabel("\(project.stars) stars")
+                        }
+                        .contentShape(.rect)
+                    }
+                    .tint(.primary)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func footer(_ hint: LocalizedStringKey) -> some View {
+        if problems.isEmpty { Text(hint) } else { Text(problems.joined(separator: "\n")).foregroundStyle(.red) }
+    }
+
+    private var canAdd: Bool {
+        if kind == .address { return !text.allSatisfy(\.isWhitespace) }
+        if case .gitHub? = SourceAddress(search) { return true }
+        return false
+    }
+
+    private func addProject(_ id: String) {
+        finish {
+            do {
+                try await model.sources.addProject(id, early: includesEarly)
+                return []
+            } catch {
+                return ["\(id): \(error.localizedDescription)"]
+            }
+        }
+    }
+
+    private func add() { finish { await model.sources.add(text) } }
+
+    private func finish(_ work: @escaping @MainActor () async -> [String]) {
         isAdding = true
         Task {
             let isFirst = model.sources.all.isEmpty
-            problems = await model.sources.add(text)
+            problems = await work()
             isAdding = false
             if isFirst, !model.sources.all.isEmpty { await model.alerts.ask() }
             if problems.isEmpty { dismiss() }

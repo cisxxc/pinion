@@ -49,20 +49,21 @@ final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
     /// - Parameter isSeen: They're on screen already, so there's no need for a notification.
     /// - Returns: Whether there was anything new to tell.
     @discardableResult
-    func tell(_ updates: [AppUpdate], isSeen: Bool) async -> Bool {
-        let updates = updates.filter { $0.app.isMuted != true }
-        let now = Set(updates.map { "\($0.app.id)|\($0.version.id)" })
+    func tell(_ updates: [AppUpdate], own: SourceVersion? = nil, isSeen: Bool) async -> Bool {
+        var items = updates.filter { $0.app.isMuted != true }.map { (key: "\($0.app.id)", name: $0.app.name, version: $0.version) }
+        if let own { items.append((key: "pinion", name: "Pinion", version: own)) }
+        let now = Set(items.map { "\($0.key)|\($0.version.id)" })
         let known = Set(UserDefaults.standard.stringArray(forKey: Self.knownKey) ?? [])
         UserDefaults.standard.set(Array(now), forKey: Self.knownKey)
-        guard !isSeen, Self.isEnabled, !now.isSubset(of: known), let first = updates.first else { return false }
+        guard !isSeen, Self.isEnabled, !now.isSubset(of: known), let first = items.first else { return false }
 
         let content = UNMutableNotificationContent()
-        if updates.count == 1 {
-            content.title = "\(first.app.name) \(first.version.version) is available"
+        if items.count == 1 {
+            content.title = "\(first.name) \(first.version.version) is available"
             content.body = first.version.notes.map { String($0.prefix(300)) } ?? "Tap to update."
         } else {
-            content.title = "\(updates.count) updates are available"
-            content.body = updates.map(\.app.name).formatted(.list(type: .and))
+            content.title = "\(items.count) updates are available"
+            content.body = items.map(\.name).formatted(.list(type: .and))
         }
         content.sound = .default
         // The same identifier each time, so there's never more than one.

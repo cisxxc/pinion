@@ -12,6 +12,7 @@ struct RootView: View {
                 .badge(model.updates.count)
             Tab("Mods", systemImage: "puzzlepiece.extension", value: .mods) { ModsView() }
             Tab("Settings", systemImage: "gearshape", value: .settings) { SettingsView() }
+                .badge(model.own.version == nil ? 0 : 1)
         }
         .tabViewStyle(.sidebarAdaptable)
         .tint(Color.pinion)
@@ -22,6 +23,7 @@ struct RootView: View {
                 case .signing(let app, let installs): SigningSheet(app: app, installs: installs)
                 case .newSource: NewSourceView()
                 case .newCertificate: NewCertificateView()
+                case .backup(let url): ImportView(url: url)
                 }
             }
             .tint(Color.pinion)

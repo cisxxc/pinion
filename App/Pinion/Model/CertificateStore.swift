@@ -66,6 +66,15 @@ final class CertificateStore {
         return certificate
     }
 
+    /// From a backup. Expired ones come back too, as they say so themselves.
+    func restore(_ files: SavedCertificate.Files, id: UUID, isPreferred: Bool) throws {
+        guard !all.contains(where: { $0.id == id || $0.files.p12 == files.p12 && $0.files.profile == files.profile }) else { return }
+        let certificate = try SavedCertificate(id: id, files: files)
+        try Keychain.certificates.write(PropertyListEncoder().encode(files), id.uuidString)
+        all.append(certificate)
+        if isPreferred || all.count == 1 { prefer(certificate) }
+    }
+
     func remove(_ certificate: SavedCertificate) {
         Keychain.certificates.delete(certificate.id.uuidString)
         all.removeAll { $0.id == certificate.id }

@@ -66,6 +66,21 @@ final class ModStore {
         return saved
     }
 
+    /// From a backup.
+    /// - Returns: What it's known by here, as it may take the place of one that's here already.
+    func restore(_ mod: SavedMod, from source: URL) throws -> UUID {
+        guard FileManager.default.fileExists(atPath: source.path) else { throw SigningError("Its files are missing from the backup.") }
+        let id = all.first { $0.id == mod.id || Self.isSame($0.contents, mod.contents) }?.id ?? mod.id
+        let place = files(for: id)
+        try? FileManager.default.removeItem(at: place)
+        try FileManager.default.copyItem(at: source, to: place)
+        all.removeAll { $0.id == id }
+        all.append(SavedMod(id: id, contents: mod.contents, fileName: mod.fileName, fingerprint: mod.fingerprint, added: mod.added))
+        all.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        save()
+        return id
+    }
+
     func remove(_ id: UUID) {
         all.removeAll { $0.id == id }
         save()

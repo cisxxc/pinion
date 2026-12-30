@@ -18,7 +18,7 @@ let package = Package(
     name: "PinionKit",
     platforms: [.iOS("27.0"), .macOS(.v15)],
     products: [
-        .library(name: "PinionKit", targets: ["PinionArchive", "PinionSigner", "PinionInstall", "PinionSources"]),
+        .library(name: "PinionKit", targets: ["PinionArchive", "PinionSigner", "PinionInstall", "PinionSources", "PinionBackup"]),
         .executable(name: "pinion", targets: ["pinion"]),
     ],
     dependencies: dependencies,
@@ -36,13 +36,14 @@ let package = Package(
             dependencies: ["PinionArchive", "PinionSigner", .product(name: "SwiftASN1", package: "swift-asn1")] + cryptoDependencies
         ),
         .target(name: "PinionSources"),
+        .target(name: "PinionBackup", dependencies: cryptoDependencies + toolDependencies),
         .executableTarget(
             name: "pinion",
             dependencies: ["PinionArchive", "PinionSigner", "PinionInstall"] + toolDependencies
         ),
         .testTarget(
             name: "PinionTests",
-            dependencies: ["PinionArchive", "PinionSigner", "PinionInstall", "PinionSources"] + cryptoDependencies + toolDependencies
+            dependencies: ["PinionArchive", "PinionSigner", "PinionInstall", "PinionSources", "PinionBackup"] + cryptoDependencies + toolDependencies
         ),
     ]
 )

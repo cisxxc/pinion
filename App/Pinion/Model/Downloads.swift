@@ -65,7 +65,15 @@ final class Downloads {
     func start(_ request: DownloadRequest) {
         items.removeAll { !$0.isActive && $0.request.following.source == request.following.source && $0.request.name == request.name }
         items.append(Item(request: request, state: .downloading(0)))
-        let task = session.downloadTask(with: request.url)
+        guard GitHubAccess.token != nil, request.url.host() == "github.com" else { return resume(request, from: request.url) }
+        Task {
+            let place = await GitHubAccess.direct(request.url)
+            if item(request.id) != nil { resume(request, from: place) }
+        }
+    }
+
+    private func resume(_ request: DownloadRequest, from url: URL) {
+        let task = session.downloadTask(with: url)
         task.taskDescription = (try? JSONEncoder().encode(request)).map { String(decoding: $0, as: UTF8.self) }
         if let size = request.size { task.countOfBytesClientExpectsToReceive = size }
         task.resume()
@@ -146,7 +154,7 @@ private final class DownloadDelegate: NSObject, URLSessionDownloadDelegate {
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         guard let request = DownloadRequest(downloadTask) else { return }
         if let status = (downloadTask.response as? HTTPURLResponse)?.statusCode, !(200..<300).contains(status) {
-            send(.failed(request, status == 404 ? "The app isn’t at the address the source gives." : "The server answered with error \(status)."))
+            send(.failed(request, status == 404 ? "The app isn’t at the address the source gives, or it’s private." : "The server answered with error \(status)."))
             return
         }
         // iOS deletes its own copy as soon as this returns.

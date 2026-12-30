@@ -1,0 +1,224 @@
+import Foundation
+import PinionArchive
+import PinionBackup
+import PinionSigner
+import PinionSources
+
+/// How one app is set up. Kept in backups, and here for apps that a backup had but this device doesn't yet.
+struct Recipe: Codable, Sendable, Identifiable, Equatable {
+    var id: UUID
+    /// The app's own, whatever it's signed as.
+    var bundleID: String
+    var name: String
+    var options: SigningOptions
+    var certificateID: UUID?
+    var following: Following?
+    var skipped: String?
+    var isMuted: Bool?
+    var mods: [UUID]?
+    var fixesFilePicker: Bool?
+}
+
+/// What a backup or a settings file says. Everything's optional, so that later versions can add to it.
+struct Backup: Codable, Sendable {
+    struct Look: Codable, Sendable {
+        var mode: String?
+        var accent: String?
+        var isCompatible: Bool?
+        var notifies: Bool?
+    }
+    struct Certificate: Codable, Sendable {
+        var id: UUID
+        var files: SavedCertificate.Files
+        var isPreferred: Bool
+    }
+
+    static let format = 1
+
+    var format = Backup.format
+    var created = Date.now
+    var pinion = OwnUpdate.currentVersion
+    var look: Look?
+    var sources: [String]?
+    var apps: [Recipe]?
+    /// The ones in `apps` whose IPA is included, with their other details.
+    var library: [LibraryApp]?
+    // Only ever in a file with a password:
+    var certificates: [Certificate]?
+    var mods: [SavedMod]?
+    var authority: Data?
+    var gitHubToken: String?
+}
+
+/// The parts that people can choose between.
+struct BackupParts: Equatable, Sendable {
+    var look = true
+    var sources = true
+    var apps = true
+    var certificates = true
+    var mods = true
+    var files = false
+}
+
+/// A file that's been opened, but not used yet.
+struct OpenedBackup: Sendable {
+    var backup: Backup
+    /// Where its mods and apps are. Only there if it had a password.
+    var folder: URL?
+
+    func close() { if let folder { try? FileManager.default.removeItem(at: folder) } }
+}
+
+extension AppModel {
+    /// Makes a file to share.
+    /// - Parameter password: Without one, only what's safe for others to see goes in.
+    func export(_ parts: BackupParts, password: String?) async throws -> URL {
+        var backup = Backup()
+        let defaults = UserDefaults.standard
+        if parts.look {
+            backup.look = .init(
+                mode: Appearance.shared.mode.rawValue, accent: Appearance.shared.accent.hex,
+                isCompatible: defaults.bool(forKey: Installer.compatibleKey), notifies: UpdateAlerts.isEnabled
+            )
+        }
+        if parts.sources { backup.sources = sources.all.map(\.url.absoluteString) }
+        if parts.apps { backup.apps = library.apps.map(\.recipe) + library.waiting }
+
+        let place = FileManager.default.temporaryDirectory.appendingPathComponent("Backup-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
+        let name = "Pinion \(password == nil ? "Settings" : "Backup") \(Date.now.formatted(.iso8601.year().month().day())).pinion"
+        let result = place.appendingPathComponent(name)
+        guard let password else {
+            // These mean nothing to anyone else.
+            backup.apps = backup.apps?.map { recipe in
+                var recipe = recipe
+                recipe.certificateID = nil
+                recipe.mods = nil
+                return recipe
+            }
+            try Self.encoder.encode(backup).write(to: result)
+            return result
+        }
+
+        if parts.certificates {
+            backup.certificates = certificates.all.map { .init(id: $0.id, files: $0.files, isPreferred: $0.id == certificates.preferred?.id) }
+            backup.authority = try localCertificate.authority?.saved()
+            backup.gitHubToken = GitHubAccess.token
+        }
+        var files: [(from: URL, to: String)] = []
+        if parts.mods {
+            backup.mods = mods.all
+            files += mods.all.map { (mods.mod($0).files, "mods/\($0.id)") }
+        }
+        if parts.apps, parts.files {
+            backup.library = library.apps
+            for app in library.apps {
+                files.append((library.ipa(for: app.id), "apps/\(app.id).ipa"))
+                files.append((library.icon(for: app.id), "apps/\(app.id).png"))
+            }
+        }
+        let manifest = try Self.encoder.encode(backup)
+        let copies = files
+        try await Task.detached(priority: .userInitiated) {
+            let manager = FileManager.default
+            let folder = place.appendingPathComponent("contents"), zip = place.appendingPathComponent("contents.zip")
+            // What's in them is only out in the open for as long as this takes.
+            defer { for url in [folder, zip] { try? manager.removeItem(at: url) } }
+            try manager.createDirectory(at: folder, withIntermediateDirectories: true)
+            try manifest.write(to: folder.appendingPathComponent("backup.json"), options: .completeFileProtection)
+            for (from, to) in copies where manager.fileExists(atPath: from.path) {
+                let target = folder.appendingPathComponent(to)
+                try manager.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try manager.copyItem(at: from, to: target)
+            }
+            try StoredPackage(folder: folder).write(to: zip)
+            try SealedFile.seal(zip, to: result, password: password)
+        }.value
+        return result
+    }
+
+    /// Reads a file without changing anything.
+    nonisolated static func openBackup(_ url: URL, password: String?) async throws -> OpenedBackup {
+        try await Task.detached(priority: .userInitiated) {
+            var data = Data(), folder: URL?
+            if SealedFile.isSealed(url) {
+                guard let password else { throw SealedFile.WrongPassword() }
+                let place = FileManager.default.temporaryDirectory.appendingPathComponent("Backup-\(UUID().uuidString)")
+                try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
+                let zip = place.appendingPathComponent("contents.zip")
+                do {
+                    try SealedFile.open(url, to: zip, password: password)
+                    _ = try ZipReader(url: zip).extract(to: place.appendingPathComponent("contents"))
+                    try FileManager.default.removeItem(at: zip)
+                    data = try Data(contentsOf: place.appendingPathComponent("contents/backup.json"))
+                } catch {
+                    try? FileManager.default.removeItem(at: place)
+                    throw error
+                }
+                folder = place.appendingPathComponent("contents")
+            } else {
+                data = try Data(contentsOf: url)
+            }
+            guard let backup = try? decoder.decode(Backup.self, from: data) else { throw SigningError("This file isn’t from Pinion, or it’s damaged.") }
+            guard backup.format <= Backup.format else { throw SigningError("This file is from a newer version of Pinion. Update Pinion first.") }
+            return OpenedBackup(backup: backup, folder: folder)
+        }.value
+    }
+
+    /// Adds what's in a backup to what's here. Nothing that's here is removed.
+    /// - Returns: What couldn't be restored.
+    func restore(_ opened: OpenedBackup, _ parts: BackupParts) async -> [String] {
+        let backup = opened.backup
+        var problems: [String] = []
+        if parts.look, let look = backup.look {
+            if let mode = look.mode.flatMap(Appearance.Mode.init) { Appearance.shared.mode = mode }
+            if let accent = look.accent.flatMap(Accent.init) { Appearance.shared.accent = accent }
+            if let isCompatible = look.isCompatible { UserDefaults.standard.set(isCompatible, forKey: Installer.compatibleKey) }
+            if let notifies = look.notifies { UserDefaults.standard.set(notifies, forKey: UpdateAlerts.enabledKey) }
+        }
+        if parts.certificates {
+            for certificate in backup.certificates ?? [] {
+                do { try certificates.restore(certificate.files, id: certificate.id, isPreferred: certificate.isPreferred) } catch {
+                    problems.append("A certificate: \(error.localizedDescription)")
+                }
+            }
+            if let authority = backup.authority { localCertificate.restore(authority) }
+            if GitHubAccess.token == nil, let token = backup.gitHubToken { try? GitHubAccess.save(token) }
+        }
+        // Before the apps, which refer to them.
+        var modIDs: [UUID: UUID] = [:]
+        if parts.mods, let folder = opened.folder {
+            for mod in backup.mods ?? [] {
+                do { modIDs[mod.id] = try mods.restore(mod, from: folder.appendingPathComponent("mods/\(mod.id)")) } catch {
+                    problems.append("\(mod.name): \(error.localizedDescription)")
+                }
+            }
+        }
+        // They're shown straight away, and fetched when there's a connection.
+        if parts.sources { sources.restore(backup.sources ?? []) }
+        if parts.apps {
+            for var recipe in backup.apps ?? [] {
+                recipe.mods = recipe.mods?.compactMap { modIDs[$0] ?? (mods[$0] == nil ? nil : $0) }
+                if parts.files, let folder = opened.folder, let app = backup.library?.first(where: { $0.id == recipe.id }), library[recipe.id] == nil {
+                    do { try library.restore(app, from: folder.appendingPathComponent("apps")) } catch { problems.append("\(recipe.name): \(error.localizedDescription)") }
+                }
+                library.use(recipe)
+            }
+        }
+        opened.close()
+        Task { await refresh() }
+        return problems
+    }
+
+    private nonisolated static var encoder: JSONEncoder {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        encoder.dateEncodingStrategy = .millisecondsSince1970
+        return encoder
+    }
+    private nonisolated static var decoder: JSONDecoder {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .millisecondsSince1970
+        return decoder
+    }
+}

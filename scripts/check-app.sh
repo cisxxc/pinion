@@ -147,7 +147,8 @@ END
 python3 -m http.server 8177 --bind 127.0.0.1 --directory $web > /dev/null 2>&1 &
 server=$!
 curl -s --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:8177/apps.json
-xcrun simctl launch --console-pty --terminate-running-process "$device" $id --sources-check | tr -d '\r' | grep self-check | tee /dev/stderr | grep -q "SOURCES PASSED"
+xcrun simctl launch --console-pty --terminate-running-process "$device" $id --sources-check | tr -d '\r' | grep self-check | tee /dev/stderr .build/said > /dev/null
+grep -q "SOURCES PASSED" .build/said
 
 # Set PICTURES to a folder to see what the app looks like. Nothing depends on these working.
 picture() {
@@ -158,9 +159,12 @@ picture() {
 }
 if [ -n "${PICTURES:-}" ]; then
     mkdir -p "$PICTURES"
-    for screen in library mods mod mod-sign; do picture $screen $screen; done
+    for screen in new-source certificates export own; do picture $screen $screen; done
     xcrun simctl ui "$device" appearance dark || true
-    picture mods-dark mods
+    # The biggest text that people can choose, short of the last few steps.
+    xcrun simctl ui "$device" content_size accessibility-large || true
+    for screen in library sign mods; do picture $screen-large $screen; done
+    xcrun simctl ui "$device" content_size medium || true
     # Leaves the Home Screen, with the icon on it.
     xcrun simctl terminate "$device" $id || true
     sleep 4

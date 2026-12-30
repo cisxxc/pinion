@@ -9,7 +9,7 @@ import UIKit
 final class LocalCertificate {
     private(set) var isTrusted = false
     private(set) var problem: String?
-    let authority: LocalAuthority?
+    private(set) var authority: LocalAuthority?
     private var server: CertificateServer?
 
     init() {
@@ -26,6 +26,14 @@ final class LocalCertificate {
             authority = nil
             problem = error.localizedDescription
         }
+        check()
+    }
+
+    /// From a backup, so that one that's been trusted already doesn't have to be again.
+    func restore(_ saved: Data) {
+        guard !isTrusted, let restored = try? LocalAuthority(saved: saved) else { return }
+        try? Keychain.general.write(saved, "authority")
+        authority = restored
         check()
     }
 

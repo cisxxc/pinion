@@ -66,6 +66,10 @@ import Testing
         #expect(SourceAddress("github.com/me/app.git") == .gitHub(owner: "me", repository: "app"))
         #expect(SourceAddress("https://github.com/me/app/blob/main/x/apps.json")?.url.absoluteString == "https://raw.githubusercontent.com/me/app/main/x/apps.json")
         #expect(SourceAddress("https://github.com/me/app/releases/latest/download/apps.json")?.url.absoluteString == "https://github.com/me/app/releases/latest/download/apps.json")
+        #expect(SourceAddress("me/My.App_2") == .gitHub(owner: "me", repository: "My.App_2"))
+        #expect(SourceAddress("example.com/apps") == .feed(URL(string: "https://example.com/apps")!))
+        let early = SourceAddress.gitHub(owner: "me", repository: "app", early: true)
+        #expect(SourceAddress(early.url.absoluteString) == early)
         for wrong in ["", "hello", "ftp://example.com", "https://github.com/me"] { #expect(SourceAddress(wrong) == nil) }
     }
 
@@ -78,9 +82,36 @@ import Testing
         let one = try address.read(Data("[\(release("v2.0b1", ["App.ipa"], early: true)),\(release("v1.1", ["App_1.1.ipa", "App.zip"])),\(release("v1.0", ["App-v1.0.ipa"]))]".utf8))
         #expect(one.apps.count == 1 && one.apps[0].name == "App")
         #expect(one.apps[0].versions.map(\.version) == ["1.1", "1.0"])
+        let early = try SourceAddress.gitHub(owner: "Me", repository: "App", early: true)
+            .read(Data("[\(release("v2.0b1", ["App.ipa"], early: true)),\(release("v1.1", ["App.ipa"]))]".utf8))
+        #expect(early.apps[0].versions.map(\.version) == ["2.0b1", "1.1"])
         let two = try address.read(Data("[\(release("App-3.0", ["Phone-3.0.ipa", "TV-3.0.ipa"]))]".utf8))
         #expect(two.apps.map(\.name) == ["Phone", "TV"])
         #expect(throws: SourceError.self) { try address.read(Data("[\(release("1", ["a.zip"]))]".utf8)) }
+    }
+
+    @Test func reachesPrivateProjects() throws {
+        let file = try #require(SourceAddress("https://raw.githubusercontent.com/me/app/refs/heads/main/a/source.json"))
+        #expect(file.request().url?.host() == "raw.githubusercontent.com" && file.request().value(forHTTPHeaderField: "Authorization") == nil)
+        #expect(file.request(token: "t").url?.absoluteString == "https://api.github.com/repos/me/app/contents/a/source.json?ref=main")
+        #expect(file.request(token: "t").value(forHTTPHeaderField: "Authorization") == "Bearer t")
+        // Nobody else gets to see the token.
+        #expect(SourceAddress("https://example.com/a.json")?.request(token: "t").value(forHTTPHeaderField: "Authorization") == nil)
+
+        let download = URL(string: "https://github.com/me/app/releases/download/v1.0/App.ipa")!
+        #expect(GitHub.release(for: download, token: "t")?.url?.absoluteString == "https://api.github.com/repos/me/app/releases/tags/v1.0")
+        #expect(GitHub.release(for: URL(string: "https://example.com/me/app/releases/download/v1.0/App.ipa")!, token: "t") == nil)
+        func release(_ url: String) -> Data { Data(#"{"assets": [{"name": "Other.ipa", "url": "https://api.github.com/1"}, {"name": "App.ipa", "url": "\#(url)"}]}"#.utf8) }
+        let asset = GitHub.asset(for: download, in: release("https://api.github.com/repos/me/app/releases/assets/7"), token: "t")
+        #expect(asset?.url?.absoluteString == "https://api.github.com/repos/me/app/releases/assets/7")
+        #expect(asset?.value(forHTTPHeaderField: "Accept") == "application/octet-stream")
+        #expect(GitHub.asset(for: download, in: release("https://evil.example/7"), token: "t") == nil)
+    }
+
+    @Test func readsSearchResults() {
+        #expect(GitHub.search("a b&c", token: nil).url?.query() == "per_page=20&q=a%20b%26c")
+        let found = GitHub.projects(in: Data(#"{"items": [{"full_name": "me/app", "description": null, "stargazers_count": 5, "owner": {"avatar_url": "https://example.com/a.png"}}, {}]}"#.utf8))
+        #expect(found.map(\.id) == ["me/app"] && found[0].stars == 5 && found[0].about == nil)
     }
 
     @Test func findsUpdates() throws {

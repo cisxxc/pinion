@@ -14,12 +14,13 @@ struct LibraryView: View {
                 section("Signed", apps.filter { $0.lastInstall != nil })
                 section("Imported", apps.filter { $0.lastInstall == nil })
                 downloadsSection
+                waitingSection
                 ForEach(model.library.importing, id: \.self) { name in
                     Label { Text("Adding \(name)") } icon: { ProgressView() }
                 }
             }
             .overlay {
-                if model.library.apps.isEmpty, model.library.importing.isEmpty, !model.needsSetup {
+                if model.library.apps.isEmpty, model.library.waiting.isEmpty, model.library.importing.isEmpty, !model.needsSetup {
                     ContentUnavailableView {
                         Label("No Apps Yet", systemImage: "square.grid.2x2")
                     } description: {
@@ -95,6 +96,34 @@ struct LibraryView: View {
                         DownloadProgress(item: item)
                     }
                 }
+            }
+        }
+    }
+
+    /// Apps that a backup had, but whose files weren't in it.
+    @ViewBuilder private var waitingSection: some View {
+        let waiting = model.library.waiting
+        if !waiting.isEmpty {
+            Section {
+                ForEach(waiting) { recipe in
+                    HStack(spacing: 12) {
+                        let listing = model.listing(for: recipe)
+                        RemoteIcon(url: listing?.iconURL, size: 52)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(recipe.name).font(.headline).lineLimit(1)
+                            Text(recipe.bundleID).font(.footnote).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+                        }
+                        Spacer(minLength: 8)
+                        if let listing, let source = recipe.following?.source { GetButton(app: listing, source: source) }
+                    }
+                    .swipeActions {
+                        Button("Remove", systemImage: "trash", role: .destructive) { model.library.forget(recipe) }
+                    }
+                }
+            } header: {
+                Text("From Your Backup")
+            } footer: {
+                Text("Get these again, or add their IPA files, and they’ll be set up the way they were.")
             }
         }
     }

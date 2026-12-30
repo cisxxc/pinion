@@ -14,6 +14,7 @@ final class AppModel {
     let downloads = Downloads()
     let alerts = UpdateAlerts()
     let mods = ModStore()
+    let own = OwnUpdate()
 
     /// One at a time, so a file shared from another app can replace whatever is open.
     enum Sheet: Identifiable {
@@ -21,11 +22,13 @@ final class AppModel {
         case signing(LibraryApp, installs: Bool = false)
         case newCertificate
         case newSource
+        case backup(URL)
 
         var id: String {
             switch self {
             case .signing(let app, _): "\(app.id)|\(app.details.version)"
             case .newSource: "source"
+            case .backup(let url): url.path
             case .newCertificate: "certificate"
             }
         }
@@ -33,7 +36,7 @@ final class AppModel {
 
     enum Page { case sources, library, mods, settings }
 
-    enum SettingsRoute { case appearance }
+    enum SettingsRoute { case appearance, own, export }
 
     enum SourceRoute: Hashable {
         case all
@@ -63,7 +66,7 @@ final class AppModel {
         }
         // Whatever was being signed when the app last closed.
         let files = FileManager.default
-        for name in (try? files.contentsOfDirectory(atPath: files.temporaryDirectory.path)) ?? [] where name.hasPrefix("Signing") || name.hasPrefix("details-") || name.hasPrefix("Mod-") {
+        for name in (try? files.contentsOfDirectory(atPath: files.temporaryDirectory.path)) ?? [] where name.hasPrefix("Signing") || name.hasPrefix("details-") || name.hasPrefix("Mod-") || name.hasPrefix("Backup-") {
             try? files.removeItem(at: files.temporaryDirectory.appendingPathComponent(name))
         }
     }
@@ -102,6 +105,20 @@ final class AppModel {
         download(update.listing, update.version, from: source, replacing: update.id)
     }
 
+    /// The app in the library that Pinion updates itself with, if it's done so before.
+    private var ownApp: LibraryApp? { library.apps.first { $0.following?.source == OwnUpdate.address.url } }
+    var ownDownload: Downloads.Item? { own.listing.flatMap { downloads.item(for: $0, from: OwnUpdate.address.url) } }
+
+    func updateOwn() {
+        guard let listing = own.listing, let version = own.version, ownDownload?.isActive != true else { return }
+        download(listing, version, from: OwnUpdate.address.url, replacing: ownApp?.id)
+    }
+
+    /// Gets an app that a backup knows about, or nil if no source has it.
+    func listing(for recipe: Recipe) -> SourceApp? {
+        recipe.following.flatMap { following in sources[following.source]?.feed.flatMap { following.find(in: $0) } }
+    }
+
     private func finish(_ request: DownloadRequest, _ file: URL) async throws {
         var id = request.replaces
         if let id, library[id] != nil {
@@ -109,10 +126,13 @@ final class AppModel {
         } else {
             id = try await library.add(file, isDownload: true).id
         }
-        guard let id else { return }
+        guard let id, let app = library[id] else { return }
+        let isOwn = request.following.source == OwnUpdate.address.url
         library.update(id) {
             $0.following = request.following
             $0.skipped = request.skips
+            // It has to take this app's place, whatever this one was signed as.
+            if isOwn { $0.options.bundleID = Bundle.main.bundleIdentifier.flatMap { $0 == app.details.bundleID ? nil : $0 } }
         }
         if UIApplication.shared.applicationState == .active {
             showReady(id)
@@ -127,7 +147,7 @@ final class AppModel {
         let others = downloads.items.contains { $0.isActive && $0.state != .adding }
         guard sheet == nil, !installer.isBusy, !others, let app = library[id] else { return }
         // Something that was installed before has been set up, so all that's left is to do it again.
-        sheet = .signing(app, installs: app.lastInstall != nil)
+        sheet = .signing(app, installs: app.lastInstall != nil || app.id == ownApp?.id)
     }
 
     func becameActive() async {
@@ -136,18 +156,21 @@ final class AppModel {
         ready = nil
         await alerts.check()
         await sources.refreshIfOld()
-        await alerts.tell(updates, isSeen: true)
+        await own.checkIfOld()
+        await alerts.tell(updates, own: own.version, isSeen: true)
     }
 
     func refresh() async {
         await sources.refresh()
-        await alerts.tell(updates, isSeen: true)
+        await own.check()
+        await alerts.tell(updates, own: own.version, isSeen: true)
     }
 
     func checkInBackground() async {
         alerts.schedule()
         await sources.refresh()
-        await alerts.tell(updates, isSeen: UIApplication.shared.applicationState == .active)
+        await own.check()
+        await alerts.tell(updates, own: own.version, isSeen: UIApplication.shared.applicationState == .active)
     }
 
     // MARK: Mods
@@ -218,8 +241,20 @@ final class AppModel {
                 problem = error.localizedDescription
             }
         case "dylib", "deb", "zip": addMod(url)
+        case "pinion":
+            do {
+                let isScoped = url.startAccessingSecurityScopedResource()
+                defer { if isScoped { url.stopAccessingSecurityScopedResource() } }
+                let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Backup-\(UUID().uuidString)")
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                let copy = folder.appendingPathComponent(url.lastPathComponent)
+                try FileManager.default.copyItem(at: url, to: copy)
+                sheet = .backup(copy)
+            } catch {
+                problem = error.localizedDescription
+            }
         default:
-            problem = "\(url.lastPathComponent) isn't a file Pinion can use. Choose an .ipa, .p12, .mobileprovision, .dylib, .deb or .zip file."
+            problem = "\(url.lastPathComponent) isn't a file Pinion can use. Choose an .ipa, .p12, .mobileprovision, .dylib, .deb, .zip or .pinion file."
         }
     }
 }

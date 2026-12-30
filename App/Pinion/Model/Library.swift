@@ -28,6 +28,23 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     /// Not set unless someone chose, as Pinion can tell when it's needed.
     var fixesFilePicker: Bool?
 
+    var recipe: Recipe {
+        Recipe(
+            id: id, bundleID: details.bundleID, name: name, options: options, certificateID: certificateID, following: following,
+            skipped: skipped, isMuted: isMuted, mods: mods, fixesFilePicker: fixesFilePicker
+        )
+    }
+
+    mutating func use(_ recipe: Recipe) {
+        options = recipe.options
+        certificateID = recipe.certificateID
+        following = recipe.following ?? following
+        skipped = recipe.skipped
+        isMuted = recipe.isMuted
+        mods = recipe.mods
+        fixesFilePicker = recipe.fixesFilePicker
+    }
+
     var name: String { options.name ?? details.name }
     /// It was swapped for another version, and that one hasn't been installed yet.
     var awaitsInstall: Bool { lastInstall.map { $0.date < added } ?? false }
@@ -38,6 +55,8 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
 final class Library {
     private(set) var apps: [LibraryApp] = []
     private(set) var importing: [String] = []
+    /// How apps that aren't here yet are to be set up, from a backup.
+    private(set) var waiting: [Recipe] = []
     private let folder: URL
 
     init() {
@@ -51,7 +70,35 @@ final class Library {
         if let data = try? Data(contentsOf: list), let saved = try? JSONDecoder().decode([LibraryApp].self, from: data) {
             apps = saved.filter { FileManager.default.fileExists(atPath: ipa(for: $0.id).path) }
         }
+        waiting = (try? JSONDecoder().decode([Recipe].self, from: Data(contentsOf: folder.appendingPathComponent("waiting.json")))) ?? []
     }
+
+    /// Sets up an app the way a backup says, now or once it's added.
+    func use(_ recipe: Recipe) {
+        if let app = self[recipe.id] ?? apps.first(where: { $0.details.bundleID == recipe.bundleID }) {
+            update(app.id) { $0.use(recipe) }
+        } else {
+            waiting.removeAll { $0.id == recipe.id }
+            waiting.append(recipe)
+            saveWaiting()
+        }
+    }
+
+    func forget(_ recipe: Recipe) {
+        waiting.removeAll { $0.id == recipe.id }
+        saveWaiting()
+    }
+
+    /// Puts back an app with its file, from a backup's folder.
+    func restore(_ app: LibraryApp, from folder: URL) throws {
+        try FileManager.default.copyItem(at: folder.appendingPathComponent("\(app.id).ipa"), to: ipa(for: app.id))
+        try? FileManager.default.copyItem(at: folder.appendingPathComponent("\(app.id).png"), to: icon(for: app.id))
+        apps.append(app)
+        save()
+    }
+
+    private var waitingList: URL { folder.appendingPathComponent("waiting.json") }
+    private func saveWaiting() { try? JSONEncoder().encode(waiting).write(to: waitingList, options: .atomic) }
 
     subscript(id: UUID) -> LibraryApp? { apps.first { $0.id == id } }
     nonisolated func ipa(for id: UUID) -> URL { folder.appendingPathComponent("\(id).ipa") }
@@ -75,6 +122,9 @@ final class Library {
             app.certificateID = earlier.certificateID
             app.mods = earlier.mods
             app.fixesFilePicker = earlier.fixesFilePicker
+        } else if let recipe = waiting.first(where: { $0.bundleID == details.bundleID }) {
+            app.use(recipe)
+            forget(recipe)
         }
         apps.append(app)
         save()

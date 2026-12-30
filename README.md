@@ -27,11 +27,29 @@ xcrun devicectl device install app --device "<your iPhone's name>" Signed/Payloa
 
 ## Sources and updates
 
-Under **Sources**, add the address of any AltStore-style source, or of a GitHub repository that has an IPA in its releases. Apps downloaded from there are followed: when there's a newer version, Pinion lists it in the library and sends one notification. Updating keeps the name, bundle ID, certificate and other options you chose.
+Under **Sources**, add the address of any AltStore-style source, or search for a GitHub project that has an IPA in its releases. Apps downloaded from there are followed: when there's a newer version, Pinion lists it in the library and sends one notification. Updating keeps the name, bundle ID, certificate and other options you chose.
 
 An app you imported from a file isn't followed until you pick a source for it under **Updates** in its signing sheet, because different variants of an app often share a bundle ID.
 
 iOS decides when Pinion can check in the background, and doesn't let it at all after you swipe it away in the app switcher.
+
+Private projects need a token, under **Settings › GitHub Access**. One that can only read **Contents** is enough.
+
+## Pinion's own source
+
+`source.json` lists every release of Pinion, in the format AltStore came up with. Pinion checks it by itself, and any app that reads such sources can use it:
+
+```
+https://raw.githubusercontent.com/cisxxc/pinion/main/source.json
+```
+
+That only works for others while this repository is public. Until then, Pinion needs a token to see its own updates.
+
+To release a version, change `MARKETING_VERSION`, wait for **Check** to pass on `main`, and run **Actions › Release**. It publishes the IPA from that check and adds it to the source.
+
+## Backups
+
+**Settings › Export** makes one of two files. **Settings Only** is plain text without certificates, mods or passwords. **Full Backup** has everything, and is encrypted with AES-GCM and a key made from your password by PBKDF2. **Import** shows what's in a file before it does anything.
 
 ## Mods
 
@@ -49,6 +67,7 @@ If your profile only names one app, others signed with it can't open the files y
 | `Sources/PinionSigner` | Reads binaries, certificates and profiles, and writes signatures |
 | `Sources/PinionInstall` | The local certificate and the server that hands apps to iOS |
 | `Sources/PinionSources` | Reads sources and GitHub releases, compares versions and finds updates |
+| `Sources/PinionBackup` | Encrypts backups with a password |
 | `Sources/pinion` | A command line tool, for testing on a Mac |
 | `App` | The iPhone app, and the file picker fix it adds to other apps |
 | `design` | The script that draws the app icons |

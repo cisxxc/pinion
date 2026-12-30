@@ -62,6 +62,9 @@ enum SelfCheck {
             switch screen {
             case "sign": model.library.apps.last.map { model.sheet = .signing($0) }
             case "certificates": model.page = .settings
+            case "export": (model.page, model.settingsPath) = (.settings, [.export])
+            case "own": (model.page, model.settingsPath) = (.settings, [.own])
+            case "new-source": model.sheet = .newSource
             case "appearance", "custom": (model.page, model.settingsPath) = (.settings, [.appearance])
             case "certificate": model.addCertificate()
             default: break
@@ -139,9 +142,52 @@ enum SelfCheck {
                 try expect(FileManager.default.fileExists(atPath: signed.app.appendingPathComponent("Frameworks/\(name)").path), "\(name) isn't in the app")
             }
 
+            // Everything out, all of it gone, and back in again.
+            let shared = try await model.export(BackupParts(), password: nil)
+            let text = try String(contentsOf: shared, encoding: .utf8)
+            try expect(!text.contains("certificates") && !text.contains("password") && text.contains("com.example.mine"), "the shared settings hold too much or too little")
+            for withFiles in [true, false] {
+                let file = try await model.export(BackupParts(files: withFiles), password: "correct horse")
+                model.removeMod(mod.id)
+                model.library.apps.forEach { model.library.remove($0.id) }
+                model.sources.remove(address)
+                model.certificates.all.forEach(model.certificates.remove)
+                try expect(model.library.apps.isEmpty && model.certificates.all.isEmpty, "not empty")
+                try expect((try? await AppModel.openBackup(file, password: "wrong horse")) == nil, "opened with the wrong password")
+                let opened = try await AppModel.openBackup(file, password: "correct horse")
+                let failed = await model.restore(opened, BackupParts(files: true))
+                try expect(failed.isEmpty, "restoring: \(failed)")
+                await model.sources.refresh()
+                if !withFiles {
+                    guard let recipe = model.library.waiting.first, model.library.apps.isEmpty, let listing = model.listing(for: recipe) else { throw SourceError("the app isn't waited for") }
+                    model.sheet = nil
+                    model.download(listing, listing.versions[0], from: address)
+                    try await waitForDownload()
+                    try expect(model.library.waiting.isEmpty, "still waiting")
+                }
+                guard let back = model.library.apps.first, let certificate = model.certificates.preferred else { throw SourceError("not everything is back") }
+                try expect(back.options == updated.options && back.mods == [mod.id] && back.following?.version == "2.0", "the app isn't set up as it was")
+                let mods = try model.modsToSign(back, with: certificate)
+                let place = FileManager.default.temporaryDirectory.appendingPathComponent("Signing-\(withFiles)")
+                let again = try certificate.signer().sign(
+                    ipa: model.library.ipa(for: back.id), in: place, options: back.options, mods: mods, hooks: Bundle.main.url(forResource: "ElleKit", withExtension: "zip")
+                )
+                try expect(again.name == "Mine" && FileManager.default.fileExists(atPath: again.app.appendingPathComponent("Frameworks/Tweak.dylib").path), "signed differently")
+                if withFiles { continue }
+                model.library.remove(back.id)
+            }
             model.removeMod(mod.id)
-            model.library.remove(app.id)
             model.sources.remove(address)
+            // GitHub limits how often it answers, so this only says how it went.
+            do {
+                try await model.sources.addProject("khcrysalis/Feather", early: false)
+                let project = model.sources.all.first
+                print("self-check github: \(project?.name ?? "") has \(project?.feed?.apps.map { "\($0.name) \($0.versions[0].version)" } ?? [])")
+                if let project { model.sources.remove(project.url) }
+                print("self-check github search: \(try await GitHubAccess.search("ios signer").prefix(2).map(\.id))")
+            } catch {
+                print("self-check github: \(error.localizedDescription)")
+            }
             finish("SOURCES PASSED")
         } catch {
             finish("SOURCES FAILED: \(error.localizedDescription)")

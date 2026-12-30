@@ -58,6 +58,35 @@ final class SourceStore {
         return problems
     }
 
+    /// Adds a project from GitHub: its releases, or a source it keeps among its files if it has no apps in those.
+    func addProject(_ id: String, early: Bool) async throws {
+        guard case .gitHub(let owner, let repository, _)? = SourceAddress(id) else { throw SourceError("Type it as owner/project.") }
+        let releases = SourceAddress.gitHub(owner: owner, repository: repository, early: early)
+        do {
+            try keep(await Self.fetch(releases), from: releases.url)
+        } catch {
+            for address in GitHub.usualFeeds(owner: owner, repository: repository) {
+                if let feed = try? await Self.fetch(address) { return keep(feed, from: address.url) }
+            }
+            throw error
+        }
+    }
+
+    private func keep(_ feed: SourceFeed, from url: URL) {
+        guard self[url] == nil else { return }
+        // Only the choice about pre-releases can be different.
+        let project = url.absoluteString.split(separator: "?")[0]
+        all.removeAll { $0.url.host() == "github.com" && $0.url.absoluteString.split(separator: "?")[0] == project }
+        all.append(SavedSource(url: url, feed: feed))
+        save()
+    }
+
+    /// Without checking them first, as with a backup.
+    func restore(_ addresses: [String]) {
+        for address in addresses.compactMap(SourceAddress.init) where self[address.url] == nil { all.append(SavedSource(url: address.url)) }
+        save()
+    }
+
     func remove(_ url: URL) {
         all.removeAll { $0.url == url }
         save()
@@ -109,13 +138,17 @@ final class SourceStore {
     private func save() { UserDefaults.standard.set(all.map(\.url.absoluteString), forKey: Self.key) }
 
     @concurrent
-    private nonisolated static func fetch(_ address: SourceAddress) async throws -> SourceFeed {
-        var request = address.request
+    nonisolated static func fetch(_ address: SourceAddress) async throws -> SourceFeed {
+        let token = GitHubAccess.token
+        var request = address.request(token: token)
         request.cachePolicy = .reloadRevalidatingCacheData
         let (data, response) = try await URLSession.shared.data(for: request)
         if let status = (response as? HTTPURLResponse)?.statusCode, !(200..<300).contains(status) {
             if case .gitHub = address, status == 403 || status == 429 {
-                throw SourceError("GitHub only allows 60 checks an hour. Try again later.")
+                throw SourceError(token == nil ? "GitHub only allows 60 checks an hour. Try again later, or add a token in Settings." : "GitHub doesn’t allow this right now. Check your token in Settings.")
+            }
+            if status == 404, request.url?.host()?.hasSuffix("github.com") == true || request.url?.host() == "raw.githubusercontent.com" {
+                throw SourceError("There’s nothing at this address, or it’s private.")
             }
             throw SourceError(status == 404 ? "There’s nothing at this address." : "The server answered with error \(status).")
         }
