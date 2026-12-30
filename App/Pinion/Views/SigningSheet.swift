@@ -256,9 +256,11 @@ struct SigningSheet: View {
     }
 
     private func keep() {
+        // Only what was changed in here, as the app may have been set up differently in the meantime.
+        guard options != app.options || certificateID != app.certificateID else { return }
         model.library.update(app.id) {
-            $0.options = options
-            $0.certificateID = certificateID
+            if options != app.options { $0.options = options }
+            if certificateID != app.certificateID { $0.certificateID = certificateID }
         }
     }
 
