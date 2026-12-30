@@ -54,6 +54,7 @@ struct SettingsView: View {
                 Section("About") {
                     LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
                     LabeledContent("Licence", value: "GPL-3.0")
+                    NavigationLink("Acknowledgements") { AcknowledgementsView() }
                 }
             }
             .navigationTitle("Settings")
@@ -80,5 +81,17 @@ struct LogView: View {
         .navigationTitle("Last Install")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { if !log.isEmpty { ShareLink(item: log.joined(separator: "\n")) } }
+    }
+}
+
+/// The terms of the code by others that comes with Pinion, which ask to be passed on with it.
+struct AcknowledgementsView: View {
+    var body: some View {
+        ScrollView {
+            Text(Bundle.main.url(forResource: "Acknowledgements", withExtension: "txt").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "")
+                .font(.footnote).textSelection(.enabled).padding()
+        }
+        .navigationTitle("Acknowledgements")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

@@ -24,6 +24,9 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     /// A version not to offer.
     var skipped: String?
     var isMuted: Bool?
+    var mods: [UUID]?
+    /// Not set unless someone chose, as Pinion can tell when it's needed.
+    var fixesFilePicker: Bool?
 
     var name: String { options.name ?? details.name }
     /// It was swapped for another version, and that one hasn't been installed yet.
@@ -70,6 +73,8 @@ final class Library {
         if let earlier = apps.filter({ $0.details.bundleID == details.bundleID }).max(by: { $0.added < $1.added }) {
             app.options = earlier.options
             app.certificateID = earlier.certificateID
+            app.mods = earlier.mods
+            app.fixesFilePicker = earlier.fixesFilePicker
         }
         apps.append(app)
         save()

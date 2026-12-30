@@ -35,12 +35,13 @@ final class Installer {
 
     func step(for id: UUID) -> Step? { appID == id ? step : nil }
 
-    func install(_ app: LibraryApp, ipa: URL, with certificate: SavedCertificate, authority: LocalAuthority, library: Library) async {
+    func install(_ app: LibraryApp, ipa: URL, mods: [Mod], with certificate: SavedCertificate, authority: LocalAuthority, library: Library) async {
         guard !isBusy else { return }
         finish()
         appID = app.id
         step = .signing
         log = ["\(app.name) \(app.details.version)", "Certificate: \(certificate.name), \(certificate.profile.kind.rawValue)"]
+        for mod in mods { log.append("Mod: \([mod.contents.name, mod.contents.version].compactMap(\.self).joined(separator: " "))") }
         // Long enough to finish if the app is left for a moment.
         let task = UIApplication.shared.beginBackgroundTask()
         defer { UIApplication.shared.endBackgroundTask(task) }
@@ -50,7 +51,9 @@ final class Installer {
             self.folder = folder
             let options = app.options
             let signed = try await Task.detached(priority: .userInitiated) {
-                try certificate.signer().sign(ipa: ipa, in: folder, options: options)
+                try certificate.signer().sign(
+                    ipa: ipa, in: folder, options: options, mods: mods, hooks: Bundle.main.url(forResource: "ElleKit", withExtension: "zip")
+                )
             }.value
             for timing in signed.timings {
                 log.append("\(timing.step): \(timing.seconds.formatted(.number.precision(.fractionLength(3)))) s")

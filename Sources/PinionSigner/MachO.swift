@@ -162,6 +162,91 @@ struct MachO {
         }
     }
 
+    // MARK: Libraries
+
+    struct Library: Equatable {
+        var path: String
+        /// The app opens without it.
+        var isOptional: Bool
+    }
+
+    /// The commands that load a library: plain, weak, re-exported, lazy and upward.
+    private static let loads: Set<UInt32> = [0x0C, 0x8000_0018, 0x8000_001F, 0x20, 0x8000_0023]
+
+    /// What the binary loads when it starts.
+    static func libraries(of url: URL) throws -> [Library] {
+        try MachO(url: url).commands.compactMap { command in
+            guard loads.contains(command.u32(0)), let path = libraryPath(command) else { return nil }
+            return Library(path: path, isOptional: command.u32(0) == 0x8000_0018)
+        }
+    }
+
+    /// Has the binary load more libraries, or the same ones from somewhere else.
+    /// - Parameter rename: Gives the new path of a library, or nothing to leave it alone.
+    static func changeLibraries(of url: URL, adding: [String] = [], rename: (String) -> String? = { _ in nil }) throws {
+        let binary = try MachO(url: url)
+        let original = binary.commands
+        var commands = original
+        for index in commands.indices where loads.contains(commands[index].u32(0)) {
+            guard let path = libraryPath(commands[index]), let new = rename(path), new != path else { continue }
+            commands[index] = library(new, like: commands[index])
+        }
+        var present = Set(commands.filter { loads.contains($0.u32(0)) }.compactMap(libraryPath))
+        // At the end, as the app refers to the ones it has by their place in the list. They're optional, so
+        // that one that's missing can't stop the app from opening.
+        for path in adding where present.insert(path).inserted {
+            var command = [UInt8](repeating: 0, count: 24)
+            command.set(UInt32(0x8000_0018), at: 0)
+            command.set(UInt32(2), at: 12)
+            commands.append(library(path, like: command))
+        }
+        guard commands != original else { return }
+
+        let headerSize = binary.header.u32(0) == 0xFEED_FACF ? 32 : 28
+        let size = commands.reduce(0) { $0 + $1.count }
+        // Leaves space for the signature's own command too, if there isn't one yet.
+        guard headerSize + size + (binary.signatureCommand == nil ? 16 : 0) <= binary.firstSection else {
+            throw SigningError("\(url.lastPathComponent) has no room to load a mod.")
+        }
+        var header = Array(binary.header.prefix(headerSize))
+        header.set(UInt32(commands.count), at: 16)
+        header.set(UInt32(size), at: 20)
+        header += commands.joined()
+        // Whatever is left of a longer list has to go.
+        header += [UInt8](repeating: 0, count: max(0, binary.commandsEnd - header.count))
+        let file = try FileHandle(forUpdating: url)
+        defer { try? file.close() }
+        try file.write(contentsOf: Data(header))
+    }
+
+    private var commands: [[UInt8]] {
+        var offset = header.u32(0) == 0xFEED_FACF ? 32 : 28
+        return (0..<header.u32(16)).map { _ in
+            let size = Int(header.u32(offset + 4))
+            defer { offset += size }
+            return Array(header[offset..<(offset + size)])
+        }
+    }
+
+    private static func libraryPath(_ command: [UInt8]) -> String? {
+        guard command.count >= 24, case let start = Int(command.u32(8)), start >= 24, start < command.count else { return nil }
+        return String(decoding: command[start...].prefix { $0 != 0 }, as: UTF8.self)
+    }
+
+    private static func library(_ path: String, like command: [UInt8]) -> [UInt8] {
+        var result = Array(command.prefix(24)) + Array(path.utf8) + [0]
+        result += [UInt8](repeating: 0, count: result.count.rounded(upTo: 8) - result.count)
+        result.set(UInt32(24), at: 8)
+        result.set(UInt32(result.count), at: 4)
+        return result
+    }
+
+    /// Whether it only runs in Apple's own apps.
+    static func isARM64e(_ url: URL) throws -> Bool {
+        let header = try MachO(url: url).header
+        return header.u32(4) == arm64 && header.u32(8) & 0xFF == 2
+    }
+
     /// What the binary was allowed to do when it was last signed.
     static func entitlements(of url: URL) -> [String: Any] {
         guard

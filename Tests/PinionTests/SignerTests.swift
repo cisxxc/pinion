@@ -20,7 +20,7 @@ struct FakeIdentity: SigningIdentity {
 
 enum Fixture {
     /// The least that counts as an iPhone binary: a header, a page of code, and room for a signature.
-    static func binary(type: UInt32 = 2, codeSize: Int = 0x4000, extra: Int = 100, encrypted: Bool = false) -> Data {
+    static func binary(type: UInt32 = 2, codeSize: Int = 0x4000, extra: Int = 100, encrypted: Bool = false, libraries: [String] = []) -> Data {
         func segment(_ name: String, at offset: Int, size: Int) -> [UInt8] {
             var bytes = [UInt8](repeating: 0, count: 72)
             bytes.set(UInt32(0x19), at: 0)
@@ -36,8 +36,14 @@ enum Fixture {
         info.set(UInt32(24), at: 4)
         info.set(UInt32(encrypted ? 1 : 0), at: 16)
         commands += info
+        for library in libraries {
+            var command = [UInt8](repeating: 0, count: 24) + Array(library.utf8) + [0]
+            command += [UInt8](repeating: 0, count: command.count.rounded(upTo: 8) - command.count)
+            for (index, value) in [0x0C, UInt32(command.count), 24, 2].enumerated() { command.set(value, at: index * 4) }
+            commands += command
+        }
         var header = [UInt8](repeating: 0, count: 32)
-        for (index, value) in [0xFEED_FACF, MachO.arm64, 0, type, 3, UInt32(commands.count)].enumerated() {
+        for (index, value) in [0xFEED_FACF, MachO.arm64, 0, type, UInt32(3 + libraries.count), UInt32(commands.count)].enumerated() {
             header.set(value, at: index * 4)
         }
         var file = header + commands

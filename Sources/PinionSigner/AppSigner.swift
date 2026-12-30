@@ -56,7 +56,10 @@ public struct AppSigner: Sendable {
     }
 
     /// Unpacks an IPA into `folder` and signs it there.
-    public func sign(ipa: URL, in folder: URL, options: SigningOptions = .init(), date: Date = Date()) throws -> SignedApp {
+    /// - Parameters:
+    ///   - mods: What to add to the app. Of files with the same name, the last one counts.
+    ///   - hooks: A zip with the `CydiaSubstrate.framework` to add for mods that need it.
+    public func sign(ipa: URL, in folder: URL, options: SigningOptions = .init(), mods: [Mod] = [], hooks: URL? = nil, date: Date = Date()) throws -> SignedApp {
         let clock = ContinuousClock()
         var digests: [String: FileDigest] = [:]
         let unpacking = try clock.measure { digests = try ZipReader(url: ipa).extract(to: folder) }
@@ -70,7 +73,7 @@ public struct AppSigner: Sendable {
         let apps = ((try? files.contentsOfDirectory(atPath: payload.path)) ?? []).filter { $0.hasSuffix(".app") }
         guard apps.count == 1 else { throw SigningError("This IPA doesn't have an app in it.") }
 
-        var signing = Signing(signer: self, options: options, date: date, root: folder, digests: digests)
+        var signing = Signing(signer: self, options: options, mods: mods, hooks: hooks, date: date, root: folder, digests: digests)
         let app = payload.appendingPathComponent(apps[0])
         var info: [String: Any] = [:]
         let time = try clock.measure { info = try signing.run(app) }
@@ -97,14 +100,18 @@ extension Duration {
 private struct Signing {
     let signer: AppSigner
     let options: SigningOptions
+    let mods: [Mod]
+    let hooks: URL?
     let date: Date
     let root: URL
     var digests: [String: FileDigest]
     private let files = FileManager.default
 
-    init(signer: AppSigner, options: SigningOptions, date: Date, root: URL, digests: [String: FileDigest]) {
+    init(signer: AppSigner, options: SigningOptions, mods: [Mod], hooks: URL?, date: Date, root: URL, digests: [String: FileDigest]) {
         self.signer = signer
         self.options = options
+        self.mods = mods
+        self.hooks = hooks
         self.date = date
         self.root = root
         self.digests = digests
@@ -199,10 +206,71 @@ private struct Signing {
             }
         }
         try save(details, to: app)
+        if !mods.isEmpty {
+            guard let executable = details["CFBundleExecutable"] as? String else { throw SigningError("The app's executable is missing.") }
+            try addMods(to: app, executable: executable)
+        }
 
         let destination = app.appendingPathComponent("embedded.mobileprovision")
         try signer.profile.data.write(to: destination)
         forget(destination)
+    }
+
+    // MARK: Mods
+
+    private mutating func addMods(to app: URL, executable: String) throws {
+        let frameworks = app.appendingPathComponent("Frameworks")
+        try files.createDirectory(at: frameworks, withIntermediateDirectories: true)
+
+        var added: Set<URL> = []
+        var loaded: [String] = []
+        for mod in mods {
+            for item in mod.contents.items {
+                let to = (item.kind == .bundle ? app : frameworks).appendingPathComponent(item.name)
+                if files.fileExists(atPath: to.path) { try remove(to) }
+                try files.copyItem(at: mod.files.appendingPathComponent(item.name), to: to)
+                var binary = to, name = item.name
+                if item.kind == .framework {
+                    guard let executable = try? info(to)["CFBundleExecutable"] as? String else { continue }
+                    binary = to.appendingPathComponent(executable)
+                    name += "/" + executable
+                }
+                if item.kind != .bundle { added.insert(binary) }
+                if item.kind == .library || item.kind == .framework, !loaded.contains(name) { loaded.append(name) }
+            }
+        }
+
+        // Mods are made for a jailbroken phone, where everything they use has a place of its own. Here
+        // it's all in the app's Frameworks folder.
+        let present = Set(try files.contentsOfDirectory(atPath: frameworks.path))
+        var needsHooks = false
+        for url in added {
+            let up = url.deletingLastPathComponent().path == frameworks.path ? "" : "../"
+            try MachO.changeLibraries(of: url, rename: { path in
+                if Mod.isHooks(path) {
+                    needsHooks = true
+                    return "@loader_path/\(up)\(Mod.hooksPath)"
+                }
+                let name = Mod.name(ofLibrary: path)
+                guard present.contains(name.first), !path.hasPrefix("/System/") else { return nil }
+                return "@loader_path/\(up)\(name.whole)"
+            })
+        }
+        if needsHooks, !files.fileExists(atPath: frameworks.appendingPathComponent(Mod.hooksPath).path) {
+            guard let hooks else { throw SigningError("One of the mods needs ElleKit, which is missing.") }
+            let old = frameworks.appendingPathComponent("CydiaSubstrate.framework")
+            if files.fileExists(atPath: old.path) { try remove(old) }
+            _ = try ZipReader(url: hooks).extract(to: frameworks)
+        }
+
+        // An app that was modded before may load an older copy of the same thing from another place.
+        let binary = app.appendingPathComponent(executable)
+        try MachO.thin(binary)
+        let places = Dictionary(loaded.map { (($0 as NSString).lastPathComponent, "@executable_path/Frameworks/\($0)") }) { $1 }
+        try MachO.changeLibraries(of: binary, adding: loaded.map { "@executable_path/Frameworks/\($0)" }, rename: { path in
+            path.hasPrefix("@") ? places[(path as NSString).lastPathComponent] : nil
+        })
+        forget(binary)
     }
 
     // MARK: Signing
