@@ -14,6 +14,7 @@ import Foundation
 /// the last are part of its seal, so none can be changed, moved or left out without it being noticed.
 public enum SealedFile {
     public struct WrongPassword: LocalizedError {
+        public init() {}
         public var errorDescription: String? { "That isn't the right password, or the file is damaged." }
     }
 
