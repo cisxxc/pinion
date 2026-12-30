@@ -35,8 +35,9 @@ enum SelfCheck {
                 }
             }
             switch screen {
-            case "sign": model.signing = model.library.apps.last
-            case "certificate": model.newCertificate = NewCertificate()
+            case "sign": model.library.apps.last.map { model.sheet = .signing($0) }
+            case "certificates": model.page = .settings
+            case "certificate": model.addCertificate()
             default: break
             }
             print("demo ready")

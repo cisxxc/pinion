@@ -20,7 +20,7 @@ struct SigningSheet: View {
 
     private var checks: [SigningCheck] {
         SigningCheck.run(
-            app.details, with: certificate?.profile, options: options,
+            app.details, with: certificate?.profile, options: options, expires: certificate?.expires,
             osVersion: UIDevice.current.systemVersion, isPad: UIDevice.current.userInterfaceIdiom == .pad
         )
     }
@@ -80,7 +80,7 @@ struct SigningSheet: View {
     private var certificateSection: some View {
         Section("Certificate") {
             if model.certificates.all.isEmpty {
-                Text("Add a certificate in Settings first.").foregroundStyle(.secondary)
+                Text("None yet").foregroundStyle(.secondary)
             } else {
                 Picker("Certificate", selection: Binding(get: { certificate?.id }, set: { certificateID = $0 })) {
                     ForEach(model.certificates.all) { Text($0.profile.name).tag(Optional($0.id)) }
@@ -140,14 +140,15 @@ struct SigningSheet: View {
                 Label("Sent to iOS. Look for it on the Home Screen.", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
             case .failed(let message):
                 Label(message, systemImage: "xmark.octagon.fill").foregroundStyle(.red)
-            case nil: EmptyView()
+            case nil:
+                if let missing { Text(missing).foregroundStyle(.secondary).multilineTextAlignment(.center) }
             }
             if step == .asking {
                 // iOS doesn't say when someone taps Cancel.
                 Button("Stop", role: .cancel) { model.installer.finish() }.buttonStyle(.glass)
             } else {
                 Button(action: install) {
-                    Text(app.lastInstall == nil ? "Sign and Install" : "Sign and Install Again").frame(maxWidth: .infinity)
+                    Text((model.library[app.id] ?? app).lastInstall == nil ? "Sign and Install" : "Sign and Install Again").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.glassProminent)
                 .controlSize(.large)
@@ -169,6 +170,13 @@ struct SigningSheet: View {
 
     private var canInstall: Bool {
         certificate != nil && model.localCertificate.isTrusted && !model.installer.isBusy && !checks.contains(where: \.stopsSigning)
+    }
+
+    /// Why the button can't be used, where the checks don't already say.
+    private var missing: LocalizedStringKey? {
+        if certificate == nil { return "Add a certificate in Settings first." }
+        if !model.localCertificate.isTrusted { return "Allow Local Installs in Settings first." }
+        return model.installer.isBusy ? "Another app is being installed." : nil
     }
 
     private func keep() {

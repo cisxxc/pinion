@@ -35,9 +35,7 @@ struct LibraryView: View {
                     Button("Add App", systemImage: "plus") { isPicking = true }
                 }
             }
-            .sheet(isPresented: $isPicking) {
-                FilePicker { model.open($0) }.ignoresSafeArea()
-            }
+            .filePicker(isPresented: $isPicking) { model.open($0) }
         }
     }
 
@@ -52,7 +50,7 @@ struct LibraryView: View {
         if !apps.isEmpty {
             Section {
                 ForEach(apps) { app in
-                    Button { model.signing = app } label: { AppRow(app: app) }
+                    Button { model.sheet = .signing(app) } label: { AppRow(app: app) }
                         .tint(.primary)
                         .swipeActions {
                             Button("Remove", systemImage: "trash", role: .destructive) { model.library.remove(app.id) }
@@ -141,7 +139,7 @@ struct SetupSection: View {
     var body: some View {
         Section {
             if model.certificates.all.isEmpty {
-                Button { model.newCertificate = NewCertificate() } label: {
+                Button { model.addCertificate() } label: {
                     row("Add your certificate", "The .p12 file and its profile", "person.text.rectangle")
                 }
             }

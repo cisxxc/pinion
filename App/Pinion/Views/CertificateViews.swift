@@ -27,7 +27,7 @@ struct CertificatesView: View {
         }
         .navigationTitle("Certificates")
         .toolbar {
-            Button("Add Certificate", systemImage: "plus") { model.newCertificate = NewCertificate() }
+            Button("Add Certificate", systemImage: "plus") { model.addCertificate() }
         }
     }
 }
@@ -69,17 +69,19 @@ struct CertificateRow: View {
 struct NewCertificateView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    @State var certificate: NewCertificate
     @State private var isPicking = false
     @State private var problem: String?
 
+    private var certificate: NewCertificate { model.newCertificate }
+
     var body: some View {
+        @Bindable var model = model
         NavigationStack {
             Form {
                 Section {
                     file("Certificate", certificate.p12Name ?? ".p12")
                     file("Profile", certificate.profileName ?? ".mobileprovision")
-                    SecureField("Password for the .p12", text: $certificate.password)
+                    SecureField("Password for the .p12", text: $model.newCertificate.password)
                 } footer: {
                     if let problem {
                         Text(problem).foregroundStyle(.red)
@@ -96,16 +98,13 @@ struct NewCertificateView: View {
                     Button("Add", systemImage: "checkmark", action: add).disabled(certificate.p12 == nil || certificate.profile == nil)
                 }
             }
-            .sheet(isPresented: $isPicking) {
-                FilePicker { url in
-                    do {
-                        try certificate.take(url)
-                        problem = nil
-                    } catch {
-                        problem = error.localizedDescription
-                    }
+            .filePicker(isPresented: $isPicking) { url in
+                do {
+                    try model.newCertificate.take(url)
+                    problem = nil
+                } catch {
+                    problem = error.localizedDescription
                 }
-                .ignoresSafeArea()
             }
         }
         .presentationDetents([.medium, .large])
@@ -119,6 +118,7 @@ struct NewCertificateView: View {
         guard let p12 = certificate.p12, let profile = certificate.profile else { return }
         do {
             try model.certificates.add(p12: p12, password: certificate.password, profile: profile)
+            model.newCertificate = NewCertificate()
             dismiss()
         } catch {
             problem = error.localizedDescription

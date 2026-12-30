@@ -13,11 +13,12 @@ public struct SigningCheck: Sendable, Equatable, Identifiable {
     public var id: Kind { kind }
 
     /// - Parameters:
+    ///   - expires: When the certificate stops working, if that isn't when its profile does.
     ///   - osVersion: What the device runs, such as "27.1".
     ///   - isPad: Whether the device is an iPad.
     public static func run(
         _ app: AppDetails, with profile: ProvisioningProfile?, options: SigningOptions,
-        osVersion: String, isPad: Bool, now: Date = Date()
+        expires: Date? = nil, osVersion: String, isPad: Bool, now: Date = Date()
     ) -> [SigningCheck] {
         var result: [SigningCheck] = []
         func add(_ kind: Kind, stops: Bool = false, _ message: String) {
@@ -38,11 +39,12 @@ public struct SigningCheck: Sendable, Equatable, Identifiable {
         }
 
         guard let profile else { return result }
-        let days = Int((profile.expires.timeIntervalSince(now) / 86400).rounded(.down))
-        if profile.expires <= now {
-            add(.expired, stops: true, "The certificate's profile has expired. Add a new one.")
+        let expires = expires ?? profile.expires
+        let days = Int((expires.timeIntervalSince(now) / 86400).rounded(.down))
+        if expires <= now {
+            add(.expired, stops: true, "The certificate or its profile has expired. Add a new one.")
         } else if days < 14 {
-            add(.expiresSoon, "The app will stop opening in \(days) \(days == 1 ? "day" : "days"), when the certificate's profile expires.")
+            add(.expiresSoon, "The app will stop opening in \(days) \(days == 1 ? "day" : "days"), when the certificate expires.")
         }
         let bundleID = options.bundleID ?? app.bundleID
         if let only = profile.onlyBundleID, only != bundleID {

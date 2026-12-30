@@ -10,9 +10,9 @@ id=io.github.cisxxc.pinion
 
 # A simulator of its own, so that a test certificate is never trusted by one you use.
 read -r kind runtime <<< "$(xcrun simctl list devices available -j | python3 -c '
-import json, sys
+import json, re, sys
 devices = json.load(sys.stdin)["devices"]
-phones = [(r, d["deviceTypeIdentifier"]) for r, l in devices.items() if "iOS-27" in r for d in l if d["name"].startswith("iPhone")]
+phones = [(r, d["deviceTypeIdentifier"]) for r, l in devices.items() if "iOS-27" in r for d in l if re.fullmatch(r"iPhone \d+( Pro)?", d["name"])]
 runtime, kind = max(phones)
 print(kind, runtime)')"
 device=$(xcrun simctl create "Pinion Check" "$kind" "$runtime")
@@ -48,7 +48,7 @@ picture() {
 }
 if [ -n "${PICTURES:-}" ]; then
     mkdir -p "$PICTURES"
-    for screen in library sign certificate; do picture $screen $screen; done
+    for screen in library sign certificate certificates; do picture $screen $screen; done
     xcrun simctl ui "$device" appearance dark || true
     picture library-dark library
 fi

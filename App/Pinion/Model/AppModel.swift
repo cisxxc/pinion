@@ -9,9 +9,24 @@ final class AppModel {
     let localCertificate = LocalCertificate()
     let installer = Installer()
 
-    /// The app whose signing sheet is open.
-    var signing: LibraryApp?
-    var newCertificate: NewCertificate?
+    /// One at a time, so a file shared from another app can replace whatever is open.
+    enum Sheet: Identifiable {
+        case signing(LibraryApp)
+        case newCertificate
+
+        var id: String {
+            switch self {
+            case .signing(let app): app.id.uuidString
+            case .newCertificate: "certificate"
+            }
+        }
+    }
+
+    enum Page { case library, settings }
+
+    var page = Page.library
+    var sheet: Sheet?
+    var newCertificate = NewCertificate()
     var problem: String?
 
     var needsSetup: Bool { certificates.all.isEmpty || !localCertificate.isTrusted }
@@ -24,18 +39,22 @@ final class AppModel {
         }
     }
 
+    func addCertificate() {
+        newCertificate = NewCertificate()
+        sheet = .newCertificate
+    }
+
     /// Takes any file Pinion understands, from the file picker or another app.
     func open(_ url: URL) {
         switch url.pathExtension.lowercased() {
         case "ipa":
             Task {
-                do { signing = try await library.add(url) } catch { problem = error.localizedDescription }
+                do { sheet = .signing(try await library.add(url)) } catch { problem = error.localizedDescription }
             }
         case "p12", "pfx", "mobileprovision":
-            var certificate = newCertificate ?? NewCertificate()
             do {
-                try certificate.take(url)
-                newCertificate = certificate
+                try newCertificate.take(url)
+                sheet = .newCertificate
             } catch {
                 problem = error.localizedDescription
             }
@@ -46,8 +65,7 @@ final class AppModel {
 }
 
 /// The pieces of a certificate, as they're being put together.
-struct NewCertificate: Identifiable {
-    let id = UUID()
+struct NewCertificate {
     var p12: Data?
     var p12Name: String?
     var profile: Data?

@@ -2,20 +2,20 @@
 
 Signs and installs iOS apps on the phone itself, with your own developer certificate. For iOS 27 and later.
 
-It's at **phase 0**: proving that a signer written in Swift makes apps that iOS installs and opens. The app is one plain screen for now. Updates, mods and the real design come later.
+It keeps a library of your apps, checks for problems before signing, and can hold several certificates. Sources with updates come next, then mods.
 
 ## Try it
 
 You need a Mac with Xcode 27, an iPhone on iOS 27 with Developer Mode on, and a `.p12` certificate with its `.mobileprovision`.
 
 1. Open `App/Pinion.xcodeproj`, choose your team under **Signing & Capabilities**, and run it on your iPhone. Or sign the unsigned `Pinion.ipa` with a signer you already have.
-2. In Pinion, choose the `.p12`, the profile and type the password.
-3. Tap **Download local certificate** and allow it in Safari. In Settings, install it under **Profile Downloaded**, then switch it on under **General › About › Certificate Trust Settings**.
-4. Choose an `.ipa` that isn't encrypted, and tap **Sign and install**.
+2. In Pinion, tap **Add your certificate**, choose the `.p12` and the profile, and type the password.
+3. Tap **Allow local installs**, then **Download Certificate**, and allow it in Safari. In Settings, install it under **Profile Downloaded**, then switch it on under **General › About › Certificate Trust Settings**.
+4. Tap **+**, choose an `.ipa` that isn't encrypted, and tap **Sign and Install**.
 
 Files can also be sent to Pinion from the Files app: hold one, tap **Share**, and choose Pinion.
 
-If iOS asks to install but the app never arrives, turn on **Compatible install** and try again.
+If iOS asks to install but the app never arrives, turn on **Compatible Installs** in Settings and try again.
 
 To test the signer without the install step, sign on the Mac:
 

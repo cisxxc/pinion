@@ -3,19 +3,20 @@ import SwiftUI
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var phase
-    @State private var selection = Page.library
-
-    enum Page { case library, settings }
 
     var body: some View {
         @Bindable var model = model
-        TabView(selection: $selection) {
+        TabView(selection: $model.page) {
             Tab("Library", systemImage: "square.grid.2x2", value: .library) { LibraryView() }
             Tab("Settings", systemImage: "gearshape", value: .settings) { SettingsView() }
         }
         .tabViewStyle(.sidebarAdaptable)
-        .sheet(item: $model.signing) { SigningSheet(app: $0) }
-        .sheet(item: $model.newCertificate) { NewCertificateView(certificate: $0) }
+        .sheet(item: $model.sheet) { sheet in
+            switch sheet {
+            case .signing(let app): SigningSheet(app: app)
+            case .newCertificate: NewCertificateView()
+            }
+        }
         .alert("Couldn’t Do That", isPresented: Binding(get: { model.problem != nil }, set: { if !$0 { model.problem = nil } })) {
             Button("OK") {}
         } message: {
