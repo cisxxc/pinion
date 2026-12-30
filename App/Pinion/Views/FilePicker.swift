@@ -52,5 +52,12 @@ private struct FilePickerModifier: ViewModifier {
             }
             .ignoresSafeArea()
         }
+        #if DEBUG
+        .onChange(of: isPresented) {
+            guard isPresented, let url = Tour.nextFile() else { return }
+            isPresented = false
+            onPick(url)
+        }
+        #endif
     }
 }

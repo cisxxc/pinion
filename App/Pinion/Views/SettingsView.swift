@@ -68,9 +68,8 @@ struct SettingsView: View {
                 Section("Help") {
                     NavigationLink { LogView() } label: { Label("Last Install", systemImage: "text.alignleft") }
                 }
-                Section("About") {
-                    LabeledContent("Licence", value: "GPL-3.0")
-                    NavigationLink("Acknowledgements") { AcknowledgementsView() }
+                Section {
+                    NavigationLink(value: AppModel.SettingsRoute.about) { Label("About", systemImage: "info.circle") }
                 }
             }
             .navigationTitle("Settings")
@@ -80,6 +79,7 @@ struct SettingsView: View {
                 case .appearance: AppearanceView()
                 case .own: OwnUpdateView()
                 case .export: ExportView()
+                case .about: AboutView()
                 }
             }
         }

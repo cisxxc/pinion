@@ -37,7 +37,11 @@ struct RootView: View {
         .onChange(of: phase, initial: true) {
             switch phase {
             case .active: Task { await model.becameActive() }
-            case .background: model.alerts.schedule()
+            case .background:
+                model.alerts.schedule()
+                #if DEBUG
+                Tour.leftTheApp(model)
+                #endif
             default: break
             }
         }

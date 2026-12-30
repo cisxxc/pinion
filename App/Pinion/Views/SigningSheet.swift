@@ -15,7 +15,12 @@ struct SigningSheet: View {
 
     init(app: LibraryApp, installs: Bool = false) {
         self.app = app
+        #if DEBUG
+        // Simulators can't install, so a recording stops here.
+        self.installs = installs && !Tour.isOn
+        #else
         self.installs = installs
+        #endif
         _options = State(initialValue: app.options)
         _certificateID = State(initialValue: app.certificateID)
     }

@@ -36,7 +36,7 @@ final class AppModel {
 
     enum Page { case sources, library, mods, settings }
 
-    enum SettingsRoute { case appearance, own, export }
+    enum SettingsRoute { case appearance, own, export, about }
 
     enum SourceRoute: Hashable {
         case all
