@@ -81,7 +81,7 @@ struct AppRow: View {
             if let install = app.lastInstall {
                 DaysLeft(until: install.expires)
             } else {
-                Text("Sign").font(.subheadline.weight(.semibold)).foregroundStyle(.tint)
+                Text("Sign").font(.subheadline.weight(.semibold)).foregroundStyle(Color.accentColor)
             }
         }
         .contentShape(.rect)
@@ -121,9 +121,9 @@ struct AppIcon: View {
             } else {
                 Image(systemName: "app.dashed")
                     .font(.system(size: size * 0.5))
-                    .foregroundStyle(.tint)
+                    .foregroundStyle(Color.accentColor)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(.tint.opacity(0.12))
+                    .background(Color.accentColor.opacity(0.12))
             }
         }
         .frame(width: size, height: size)
