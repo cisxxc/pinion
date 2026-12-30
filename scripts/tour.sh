@@ -65,6 +65,7 @@ with zipfile.ZipFile(work + "/Night Reader.zip", "w") as archive: archive.write(
 END
 
 echo "== the app, built the way it's released but with the tour in it"
+mkdir -p .build
 read -r kind runtime <<< "$(xcrun simctl list devices available -j | python3 -c '
 import json, re, sys
 devices = json.load(sys.stdin)["devices"]
