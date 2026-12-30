@@ -1,0 +1,108 @@
+import Foundation
+import Testing
+@testable import PinionSources
+
+@Suite struct SourceTests {
+    let address = URL(string: "https://example.com/apps.json")!
+
+    func feed(_ json: String) throws -> SourceFeed { try SourceFeed(altStore: Data(json.utf8), from: address) }
+
+    @Test(arguments: [
+        ("1.10", "1.9"), ("1.0.1", "1.0"), ("v2.0", "1.9"), ("2.0", "2.0-beta3"), ("2.0-beta3", "2.0b2"),
+        ("20.10.4 (5.2)", "20.10.4 (5.1.9)"), ("App-1.3", "v1.2.9"), ("2.0.1", "2.0-rc1"), ("1.0a2", "1.0a1"),
+    ])
+    func ordersVersions(newer: String, older: String) {
+        #expect(VersionOrder.isNewer(newer, than: older))
+        #expect(!VersionOrder.isNewer(older, than: newer))
+    }
+
+    @Test func treatsVersionsAsEqual() {
+        #expect(VersionOrder.compare("1.0", "1.0.0") == .orderedSame)
+        #expect(VersionOrder.compare("v1.2", "1.2") == .orderedSame)
+        #expect(VersionOrder.compare("nightly", "latest") == .orderedSame)
+    }
+
+    @Test func readsBothFormatsAndSkipsWhatItCannot() throws {
+        let feed = try feed("""
+        {"name": "Test", "iconURL": "", "apps": [
+          {"name": "New", "bundleIdentifier": "a.new", "localizedDescription": "About", "screenshots": {"iphone": ["https://example.com/1.png", {"imageURL": "https://example.com/2.png"}]},
+           "versions": [{"version": "2.0", "buildVersion": 7, "date": "2026-02-17T12:00:00-06:00", "size": "120", "localizedDescription": "Notes", "downloadURL": "https://example.com/a b.ipa", "minOSVersion": "28.0"},
+                        {"version": "1.0", "date": "2026-1-2", "downloadURL": "https://example.com/1.ipa"}, {"version": "0.9"}]},
+          {"name": "Old", "bundleIdentifier": "a.old", "developerName": "Me", "version": "3.1", "versionDate": "2026-01-02", "versionDescription": "Fixes", "localizedDescription": "About", "downloadURL": "https://example.com/o.ipa", "size": 5, "iconURL": null},
+          {"name": "Marketplace", "bundleIdentifier": "a.pal", "marketplaceID": "123", "version": "1", "downloadURL": "https://example.com/manifest.json"},
+          {"name": "Broken"}, 5
+        ]}
+        """)
+        #expect(feed.apps.map(\.name) == ["New", "Old"])
+        let new = feed.apps[0], old = feed.apps[1]
+        #expect(new.versions.count == 2 && new.versions[0].build == "7" && new.versions[0].size == 120 && new.versions[0].notes == "Notes")
+        #expect(new.versions.allSatisfy { $0.date != nil })
+        #expect(new.screenshots.count == 2)
+        #expect(new.latest(for: "27.1")?.version == "1.0" && new.latest(for: "28.0")?.version == "2.0")
+        #expect(old.versions[0].notes == "Fixes" && old.about == "About" && old.developer == "Me")
+    }
+
+    @Test func joinsVersionsListedAsSeparateApps() throws {
+        let feed = try feed("""
+        {"apps": [{"name": "A", "bundleIdentifier": "a", "version": "1", "versionDate": "2026-01-01", "downloadURL": "https://example.com/1.ipa"},
+                  {"name": "A", "bundleIdentifier": "a", "version": "2", "versionDate": "2026-02-01", "downloadURL": "https://example.com/2.ipa"},
+                  {"name": "A Plus", "bundleIdentifier": "a", "version": "9", "downloadURL": "https://example.com/9.ipa"}]}
+        """)
+        #expect(feed.name == "example.com")
+        #expect(feed.apps.map { $0.versions.map(\.version) } == [["2", "1"], ["9"]])
+    }
+
+    @Test func saysWhyASourceCannotBeUsed() {
+        #expect(throws: SourceError.self) { try feed("<html>") }
+        #expect(throws: SourceError.self) { try feed(#"{"apps": []}"#) }
+        #expect(throws: SourceError.self) { try feed(#"{"apps": [{"bundleIdentifier": "a", "marketplaceID": "1"}]}"#) }
+    }
+
+    @Test func understandsAddresses() throws {
+        #expect(SourceAddress("example.com/apps.json") == .feed(address))
+        #expect(SourceAddress("altstore://source?url=https%3A%2F%2Fexample.com%2Fapps.json") == .feed(address))
+        #expect(SourceAddress("feather://source/https://example.com/apps.json") == .feed(address))
+        #expect(SourceAddress("https://github.com/me/app/releases/latest") == .gitHub(owner: "me", repository: "app"))
+        #expect(SourceAddress("github.com/me/app.git") == .gitHub(owner: "me", repository: "app"))
+        #expect(SourceAddress("https://github.com/me/app/blob/main/x/apps.json")?.url.absoluteString == "https://raw.githubusercontent.com/me/app/main/x/apps.json")
+        #expect(SourceAddress("https://github.com/me/app/releases/latest/download/apps.json")?.url.absoluteString == "https://github.com/me/app/releases/latest/download/apps.json")
+        for wrong in ["", "hello", "ftp://example.com", "https://github.com/me"] { #expect(SourceAddress(wrong) == nil) }
+    }
+
+    @Test func readsGitHubReleases() throws {
+        func release(_ tag: String, _ files: [String], early: Bool = false) -> String {
+            let assets = files.map { #"{"name": "\#($0)", "size": 9, "updated_at": "2026-01-01T00:00:00Z", "browser_download_url": "https://github.com/me/app/releases/download/\#(tag)/\#($0)"}"# }
+            return #"{"tag_name": "\#(tag)", "prerelease": \#(early), "draft": false, "body": "Notes", "assets": [\#(assets.joined(separator: ","))]}"#
+        }
+        let address = try #require(SourceAddress("github.com/Me/App"))
+        let one = try address.read(Data("[\(release("v2.0b1", ["App.ipa"], early: true)),\(release("v1.1", ["App_1.1.ipa", "App.zip"])),\(release("v1.0", ["App-v1.0.ipa"]))]".utf8))
+        #expect(one.apps.count == 1 && one.apps[0].name == "App")
+        #expect(one.apps[0].versions.map(\.version) == ["1.1", "1.0"])
+        let two = try address.read(Data("[\(release("App-3.0", ["Phone-3.0.ipa", "TV-3.0.ipa"]))]".utf8))
+        #expect(two.apps.map(\.name) == ["Phone", "TV"])
+        #expect(throws: SourceError.self) { try address.read(Data("[\(release("1", ["a.zip"]))]".utf8)) }
+    }
+
+    @Test func findsUpdates() throws {
+        let feed = try feed("""
+        {"apps": [{"name": "Tube", "bundleIdentifier": "t", "versions": [
+                    {"version": "9.0", "minOSVersion": "30.0", "downloadURL": "https://example.com/9.ipa"},
+                    {"version": "2.0", "date": "2026-02-01", "downloadURL": "https://example.com/2.ipa"}]},
+                  {"name": "Tube Plus", "bundleIdentifier": "t", "version": "5.0", "downloadURL": "https://example.com/5.ipa"}]}
+        """)
+        let app = feed.apps[0]
+        func update(_ version: String, _ date: String? = nil) -> String? {
+            Following(app, version: version, date: date.flatMap(Json.date), from: address).update(in: feed, osVersion: "27.0")?.version
+        }
+        #expect(update("1.9") == "2.0")
+        #expect(update("2.0") == nil)
+        #expect(update("2.1") == nil)
+        #expect(update("2.0", "2026-01-15") == "2.0", "a new build of the same version")
+        #expect(update("2.0", "2026-02-01") == nil)
+
+        // A variant that's gone must not turn into another one.
+        var gone = Following(app, version: "1.0", from: address)
+        gone.name = "Tube Lite"
+        #expect(gone.update(in: feed, osVersion: "27.0") == nil)
+    }
+}

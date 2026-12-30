@@ -2,6 +2,7 @@
 import Foundation
 import PinionInstall
 import PinionSigner
+import PinionSources
 
 /// Signs and serves an app without asking iOS to install it, which is as far as a simulator can go.
 /// scripts/check-app.sh runs this, and puts the files it needs in the app's Documents folder.
@@ -10,6 +11,7 @@ enum SelfCheck {
     static func runIfWanted(_ model: AppModel) async {
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("--self-check") { await run() }
+        if arguments.contains("--sources-check") { await checkSources(model) }
         if arguments.contains("--demo") { await showDemo(model, arguments.last ?? "") }
     }
 
@@ -34,6 +36,19 @@ enum SelfCheck {
                     }
                 }
             }
+            if screen.hasPrefix("source") || screen == "updates" {
+                let address = URL(string: "http://127.0.0.1:8177/apps.json")!
+                _ = await model.sources.add(address.absoluteString)
+                _ = await model.sources.add("http://127.0.0.1:8177/more.json")
+                guard let app = model.sources[address]?.feed?.apps.first else { return print("demo failed: no source") }
+                model.page = screen == "updates" ? .library : .sources
+                if screen == "source-apps" { model.sourcePath = [.source(address)] }
+                if screen == "source-app" { model.sourcePath = [.source(address), .app(address, app.id)] }
+                for name in ["Reader", "Podcasts"] where screen == "updates" {
+                    guard let mine = model.library.apps.first(where: { $0.name == name }) else { continue }
+                    model.library.update(mine.id) { $0.following = Following(app, app.versions[1], from: address) }
+                }
+            }
             switch screen {
             case "sign": model.library.apps.last.map { model.sheet = .signing($0) }
             case "certificates": model.page = .settings
@@ -43,6 +58,57 @@ enum SelfCheck {
             print("demo ready")
         } catch {
             print("demo failed: \(error)")
+        }
+    }
+
+    /// Follows an app from a source that check-app.sh serves, through to its update being ready to install.
+    @MainActor
+    private static func checkSources(_ model: AppModel) async {
+        func expect(_ isTrue: Bool, _ what: String) throws { if !isTrue { throw SourceError(what) } }
+        func waitForDownload() async throws {
+            for _ in 0..<150 where !model.downloads.items.isEmpty {
+                if case .failed(let message)? = model.downloads.items.first?.state { throw SourceError(message) }
+                try await Task.sleep(for: .milliseconds(200))
+            }
+            try expect(model.downloads.items.isEmpty, "the download never finished")
+        }
+        do {
+            let address = URL(string: "http://127.0.0.1:8177/apps.json")!
+            let problems = await model.sources.add(address.absoluteString)
+            try expect(problems.isEmpty, "adding: \(problems)")
+            guard let listing = model.sources[address]?.feed?.apps.first else { throw SourceError("nothing listed") }
+
+            model.download(listing, listing.versions[1], from: address)
+            try await waitForDownload()
+            guard let app = model.library.apps.first(where: { $0.following?.version == "1.0" }) else { throw SourceError("not in the library") }
+            try expect(model.updates.isEmpty, "offered a version that was passed over")
+            model.library.update(app.id) {
+                $0.skipped = nil
+                $0.options.name = "Mine"
+                $0.options.bundleID = "com.example.mine"
+                $0.lastInstall = .init(date: .now, version: "1.0", bundleID: "com.example.mine", expires: .distantFuture)
+            }
+
+            await model.sources.refresh()
+            guard let update = model.updates.first, model.updates.count == 1 else { throw SourceError("no update") }
+            try expect(update.version.version == "2.0", "the wrong update")
+            let first = await model.alerts.tell(model.updates, isSeen: false)
+            let second = await model.alerts.tell(model.updates, isSeen: false)
+            try expect(first && !second, "told \(first), then \(second)")
+
+            model.sheet = nil
+            model.update(update)
+            try await waitForDownload()
+            guard let updated = model.library[app.id] else { throw SourceError("the app is gone") }
+            try expect(updated.options.name == "Mine" && updated.options.bundleID == "com.example.mine", "the options are gone")
+            try expect(updated.following?.version == "2.0" && updated.awaitsInstall && model.updates.isEmpty, "not updated")
+            if case .signing(let shown, let installs)? = model.sheet, shown.id == app.id, installs {} else { throw SourceError("the install didn't start") }
+
+            model.library.remove(app.id)
+            model.sources.remove(address)
+            finish("SOURCES PASSED")
+        } catch {
+            finish("SOURCES FAILED: \(error.localizedDescription)")
         }
     }
 

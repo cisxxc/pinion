@@ -1,0 +1,133 @@
+import CryptoKit
+import Foundation
+import Observation
+import PinionSources
+
+struct SavedSource: Identifiable, Sendable {
+    let url: URL
+    var feed: SourceFeed?
+    var problem: String?
+
+    var id: URL { url }
+    var name: String { feed?.name ?? url.host() ?? url.absoluteString }
+}
+
+@MainActor @Observable
+final class SourceStore {
+    private(set) var all: [SavedSource] = []
+    private(set) var isRefreshing = false
+    private var lastRefresh = Date.distantPast
+    private var loading: Task<Void, Never>?
+
+    private static let key = "sources"
+
+    init() {
+        all = (UserDefaults.standard.stringArray(forKey: Self.key) ?? []).compactMap(URL.init).map { SavedSource(url: $0) }
+        // What each one said last time, so there's something to show straight away and without a connection.
+        loading = Task {
+            await withTaskGroup { group in
+                for url in all.map(\.url) {
+                    group.addTask { (url, try? SourceAddress(url.absoluteString)?.read(Data(contentsOf: Self.file(for: url)))) }
+                }
+                for await (url, feed) in group where feed != nil { change(url) { $0.feed = $0.feed ?? feed } }
+            }
+        }
+    }
+
+    subscript(url: URL) -> SavedSource? { all.first { $0.url == url } }
+
+    /// Adds every address in the text, which can hold several.
+    /// - Returns: What went wrong with the ones that couldn't be added.
+    func add(_ text: String) async -> [String] {
+        var problems: [String] = []
+        for word in text.split(whereSeparator: { $0.isWhitespace || $0 == "," }).map(String.init) {
+            guard let address = SourceAddress(word) else {
+                problems.append("\(word) isn’t an address Pinion can use.")
+                continue
+            }
+            guard self[address.url] == nil else { continue }
+            do {
+                let feed = try await Self.fetch(address)
+                guard self[address.url] == nil else { continue }
+                all.append(SavedSource(url: address.url, feed: feed))
+                save()
+            } catch {
+                problems.append("\(address.url.host() ?? word): \(error.localizedDescription)")
+            }
+        }
+        return problems
+    }
+
+    func remove(_ url: URL) {
+        all.removeAll { $0.url == url }
+        save()
+        try? FileManager.default.removeItem(at: Self.file(for: url))
+    }
+
+    func move(from: IndexSet, to: Int) {
+        all.move(fromOffsets: from, toOffset: to)
+        save()
+    }
+
+    func refreshIfOld() async {
+        if lastRefresh.timeIntervalSinceNow < -15 * 60 { await refresh() }
+    }
+
+    func refresh() async {
+        await loading?.value
+        guard !isRefreshing, !all.isEmpty else { return }
+        isRefreshing = true
+        defer { isRefreshing = false }
+        lastRefresh = .now
+        await withTaskGroup { group in
+            for url in all.map(\.url) {
+                group.addTask { () -> (URL, Result<SourceFeed, any Error>) in
+                    do {
+                        guard let address = SourceAddress(url.absoluteString) else { throw SourceError("This address can’t be used.") }
+                        return (url, .success(try await Self.fetch(address)))
+                    } catch {
+                        return (url, .failure(error))
+                    }
+                }
+            }
+            for await (url, result) in group {
+                change(url) {
+                    switch result {
+                    case .success(let feed): ($0.feed, $0.problem) = (feed, nil)
+                    // What it said last time is still worth having.
+                    case .failure(let error): $0.problem = error.localizedDescription
+                    }
+                }
+            }
+        }
+    }
+
+    private func change(_ url: URL, _ change: (inout SavedSource) -> Void) {
+        if let index = all.firstIndex(where: { $0.url == url }) { change(&all[index]) }
+    }
+
+    private func save() { UserDefaults.standard.set(all.map(\.url.absoluteString), forKey: Self.key) }
+
+    @concurrent
+    private nonisolated static func fetch(_ address: SourceAddress) async throws -> SourceFeed {
+        var request = address.request
+        request.cachePolicy = .reloadRevalidatingCacheData
+        let (data, response) = try await URLSession.shared.data(for: request)
+        if let status = (response as? HTTPURLResponse)?.statusCode, !(200..<300).contains(status) {
+            if case .gitHub = address, status == 403 || status == 429 {
+                throw SourceError("GitHub only allows 60 checks an hour. Try again later.")
+            }
+            throw SourceError(status == 404 ? "There’s nothing at this address." : "The server answered with error \(status).")
+        }
+        let feed = try address.read(data)
+        let file = file(for: address.url)
+        try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? data.write(to: file, options: .atomic)
+        return feed
+    }
+
+    private nonisolated static func file(for url: URL) -> URL {
+        let name = SHA256.hash(data: Data(url.absoluteString.utf8)).prefix(12).map { String(format: "%02x", $0) }.joined()
+        return URL.cachesDirectory.appendingPathComponent("Sources/\(name).json")
+    }
+}

@@ -1,0 +1,319 @@
+import PinionSources
+import SwiftUI
+
+struct SourcesView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        NavigationStack(path: $model.sourcePath) {
+            List {
+                if model.sources.all.count > 1 {
+                    NavigationLink(value: AppModel.SourceRoute.all) {
+                        SourceRow(name: "All Apps", detail: count(model.sources.all.reduce(0) { $0 + ($1.feed?.apps.count ?? 0) })) {
+                            Image(systemName: "square.stack.3d.up.fill")
+                                .font(.title2).foregroundStyle(.white)
+                                .frame(width: 44, height: 44)
+                                .background(Color.accentColor, in: .rect(cornerRadius: 10, style: .continuous))
+                        }
+                    }
+                }
+                Section {
+                    ForEach(model.sources.all) { source in
+                        NavigationLink(value: AppModel.SourceRoute.source(source.url)) {
+                            SourceRow(name: source.name, detail: source.feed.map { count($0.apps.count) } ?? "Not loaded yet", problem: source.problem) {
+                                RemoteIcon(url: source.feed?.iconURL, size: 44)
+                            }
+                        }
+                        .contextMenu {
+                            Button("Copy Address", systemImage: "document.on.document") { UIPasteboard.general.url = source.url }
+                            ShareLink(item: source.url)
+                        }
+                    }
+                    .onDelete { places in places.map { model.sources.all[$0].url }.forEach(model.sources.remove) }
+                    .onMove(perform: model.sources.move)
+                }
+            }
+            .overlay {
+                if model.sources.all.isEmpty {
+                    ContentUnavailableView {
+                        Label("No Sources", systemImage: "globe")
+                    } description: {
+                        Text("A source is a list of apps on the web. Add one to download its apps, and to hear about updates.")
+                    } actions: {
+                        Button("Add Source") { model.sheet = .newSource }.buttonStyle(.borderedProminent)
+                    }
+                }
+            }
+            .navigationTitle("Sources")
+            .refreshable { await model.refresh() }
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Add Source", systemImage: "plus") { model.sheet = .newSource }
+                }
+            }
+            .navigationDestination(for: AppModel.SourceRoute.self) { route in
+                switch route {
+                case .all: SourceAppsView(title: "All Apps", sources: model.sources.all)
+                case .source(let url):
+                    let source = model.sources[url]
+                    SourceAppsView(title: source?.name ?? "", sources: source.map { [$0] } ?? [])
+                case .app(let url, let id):
+                    if let app = model.sources[url]?.feed?.apps.first(where: { $0.id == id }) {
+                        SourceAppView(app: app, source: url)
+                    } else {
+                        ContentUnavailableView("No Longer Listed", systemImage: "questionmark.app")
+                    }
+                }
+            }
+        }
+    }
+
+    private func count(_ apps: Int) -> String { apps == 1 ? "1 app" : "\(apps.formatted()) apps" }
+}
+
+private struct SourceRow<Icon: View>: View {
+    let name: String
+    let detail: String
+    var problem: String?
+    @ViewBuilder let icon: Icon
+
+    var body: some View {
+        HStack(spacing: 12) {
+            icon
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name).font(.headline).lineLimit(1)
+                if let problem {
+                    Label(problem, systemImage: "exclamationmark.triangle.fill").font(.footnote).foregroundStyle(.orange).lineLimit(2)
+                } else {
+                    Text(detail).font(.footnote).foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+}
+
+struct NewSourceView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var text = ""
+    @State private var problems: [String] = []
+    @State private var isAdding = false
+    @FocusState private var isFocused: Bool
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("Address", text: $text, axis: .vertical)
+                        .lineLimit(1...8)
+                        .keyboardType(.URL)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .focused($isFocused)
+                    PasteButton(payloadType: String.self) { strings in
+                        text = (text.isEmpty ? "" : text + "\n") + strings.joined(separator: "\n")
+                    }
+                } footer: {
+                    if problems.isEmpty {
+                        Text("Any AltStore-style source works, and so does a GitHub repository with an IPA in its releases. You can paste several at once.")
+                    } else {
+                        Text(problems.joined(separator: "\n")).foregroundStyle(.red)
+                    }
+                }
+            }
+            .disabled(isAdding)
+            .navigationTitle("New Source")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    if isAdding { ProgressView() } else {
+                        Button("Add", systemImage: "checkmark", action: add).disabled(text.allSatisfy(\.isWhitespace))
+                    }
+                }
+            }
+            .onAppear { isFocused = true }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private func add() {
+        isAdding = true
+        Task {
+            let isFirst = model.sources.all.isEmpty
+            problems = await model.sources.add(text)
+            isAdding = false
+            if isFirst, !model.sources.all.isEmpty { await model.alerts.ask() }
+            if problems.isEmpty { dismiss() }
+        }
+    }
+}
+
+/// The apps of one source, or of several together.
+struct SourceAppsView: View {
+    private struct Listing: Identifiable {
+        let source: URL
+        let app: SourceApp
+        var id: AppModel.SourceRoute { .app(source, app.id) }
+    }
+
+    @Environment(AppModel.self) private var model
+    let title: String
+    let sources: [SavedSource]
+    @State private var search = ""
+    @AppStorage("sourceOrder") private var order = "source"
+
+    var body: some View {
+        let listings = listings
+        List(listings) { listing in
+            NavigationLink(value: listing.id) {
+                HStack(spacing: 12) {
+                    RemoteIcon(url: listing.app.iconURL, size: 52)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(listing.app.name).font(.headline).lineLimit(1)
+                        Text(listing.app.subtitle ?? listing.app.developer ?? listing.app.bundleID)
+                            .font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+                        Text(details(listing.app)).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                    Spacer(minLength: 8)
+                    GetButton(app: listing.app, source: listing.source)
+                }
+            }
+        }
+        .overlay {
+            if listings.isEmpty, !search.isEmpty { ContentUnavailableView.search(text: search) }
+        }
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+        .searchable(text: $search)
+        .refreshable { await model.refresh() }
+        .toolbar {
+            Menu("Sort", systemImage: "arrow.up.arrow.down") {
+                Picker("Sort", selection: $order) {
+                    Text("As Listed").tag("source")
+                    Text("Name").tag("name")
+                    Text("Newest").tag("date")
+                }
+            }
+        }
+    }
+
+    private var listings: [Listing] {
+        let all = sources.flatMap { source in (source.feed?.apps ?? []).map { Listing(source: source.url, app: $0) } }
+            .filter { search.isEmpty || $0.app.name.localizedStandardContains(search) || $0.app.bundleID.localizedStandardContains(search) || ($0.app.developer ?? "").localizedStandardContains(search) }
+        switch order {
+        case "name": return all.sorted { $0.app.name.localizedStandardCompare($1.app.name) == .orderedAscending }
+        case "date": return all.sorted { ($0.app.versions[0].date ?? .distantPast) > ($1.app.versions[0].date ?? .distantPast) }
+        default: return all
+        }
+    }
+
+    private func details(_ app: SourceApp) -> String {
+        let latest = app.versions[0]
+        return [latest.version, latest.date?.formatted(date: .abbreviated, time: .omitted)].compactMap(\.self).joined(separator: " • ")
+    }
+}
+
+struct SourceAppView: View {
+    @Environment(AppModel.self) private var model
+    let app: SourceApp
+    let source: URL
+
+    var body: some View {
+        List {
+            Section {
+                HStack(spacing: 14) {
+                    RemoteIcon(url: app.iconURL, size: 76)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(app.name).font(.title3.bold())
+                        if let developer = app.developer { Text(developer).font(.subheadline).foregroundStyle(.secondary) }
+                        GetButton(app: app, source: source)
+                    }
+                }
+                if let item = model.downloads.item(for: app, from: source), !item.isActive { DownloadStatus(item: item) }
+            }
+            .listRowBackground(Color.clear)
+            if !app.screenshots.isEmpty {
+                ScrollView(.horizontal) {
+                    HStack(spacing: 10) {
+                        ForEach(app.screenshots, id: \.self) { url in
+                            AsyncImage(url: url) { $0.resizable().scaledToFit() } placeholder: { Color.secondary.opacity(0.12).frame(width: 150) }
+                                .frame(height: 320)
+                                .clipShape(.rect(cornerRadius: 16, style: .continuous))
+                        }
+                    }
+                }
+                .scrollIndicators(.hidden)
+                .listRowBackground(Color.clear)
+                .listRowInsets(.init())
+                .accessibilityLabel("Screenshots")
+            }
+            if let about = app.about ?? app.subtitle {
+                Section("About") { LongText(text: about) }
+            }
+            Section("Versions") {
+                ForEach(app.versions.prefix(30), id: \.self) { VersionRow(app: app, version: $0, source: source) }
+            }
+            Section {
+                LabeledContent("Bundle ID") { Text(app.bundleID).textSelection(.enabled) }
+                LabeledContent("Source", value: model.sources[source]?.name ?? "")
+            }
+        }
+        .navigationTitle(app.name)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+private struct VersionRow: View {
+    @Environment(AppModel.self) private var model
+    let app: SourceApp
+    let version: SourceVersion
+    let source: URL
+
+    var body: some View {
+        let runs = version.runs(on: UIDevice.current.systemVersion)
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(version.version).font(.headline)
+                    Text(details).font(.footnote).foregroundStyle(.secondary)
+                }
+                Spacer()
+                if !runs {
+                    Text("Needs iOS \(version.minimumOS ?? "")").font(.footnote).foregroundStyle(.secondary)
+                } else if model.libraryApp(for: app, from: source)?.following == Following(app, version, from: source) {
+                    Text("In Library").font(.footnote).foregroundStyle(.secondary)
+                } else {
+                    Button("Get") { model.download(app, version, from: source) }
+                        .buttonStyle(.bordered).buttonBorderShape(.capsule)
+                        .disabled(model.downloads.item(for: app, from: source)?.isActive == true)
+                        .accessibilityLabel("Get version \(version.version)")
+                }
+            }
+            if let notes = version.notes { LongText(text: notes).font(.subheadline) }
+        }
+    }
+
+    private var details: String {
+        [
+            version.date?.formatted(date: .abbreviated, time: .omitted),
+            version.size.map { $0.formatted(.byteCount(style: .file)) },
+        ].compactMap(\.self).joined(separator: " • ")
+    }
+}
+
+/// A few lines, and the rest on tapping it.
+private struct LongText: View {
+    let text: String
+    @State private var isOpen = false
+
+    var body: some View {
+        Text(text)
+            .lineLimit(isOpen ? nil : 4)
+            .contentShape(.rect)
+            .onTapGesture { withAnimation { isOpen.toggle() } }
+            .accessibilityAddTraits(.isButton)
+            .accessibilityHint(isOpen ? "Shows less" : "Shows everything")
+    }
+}

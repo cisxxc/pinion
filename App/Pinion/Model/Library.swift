@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import PinionSigner
+import PinionSources
 
 struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     struct Install: Codable, Sendable, Equatable {
@@ -18,8 +19,15 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     var options = SigningOptions()
     var certificateID: UUID?
     var lastInstall: Install?
+    // These came with a later version of Pinion, so a library that was saved before won't have them.
+    var following: Following?
+    /// A version not to offer.
+    var skipped: String?
+    var isMuted: Bool?
 
     var name: String { options.name ?? details.name }
+    /// It was swapped for another version, and that one hasn't been installed yet.
+    var awaitsInstall: Bool { lastInstall.map { $0.date < added } ?? false }
 }
 
 /// The apps that have been imported. Only the original IPA is kept: signing is quick enough to do each time.
@@ -49,15 +57,50 @@ final class Library {
 
     /// - Parameter url: A file that's Pinion's own to move, such as a copy from the file picker.
     @discardableResult
-    func add(_ url: URL) async throws -> LibraryApp {
+    func add(_ url: URL, isDownload: Bool = false) async throws -> LibraryApp {
+        // A download has its own place in the list.
         let name = url.deletingPathExtension().lastPathComponent
-        importing.append(name)
+        if !isDownload { importing.append(name) }
         defer { importing.removeAll { $0 == name } }
 
         let id = UUID()
+        let (details, size) = try await take(url, as: id)
+        var app = LibraryApp(id: id, details: details, size: size, added: .now)
+        // Another version of something that's here already is most likely wanted the same way.
+        if let earlier = apps.filter({ $0.details.bundleID == details.bundleID }).max(by: { $0.added < $1.added }) {
+            app.options = earlier.options
+            app.certificateID = earlier.certificateID
+        }
+        apps.append(app)
+        save()
+        return app
+    }
+
+    /// Swaps an app for another version of it. Everything that was chosen for it stays.
+    func replace(_ id: UUID, with url: URL) async throws {
+        let new = UUID()
+        let (details, size) = try await take(url, as: new)
+        // It may have been removed in the meantime.
+        guard self[id] != nil else {
+            try? FileManager.default.removeItem(at: ipa(for: new))
+            try? FileManager.default.removeItem(at: icon(for: new))
+            throw SigningError("The app was removed from the library.")
+        }
+        _ = try FileManager.default.replaceItemAt(ipa(for: id), withItemAt: ipa(for: new))
+        try? FileManager.default.removeItem(at: icon(for: id))
+        try? FileManager.default.moveItem(at: icon(for: new), to: icon(for: id))
+        update(id) {
+            $0.details = details
+            $0.size = size
+            $0.added = .now
+        }
+    }
+
+    /// Copies an IPA into the library's folder and reads it.
+    private func take(_ url: URL, as id: UUID) async throws -> (AppDetails, Int) {
         let destination = ipa(for: id)
         let iconFile = icon(for: id)
-        let (details, size) = try await Task.detached(priority: .userInitiated) {
+        return try await Task.detached(priority: .userInitiated) {
             let isScoped = url.startAccessingSecurityScopedResource()
             defer { if isScoped { url.stopAccessingSecurityScopedResource() } }
             try FileManager.default.copyItem(at: url, to: destination)
@@ -71,16 +114,6 @@ final class Library {
                 throw error
             }
         }.value
-
-        var app = LibraryApp(id: id, details: details, size: size, added: .now)
-        // Another version of something that's here already is most likely wanted the same way.
-        if let earlier = apps.filter({ $0.details.bundleID == details.bundleID }).max(by: { $0.added < $1.added }) {
-            app.options = earlier.options
-            app.certificateID = earlier.certificateID
-        }
-        apps.append(app)
-        save()
-        return app
     }
 
     func update(_ id: UUID, _ change: (inout LibraryApp) -> Void) {

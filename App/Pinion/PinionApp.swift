@@ -12,5 +12,7 @@ struct PinionApp: App {
                 .task { await SelfCheck.runIfWanted(model) }
                 #endif
         }
+        .backgroundTask(.appRefresh(UpdateAlerts.taskID)) { await model.checkInBackground() }
+        .backgroundTask(.urlSession(Downloads.sessionID)) { await model.downloads.settle() }
     }
 }

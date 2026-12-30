@@ -7,13 +7,16 @@ struct RootView: View {
     var body: some View {
         @Bindable var model = model
         TabView(selection: $model.page) {
+            Tab("Sources", systemImage: "globe", value: .sources) { SourcesView() }
             Tab("Library", systemImage: "square.grid.2x2", value: .library) { LibraryView() }
+                .badge(model.updates.count)
             Tab("Settings", systemImage: "gearshape", value: .settings) { SettingsView() }
         }
         .tabViewStyle(.sidebarAdaptable)
         .sheet(item: $model.sheet) { sheet in
             switch sheet {
-            case .signing(let app): SigningSheet(app: app)
+            case .signing(let app, let installs): SigningSheet(app: app, installs: installs)
+            case .newSource: NewSourceView()
             case .newCertificate: NewCertificateView()
             }
         }
@@ -23,7 +26,12 @@ struct RootView: View {
             Text(model.problem ?? "")
         }
         .onOpenURL { model.open($0) }
-        // Coming back from Settings, where the certificate is trusted.
-        .onChange(of: phase) { if phase == .active { model.localCertificate.check() } }
+        .onChange(of: phase, initial: true) {
+            switch phase {
+            case .active: Task { await model.becameActive() }
+            case .background: model.alerts.schedule()
+            default: break
+            }
+        }
     }
 }

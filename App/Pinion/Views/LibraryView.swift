@@ -1,3 +1,4 @@
+import PinionSources
 import SwiftUI
 
 struct LibraryView: View {
@@ -9,8 +10,10 @@ struct LibraryView: View {
         NavigationStack {
             List {
                 if model.needsSetup { SetupSection() }
+                updatesSection
                 section("Signed", apps.filter { $0.lastInstall != nil })
                 section("Imported", apps.filter { $0.lastInstall == nil })
+                downloadsSection
                 ForEach(model.library.importing, id: \.self) { name in
                     Label { Text("Adding \(name)") } icon: { ProgressView() }
                 }
@@ -30,6 +33,7 @@ struct LibraryView: View {
             }
             .navigationTitle("Library")
             .searchable(text: $search)
+            .refreshable { await model.refresh() }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Add App", systemImage: "plus") { isPicking = true }
@@ -43,6 +47,56 @@ struct LibraryView: View {
         model.library.apps
             .filter { search.isEmpty || $0.name.localizedStandardContains(search) || $0.details.bundleID.localizedStandardContains(search) }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    private var updates: [AppUpdate] {
+        let shown = Set(apps.map(\.id))
+        return model.updates.filter { shown.contains($0.id) }
+    }
+
+    @ViewBuilder private var updatesSection: some View {
+        let updates = updates
+        if !updates.isEmpty {
+            Section {
+                ForEach(updates) { update in
+                    UpdateRow(update: update)
+                        .swipeActions {
+                            Button("Skip", systemImage: "forward.end") {
+                                model.library.update(update.id) { $0.skipped = update.version.id }
+                            }
+                        }
+                }
+            } header: {
+                HStack {
+                    Text("Updates")
+                    Text(updates.count, format: .number).foregroundStyle(.secondary)
+                    Spacer()
+                    if updates.count > 1 {
+                        Button("Update All") { updates.forEach(model.update) }.font(.subheadline)
+                    }
+                }
+            }
+        }
+    }
+
+    /// New apps on their way in. Updates show their progress where they're listed.
+    @ViewBuilder private var downloadsSection: some View {
+        let items = model.downloads.items.filter { item in item.request.replaces.map { model.library[$0] == nil } ?? true }
+        if !items.isEmpty {
+            Section("Downloads") {
+                ForEach(items) { item in
+                    HStack(spacing: 12) {
+                        RemoteIcon(url: item.request.iconURL, size: 52)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(item.request.name).font(.headline).lineLimit(1)
+                            DownloadStatus(item: item)
+                        }
+                        Spacer(minLength: 8)
+                        DownloadProgress(item: item)
+                    }
+                }
+            }
+        }
     }
 
     @ViewBuilder
@@ -78,7 +132,10 @@ struct AppRow: View {
                     .font(.footnote).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
             }
             Spacer(minLength: 8)
-            if let install = app.lastInstall {
+            if app.awaitsInstall {
+                // Updated, but only here so far.
+                Text("Install").font(.subheadline.weight(.semibold)).foregroundStyle(Color.accentColor)
+            } else if let install = app.lastInstall {
                 DaysLeft(until: install.expires)
             } else {
                 Text("Sign").font(.subheadline.weight(.semibold)).foregroundStyle(Color.accentColor)

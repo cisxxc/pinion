@@ -49,8 +49,9 @@ jobs:
           cd "$RUNNER_TEMP/ipa" && zip -qry Pinion.ipa Payload
       - uses: actions/upload-artifact@v7
         with:
-          name: Pinion-unsigned
+          # As it is, instead of inside a zip. It takes the file's own name.
           path: ${{ runner.temp }}/ipa/Pinion.ipa
+          archive: false
           retention-days: 14
       - name: Check the app in a simulator
         if: ${{ !cancelled() }}

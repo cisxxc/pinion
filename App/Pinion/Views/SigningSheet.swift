@@ -1,4 +1,5 @@
 import PinionSigner
+import PinionSources
 import SwiftUI
 
 /// Everything about signing one app, with a single button at the end.
@@ -9,8 +10,12 @@ struct SigningSheet: View {
     @State private var options: SigningOptions
     @State private var certificateID: UUID?
 
-    init(app: LibraryApp) {
+    /// Whether to go ahead as soon as it opens.
+    private let installs: Bool
+
+    init(app: LibraryApp, installs: Bool = false) {
         self.app = app
+        self.installs = installs
         _options = State(initialValue: app.options)
         _certificateID = State(initialValue: app.certificateID)
     }
@@ -45,6 +50,7 @@ struct SigningSheet: View {
                 }
                 certificateSection
                 optionsSection
+                updatesSection
             }
             .disabled(step.map { !$0.isFinished } ?? false)
             .navigationTitle("Sign App")
@@ -56,6 +62,7 @@ struct SigningSheet: View {
             }
             .safeAreaInset(edge: .bottom) { action.padding(.horizontal, 20).padding(.bottom, 8) }
         }
+        .task { if installs, canInstall, step == nil { install() } }
         .onDisappear {
             keep()
             if step?.isFinished == true { model.installer.finish() }
@@ -116,6 +123,48 @@ struct SigningSheet: View {
                 Text("An app under a different bundle ID installs beside the original, and starts with none of its data.")
             } else if app.details.extensionCount > 0 {
                 Text("Extensions are widgets, share sheets and the like. This app has \(app.details.extensionCount).")
+            }
+        }
+    }
+
+    // MARK: Updates
+
+    private struct Choice: Identifiable {
+        let source: SavedSource
+        let app: SourceApp
+        var id: String { "\(source.url.absoluteString)|\(app.id)" }
+    }
+
+    /// Wherever this app is listed. Imported apps aren't followed until one is picked, as variants of an app share its bundle ID.
+    private var choices: [Choice] {
+        model.sources.all.flatMap { source in
+            (source.feed?.apps ?? [])
+                .filter { $0.bundleID == app.details.bundleID || $0.name.localizedCaseInsensitiveCompare(app.details.name) == .orderedSame }
+                .map { Choice(source: source, app: $0) }
+        }
+    }
+
+    @ViewBuilder private var updatesSection: some View {
+        let current = model.library[app.id] ?? app
+        let choices = choices
+        if !choices.isEmpty {
+            let chosen = choices.first { $0.source.url == current.following?.source && $0.app.name == current.following?.name && $0.app.bundleID == current.following?.bundleID }
+            Section("Updates") {
+                Picker("Get From", selection: Binding(get: { chosen?.id }, set: { id in
+                    let choice = choices.first { $0.id == id }
+                    model.library.update(app.id) { app in
+                        app.following = choice.map { Following($0.app, version: app.details.version, from: $0.source.url) }
+                        app.skipped = nil
+                    }
+                })) {
+                    Text("None").tag(String?.none)
+                    ForEach(choices) { Text("\($0.app.name), \($0.source.name)").tag(Optional($0.id)) }
+                }
+                if chosen != nil {
+                    Toggle("Notify Me", isOn: Binding(get: { current.isMuted != true }, set: { isOn in
+                        model.library.update(app.id) { $0.isMuted = isOn ? nil : true }
+                    }))
+                }
             }
         }
     }

@@ -3,6 +3,8 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @AppStorage(Installer.compatibleKey) private var isCompatible = false
+    @AppStorage(UpdateAlerts.enabledKey) private var notifies = true
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         NavigationStack {
@@ -25,6 +27,22 @@ struct SettingsView: View {
                     Text("Installing")
                 } footer: {
                     Text("Compatible Installs is slower. Turn it on if iOS asks to install an app, but the app never appears.")
+                }
+                Section {
+                    Toggle(isOn: $notifies) { Label("Notify About Updates", systemImage: "bell.badge") }
+                    if notifies, !model.alerts.isAllowed, !model.sources.all.isEmpty {
+                        Button("Allow Notifications") {
+                            Task {
+                                await model.alerts.ask()
+                                // Once it's been turned down, only Settings can change it.
+                                if !model.alerts.isAllowed, let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
+                            }
+                        }
+                    }
+                } header: {
+                    Text("Updates")
+                } footer: {
+                    Text("Pinion checks your sources when you open it, and now and then in the background. iOS decides when, and stops altogether if you swipe Pinion away in the app switcher.")
                 }
                 Section("Help") {
                     NavigationLink { LogView() } label: { Label("Last Install", systemImage: "text.alignleft") }

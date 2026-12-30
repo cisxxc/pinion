@@ -16,7 +16,8 @@ phones = [(r, d["deviceTypeIdentifier"]) for r, l in devices.items() if "iOS-27"
 runtime, kind = max(phones)
 print(kind, runtime)')"
 device=$(xcrun simctl create "Pinion Check" "$kind" "$runtime")
-trap 'xcrun simctl shutdown "$device" 2>/dev/null; xcrun simctl delete "$device"' EXIT
+server=
+trap '[ -z "$server" ] || kill $server 2>/dev/null; xcrun simctl shutdown "$device" 2>/dev/null; xcrun simctl delete "$device"' EXIT
 xcrun simctl boot "$device"
 xcrun simctl bootstatus "$device" -b > /dev/null
 
@@ -39,6 +40,22 @@ unzip -q "$documents/served.ipa" -d .build/served
 said=$(codesign --verify --strict --deep --verbose=2 .build/served/Payload/Check.app 2>&1 || true)
 grep "Check.app: valid on disk" <<< "$said"
 
+echo "== a source, from adding it to updating an app"
+web=.build/source && rm -rf $web && mkdir -p $web && cp "$files/in.ipa" $web/
+python3 - $web <<'END'
+import json, sys
+def app(name, about, versions):
+    listed = [{"version": v, "date": d, "localizedDescription": n, "size": 4096, "downloadURL": "http://127.0.0.1:8177/in.ipa"} for v, d, n in versions]
+    return {"name": name, "bundleIdentifier": "com.example." + name.lower(), "developerName": "Example", "subtitle": about, "localizedDescription": about + ". It exists to test Pinion.", "versions": listed}
+history = [("2.0", "2026-12-28", "Opens faster, and remembers your place."), ("1.0", "2026-11-02", "The first version.")]
+apps = [app("Reader", "Books and articles", history), app("Podcasts", "Shows you follow", history), app("Weather", "Rain, mostly", history[:1])]
+json.dump({"name": "Example Apps", "apps": apps}, open(sys.argv[1] + "/apps.json", "w"))
+json.dump({"name": "More Examples", "apps": apps[2:]}, open(sys.argv[1] + "/more.json", "w"))
+END
+python3 -m http.server 8177 --bind 127.0.0.1 --directory $web > /dev/null 2>&1 &
+server=$!
+xcrun simctl launch --console-pty --terminate-running-process "$device" $id --sources-check | tr -d '\r' | grep self-check | tee /dev/stderr | grep -q "SOURCES PASSED"
+
 # Set PICTURES to a folder to see what the app looks like. Nothing depends on these working.
 picture() {
     xcrun simctl launch --terminate-running-process "$device" $id --demo "$2" || return 0
@@ -48,7 +65,7 @@ picture() {
 }
 if [ -n "${PICTURES:-}" ]; then
     mkdir -p "$PICTURES"
-    for screen in library sign certificate certificates; do picture $screen $screen; done
+    for screen in library updates sources source-apps source-app certificates; do picture $screen $screen; done
     xcrun simctl ui "$device" appearance dark || true
     picture library-dark library
 fi

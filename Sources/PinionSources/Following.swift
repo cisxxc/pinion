@@ -1,0 +1,53 @@
+import Foundation
+
+/// Which app of which source something in the library came from, and which version that was.
+public struct Following: Codable, Sendable, Equatable {
+    public var source: URL
+    public var bundleID: String
+    public var name: String
+    /// As the source wrote it. For modified apps that's often not the version in the app itself.
+    public var version: String
+    public var build: String?
+    public var date: Date?
+
+    public init(_ app: SourceApp, _ version: SourceVersion, from source: URL) {
+        self.init(app, version: version.version, build: version.build, date: version.date, from: source)
+    }
+
+    /// For an app that was imported from a file, where the source's own version isn't known.
+    public init(_ app: SourceApp, version: String, build: String? = nil, date: Date? = nil, from source: URL) {
+        self.source = source
+        bundleID = app.bundleID
+        name = app.name
+        self.version = version
+        self.build = build
+        self.date = date
+    }
+
+    public func find(in feed: SourceFeed) -> SourceApp? {
+        let candidates = feed.apps.filter { $0.bundleID == bundleID }
+        // Still the same app if it's been renamed, unless there are variants to mix it up with.
+        return candidates.first { $0.name == name } ?? (candidates.count == 1 ? candidates[0] : nil)
+    }
+
+    /// The newer version, if there is one that runs on this device.
+    public func update(in feed: SourceFeed, osVersion: String) -> SourceVersion? {
+        guard let latest = find(in: feed)?.latest(for: osVersion) else { return nil }
+        return isOlder(than: latest) ? latest : nil
+    }
+
+    func isOlder(than other: SourceVersion) -> Bool {
+        switch VersionOrder.compare(version, other.version) {
+        case .orderedAscending: return true
+        case .orderedDescending: return false
+        case .orderedSame: break
+        }
+        if let build, let theirs = other.build {
+            let order = VersionOrder.compare(build, theirs)
+            if order != .orderedSame { return order == .orderedAscending }
+        }
+        // Modified apps are often changed without a new version.
+        if let date, let theirs = other.date { return theirs > date }
+        return false
+    }
+}

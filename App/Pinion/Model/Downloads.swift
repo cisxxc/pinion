@@ -1,0 +1,169 @@
+import Foundation
+import Observation
+import PinionSources
+
+/// Travels with the download itself, so that one that finishes after Pinion was closed still ends up in the right place.
+struct DownloadRequest: Codable, Sendable, Identifiable {
+    var id = UUID()
+    var name: String
+    var iconURL: URL?
+    var url: URL
+    var size: Int64?
+    var following: Following
+    /// The app this is another version of, if it's in the library already.
+    var replaces: UUID?
+    /// A version not to offer afterwards, for when an older one was picked on purpose.
+    var skips: String?
+}
+
+/// Downloads apps. iOS does the work, so it goes on while Pinion isn't open.
+@MainActor @Observable
+final class Downloads {
+    struct Item: Identifiable {
+        enum State: Equatable {
+            /// The fraction is missing if the server doesn't say how big the app is.
+            case downloading(Double?)
+            case adding
+            case failed(String)
+        }
+
+        let request: DownloadRequest
+        var state: State
+        var id: UUID { request.id }
+        var isActive: Bool { if case .failed = state { false } else { true } }
+    }
+
+    static let sessionID = "io.github.cisxxc.pinion.downloads"
+
+    private(set) var items: [Item] = []
+    /// Takes the finished file. Set before anything can finish.
+    @ObservationIgnored var finish: (DownloadRequest, URL) async throws -> Void = { _, _ in }
+    @ObservationIgnored private var session: URLSession!
+    @ObservationIgnored private var isSettled = false
+
+    init() {
+        let configuration = URLSessionConfiguration.background(withIdentifier: Self.sessionID)
+        configuration.isDiscretionary = false
+        configuration.sessionSendsLaunchEvents = true
+        let delegate = DownloadDelegate { event in Task { @MainActor [weak self] in await self?.handle(event) } }
+        session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
+        // Whatever was still going when Pinion last closed.
+        Task {
+            for task in await session.allTasks {
+                if let request = DownloadRequest(task), item(request.id) == nil { items.append(Item(request: request, state: .downloading(nil))) }
+            }
+        }
+    }
+
+    func item(_ id: UUID) -> Item? { items.first { $0.id == id } }
+    /// The download of an app from a source, whichever version it is.
+    func item(for app: SourceApp, from source: URL) -> Item? {
+        items.last { $0.request.following.source == source && $0.request.following.bundleID == app.bundleID && $0.request.following.name == app.name }
+    }
+    func item(replacing id: UUID) -> Item? { items.last { $0.request.replaces == id } }
+
+    func start(_ request: DownloadRequest) {
+        items.removeAll { !$0.isActive && $0.request.following.source == request.following.source && $0.request.name == request.name }
+        items.append(Item(request: request, state: .downloading(0)))
+        let task = session.downloadTask(with: request.url)
+        task.taskDescription = (try? JSONEncoder().encode(request)).map { String(decoding: $0, as: UTF8.self) }
+        if let size = request.size { task.countOfBytesClientExpectsToReceive = size }
+        task.resume()
+    }
+
+    func stop(_ id: UUID) {
+        items.removeAll { $0.id == id }
+        Task {
+            for task in await session.allTasks where DownloadRequest(task)?.id == id { task.cancel() }
+        }
+    }
+
+    /// Waits for downloads that finished in the background to be put away, within the time iOS gives.
+    func settle() async {
+        for _ in 0..<100 {
+            if isSettled, !items.contains(where: { $0.state == .adding }) { break }
+            try? await Task.sleep(for: .milliseconds(200))
+        }
+        isSettled = false
+    }
+
+    private func handle(_ event: DownloadDelegate.Event) async {
+        switch event {
+        case .progress(let request, let received, let expected):
+            let total = expected > 0 ? expected : request.size ?? 0
+            // Late news about one that was stopped mustn't bring it back.
+            set(request, .downloading(total > 0 ? min(1, Double(received) / Double(total)) : nil), addsIt: false)
+        case .finished(let request, let file):
+            set(request, .adding, addsIt: true)
+            do {
+                try await finish(request, file)
+                items.removeAll { $0.id == request.id }
+            } catch {
+                set(request, .failed(error.localizedDescription), addsIt: true)
+            }
+            try? FileManager.default.removeItem(at: file)
+        case .failed(let request, let message):
+            set(request, .failed(message), addsIt: true)
+        case .settled:
+            isSettled = true
+        }
+    }
+
+    private func set(_ request: DownloadRequest, _ state: Item.State, addsIt: Bool) {
+        if let index = items.firstIndex(where: { $0.id == request.id }) {
+            // Progress can be reported a little late.
+            if items[index].state == .adding, case .downloading = state { return }
+            items[index].state = state
+        } else if addsIt {
+            items.append(Item(request: request, state: state))
+        }
+    }
+}
+
+extension DownloadRequest {
+    init?(_ task: URLSessionTask) {
+        guard let text = task.taskDescription, let request = try? JSONDecoder().decode(Self.self, from: Data(text.utf8)) else { return nil }
+        self = request
+    }
+}
+
+private final class DownloadDelegate: NSObject, URLSessionDownloadDelegate {
+    enum Event: Sendable {
+        case progress(DownloadRequest, received: Int64, expected: Int64)
+        case finished(DownloadRequest, URL)
+        case failed(DownloadRequest, String)
+        case settled
+    }
+
+    private let send: @Sendable (Event) -> Void
+    init(send: @escaping @Sendable (Event) -> Void) { self.send = send }
+
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+        guard let request = DownloadRequest(downloadTask) else { return }
+        send(.progress(request, received: totalBytesWritten, expected: totalBytesExpectedToWrite))
+    }
+
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+        guard let request = DownloadRequest(downloadTask) else { return }
+        if let status = (downloadTask.response as? HTTPURLResponse)?.statusCode, !(200..<300).contains(status) {
+            send(.failed(request, status == 404 ? "The app isn’t at the address the source gives." : "The server answered with error \(status)."))
+            return
+        }
+        // iOS deletes its own copy as soon as this returns.
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("Download-\(request.id).ipa")
+        do {
+            try? FileManager.default.removeItem(at: file)
+            try FileManager.default.moveItem(at: location, to: file)
+            send(.finished(request, file))
+        } catch {
+            send(.failed(request, error.localizedDescription))
+        }
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
+        guard let error, (error as? URLError)?.code != .cancelled, let request = DownloadRequest(task) else { return }
+        send(.failed(request, error.localizedDescription))
+    }
+
+    func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) { send(.settled) }
+}
