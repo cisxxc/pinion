@@ -1,11 +1,9 @@
 import SwiftUI
-import UniformTypeIdentifiers
 
 /// The whole of phase 0 on one screen: a certificate, an app, and a button. The real design comes later.
 struct ProofView: View {
     @Bindable var model: ProofModel
     @State private var importing: ProofModel.FileKind?
-    @State private var isImporting = false
 
     var body: some View {
         NavigationStack {
@@ -56,10 +54,11 @@ struct ProofView: View {
             }
             .navigationTitle("Pinion")
         }
-        .fileImporter(isPresented: $isImporting, allowedContentTypes: importing?.types ?? [.data]) { result in
-            guard let kind = importing else { return }
-            model.imported(kind, result)
+        .sheet(item: $importing) { kind in
+            FilePicker { model.open($0, as: kind) }.ignoresSafeArea()
         }
+        // Files shared to Pinion from another app.
+        .onOpenURL { model.open($0) }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             model.checkTrust()
         }
@@ -68,21 +67,9 @@ struct ProofView: View {
     private func row(_ title: LocalizedStringKey, _ value: String?, _ kind: ProofModel.FileKind) -> some View {
         Button {
             importing = kind
-            isImporting = true
         } label: {
             LabeledContent(title) { Text(value ?? "Choose") }
         }
         .tint(.primary)
-    }
-}
-
-extension ProofModel.FileKind {
-    var types: [UTType] {
-        let names = switch self {
-        case .certificate: ["p12", "pfx"]
-        case .profile: ["mobileprovision"]
-        case .app: ["ipa"]
-        }
-        return names.compactMap { UTType(filenameExtension: $0) }
     }
 }

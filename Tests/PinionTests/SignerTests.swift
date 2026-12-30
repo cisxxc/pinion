@@ -251,6 +251,14 @@ struct ReadSignature {
         #expect(result["get-task-allow"] as? Bool == true)
     }
 
+    @Test func knowsWhichAppAProfileIsFor() throws {
+        let identity = try FakeIdentity()
+        #expect(try Fixture.profile(for: identity).onlyBundleID == nil)
+        let single = try Fixture.profile(for: identity, entitlements: ["application-identifier": "TEAM.com.one.app"])
+        #expect(single.onlyBundleID == "com.one.app")
+        #expect(single.entitlements(for: "com.other", requested: [:])["application-identifier"] as? String == "TEAM.com.one.app")
+    }
+
     @Test func expiredOrMismatchedProfilesAreRefused() throws {
         let identity = try FakeIdentity()
         #expect(throws: SigningError.self) { try AppSigner(identity: identity, profile: Fixture.profile(for: identity, expires: .distantPast)) }

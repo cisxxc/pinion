@@ -7,7 +7,18 @@ import UIKit
 
 @MainActor @Observable
 final class ProofModel {
-    enum FileKind { case certificate, profile, app }
+    enum FileKind: CaseIterable, Identifiable {
+        case certificate, profile, app
+        var id: Self { self }
+
+        var extensions: [String] {
+            switch self {
+            case .certificate: ["p12", "pfx"]
+            case .profile: ["mobileprovision"]
+            case .app: ["ipa"]
+            }
+        }
+    }
 
     var password: String { didSet { save(password.data(using: .utf8), .password) } }
     var bundleID = ""
@@ -55,11 +66,16 @@ final class ProofModel {
 
     // MARK: Files
 
-    func imported(_ kind: FileKind, _ result: Result<URL, any Error>) {
+    /// - Parameter wanted: What it was chosen as. Files shared from other apps are told apart by their names.
+    func open(_ url: URL, as wanted: FileKind? = nil) {
+        let isScoped = url.startAccessingSecurityScopedResource()
+        defer { if isScoped { url.stopAccessingSecurityScopedResource() } }
         do {
-            let url = try result.get()
-            let isScoped = url.startAccessingSecurityScopedResource()
-            defer { if isScoped { url.stopAccessingSecurityScopedResource() } }
+            let kind = FileKind.allCases.first { $0.extensions.contains(url.pathExtension.lowercased()) }
+            guard let kind, wanted == nil || kind == wanted else {
+                let names = (wanted?.extensions ?? FileKind.allCases.flatMap(\.extensions)).map { ".\($0)" }
+                throw SigningError("\(url.lastPathComponent) isn't the right kind of file. Choose a \(names.formatted(.list(type: .or))) file.")
+            }
             switch kind {
             case .certificate:
                 let data = try Data(contentsOf: url)
@@ -82,6 +98,7 @@ final class ProofModel {
                 app = copy
                 appName = url.lastPathComponent
             }
+            log.append("Added \(url.lastPathComponent)")
         } catch {
             log.append(error.localizedDescription)
         }
@@ -128,6 +145,9 @@ final class ProofModel {
                 return try signer.sign(ipa: app, in: folder, options: options)
             }.value
             log.append("\(signed.name) \(signed.version) (\(signed.bundleID))")
+            if let only = try ProvisioningProfile(data: profile).onlyBundleID, only != signed.bundleID {
+                log.append("This profile is for \(only). The app should still open, but choosing files in it may not work. To avoid that, use \(only) as the bundle ID. Only one app at a time can have it.")
+            }
             for timing in signed.timings {
                 log.append("\(timing.step): \(timing.seconds.formatted(.number.precision(.fractionLength(3)))) s")
             }

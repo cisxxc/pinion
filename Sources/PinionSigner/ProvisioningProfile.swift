@@ -45,6 +45,13 @@ public struct ProvisioningProfile: Sendable {
         return entitlements["get-task-allow"] as? Bool == true ? .development : .adHoc
     }
 
+    /// The one identifier it was made for, or nil if it covers any. Apps signed under another one
+    /// still open, but iOS doesn't let them have the files that are chosen in them.
+    public var onlyBundleID: String? {
+        guard let identifier = entitlements["application-identifier"] as? String, !identifier.hasSuffix("*") else { return nil }
+        return identifier.firstIndex(of: ".").map { String(identifier[identifier.index(after: $0)...]) }
+    }
+
     /// What an app is signed with: its identity, and the permissions it asks for that the profile allows.
     func entitlements(for bundleID: String, requested: [String: Any]) -> [String: Any] {
         let allowed = entitlements

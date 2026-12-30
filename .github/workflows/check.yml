@@ -1,16 +1,17 @@
 name: Check
 
-# Runs on your own Mac, which is free. It needs GitHub's runner app: see the README.
-# "Run workflow" can use one of GitHub's Macs instead, which comes out of the monthly allowance.
+# Uses one of GitHub's Macs, which comes out of the monthly allowance, so it only runs for main or on
+# request. "Run workflow" can use your own Mac instead, which is free: see the README.
 on:
   workflow_dispatch:
     inputs:
       where:
         description: Which Mac to use
         type: choice
-        options: [my-mac, github]
-        default: my-mac
+        options: [github, my-mac]
+        default: github
   push:
+    branches: [main]
     paths: ["Sources/**", "Tests/**", "App/**", "scripts/**", "Package.swift", ".github/workflows/check.yml"]
 
 concurrency:
@@ -22,7 +23,7 @@ permissions:
 
 jobs:
   mac:
-    runs-on: ${{ inputs.where == 'github' && 'xcode-27' || fromJSON('["self-hosted", "macOS"]') }}
+    runs-on: ${{ inputs.where == 'my-mac' && fromJSON('["self-hosted", "macOS"]') || 'xcode-27' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7

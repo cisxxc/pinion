@@ -2,7 +2,7 @@
 
 Signs and installs iOS apps on the phone itself, with your own developer certificate. For iOS 27 and later.
 
-**Phase 0 is done**: a signer written in Swift makes apps that iOS installs and opens. The app is one plain screen for now. Updates, mods and the real design come later.
+It's at **phase 0**: proving that a signer written in Swift makes apps that iOS installs and opens. The app is one plain screen for now. Updates, mods and the real design come later.
 
 ## Try it
 
@@ -12,6 +12,8 @@ You need a Mac with Xcode 27, an iPhone on iOS 27 with Developer Mode on, and a 
 2. In Pinion, choose the `.p12`, the profile and type the password.
 3. Tap **Download local certificate** and allow it in Safari. In Settings, install it under **Profile Downloaded**, then switch it on under **General › About › Certificate Trust Settings**.
 4. Choose an `.ipa` that isn't encrypted, and tap **Sign and install**.
+
+Files can also be sent to Pinion from the Files app: hold one, tap **Share**, and choose Pinion.
 
 If iOS asks to install but the app never arrives, turn on **Compatible install** and try again.
 
@@ -43,13 +45,9 @@ KEEP=/tmp/pinion scripts/check-signature.sh   # signs an app and has Apple's cod
 scripts/check-app.sh /tmp/pinion              # runs the app in a simulator
 ```
 
-Every push runs all three on your own Mac, and builds an unsigned `Pinion.ipa`. That needs GitHub's runner app, set up once:
+GitHub runs all three and builds an unsigned `Pinion.ipa` when code reaches `main`, or from **Actions › Check › Run workflow**. A run takes about 6 minutes of Mac time from your monthly allowance.
 
-1. On GitHub, open **Settings › Actions › Runners › New self-hosted runner** and choose **macOS**, **ARM64**.
-2. Run the commands it shows in Terminal, and accept the defaults.
-3. Start it with `./run.sh` whenever you want checks to run. They wait until it's on.
-
-Keep the repository private while it's connected, as a runner does whatever the repository's workflows say. Without it, use **Actions › Check › Run workflow** and choose `github`, which takes about 6 minutes from your monthly allowance.
+It can use your own Mac instead, for free, by choosing `my-mac` there. That needs GitHub's runner app: open **Settings › Actions › Runners › New self-hosted runner**, choose **macOS** and **ARM64**, and run the commands it shows. Keep the repository private while it's connected, as a runner does whatever the repository's workflows say.
 
 ## Limits for now
 
