@@ -75,8 +75,8 @@ sim() { xcrun -sdk iphonesimulator clang -arch arm64 -mios-simulator-version-min
 sim $mods/host.m -framework UIKit -framework UniformTypeIdentifiers -Wl,-headerpad,0x1000 -o $mods/Payload/Host.app/Host
 echo 'void MSHookMessageEx(void) {}' > $mods/stub.c
 # The name it goes by on a jailbroken phone, which is what mods are made with.
-sim -dynamiclib $mods/stub.c -install_name /Library/Frameworks/CydiaSubstrate.framework/CydiaSubstrate -o $mods/stub.dylib
-sim -dynamiclib $mods/tweak.m $mods/stub.dylib -framework Foundation -install_name /usr/lib/TweakInject/Tweak.dylib -o $mods/deb/var/jb/usr/lib/TweakInject/Tweak.dylib
+sim -dynamiclib -Wl,-not_for_dyld_shared_cache $mods/stub.c -install_name /Library/Frameworks/CydiaSubstrate.framework/CydiaSubstrate -o $mods/stub.dylib
+sim -dynamiclib -Wl,-not_for_dyld_shared_cache $mods/tweak.m $mods/stub.dylib -framework Foundation -install_name /usr/lib/TweakInject/Tweak.dylib -o $mods/deb/var/jb/usr/lib/TweakInject/Tweak.dylib
 python3 - $mods <<'END'
 import io, plistlib, sys, tarfile
 mods = sys.argv[1]

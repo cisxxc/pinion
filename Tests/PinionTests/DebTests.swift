@@ -49,6 +49,10 @@ import Testing
         #expect(try Data(contentsOf: out.appendingPathComponent("usr/empty")).isEmpty)
         #expect(!FileManager.default.fileExists(atPath: out.appendingPathComponent("link").path))
 
+        // The other way of writing names
+        let bsd = "!<arch>\n" + "#1/16           0           0     0     100644  20        `\ncontrol.tar\0\0\0\0\0text"
+        #expect(throws: ArchiveError("This .deb file is incomplete.")) { try DebReader(Data(bsd.utf8)) }
+
         // Damage is noticed or harmless, but never a crash.
         var broken = try Data(contentsOf: folder.url.appendingPathComponent("a.deb"))
         for place in stride(from: 200, to: broken.count, by: broken.count / 23) {

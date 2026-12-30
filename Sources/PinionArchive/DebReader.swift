@@ -23,7 +23,13 @@ public struct DebReader: Sendable {
             var name = field(0..<16)
             if name.hasSuffix("/") { name.removeLast() }
             guard let size = Int(field(48..<58)), size >= 0, size <= data.endIndex - place - 60 else { throw ArchiveError("This .deb file is damaged.") }
-            parts[name] = data[(place + 60)..<(place + 60 + size)]
+            var content = data[(place + 60)..<(place + 60 + size)]
+            // The way BSD and Apple's tools write it, with the name at the start of the file itself.
+            if name.hasPrefix("#1/"), let length = Int(name.dropFirst(3)), length >= 0, length <= size {
+                name = String(decoding: content.prefix(length).prefix { $0 != 0 }, as: UTF8.self)
+                content = content.dropFirst(length)
+            }
+            parts[name] = content
             place += 60 + size + size % 2
         }
         func part(_ name: String) throws -> Data {
