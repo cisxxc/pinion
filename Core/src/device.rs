@@ -50,7 +50,6 @@ pub async fn pair(request: Pair, teller: Teller) -> Result<Paired, Problem> {
     if let Some(key) = request.key.and_then(|k| BASE64_STANDARD.decode(k).ok()).and_then(|k| <[u8; 16]>::try_from(k).ok()) {
         host.alt_irk = key;
     }
-    let key = BASE64_STANDARD.encode(host.alt_irk);
     let failed = Problem::during("pairing");
     // Both kinds of address, as some networks only have the newer one.
     let listener = match TcpListener::bind("[::]:0").await {
@@ -58,9 +57,12 @@ pub async fn pair(request: Pair, teller: Teller) -> Result<Paired, Problem> {
         Err(_) => TcpListener::bind("0.0.0.0:0").await.map_err(|e| Problem::new("pairing", e.to_string()))?,
     };
     let port = listener.local_addr().map_err(|e| Problem::new("pairing", e.to_string()))?.port();
-    let identifier = pairing.identifier().to_string();
-    let records: serde_json::Map<_, _> = host.mdns_txt_records(&identifier).into_iter().map(|(k, v)| (k, v.into())).collect();
-    teller.tell(json!({ "kind": "listening", "port": port, "identifier": identifier, "records": records }));
+    let announce = |pairing: &RpPairingFile, host: &PairableHostInfo| {
+        let identifier = pairing.identifier().to_string();
+        let records: serde_json::Map<_, _> = host.mdns_txt_records(&identifier).into_iter().map(|(k, v)| (k, v.into())).collect();
+        teller.tell(json!({ "kind": "listening", "port": port, "identifier": identifier, "records": records }));
+    };
+    announce(&pairing, &host);
 
     stoppable(&request.id, async {
         loop {
@@ -71,12 +73,20 @@ pub async fn pair(request: Pair, teller: Teller) -> Result<Paired, Problem> {
             match result {
                 Ok(device) => {
                     return Ok(Paired {
-                        pairing: BASE64_STANDARD.encode(pairing.to_bytes()), key: key.clone(),
+                        pairing: BASE64_STANDARD.encode(pairing.to_bytes()), key: BASE64_STANDARD.encode(host.alt_irk),
                         udid: device.remotepairing_udid, name: device.name, model: device.model,
                     });
                 }
                 // A wrong code, or the screen was closed. It can simply be tried again.
-                Err(error) => teller.tell(json!({ "kind": "again", "problem": failed(error).message })),
+                Err(error) => {
+                    let message = failed(error).message;
+                    // The iPhone still knows Pinion from the last time, and only wants to check. It takes someone new to start over.
+                    if message.contains("pair-verify") {
+                        (pairing, host) = (RpPairingFile::generate(NAME), PairableHostInfo::generate(NAME, "Mac17,7"));
+                        announce(&pairing, &host);
+                    }
+                    teller.tell(json!({ "kind": "again", "problem": message }));
+                }
             }
         }
     })

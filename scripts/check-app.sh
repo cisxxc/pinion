@@ -21,6 +21,7 @@ trap '[ -z "$server" ] || kill $server 2>/dev/null; xcrun simctl shutdown "$devi
 xcrun simctl boot "$device"
 xcrun simctl bootstatus "$device" -b > /dev/null
 
+scripts/get-core.sh iphonesimulator
 xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Debug -destination "id=$device" -derivedDataPath .build/app build > .build/app.log 2>&1 || { grep error: .build/app.log; exit 1; }
 xcrun simctl install "$device" .build/app/Build/Products/Debug-iphonesimulator/Pinion.app
 # The icons that Settings offers have to be in the app under the same names.
