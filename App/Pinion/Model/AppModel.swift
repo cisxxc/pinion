@@ -21,6 +21,7 @@ final class AppModel {
     let queue = InstallQueue()
     let backups = AutomaticBackups()
     let link = DeviceLink()
+    let crashes = CrashReports()
     let accounts = AccountStore()
     @ObservationIgnored let live = LiveProgress()
 
@@ -390,6 +391,7 @@ final class AppModel {
         accounts.load()
         link.load()
         localCertificate.check()
+        tellInterrupted()
         if let ready { showReady(ready) }
         ready = nil
         startWanted()
@@ -404,6 +406,20 @@ final class AppModel {
         tellWidget()
         await alerts.tellRevoked(await certificates.checkWithApple())
         await backups.runIfDue(self)
+    }
+
+    /// Pinion closed in the middle of an install. That's how it should be if it was installing itself, and otherwise worth saying.
+    private func tellInterrupted() {
+        guard let last = installer.takeInterrupted() else { return }
+        var record = last.record
+        if record.bundleID == Bundle.main.bundleIdentifier, let install = last.install, record.version == OwnUpdate.currentVersion {
+            installer.history.add(record)
+            library.update(last.appID) { $0.lastInstall = install }
+            return
+        }
+        record.problem = String(localized: "Pinion closed before it was finished.")
+        installer.history.add(record)
+        problem = String(localized: "Pinion closed before \(record.name) was installed. Settings › Last Install says how far it got, and why, once iOS has told Pinion.")
     }
 
     /// Something from the share sheet, if iOS didn't open Pinion with it.

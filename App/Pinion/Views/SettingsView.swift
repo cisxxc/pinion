@@ -140,7 +140,7 @@ struct LogView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        let log = model.installer.log
+        let log = model.installer.log + (model.crashes.last.isEmpty ? [] : [""] + model.crashes.last)
         List(Array(log.enumerated()), id: \.offset) { _, line in
             Text(line).font(.footnote.monospaced()).textSelection(.enabled)
         }

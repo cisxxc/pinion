@@ -49,7 +49,11 @@ struct AccountView: View {
         .confirmationDialog("Replace a certificate?", isPresented: $isReplacing, titleVisibility: .visible) {
             Button("Replace", role: .destructive) { make(replacing: true) }
         } message: {
-            Text("One that this account already has is ended to make room. Apps that were signed with it by another tool, such as SideStore or Xcode, stop opening until you sign them again there.")
+            if OwnSignature.profile?.teamID == account?.teamID {
+                Text("Pinion itself was signed with this account. If its certificate is the one that’s ended, Pinion stops opening until you install it again the way you did before.")
+            } else {
+                Text("One that this account already has is ended to make room. Apps that were signed with it by another tool, such as SideStore or Xcode, stop opening until you sign them again there.")
+            }
         }
         .onChange(of: phase) {
             // Back from Settings or from WireGuard.

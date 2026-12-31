@@ -77,6 +77,7 @@ final class DeviceLink {
         var records: [String: String]?
         var code: String?
         var percent: Double?
+        var name: String?
     }
 
     /// Waits for someone to choose Pinion in the iPhone's settings, and shows them the code.
@@ -247,7 +248,7 @@ final class DeviceLink {
     }
 
     /// - Parameter app: The signed app's folder.
-    func install(_ app: URL, progress: @escaping @MainActor (Double) -> Void) async throws {
+    func install(_ app: URL, said: @escaping @MainActor (String) -> Void, progress: @escaping @MainActor (Double) -> Void) async throws {
         guard let pairing else { throw Core.Problem(kind: "notPaired", message: "") }
         await startLoopback()
         let id = UUID().uuidString
@@ -255,8 +256,11 @@ final class DeviceLink {
         defer { if installID == id { installID = nil } }
         struct Nothing: Decodable, Sendable {}
         let _: Nothing = try await Core.run(Connection(pairing: pairing.pairing, id: id, path: app.path), hear: { data in
-            guard let percent = (try? JSONDecoder().decode(Event.self, from: data))?.percent else { return nil }
-            Task { @MainActor in progress(percent / 100) }
+            guard let event = try? JSONDecoder().decode(Event.self, from: data) else { return nil }
+            Task { @MainActor in
+                if let percent = event.percent { progress(percent / 100) }
+                if let name = event.name { said(name) }
+            }
             return nil
         }) { pinion_install($0, Core.tell, $1) }
         status = .ready

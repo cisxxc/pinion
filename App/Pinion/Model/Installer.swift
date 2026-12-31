@@ -29,9 +29,38 @@ final class Installer {
     private(set) var appID: UUID?
     private(set) var step: Step?
     /// What happened during the last install. Names and identifiers, but nothing secret.
-    private(set) var log: [String] = []
+    /// It's kept as it's written, so that it's still there if Pinion closes halfway.
+    private(set) var log: [String] = [] { didSet { try? log.joined(separator: "\n").write(to: Self.logFile, atomically: true, encoding: .utf8) } }
+    private static let logFile = URL.applicationSupportDirectory.appendingPathComponent("last-install.txt")
     let history = InstallHistory()
     @ObservationIgnored private var record: InstallRecord?
+
+    /// An install that Pinion is still busy with.
+    struct Unfinished: Codable {
+        var appID: UUID
+        var record: InstallRecord
+        var install: LibraryApp.Install?
+    }
+    private static let unfinishedFile = URL.applicationSupportDirectory.appendingPathComponent("unfinished.json")
+    /// The one that Pinion was busy with when it closed.
+    private(set) var interrupted: Unfinished?
+
+    init() {
+        log = (try? String(contentsOf: Self.logFile, encoding: .utf8))?.split(separator: "\n").map(String.init) ?? []
+        interrupted = (try? Data(contentsOf: Self.unfinishedFile)).flatMap { try? JSONDecoder().decode(Unfinished.self, from: $0) }
+        remember(nil)
+    }
+
+    private func remember(_ unfinished: Unfinished?) {
+        guard let unfinished else { return (try? FileManager.default.removeItem(at: Self.unfinishedFile)) ?? () }
+        try? JSONEncoder().encode(unfinished).write(to: Self.unfinishedFile, options: .atomic)
+    }
+
+    /// - Returns: What it was, the first time that it's asked.
+    func takeInterrupted() -> Unfinished? {
+        defer { interrupted = nil }
+        return interrupted
+    }
     private var server: InstallServer?
     @ObservationIgnored private var link: DeviceLink?
     private var folder: URL?
@@ -67,6 +96,9 @@ final class Installer {
         let bundleID = options.bundleID(for: app.details.bundleID)
         record = InstallRecord(name: app.name, version: app.details.version, bundleID: bundleID, certificate: certificate.files.account == nil ? certificate.profile(for: bundleID).name : certificate.title)
         log = ["\(app.name) \(app.details.version)", "Certificate: \(certificate.name), \(certificate.profile.kind.rawValue)"]
+        log.append("Pinion \(OwnUpdate.currentVersion), iOS \(UIDevice.current.systemVersion), \(app.size.formatted(.byteCount(style: .file)))")
+        if link != nil { log.append("Pinion itself: \(Self.ownSignature(beside: certificate))") }
+        if let record { remember(.init(appID: app.id, record: record)) }
         for mod in mods { log.append("Mod: \([mod.contents.name, mod.contents.version].compactMap(\.self).joined(separator: " "))") }
         // Long enough to finish if the app is left for a moment.
         let task = UIApplication.shared.beginBackgroundTask()
@@ -91,7 +123,10 @@ final class Installer {
                 self.link = link
                 step = .sending(0)
                 log.append("Installing it directly")
-                try await link.install(signed.app) { [weak self] fraction in
+                if let record { remember(.init(appID: app.id, record: record, install: install)) }
+                try await link.install(signed.app, said: { [weak self] line in
+                    if let self, run == self.run { log.append(line) }
+                }) { [weak self] fraction in
                     if let self, run == self.run, case .sending = step { step = .sending(fraction) }
                 }
                 guard run == self.run else { throw CancellationError() }
@@ -116,6 +151,8 @@ final class Installer {
             guard run == self.run else { return server.stop() }
             self.server = server
             step = .asking
+            // From here on it's up to iOS, and there's no telling whether someone tapped Cancel.
+            remember(nil)
             log.append("Asking iOS to install it")
             if await !UIApplication.shared.open(server.installLink) { throw SigningError(String(localized: "iOS didn’t open the install link.")) }
         } catch {
@@ -133,6 +170,7 @@ final class Installer {
     /// Stops the server and clears up. iOS doesn't say when it has finished, or if someone tapped Cancel.
     func finish() {
         run = UUID()
+        remember(nil)
         server?.stop()
         server = nil
         link?.stopInstalling()
@@ -143,7 +181,15 @@ final class Installer {
         appID = nil
     }
 
+    /// Ending the certificate that Pinion was signed with would stop Pinion as well.
+    private static func ownSignature(beside certificate: SavedCertificate) -> String {
+        guard let own = OwnSignature.profile else { return "no profile" }
+        let who = certificate.matches(own) ? "the same certificate" : own.teamID == certificate.profile.teamID ? "another certificate from the same account" : "another account"
+        return "\(own.isFree ? "free" : own.kind.rawValue), \(who)"
+    }
+
     private func keep(_ problem: String?) {
+        remember(nil)
         guard var record else { return }
         self.record = nil
         record.problem = problem

@@ -25865,6 +25865,112 @@
     }
    }
   },
+  "Pinion closed before %@ was installed. Settings › Last Install says how far it got, and why, once iOS has told Pinion.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أُغلق Pinion قبل تثبيت %@. تجد في الإعدادات › آخر تثبيت إلى أين وصل، والسبب عندما يخبر iOS Pinion به."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion wurde beendet, bevor %@ installiert war. Unter Einstellungen › Letzte Installation steht, wie weit es kam, und der Grund, sobald iOS ihn Pinion mitgeteilt hat."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion se cerró antes de instalar %@. En Ajustes › Última instalación verás hasta dónde llegó y el motivo, cuando iOS se lo haya comunicado a Pinion."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion s’est fermé avant l’installation de %@. Réglages › Dernière installation indique jusqu’où il est allé, et pourquoi, une fois qu’iOS l’a signalé à Pinion."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@のインストールが終わる前にPinionが終了しました。「設定」›「前回のインストール」で、どこまで進んだかと、iOSから通知され次第その理由を確認できます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Pinion fechou antes de instalar %@. Em Ajustes › Última Instalação você vê até onde chegou e o motivo, assim que o iOS o informar ao Pinion."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion закрылся до того, как приложение %@ было установлено. В разделе «Настройки» › «Последняя установка» видно, на чём он остановился, а также причина, когда iOS сообщит её Pinion."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion 在安装 %@ 之前关闭了。“设置”›“上次安装”会显示进行到哪一步，并在 iOS 告知 Pinion 后显示原因。"
+     }
+    }
+   }
+  },
+  "Pinion closed before it was finished.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أُغلق Pinion قبل أن ينتهي."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion wurde beendet, bevor es fertig war."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion se cerró antes de terminar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion s’est fermé avant la fin."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "完了する前にPinionが終了しました。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Pinion fechou antes de terminar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion закрылся, не закончив."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion 在完成前关闭了。"
+     }
+    }
+   }
+  },
   "Pinion couldn’t find a new address. The source’s own website may have one.": {
    "extractionState": "manual",
    "localizations": {
@@ -26073,6 +26179,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "Pinion 本身"
+     }
+    }
+   }
+  },
+  "Pinion itself was signed with this account. If its certificate is the one that’s ended, Pinion stops opening until you install it again the way you did before.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "وُقّع Pinion نفسه بهذا الحساب. إذا كانت شهادته هي التي ستُنهى، فلن يُفتح Pinion حتى تثبّته من جديد بالطريقة السابقة نفسها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion selbst wurde mit diesem Account signiert. Wenn sein Zertifikat beendet wird, öffnet sich Pinion erst wieder, wenn du es so wie zuvor neu installierst."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El propio Pinion se firmó con esta cuenta. Si se termina su certificado, Pinion dejará de abrirse hasta que lo instales de nuevo como la primera vez."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion lui-même a été signé avec ce compte. Si son certificat est celui qui est révoqué, Pinion ne s’ouvrira plus tant que vous ne l’aurez pas réinstallé comme la première fois."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion自体もこのアカウントで署名されています。Pinionの証明書が終了すると、以前と同じ方法で入れ直すまでPinionを開けなくなります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O próprio Pinion foi assinado com esta conta. Se o certificado dele for o encerrado, o Pinion para de abrir até você instalá-lo de novo como antes."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сам Pinion подписан этим аккаунтом. Если будет отозван его сертификат, Pinion перестанет открываться, пока вы не установите его заново прежним способом."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion 本身也是用此账户签名的。如果终止的是它的证书，Pinion 将无法打开，直到你按之前的方式重新安装。"
      }
     }
    }
