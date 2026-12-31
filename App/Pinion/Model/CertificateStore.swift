@@ -10,27 +10,42 @@ struct SavedCertificate: Identifiable, Sendable {
         var password: String
         var profile: Data
         var added: Date
+        /// More profiles for the same certificate.
+        var others: [Data]?
     }
 
     let id: UUID
     let files: Files
     let name: String
+    /// The first one that hasn't expired, for when it doesn't matter which app it's for.
     let profile: ProvisioningProfile
+    /// All of them, the one it was added with first.
+    let profiles: [ProvisioningProfile]
     /// Whichever ends first, the certificate or the profile.
     let expires: Date
+    private let ends: Date
+    private let der: Data
 
     init(id: UUID, files: Files) throws {
         let identity = try KeychainIdentity(p12: files.p12, password: files.password)
-        profile = try ProvisioningProfile(data: files.profile)
+        profiles = try [ProvisioningProfile(data: files.profile)] + (files.others ?? []).compactMap { try? ProvisioningProfile(data: $0) }
+        profile = profiles.first { $0.expires > .now } ?? profiles[0]
         name = identity.certificate.commonName
+        ends = identity.certificate.expires
+        der = identity.certificate.der
         expires = min(profile.expires, identity.certificate.expires)
         self.id = id
         self.files = files
     }
 
     func signer() throws -> AppSigner {
-        try AppSigner(identity: KeychainIdentity(p12: files.p12, password: files.password), profile: ProvisioningProfile(data: files.profile))
+        try AppSigner(identity: KeychainIdentity(p12: files.p12, password: files.password), profile: profile, others: profiles.filter { $0.data != profile.data })
     }
+
+    /// The one that an app with this bundle ID is signed with.
+    func profile(for bundleID: String) -> ProvisioningProfile { ProvisioningProfile.best(of: profiles, for: bundleID) ?? profile }
+    func expires(for bundleID: String) -> Date { min(ends, profile(for: bundleID).expires) }
+    func matches(_ profile: ProvisioningProfile) -> Bool { profile.certificates.contains(der) }
 }
 
 @MainActor @Observable
@@ -96,6 +111,32 @@ final class CertificateStore {
         all.append(certificate)
         if all.count == 1 { prefer(certificate) }
         return certificate
+    }
+
+    /// Adds a profile to a certificate that's here already.
+    func add(profile data: Data, to id: UUID) throws {
+        guard let old = self[id] else { return }
+        let profile = try ProvisioningProfile(data: data)
+        guard old.matches(profile) else { throw SigningError(String(localized: "This profile is for a different certificate.")) }
+        guard !old.profiles.contains(where: { $0.data == data }) else { return }
+        var files = old.files
+        files.others = (files.others ?? []) + [data]
+        try change(id, files)
+    }
+
+    func remove(profile data: Data, from id: UUID) throws {
+        guard let old = self[id], old.profiles.count > 1 else { return }
+        var files = old.files
+        var rest = old.profiles.map(\.data).filter { $0 != data }
+        files.profile = rest.removeFirst()
+        files.others = rest.isEmpty ? nil : rest
+        try change(id, files)
+    }
+
+    private func change(_ id: UUID, _ files: SavedCertificate.Files) throws {
+        let new = try SavedCertificate(id: id, files: files)
+        try Keychain.certificates.write(PropertyListEncoder().encode(files), id.uuidString)
+        if let index = all.firstIndex(where: { $0.id == id }) { all[index] = new }
     }
 
     /// From a backup. Expired ones come back too, as they say so themselves.

@@ -72,7 +72,7 @@ struct LinkView: View {
         switch found {
         case .source(let feed):
             Section {
-                row(feed.iconURL, feed.name, "\(feed.apps.count) apps")
+                row(feed.iconURL, feed.name, String(localized: "\(feed.apps.count) apps"))
             } footer: {
                 if model.sources[address] != nil { Text("You have this source already.") }
             }
@@ -83,7 +83,7 @@ struct LinkView: View {
             }
         case .file(let name, let size):
             Section {
-                row(nil, name, size.map { $0.formatted(.byteCount(style: .file)) } ?? "Size not given")
+                row(nil, name, size.map { $0.formatted(.byteCount(style: .file)) } ?? String(localized: "Size not given"))
             } footer: {
                 Text("None of your sources list this file, so it won’t get updates.")
             }
@@ -109,9 +109,9 @@ struct LinkView: View {
             case .app(let source, let wanted):
                 let feed = try await SourceStore.fetch(source)
                 guard let app = feed.apps.first(where: { $0.bundleID == wanted }) ?? feed.apps.first(where: { $0.name.localizedCaseInsensitiveCompare(wanted) == .orderedSame }) else {
-                    throw SourceError("\(feed.name) doesn’t have this app.")
+                    throw SourceError(String(localized: "\(feed.name) doesn’t have this app."))
                 }
-                guard let version = app.latest(for: UIDevice.current.systemVersion) else { throw SourceError("\(app.name) doesn’t run on this version of iOS.") }
+                guard let version = app.latest(for: UIDevice.current.systemVersion) else { throw SourceError(String(localized: "\(app.name) doesn’t run on this version of iOS.")) }
                 found = .app(app, version)
             case .file(let url):
                 if let known = model.listing(of: url) { return found = .app(known.app, known.version) }
@@ -119,7 +119,7 @@ struct LinkView: View {
                 request.httpMethod = "HEAD"
                 // Not every server answers this, and the download may still work.
                 let response = try? await URLSession.shared.data(for: request).1 as? HTTPURLResponse
-                if response?.statusCode == 404 { throw SourceError("There’s nothing at this address.") }
+                if response?.statusCode == 404 { throw SourceError(String(localized: "There’s nothing at this address.")) }
                 let size = response.flatMap { (200..<300).contains($0.statusCode) && $0.expectedContentLength > 0 ? $0.expectedContentLength : nil }
                 let name = url.deletingPathExtension().lastPathComponent
                 found = .file(name: name.isEmpty || name == "/" ? link.host : name, size: size)
@@ -127,7 +127,7 @@ struct LinkView: View {
             }
         } catch is CancellationError {
         } catch {
-            problem = error.localizedDescription
+            problem = error.said
         }
     }
 

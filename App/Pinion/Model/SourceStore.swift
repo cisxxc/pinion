@@ -42,7 +42,7 @@ final class SourceStore {
         var problems: [String] = []
         for word in text.split(whereSeparator: { $0.isWhitespace || $0 == "," }).map(String.init) {
             guard let address = SourceAddress(word) else {
-                problems.append("\(word) isn’t an address Pinion can use.")
+                problems.append(String(localized: "\(word) isn’t an address Pinion can use."))
                 continue
             }
             guard self[address.url] == nil else { continue }
@@ -52,7 +52,7 @@ final class SourceStore {
                 all.append(SavedSource(url: address.url, feed: feed))
                 save()
             } catch {
-                problems.append("\(address.url.host() ?? word): \(error.localizedDescription)")
+                problems.append("\(address.url.host() ?? word): \(error.said)")
             }
         }
         return problems
@@ -60,7 +60,7 @@ final class SourceStore {
 
     /// Adds a project from GitHub: its releases, or a source it keeps among its files if it has no apps in those.
     func addProject(_ id: String, early: Bool) async throws {
-        guard case .gitHub(let owner, let repository, _)? = SourceAddress(id) else { throw SourceError("Type it as owner/project.") }
+        guard case .gitHub(let owner, let repository, _)? = SourceAddress(id) else { throw SourceError(String(localized: "Type it as owner/project.")) }
         let releases = SourceAddress.gitHub(owner: owner, repository: repository, early: early)
         do {
             try keep(await Self.fetch(releases), from: releases.url)
@@ -112,7 +112,7 @@ final class SourceStore {
             for url in all.map(\.url) {
                 group.addTask { () -> (URL, Result<SourceFeed, any Error>) in
                     do {
-                        guard let address = SourceAddress(url.absoluteString) else { throw SourceError("This address can’t be used.") }
+                        guard let address = SourceAddress(url.absoluteString) else { throw SourceError(String(localized: "This address can’t be used.")) }
                         return (url, .success(try await Self.fetch(address)))
                     } catch {
                         return (url, .failure(error))
@@ -124,7 +124,7 @@ final class SourceStore {
                     switch result {
                     case .success(let feed): ($0.feed, $0.problem) = (feed, nil)
                     // What it said last time is still worth having.
-                    case .failure(let error): $0.problem = error.localizedDescription
+                    case .failure(let error): $0.problem = error.said
                     }
                 }
             }
@@ -145,12 +145,12 @@ final class SourceStore {
         let (data, response) = try await URLSession.shared.data(for: request)
         if let status = (response as? HTTPURLResponse)?.statusCode, !(200..<300).contains(status) {
             if case .gitHub = address, status == 403 || status == 429 {
-                throw SourceError(token == nil ? "GitHub only allows 60 checks an hour. Try again later, or add a token in Settings." : "GitHub doesn’t allow this right now. Check your token in Settings.")
+                throw SourceError(token == nil ? String(localized: "GitHub only allows 60 checks an hour. Try again later, or add a token in Settings.") : String(localized: "GitHub doesn’t allow this right now. Check your token in Settings."))
             }
             if status == 404, request.url?.host()?.hasSuffix("github.com") == true || request.url?.host() == "raw.githubusercontent.com" {
-                throw SourceError("There’s nothing at this address, or it’s private.")
+                throw SourceError(String(localized: "There’s nothing at this address, or it’s private."))
             }
-            throw SourceError(status == 404 ? "There’s nothing at this address." : "The server answered with error \(status).")
+            throw SourceError(status == 404 ? String(localized: "There’s nothing at this address.") : String(localized: "The server answered with error \(status)."))
         }
         let feed = try address.read(data)
         let file = file(for: address.url)

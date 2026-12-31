@@ -6,9 +6,24 @@ struct MoreOptionsView: View {
     let app: AppDetails
     let available: [ExtraOption]
     @Binding var options: SigningOptions
+    @State private var presets = SigningDefaults.presets
+    @State private var isNaming = false
+    @State private var newName = ""
 
     var body: some View {
         Form {
+            Section {
+                Menu {
+                    ForEach(presets) { preset in
+                        Button(preset.name) { options = options.using(preset, available, hasExtensions: app.extensionCount > 0) }
+                    }
+                    Button("Save These as a Preset", systemImage: "plus") { isNaming = true }
+                } label: {
+                    Label("Presets", systemImage: "slider.horizontal.3")
+                }
+            } footer: {
+                Text("A preset replaces the options below, but not the app’s name, icon, bundle ID or version.")
+            }
             Section {
                 LabeledContent("Version") {
                     TextField(app.version, text: Binding(get: { options.version ?? "" }, set: { options.version = $0.isEmpty ? nil : $0 }))
@@ -25,7 +40,7 @@ struct MoreOptionsView: View {
                 Section("Not Needed Here") {
                     ForEach(others) { option in
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(name(option))
+                            Text(option.title)
                             Text(whyNot(option)).font(.footnote)
                         }
                         .foregroundStyle(.secondary)
@@ -34,6 +49,17 @@ struct MoreOptionsView: View {
             }
         }
         .navigationTitle("More Options")
+        .alert("New Preset", isPresented: $isNaming) {
+            TextField("Name", text: $newName)
+            Button("Save") {
+                let name = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+                newName = ""
+                guard !name.isEmpty else { return }
+                presets.append(SigningPreset(name: name, options: options))
+                SigningDefaults.presets = presets
+            }
+            Button("Cancel", role: .cancel) {}
+        }
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -48,39 +74,19 @@ struct MoreOptionsView: View {
                 Text("Always Light").tag(Optional("Light"))
                 Text("Always Dark").tag(Optional("Dark"))
             }
-        case .files: toggle(name(option), \.sharesFiles)
-        case .game: toggle(name(option), \.isGame)
-        case .links: Toggle(name(option), isOn: Binding(get: { options.refusesLinks != true }, set: { options.refusesLinks = $0 ? nil : true }))
-        case .everything: toggle(name(option), \.getsEverything)
-        case .fullScreen: toggle(name(option), \.isFullScreen)
-        case .duo: toggle(name(option), \.fillsDuo).disabled(options.usesGlass == false)
-        case .modsExtensions: toggle(name(option), \.modsExtensions)
-        case .groups: Toggle(name(option), isOn: Binding(get: { options.leavesOutGroups != true }, set: { options.leavesOutGroups = $0 ? nil : true }))
-        case .profile: Toggle(name(option), isOn: Binding(get: { options.leavesOutProfile != true }, set: { options.leavesOutProfile = $0 ? nil : true }))
-        case .smooth: toggle(name(option), \.isSmooth)
-        case .memory: toggle(name(option), \.getsMoreMemory)
-        case .anyDevice: toggle(name(option), \.runsOnAnyDevice)
-        case .anyVersion: toggle(name(option), \.runsOnAnyVersion)
-        }
-    }
-
-    private func name(_ option: ExtraOption) -> LocalizedStringKey {
-        switch option {
-        case .glass: "Liquid Glass"
-        case .appearance: "Appearance"
-        case .files: "Show in Files"
-        case .game: "Game Mode"
-        case .links: "Open Its Links"
-        case .everything: "Everything Your Profile Allows"
-        case .fullScreen: "Only Full Screen"
-        case .duo: "Fill the iPhone Duo"
-        case .modsExtensions: "Mods in Extensions Too"
-        case .groups: "Shared App Groups"
-        case .profile: "Include the Profile"
-        case .smooth: "120 Hz"
-        case .memory: "More Memory"
-        case .anyDevice: UIDevice.current.userInterfaceIdiom == .pad ? "Fill the iPad’s Screen" : "Run on iPhone"
-        case .anyVersion: "Run on This iOS"
+        case .files: toggle(option.title, \.sharesFiles)
+        case .game: toggle(option.title, \.isGame)
+        case .links: Toggle(option.title, isOn: Binding(get: { options.refusesLinks != true }, set: { options.refusesLinks = $0 ? nil : true }))
+        case .everything: toggle(option.title, \.getsEverything)
+        case .fullScreen: toggle(option.title, \.isFullScreen)
+        case .duo: toggle(option.title, \.fillsDuo).disabled(options.usesGlass == false)
+        case .modsExtensions: toggle(option.title, \.modsExtensions)
+        case .groups: Toggle(option.title, isOn: Binding(get: { options.leavesOutGroups != true }, set: { options.leavesOutGroups = $0 ? nil : true }))
+        case .profile: Toggle(option.title, isOn: Binding(get: { options.leavesOutProfile != true }, set: { options.leavesOutProfile = $0 ? nil : true }))
+        case .smooth: toggle(option.title, \.isSmooth)
+        case .memory: toggle(option.title, \.getsMoreMemory)
+        case .anyDevice: toggle(option.title, \.runsOnAnyDevice)
+        case .anyVersion: toggle(option.title, \.runsOnAnyVersion)
         }
     }
 
@@ -124,6 +130,28 @@ struct MoreOptionsView: View {
         case .memory: "Your profile allows it, but the app doesn’t ask. It can stop emulators and other heavy apps from closing."
         case .anyDevice: UIDevice.current.userInterfaceIdiom == .pad ? "The app was made for iPhone. Stretched to this screen, some of it may look odd." : "The app was made for iPad, so some of it may not fit."
         case .anyVersion: "The app was made for a later iOS. It may open, but will close when it needs something that isn’t here."
+        }
+    }
+}
+
+extension ExtraOption {
+    @MainActor var title: LocalizedStringKey {
+        switch self {
+        case .glass: "Liquid Glass"
+        case .appearance: "Appearance"
+        case .files: "Show in Files"
+        case .game: "Game Mode"
+        case .links: "Open Its Links"
+        case .everything: "Everything Your Profile Allows"
+        case .fullScreen: "Only Full Screen"
+        case .duo: "Fill the iPhone Duo"
+        case .modsExtensions: "Mods in Extensions Too"
+        case .groups: "Shared App Groups"
+        case .profile: "Include the Profile"
+        case .smooth: "120 Hz"
+        case .memory: "More Memory"
+        case .anyDevice: UIDevice.current.userInterfaceIdiom == .pad ? "Fill the iPad’s Screen" : "Run on iPhone"
+        case .anyVersion: "Run on This iOS"
         }
     }
 }

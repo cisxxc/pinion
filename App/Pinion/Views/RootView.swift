@@ -25,6 +25,7 @@ struct RootView: View {
                 case .newCertificate: NewCertificateView()
                 case .backup(let url): ImportView(url: url)
                 case .queue: QueueView()
+                case .certificate(let id): CertificateView(id: id)
                 case .link(let link): LinkView(link: link)
                 case .resign(let certificate): ResignView(certificateID: certificate)
                 }
@@ -44,6 +45,8 @@ struct RootView: View {
             case .background:
                 model.alerts.schedule()
                 model.live.wentAway(model)
+                model.tellWidget()
+                PinionLock.shared.close()
             default: break
             }
         }

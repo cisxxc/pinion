@@ -27,7 +27,7 @@ enum GitHubAccess {
 
     static func search(_ text: String) async throws -> [GitHub.Project] {
         let (data, response) = try await URLSession.shared.data(for: GitHub.search(text, token: token))
-        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw SourceError("GitHub only allows a few searches a minute. Try again in a moment, or type owner/project.") }
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw SourceError(String(localized: "GitHub only allows a few searches a minute. Try again in a moment, or type owner/project.")) }
         return GitHub.projects(in: data)
     }
 }

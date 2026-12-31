@@ -1,0 +1,24 @@
+import Foundation
+import PinionArchive
+import PinionSigner
+import UIKit
+
+extension AppModel {
+    /// Signs an app and packs it as an IPA, to install in some other way or on another device.
+    func exportSigned(_ id: UUID) async throws -> URL {
+        let (app, certificate, icon, mods) = try prepare(id)
+        let ipa = library.ipa(for: id), options = app.options, version = app.details.version
+        let name = "\(app.name) \(options.version ?? version)".map { "/:\\?*\"<>|".contains($0) ? "-" : String($0) }.joined()
+        return try await Task.detached(priority: .userInitiated) {
+            let files = FileManager.default
+            let folder = files.temporaryDirectory.appendingPathComponent("Signing-\(UUID().uuidString)")
+            defer { try? files.removeItem(at: folder.appendingPathComponent("app")) }
+            let signed = try certificate.signer().sign(
+                ipa: ipa, in: folder.appendingPathComponent("app"), options: options, icon: icon, mods: mods, hooks: Bundle.main.url(forResource: "ElleKit", withExtension: "zip")
+            )
+            let result = folder.appendingPathComponent("\(name).ipa")
+            try StoredPackage(folder: signed.folder, digests: signed.digests).write(to: result)
+            return result
+        }.value
+    }
+}

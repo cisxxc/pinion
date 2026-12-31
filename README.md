@@ -87,6 +87,7 @@ Pick any accent colour, light or dark mode, and one of three icons.
 | **Second thoughts** | Go back to the version before an update |
 | **Your own icons** | Give any app a different name and icon |
 | **Two accounts?** | Duplicate an app, and both copies get its updates |
+| **Your defaults** | Choose the options that new apps start with |
 | **More options** | Liquid Glass on or off, dark mode, Files, 120 Hz, Game Mode and more, where the app can use them |
 | **Look inside** | See an app's mods, extensions and permissions, and leave out what you don't want |
 | **What's changed** | Pinion stops an update that can ask for something new, until you've seen it |
@@ -94,7 +95,13 @@ Pick any accent colour, light or dark mode, and one of three icons.
 | **PPQ protection** | New apps get a bundle ID Apple doesn't know, if your profile lets Apple look |
 | **Live Activities** | Downloads and installs on the Lock Screen and in the Dynamic Island |
 | **Shortcuts** | Check for updates, or update everything |
-| **Mods** | Add `.dylib`, `.deb` or `.zip` files, and choose the apps they go into |
+| **Mods** | Add `.dylib`, `.deb` or `.zip` files, and choose the apps they go into. They can update themselves from GitHub |
+| **Widget** | How long your certificate lasts and what there is to update, on the Home or Lock Screen |
+| **Presets** | Your own sets of options, for games or modded apps for example |
+| **Several profiles** | Each app and extension gets the one that fits it best |
+| **Export** | Save a signed IPA to install in another way |
+| **Face ID** | Keeps certificates and backups to yourself |
+| **Nine languages** | English, العربية, Deutsch, Español, Français, 日本語, Português, Русский and 简体中文 |
 | **Checks first** | Finds encrypted apps, expired certificates and lost permissions before signing |
 | **Several certificates** | Each with the days it has left, and a reminder before it ends |
 | **Backups** | Everything in one encrypted file, or just your settings to share |

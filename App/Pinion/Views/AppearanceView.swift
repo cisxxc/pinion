@@ -101,7 +101,7 @@ struct AppearanceView: View {
                 try await appearance.use(icon)
                 problem = nil
             } catch {
-                problem = "iOS couldn’t change the icon: \(error.localizedDescription)"
+                problem = "iOS couldn’t change the icon: \(error.said)"
             }
         }
     }

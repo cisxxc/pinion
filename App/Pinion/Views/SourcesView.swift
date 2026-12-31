@@ -10,7 +10,7 @@ struct SourcesView: View {
             List {
                 if model.sources.all.count > 1 {
                     NavigationLink(value: AppModel.SourceRoute.all) {
-                        SourceRow(name: "All Apps", detail: count(model.sources.all.reduce(0) { $0 + ($1.feed?.apps.count ?? 0) })) {
+                        SourceRow(name: String(localized: "All Apps"), detail: count(model.sources.all.reduce(0) { $0 + ($1.feed?.apps.count ?? 0) })) {
                             Image(systemName: "square.stack.3d.up.fill")
                                 .font(.title2).foregroundStyle(Color.onPinion)
                                 .frame(width: 44, height: 44)
@@ -21,7 +21,7 @@ struct SourcesView: View {
                 Section {
                     ForEach(model.sources.all) { source in
                         NavigationLink(value: AppModel.SourceRoute.source(source.url)) {
-                            SourceRow(name: source.name, detail: source.feed.map { count($0.apps.count) } ?? "Not loaded yet", problem: source.problem) {
+                            SourceRow(name: source.name, detail: source.feed.map { count($0.apps.count) } ?? String(localized: "Not loaded yet"), problem: source.problem) {
                                 RemoteIcon(url: source.feed?.iconURL, size: 44)
                             }
                         }
@@ -54,7 +54,7 @@ struct SourcesView: View {
             }
             .navigationDestination(for: AppModel.SourceRoute.self) { route in
                 switch route {
-                case .all: SourceAppsView(title: "All Apps", sources: model.sources.all)
+                case .all: SourceAppsView(title: String(localized: "All Apps"), sources: model.sources.all)
                 case .source(let url):
                     let source = model.sources[url]
                     SourceAppsView(title: source?.name ?? "", sources: source.map { [$0] } ?? [])
@@ -69,7 +69,7 @@ struct SourcesView: View {
         }
     }
 
-    private func count(_ apps: Int) -> String { apps == 1 ? "1 app" : "\(apps.formatted()) apps" }
+    private func count(_ apps: Int) -> String { apps == 1 ? String(localized: "1 app") : String(localized: "\(apps) apps") }
 }
 
 private struct SourceRow<Icon: View>: View {
@@ -175,7 +175,7 @@ struct NewSourceView: View {
                 let result = try await GitHubAccess.search(search)
                 if !Task.isCancelled { (found, problems) = (result, []) }
             } catch {
-                if !Task.isCancelled { problems = [error.localizedDescription] }
+                if !Task.isCancelled { problems = [error.said] }
             }
         }
         if !found.isEmpty {
@@ -217,7 +217,7 @@ struct NewSourceView: View {
                 try await model.sources.addProject(id, early: includesEarly)
                 return []
             } catch {
-                return ["\(id): \(error.localizedDescription)"]
+                return ["\(id): \(error.said)"]
             }
         }
     }

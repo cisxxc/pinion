@@ -41,7 +41,7 @@ struct GitHubAccessView: View {
             hasToken = GitHubAccess.token != nil
             Task { await model.refresh() }
         } catch {
-            problem = error.localizedDescription
+            problem = error.said
         }
     }
 }

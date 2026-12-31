@@ -54,16 +54,16 @@ struct QueueView: View {
 
     private func detail(_ item: InstallQueue.Item) -> String {
         switch item.state {
-        case .waiting: "Waiting"
-        case .skipped: "Skipped"
-        case .sent: "Sent to iOS"
+        case .waiting: String(localized: "Waiting")
+        case .skipped: String(localized: "Skipped")
+        case .sent: String(localized: "Sent to iOS")
         case .failed(let message), .held(let message): message
         case .active:
             switch model.installer.step(for: item.id) {
             case .signing: "Signing"
-            case .asking: "Waiting for you to tap Install"
-            case .sending: "Sending to iOS"
-            default: "Getting ready"
+            case .asking: String(localized: "Waiting for you to tap Install")
+            case .sending: String(localized: "Sending to iOS")
+            default: String(localized: "Getting ready")
             }
         }
     }
@@ -89,6 +89,7 @@ struct ResignView: View {
     @State private var includesOwn = true
 
     private var certificate: SavedCertificate? { model.certificates[certificateID] ?? model.certificates.preferred }
+    private func usesIt(_ app: LibraryApp) -> Bool { app.lastInstall.map { $0.expires == certificate?.expires(for: $0.bundleID) } ?? false }
     private var installed: [LibraryApp] {
         model.library.apps.filter { $0.lastInstall != nil }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
@@ -115,7 +116,7 @@ struct ResignView: View {
                                 AppIcon(app: app, size: 36)
                                 VStack(alignment: .leading) {
                                     Text(app.name)
-                                    if app.lastInstall?.expires == certificate?.expires { Text("Uses it already").font(.footnote).foregroundStyle(.secondary) }
+                                    if usesIt(app) { Text("Uses it already").font(.footnote).foregroundStyle(.secondary) }
                                 }
                             }
                         }
@@ -141,7 +142,7 @@ struct ResignView: View {
             }
             .task {
                 // What's signed with it already doesn't need it.
-                left = Set(installed.filter { $0.lastInstall?.expires == certificate?.expires }.map(\.id))
+                left = Set(installed.filter(usesIt).map(\.id))
             }
         }
     }

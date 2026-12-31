@@ -30,6 +30,9 @@ struct Backup: Codable, Sendable {
         var accent: String?
         var isCompatible: Bool?
         var notifies: Bool?
+        var signing: SigningOptions?
+        var protection: String?
+        var presets: [SigningPreset]?
     }
     struct Certificate: Codable, Sendable {
         var id: UUID
@@ -82,7 +85,9 @@ extension AppModel {
         if parts.look {
             backup.look = .init(
                 mode: Appearance.shared.mode.rawValue, accent: Appearance.shared.accent.hex,
-                isCompatible: defaults.bool(forKey: Installer.compatibleKey), notifies: UpdateAlerts.isEnabled
+                isCompatible: defaults.bool(forKey: Installer.compatibleKey), notifies: UpdateAlerts.isEnabled,
+                signing: SigningDefaults.options, protection: SigningDefaults.protection.rawValue,
+                presets: SigningDefaults.presets
             )
         }
         if parts.sources { backup.sources = sources.all.map(\.url.absoluteString) }
@@ -168,8 +173,8 @@ extension AppModel {
             } else {
                 data = try Data(contentsOf: url)
             }
-            guard let backup = try? decoder.decode(Backup.self, from: data) else { throw SigningError("This file isn’t from Pinion, or it’s damaged.") }
-            guard backup.format <= Backup.format else { throw SigningError("This file is from a newer version of Pinion. Update Pinion first.") }
+            guard let backup = try? decoder.decode(Backup.self, from: data) else { throw SigningError(String(localized: "This file isn’t from Pinion, or it’s damaged.")) }
+            guard backup.format <= Backup.format else { throw SigningError(String(localized: "This file is from a newer version of Pinion. Update Pinion first.")) }
             return OpenedBackup(backup: backup, folder: folder)
         }.value
     }
@@ -183,12 +188,15 @@ extension AppModel {
             if let mode = look.mode.flatMap(Appearance.Mode.init) { Appearance.shared.mode = mode }
             if let accent = look.accent.flatMap(Accent.init) { Appearance.shared.accent = accent }
             if let isCompatible = look.isCompatible { UserDefaults.standard.set(isCompatible, forKey: Installer.compatibleKey) }
+            if let signing = look.signing { SigningDefaults.options = signing }
+            if let presets = look.presets { SigningDefaults.presets += presets.filter { new in !SigningDefaults.presets.contains { $0.id == new.id } } }
+            if let protection = look.protection.flatMap(SigningDefaults.Protection.init) { SigningDefaults.protection = protection }
             if let notifies = look.notifies { UserDefaults.standard.set(notifies, forKey: UpdateAlerts.enabledKey) }
         }
         if parts.certificates {
             for certificate in backup.certificates ?? [] {
                 do { try certificates.restore(certificate.files, id: certificate.id, isPreferred: certificate.isPreferred) } catch {
-                    problems.append("A certificate: \(error.localizedDescription)")
+                    problems.append(String(localized: "A certificate: \(error.said)"))
                 }
             }
             if let authority = backup.authority { localCertificate.restore(authority) }
@@ -199,7 +207,7 @@ extension AppModel {
         if parts.mods, let folder = opened.folder {
             for mod in backup.mods ?? [] {
                 do { modIDs[mod.id] = try mods.restore(mod, from: folder.appendingPathComponent("mods/\(mod.id)")) } catch {
-                    problems.append("\(mod.name): \(error.localizedDescription)")
+                    problems.append("\(mod.name): \(error.said)")
                 }
             }
         }
@@ -209,7 +217,7 @@ extension AppModel {
             for var recipe in backup.apps ?? [] {
                 recipe.mods = recipe.mods?.compactMap { modIDs[$0] ?? (mods[$0] == nil ? nil : $0) }
                 if parts.files, let folder = opened.folder, let app = backup.library?.first(where: { $0.id == recipe.id }), library[recipe.id] == nil {
-                    do { try library.restore(app, from: folder.appendingPathComponent("apps")) } catch { problems.append("\(recipe.name): \(error.localizedDescription)") }
+                    do { try library.restore(app, from: folder.appendingPathComponent("apps")) } catch { problems.append("\(recipe.name): \(error.said)") }
                 }
                 library.use(recipe)
             }

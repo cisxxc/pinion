@@ -170,3 +170,25 @@ import Testing
     @Test(arguments: ["pinion://open", "pinion://install", "pinion://install?url=file:///etc/passwd", "pinion://source?url=javascript:1", "other://source?url=https://example.com"])
     func refusesOthers(_ text: String) { #expect(link(text) == nil) }
 }
+
+@Suite struct ModReleaseTests {
+    @Test func findsModsAndTheirUpdates() throws {
+        func release(_ tag: String, _ files: [String], _ date: String = "2026-12-01T10:00:00Z", early: Bool = false) -> [String: Any] {
+            ["tag_name": tag, "prerelease": early, "assets": files.map { ["name": $0, "size": 5, "updated_at": date, "browser_download_url": "https://github.com/a/b/releases/download/\(tag)/\($0)"] }]
+        }
+        func read(_ releases: [[String: Any]]) throws -> [ModFile] { ModFile.read(try JSONSerialization.data(withJSONObject: releases)) }
+        let old = try read([release("v1.2.0", ["com.a.tweak_1.2.0_iphoneos-arm.deb", "com.a.tweak_1.2.0_iphoneos-arm64.deb", "Tweak.dylib", "App.ipa", "notes.txt"])])
+        #expect(old.map(\.name) == ["com.a.tweak_iphoneos-arm.deb", "com.a.tweak_iphoneos-arm64.deb", "tweak.dylib"])
+        #expect(old.allSatisfy { $0.version == "1.2.0" })
+
+        let origin = ModOrigin(owner: "a", repository: "b", old[1])
+        #expect(origin.update(in: old) == nil)
+        let new = try read([
+            release("v1.4-beta1", ["Tweak.dylib"], early: true),
+            release("v1.3.0", ["com.a.tweak_1.3.0-1+debug_iphoneos-arm64.deb"]), release("v1.2.0", ["Tweak.dylib"], "2026-12-05T10:00:00Z"),
+        ])
+        #expect(origin.update(in: new)?.version == "1.3.0")
+        // The same version, but a newer file.
+        #expect(ModOrigin(owner: "a", repository: "b", old[2]).update(in: new)?.version == "1.2.0")
+    }
+}

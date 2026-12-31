@@ -4,7 +4,10 @@ import WidgetKit
 
 @main
 struct PinionLive: WidgetBundle {
-    var body: some Widget { ProgressActivity() }
+    var body: some Widget {
+        ProgressActivity()
+        StatusWidget()
+    }
 }
 
 struct ProgressActivity: Widget {

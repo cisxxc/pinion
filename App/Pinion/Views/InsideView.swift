@@ -17,7 +17,7 @@ struct InsideView: View {
                             Toggle(isOn: keeps(library.path)) {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(library.name)
-                                    Text(size(library.size) + (library.looksAdded ? " • probably a mod" : ""))
+                                    Text(library.looksAdded ? String(localized: "\(size(library.size)) • probably a mod") : size(library.size))
                                         .font(.footnote).foregroundStyle(.secondary)
                                 }
                             }
@@ -49,7 +49,7 @@ struct InsideView: View {
                     Section("Can Ask For") {
                         ForEach(contents.privacy.sorted { AppContents.name(ofPrivacy: $0.key) < AppContents.name(ofPrivacy: $1.key) }, id: \.key) { key, reason in
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(AppContents.name(ofPrivacy: key))
+                                Text(translated(AppContents.name(ofPrivacy: key)))
                                 if !reason.isEmpty { Text("“\(reason)”").font(.footnote).foregroundStyle(.secondary) }
                             }
                         }
@@ -119,7 +119,7 @@ struct InsideView: View {
             "com.apple.fileprovider-nonui": "Shows its files in Files", "com.apple.networkextension.packet-tunnel": "VPN", "com.apple.photo-editing": "Edits in Photos",
             "com.apple.broadcast-services-upload": "Records the screen", "com.apple.message-payload-provider": "In Messages", "com.apple.appintents-extension": "Shortcuts",
         ]
-        return known[kind] ?? (kind.isEmpty ? "Unknown kind" : kind)
+        return known[kind].map(translated) ?? (kind.isEmpty ? String(localized: "Unknown kind") : kind)
     }
 }
 
@@ -138,12 +138,12 @@ struct ChangesSection: View {
             }
             if !changes.privacy.isEmpty {
                 Label {
-                    Text("Can now ask for: \(changes.privacy.formatted(.list(type: .and)))")
+                    Text("Can now ask for: \(changes.privacy.map(translated).formatted(.list(type: .and)))")
                 } icon: {
                     Image(systemName: "hand.raised.fill").foregroundStyle(.orange)
                 }
             }
-            row("New permissions", changes.permissions, "key")
+            row("New permissions", changes.permissions.map(translated), "key")
             row("Added", changes.addedLibraries, "plus.circle")
             row("Removed", changes.removedLibraries, "minus.circle")
             row("New extensions", changes.addedExtensions, "puzzlepiece.extension")
@@ -160,7 +160,7 @@ struct ChangesSection: View {
 
     @ViewBuilder private func row(_ title: String, _ names: [String], _ image: String) -> some View {
         if !names.isEmpty {
-            Label("\(title): \(names.prefix(6).joined(separator: ", "))\(names.count > 6 ? " and \(names.count - 6) more" : "")", systemImage: image)
+            Label { Text(verbatim: "\(translated(title)): \(names.prefix(6).joined(separator: ", "))\(names.count > 6 ? " +\(names.count - 6)" : "")") } icon: { Image(systemName: image) }
                 .font(.subheadline)
         }
     }

@@ -63,9 +63,9 @@ final class LiveProgress {
         let isAway = UIApplication.shared.applicationState == .background
         let queue = model.queue
         if queue.isRunning, let index = queue.items.lastIndex(where: { $0.state == .active }) {
-            let name = model.library[queue.items[index].id]?.name ?? "an app"
+            let name = model.library[queue.items[index].id]?.name ?? String(localized: "an app")
             return State(
-                kind: .installing, title: "Installing \(name)", detail: isAway ? "Open Pinion to carry on" : "Tap Install when iOS asks",
+                kind: .installing, title: String(localized: "Installing \(name)"), detail: isAway ? String(localized: "Open Pinion to carry on") : String(localized: "Tap Install when iOS asks"),
                 number: index + 1, total: queue.items.count, fraction: Double(index) / Double(queue.items.count)
             )
         }
@@ -84,8 +84,8 @@ final class LiveProgress {
             // More was added, so what it went by before doesn't count any more.
             if began.map({ fraction < $0.fraction }) ?? true { began = (.now, fraction) }
             var state = State(
-                kind: .downloading, title: active.count == 1 ? "Downloading \(active[0].request.name)" : "Downloading \(active.count) Apps",
-                detail: active.count == 1 ? "From \(active[0].request.url.host() ?? "its source")" : active.map(\.request.name).formatted(.list(type: .and)),
+                kind: .downloading, title: active.count == 1 ? String(localized: "Downloading \(active[0].request.name)") : String(localized: "Downloading \(active.count) Apps"),
+                detail: active.count == 1 ? String(localized: "From \(active[0].request.url.host() ?? "")") : active.map(\.request.name).formatted(.list(type: .and)),
                 number: min(done + 1, seen.count), total: seen.count, fraction: fraction
             )
             if let began, case let elapsed = -began.date.timeIntervalSinceNow, elapsed > 2, fraction - began.fraction > 0.01, fraction < 1 {
@@ -98,7 +98,7 @@ final class LiveProgress {
 
         let ready = model.readyCount
         guard ready > 0, isAway else { return nil }
-        return State(kind: .ready, title: ready == 1 ? "Ready to Install" : "\(ready) Apps Are Ready", detail: "Tap to install", number: ready, total: ready, fraction: 1)
+        return State(kind: .ready, title: ready == 1 ? String(localized: "Ready to Install") : String(localized: "\(ready) Apps Are Ready"), detail: String(localized: "Tap to install"), number: ready, total: ready, fraction: 1)
     }
 
     /// One after the other, as they'd overtake each other otherwise. Only the newest matters.

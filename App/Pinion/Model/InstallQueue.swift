@@ -55,7 +55,7 @@ final class InstallQueue {
         while !isStopped, let id = items.first(where: { $0.state == .waiting })?.id {
             set(id, .active)
             if let app = model.library[id], app.needsLook {
-                set(id, .held("Can now ask for \((app.changes?.privacy ?? []).formatted(.list(type: .and))). Open it in the library to go on."))
+                set(id, .held(String(localized: "Can now ask for \((app.changes?.privacy ?? []).map(translated).formatted(.list(type: .and))). Open it in the library to go on.")))
                 continue
             }
             // iOS only takes requests to install from the app that's open, and one at a time.
@@ -65,7 +65,7 @@ final class InstallQueue {
                 try await model.install(id)
                 set(id, await outcome(of: id, model))
             } catch {
-                set(id, .failed(error.localizedDescription))
+                set(id, .failed(error.said))
             }
             // A moment for iOS to put its own things away.
             try? await Task.sleep(for: .seconds(1))

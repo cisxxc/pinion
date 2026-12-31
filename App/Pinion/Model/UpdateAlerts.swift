@@ -91,10 +91,10 @@ final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
 
         let content = UNMutableNotificationContent()
         if items.count == 1 {
-            content.title = "\(first.name) \(first.version.version) is available"
-            content.body = first.version.notes.map { String($0.prefix(300)) } ?? "Tap to update."
+            content.title = String(localized: "\(first.name) \(first.version.version) is available")
+            content.body = first.version.notes.map { String($0.prefix(300)) } ?? String(localized: "Tap to update.")
         } else {
-            content.title = "\(items.count) updates are available"
+            content.title = String(localized: "\(items.count) updates are available")
             content.body = items.map(\.name).formatted(.list(type: .and))
         }
         // The same identifier each time, so there's never more than one.
@@ -116,8 +116,8 @@ final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
 
     func sendTest() async -> Bool {
         let content = UNMutableNotificationContent()
-        content.title = "Notifications work"
-        content.body = "This is how Pinion will tell you about updates."
+        content.title = String(localized: "Notifications work")
+        content.body = String(localized: "This is how Pinion will tell you about updates.")
         return await send("test", content)
     }
 
@@ -132,8 +132,8 @@ final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
         for certificate in certificates {
             for reminder in ExpiryReminder.all(before: certificate.expires) {
                 let content = UNMutableNotificationContent()
-                content.title = reminder.days == 1 ? "Your certificate ends tomorrow" : "Your certificate ends in \(reminder.days) days"
-                content.body = "Apps signed with \(certificate.profile.name) stop opening on \(certificate.expires.formatted(date: .long, time: .omitted)). Add a new one, and sign them again."
+                content.title = reminder.days == 1 ? String(localized: "Your certificate ends tomorrow") : String(localized: "Your certificate ends in \(reminder.days) days")
+                content.body = String(localized: "Apps signed with \(certificate.profile.name) stop opening on \(certificate.expires.formatted(date: .long, time: .omitted)). Add a new one, and sign them again.")
                 let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: reminder.date)
                 _ = await send("certificate-\(certificate.id)-\(reminder.days)", content, at: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
             }
@@ -144,16 +144,21 @@ final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
         guard Self.remindsAboutCertificates else { return }
         for certificate in certificates {
             let content = UNMutableNotificationContent()
-            content.title = "Apple has revoked a certificate"
-            content.body = "Apps signed with \(certificate.profile.name) may stop opening. Sign them again with another one."
+            content.title = String(localized: "Apple has revoked a certificate")
+            content.body = String(localized: "Apps signed with \(certificate.profile.name) may stop opening. Sign them again with another one.")
             _ = await send("certificate-revoked-\(certificate.id)", content)
         }
     }
 
-    func tellReady(_ name: String, isSeveral: Bool = false) async {
+    func tellReady(_ names: [String]) async {
         let content = UNMutableNotificationContent()
-        content.title = isSeveral ? "\(name) are ready to install" : "\(name) is ready to install"
-        content.body = isSeveral ? "Tap to sign and install them." : "Tap to sign and install it."
+        if names.count == 1 {
+            content.title = String(localized: "\(names[0]) is ready to install")
+            content.body = String(localized: "Tap to sign and install it.")
+        } else {
+            content.title = String(localized: "\(names.count) apps are ready to install")
+            content.body = names.formatted(.list(type: .and))
+        }
         _ = await send("ready", content)
     }
 

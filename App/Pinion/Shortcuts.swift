@@ -10,9 +10,9 @@ struct CheckForUpdates: AppIntent {
         await model.refresh()
         let names = model.updates.map(\.app.name) + (model.own.version == nil ? [] : ["Pinion"])
         let said = switch names.count {
-        case 0: "Everything’s up to date."
-        case 1: "\(names[0]) has an update."
-        default: "\(names.count) apps have updates: \(names.formatted(.list(type: .and)))."
+        case 0: String(localized: "Everything’s up to date.")
+        case 1: String(localized: "\(names[0]) has an update.")
+        default: String(localized: "\(names.count) apps have updates: \(names.formatted(.list(type: .and))).")
         }
         return .result(value: names.count, dialog: "\(said)")
     }
@@ -31,7 +31,7 @@ struct UpdateAllApps: AppIntent {
         guard !updates.isEmpty else { return .result(dialog: "Everything’s up to date.") }
         model.page = .library
         model.updateAll(updates)
-        return .result(dialog: "Updating \(updates.count == 1 ? updates[0].app.name : "\(updates.count) apps").")
+        return .result(dialog: "Updating \(updates.map(\.app.name).formatted(.list(type: .and))).")
     }
 }
 

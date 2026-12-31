@@ -58,11 +58,11 @@ enum Fixture {
         return Data(file)
     }
 
-    static func profile(for identity: any SigningIdentity, entitlements: [String: Any] = [:], expires: Date = .distantFuture) throws -> ProvisioningProfile {
+    static func profile(for identity: any SigningIdentity, name: String = "Test", entitlements: [String: Any] = [:], expires: Date = .distantFuture) throws -> ProvisioningProfile {
         var allowed: [String: Any] = ["application-identifier": "TEAM.*", "get-task-allow": true, "keychain-access-groups": ["TEAM.*"]]
         allowed.merge(entitlements) { $1 }
         let plist = try PropertyListSerialization.data(fromPropertyList: [
-            "Name": "Test", "TeamIdentifier": ["TEAM"], "ExpirationDate": expires, "ProvisionedDevices": ["1"],
+            "Name": name, "TeamIdentifier": ["TEAM"], "ExpirationDate": expires, "ProvisionedDevices": ["1"],
             "DeveloperCertificates": [identity.certificate.der], "Entitlements": allowed,
         ] as [String: Any], format: .xml, options: 0)
         return try ProvisioningProfile(data: Data([0x30, 0x80]) + plist + Data([0, 0]))
@@ -517,5 +517,54 @@ struct ReadSignature {
         #expect(given["application-identifier"] as? String == "TEAM.com.demo.abc123")
         #expect(SigningOptions.newSuffix().range(of: "^[a-z][a-z0-9]{5}$", options: .regularExpression) != nil)
         #expect(SigningOptions(bundleID: "b").bundleID(for: "a") == "b")
+    }
+}
+
+@Suite struct DefaultsTests {
+    @Test func onlyAppliesWhatMakesADifference() {
+        var usual = SigningOptions(name: "Never", removesExtensions: true)
+        (usual.usesGlass, usual.appearance, usual.isSmooth) = (false, "Dark", true)
+        var app = SigningOptions(bundleID: "mine")
+        (app.isGame, app.appearance) = (true, "Light")
+        let result = app.applying(usual, [.appearance, .smooth, .game], hasExtensions: false)
+        // The app's own choices stay where there's no usual one, and names aren't shared between apps.
+        #expect(result.appearance == "Dark" && result.isSmooth == true && result.isGame == true && result.bundleID == "mine" && result.name == nil)
+        #expect(result.usesGlass == nil && !result.removesExtensions)
+        #expect(app.applying(.init(), ExtraOption.allCases, hasExtensions: true) == app)
+        #expect(app.applying(usual, [.glass], hasExtensions: true).removesExtensions)
+    }
+}
+
+@Suite struct ProfileTests {
+    @Test func picksTheBestProfile() throws {
+        let identity = try FakeIdentity()
+        func profile(_ pattern: String, _ expires: Date = .distantFuture) throws -> ProvisioningProfile {
+            try Fixture.profile(for: identity, name: pattern, entitlements: ["application-identifier": "TEAM." + pattern], expires: expires)
+        }
+        let all = try [profile("*"), profile("com.demo.*"), profile("com.demo.widget"), profile("com.old", .distantPast)]
+        func best(_ id: String) -> String? { ProvisioningProfile.best(of: all, for: id)?.name }
+        #expect(best("com.demo.widget") == "com.demo.widget" && best("com.demo.other") == "com.demo.*" && best("net.else") == "*" && best("com.old") == "*")
+        #expect(ProvisioningProfile.best(of: [all[2]], for: "net.else")?.name == "com.demo.widget")
+        #expect(ProvisioningProfile.best(of: [all[3]], for: "net.else")?.name == "com.old")
+
+        let folder = try TemporaryFolder()
+        let signer = try AppSigner(identity: identity, profile: all[0], others: [all[2]])
+        let signed = try signer.sign(ipa: Fixture.app(in: folder), in: folder.url.appendingPathComponent("out"))
+        func embedded(_ path: String) throws -> String { try ProvisioningProfile(data: Data(contentsOf: signed.app.appendingPathComponent(path + "embedded.mobileprovision"))).name }
+        #expect(try embedded("") == "*" && embedded("PlugIns/W.appex/") == "com.demo.widget")
+        // An extension can read what its app keeps in the keychain, and not the other way round.
+        #expect(MachO.entitlements(of: signed.app.appendingPathComponent("PlugIns/W.appex/W"))["keychain-access-groups"] as? [String] == ["TEAM.com.demo.widget", "TEAM.com.demo"])
+        #expect(MachO.entitlements(of: signed.app.appendingPathComponent("Demo"))["keychain-access-groups"] as? [String] == ["TEAM.com.demo"])
+    }
+
+    @Test func presetsReplaceEverythingButTheAppsOwn() {
+        var app = SigningOptions(bundleID: "mine", removesExtensions: true)
+        (app.isGame, app.ppqSuffix, app.leavesOut) = (true, "abc123", ["a"])
+        var usual = SigningOptions(name: "No")
+        (usual.isSmooth, usual.ppqSuffix) = (true, "zzz")
+        let preset = SigningPreset(name: "Games", options: usual)
+        let result = app.using(preset, ExtraOption.allCases, hasExtensions: true)
+        #expect(result.bundleID == "mine" && result.name == nil && result.ppqSuffix == "abc123" && result.leavesOut == ["a"])
+        #expect(result.isSmooth == true && result.isGame == nil && !result.removesExtensions)
     }
 }

@@ -55,8 +55,27 @@ public struct ProvisioningProfile: Sendable {
         return identifier.firstIndex(of: ".").map { String(identifier[identifier.index(after: $0)...]) }
     }
 
+    /// How closely it's made for a bundle ID: 0 is not at all, and exactly for it is the most.
+    func fit(_ bundleID: String) -> Int {
+        guard let identifier = entitlements["application-identifier"] as? String, let dot = identifier.firstIndex(of: ".") else { return 0 }
+        let pattern = identifier[identifier.index(after: dot)...]
+        if pattern == bundleID { return .max }
+        guard pattern.hasSuffix("*"), bundleID.hasPrefix(pattern.dropLast()) else { return 0 }
+        return pattern.count
+    }
+
+    /// The one to use for a bundle ID. Expired ones only count if there's nothing else, and the first is used if none fits.
+    public static func best(of profiles: [ProvisioningProfile], for bundleID: String, now: Date = Date()) -> ProvisioningProfile? {
+        let valid = profiles.filter { $0.expires > now }
+        let choices = valid.isEmpty ? profiles : valid
+        var best = choices.first
+        for profile in choices.dropFirst() where profile.fit(bundleID) > best?.fit(bundleID) ?? 0 { best = profile }
+        return best
+    }
+
     /// What an app is signed with: its identity, and the permissions it asks for that the profile allows.
-    func entitlements(for bundleID: String, requested: [String: Any]) -> [String: Any] {
+    /// - Parameter host: The bundle ID of the app that an extension is in, whose keychain it can use as well.
+    func entitlements(for bundleID: String, requested: [String: Any], host: String? = nil) -> [String: Any] {
         let allowed = entitlements
         var result: [String: Any] = [:]
         for key in requested.keys {
@@ -84,7 +103,12 @@ public struct ProvisioningProfile: Sendable {
         }
         result["application-identifier"] = identifier
         result["com.apple.developer.team-identifier"] = teamID
-        result["keychain-access-groups"] = [identifier]
+        var groups = [identifier]
+        if let host, case let shared = "\(identifier.prefix { $0 != "." }).\(host)", shared != identifier,
+           (allowed["keychain-access-groups"] as? [String] ?? []).contains(where: { $0 == shared || $0.hasSuffix("*") && shared.hasPrefix($0.dropLast()) }) {
+            groups.append(shared)
+        }
+        result["keychain-access-groups"] = groups
         result["get-task-allow"] = allowed["get-task-allow"] as? Bool ?? false
         return result
     }

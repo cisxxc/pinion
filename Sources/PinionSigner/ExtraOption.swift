@@ -71,7 +71,61 @@ public enum ExtraOption: String, CaseIterable, Sendable, Identifiable {
     }
 }
 
+/// A set of options with a name, such as "Games".
+public struct SigningPreset: Codable, Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var name: String
+    public var options: SigningOptions
+
+    public init(name: String, options: SigningOptions) {
+        id = UUID()
+        self.name = name
+        self.options = options.shareable
+    }
+}
+
 extension SigningOptions {
+    /// Without what only makes sense for one app.
+    public var shareable: SigningOptions {
+        var result = self
+        (result.bundleID, result.name, result.ppqSuffix, result.version, result.leavesOut) = (nil, nil, nil, nil, nil)
+        return result
+    }
+
+    /// These options with a preset's in place of all the ones that a preset can have.
+    public func using(_ preset: SigningPreset, _ available: [ExtraOption], hasExtensions: Bool) -> SigningOptions {
+        var own = SigningOptions(bundleID: bundleID, name: name)
+        (own.ppqSuffix, own.version, own.leavesOut) = (ppqSuffix, version, leavesOut)
+        return own.applying(preset.options, available, hasExtensions: hasExtensions)
+    }
+
+    /// These options with someone's usual ones on top, as far as they make a difference to the app. What isn't chosen there stays as it is.
+    public func applying(_ usual: SigningOptions, _ available: [ExtraOption], hasExtensions: Bool) -> SigningOptions {
+        var result = self
+        func take<T>(_ path: WritableKeyPath<SigningOptions, T?>) { if let value = usual[keyPath: path] { result[keyPath: path] = value } }
+        for option in available {
+            switch option {
+            case .glass: take(\.usesGlass)
+            case .appearance: take(\.appearance)
+            case .smooth: take(\.isSmooth)
+            case .game: take(\.isGame)
+            case .files: take(\.sharesFiles)
+            case .links: take(\.refusesLinks)
+            case .memory: take(\.getsMoreMemory)
+            case .everything: take(\.getsEverything)
+            case .anyDevice: take(\.runsOnAnyDevice)
+            case .anyVersion: take(\.runsOnAnyVersion)
+            case .fullScreen: take(\.isFullScreen)
+            case .duo: take(\.fillsDuo)
+            case .modsExtensions: take(\.modsExtensions)
+            case .groups: take(\.leavesOutGroups)
+            case .profile: take(\.leavesOutProfile)
+            }
+        }
+        if usual.removesExtensions, hasExtensions { result.removesExtensions = true }
+        return result
+    }
+
     /// Changes an app's Info.plist the way the options say.
     func apply(to info: inout [String: Any]) {
         if let usesGlass { info["UIDesignRequiresCompatibility"] = usesGlass ? nil : true }

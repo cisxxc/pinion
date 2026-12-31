@@ -26,6 +26,8 @@ final class Installer {
     private(set) var step: Step?
     /// What happened during the last install. Names and identifiers, but nothing secret.
     private(set) var log: [String] = []
+    let history = InstallHistory()
+    @ObservationIgnored private var record: InstallRecord?
     private var server: InstallServer?
     private var folder: URL?
     /// Changes with each install, so that one that was stopped can tell.
@@ -45,6 +47,8 @@ final class Installer {
         let began = Date.now
         appID = app.id
         step = .signing
+        let bundleID = app.options.bundleID(for: app.details.bundleID)
+        record = InstallRecord(name: app.name, version: app.details.version, bundleID: bundleID, certificate: certificate.profile(for: bundleID).name)
         log = ["\(app.name) \(app.details.version)", "Certificate: \(certificate.name), \(certificate.profile.kind.rawValue)"]
         for mod in mods { log.append("Mod: \([mod.contents.name, mod.contents.version].compactMap(\.self).joined(separator: " "))") }
         // Long enough to finish if the app is left for a moment.
@@ -66,7 +70,7 @@ final class Installer {
             }
             log.append("Signed as \(signed.bundleID)")
 
-            let install = LibraryApp.Install(date: began, version: app.details.version, bundleID: signed.bundleID, expires: certificate.expires)
+            let install = LibraryApp.Install(date: began, version: app.details.version, bundleID: signed.bundleID, expires: certificate.expires(for: signed.bundleID))
             let server = try await InstallServer(
                 app: signed, identity: authority.makeServerIdentity(),
                 encrypted: UserDefaults.standard.bool(forKey: Self.compatibleKey)
@@ -80,14 +84,15 @@ final class Installer {
             self.server = server
             step = .asking
             log.append("Asking iOS to install it")
-            if await !UIApplication.shared.open(server.installLink) { throw SigningError("iOS didn't open the install link.") }
+            if await !UIApplication.shared.open(server.installLink) { throw SigningError(String(localized: "iOS didn't open the install link.")) }
         } catch {
             // It was stopped, and may have written more since.
             guard run == self.run else {
                 try? FileManager.default.removeItem(at: folder)
                 return
             }
-            step = .failed(error.localizedDescription)
+            step = .failed(error.said)
+            keep(error.said)
             log.append("Failed: \(error.localizedDescription)")
         }
     }
@@ -103,6 +108,13 @@ final class Installer {
         appID = nil
     }
 
+    private func keep(_ problem: String?) {
+        guard var record else { return }
+        self.record = nil
+        record.problem = problem
+        history.add(record)
+    }
+
     private func handle(_ event: InstallServer.Event, whenSent: () -> Void) {
         guard step != nil else { return }
         switch event {
@@ -111,12 +123,19 @@ final class Installer {
         case .sending(let fraction):
             if step != .sent { step = .sending(fraction) }
         case .sent:
-            if step != .sent { log.append("Sent to iOS") }
+            if step != .sent {
+                log.append("Sent to iOS")
+                keep(nil)
+            }
             step = .sent
             whenSent()
         case .failed(let message):
             log.append("Sending stopped: \(message)")
-            if step != .sent { step = .failed("iOS stopped receiving the app. Try again, or turn on Compatible Installs in Settings.") }
+            if step != .sent {
+                let said = String(localized: "iOS stopped receiving the app. Try again, or turn on Compatible Installs in Settings.")
+                step = .failed(said)
+                keep(said)
+            }
         }
     }
 }

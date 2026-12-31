@@ -87,9 +87,11 @@ public struct SignedApp: Sendable {
 public struct AppSigner: Sendable {
     public let identity: any SigningIdentity
     public let profile: ProvisioningProfile
+    /// More of them for the same certificate. Each app and extension gets the one that fits it best.
+    public let others: [ProvisioningProfile]
 
     /// Throws if these couldn't produce an app that opens.
-    public init(identity: any SigningIdentity, profile: ProvisioningProfile, now: Date = Date()) throws {
+    public init(identity: any SigningIdentity, profile: ProvisioningProfile, others: [ProvisioningProfile] = [], now: Date = Date()) throws {
         guard profile.certificates.contains(identity.certificate.der) else {
             throw SigningError("This provisioning profile is for a different certificate.")
         }
@@ -97,7 +99,10 @@ public struct AppSigner: Sendable {
         guard profile.expires > now else { throw SigningError("The provisioning profile has expired.") }
         self.identity = identity
         self.profile = profile
+        self.others = others.filter { $0.certificates.contains(identity.certificate.der) && $0.expires > now }
     }
+
+    func profile(for bundleID: String) -> ProvisioningProfile { ProvisioningProfile.best(of: [profile] + others, for: bundleID) ?? profile }
 
     /// Unpacks an IPA into `folder` and signs it there.
     /// - Parameters:
@@ -151,6 +156,8 @@ private struct Signing {
     let date: Date
     let root: URL
     var digests: [String: FileDigest]
+    /// What the app itself is signed as.
+    private var host = ""
     private let files = FileManager.default
 
     init(signer: AppSigner, options: SigningOptions, icon: CustomIcon?, mods: [Mod], hooks: URL?, date: Date, root: URL, digests: [String: FileDigest]) {
@@ -271,6 +278,7 @@ private struct Signing {
         // Limits the app to certain models, whatever it would run on.
         details["UISupportedDevices"] = nil
         let identifier = options.bundleID(for: original)
+        host = identifier
         if identifier != original {
             details["CFBundleIdentifier"] = identifier
             for path in try files.subpathsOfDirectory(atPath: app.path) where ["app", "appex"].contains((path as NSString).pathExtension) {
@@ -292,9 +300,19 @@ private struct Signing {
         }
 
         guard options.leavesOutProfile != true else { return }
-        let destination = app.appendingPathComponent("embedded.mobileprovision")
-        try signer.profile.data.write(to: destination)
-        forget(destination)
+        let main = signer.profile(for: identifier)
+        func embed(_ profile: ProvisioningProfile, in bundle: URL) throws {
+            let destination = bundle.appendingPathComponent("embedded.mobileprovision")
+            try profile.data.write(to: destination)
+            forget(destination)
+        }
+        try embed(main, in: app)
+        guard !signer.others.isEmpty else { return }
+        for path in try files.subpathsOfDirectory(atPath: app.path) where path.hasSuffix(".appex") {
+            let bundle = app.appendingPathComponent(path)
+            guard let inner = try? info(bundle)["CFBundleIdentifier"] as? String, case let profile = signer.profile(for: inner), profile.data != main.data else { continue }
+            try embed(profile, in: bundle)
+        }
     }
 
     /// Takes out libraries and extensions, and has whatever loaded them do without.
@@ -404,7 +422,7 @@ private struct Signing {
         if isApp, options.getsMoreMemory == true {
             for permission in ExtraOption.memoryPermissions { requested[permission] = true }
         }
-        if isApp, options.getsEverything == true { requested.merge(ExtraOption.others(in: signer.profile)) { own, _ in own } }
+        if isApp, options.getsEverything == true { requested.merge(ExtraOption.others(in: signer.profile(for: identifier))) { own, _ in own } }
         if options.leavesOutGroups == true { requested[ExtraOption.appGroups] = nil }
 
         let resources = try ResourceSeal.make(try contents(of: bundle, except: name), executable: name)
@@ -417,7 +435,7 @@ private struct Signing {
         signature.infoPlist = try Data(contentsOf: bundle.appendingPathComponent("Info.plist"))
         signature.resources = resources
         if ["app", "appex"].contains(bundle.pathExtension) {
-            signature.entitlements = signer.profile.entitlements(for: identifier, requested: requested)
+            signature.entitlements = signer.profile(for: identifier).entitlements(for: identifier, requested: requested, host: isApp ? nil : host)
         }
         try signature.sign(executable)
         // Some IPAs are packed without it, and iOS won't open an app that isn't executable.

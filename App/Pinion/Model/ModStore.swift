@@ -3,6 +3,7 @@ import Foundation
 import MachO
 import Observation
 import PinionSigner
+import PinionSources
 
 struct SavedMod: Identifiable, Codable, Sendable {
     let id: UUID
@@ -11,6 +12,10 @@ struct SavedMod: Identifiable, Codable, Sendable {
     var fileName: String
     var fingerprint: String
     var added: Date
+    /// The GitHub project it's from, if it's from one.
+    var origin: ModOrigin?
+    /// Whether newer versions are used without asking. They are, unless this says otherwise.
+    var updatesItself: Bool?
 
     var name: String { contents.name }
 }
@@ -20,6 +25,9 @@ struct SavedMod: Identifiable, Codable, Sendable {
 final class ModStore {
     private(set) var all: [SavedMod] = []
     private(set) var isImporting = false
+    /// Newer versions that were found.
+    var updates: [UUID: ModFile] = [:]
+    @ObservationIgnored var lastCheck = Date.distantPast
     private let folder = URL.applicationSupportDirectory.appendingPathComponent("Mods")
 
     init() {
@@ -51,7 +59,7 @@ final class ModStore {
         }.value
 
         let old = replacing.flatMap { self[$0] } ?? all.first { Self.isSame($0.contents, mod.contents) }
-        let saved = SavedMod(id: old?.id ?? UUID(), contents: mod.contents, fileName: url.lastPathComponent, fingerprint: fingerprint, added: .now)
+        let saved = SavedMod(id: old?.id ?? UUID(), contents: mod.contents, fileName: url.lastPathComponent, fingerprint: fingerprint, added: .now, updatesItself: old?.updatesItself)
         let place = files(for: saved.id)
         do {
             try? FileManager.default.removeItem(at: place)
@@ -62,20 +70,37 @@ final class ModStore {
         }
         if let index = all.firstIndex(where: { $0.id == saved.id }) { all[index] = saved } else { all.append(saved) }
         all.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        updates[saved.id] = nil
         save()
         return saved
+    }
+
+    func follow(_ id: UUID, _ origin: ModOrigin?) { change(id) { $0.origin = origin } }
+    func setUpdatesItself(_ id: UUID, _ isOn: Bool) { change(id) { $0.updatesItself = isOn } }
+
+    private func change(_ id: UUID, _ change: (inout SavedMod) -> Void) {
+        guard let index = all.firstIndex(where: { $0.id == id }) else { return }
+        change(&all[index])
+        if all[index].origin == nil { updates[id] = nil }
+        save()
+    }
+
+    /// How much room they take up.
+    func size() async -> Int64 {
+        let folder = folder
+        return await Task.detached { Storage.size(of: folder) }.value
     }
 
     /// From a backup.
     /// - Returns: What it's known by here, as it may take the place of one that's here already.
     func restore(_ mod: SavedMod, from source: URL) throws -> UUID {
-        guard FileManager.default.fileExists(atPath: source.path) else { throw SigningError("Its files are missing from the backup.") }
+        guard FileManager.default.fileExists(atPath: source.path) else { throw SigningError(String(localized: "Its files are missing from the backup.")) }
         let id = all.first { $0.id == mod.id || Self.isSame($0.contents, mod.contents) }?.id ?? mod.id
         let place = files(for: id)
         try? FileManager.default.removeItem(at: place)
         try FileManager.default.copyItem(at: source, to: place)
         all.removeAll { $0.id == id }
-        all.append(SavedMod(id: id, contents: mod.contents, fileName: mod.fileName, fingerprint: mod.fingerprint, added: mod.added))
+        all.append(SavedMod(id: id, contents: mod.contents, fileName: mod.fileName, fingerprint: mod.fingerprint, added: mod.added, origin: mod.origin, updatesItself: mod.updatesItself))
         all.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
         save()
         return id
@@ -106,7 +131,7 @@ final class ModStore {
 extension Mod {
     /// Lets people choose files in an app whose profile is made for another one.
     static func filePickerFix() throws -> Mod {
-        guard let built = Bundle.main.url(forResource: "FilePickerFix", withExtension: "bin") else { throw SigningError("The file picker fix is missing from Pinion.") }
+        guard let built = Bundle.main.url(forResource: "FilePickerFix", withExtension: "bin") else { throw SigningError(String(localized: "The file picker fix is missing from Pinion.")) }
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("FilePickerFix")
         let file = folder.appendingPathComponent("FilePickerFix.dylib")
         try? FileManager.default.removeItem(at: folder)

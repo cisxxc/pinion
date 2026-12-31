@@ -8,10 +8,15 @@ struct CertificatesView: View {
         List {
             Section {
                 ForEach(model.certificates.all) { certificate in
+                    HStack {
                     Button { model.certificates.prefer(certificate) } label: {
                         CertificateRow(certificate: certificate, isPreferred: certificate.id == model.certificates.preferred?.id, isRevoked: model.certificates.revoked.contains(certificate.id))
                     }
                     .tint(.primary)
+                    .buttonStyle(.borderless)
+                    Button("Details", systemImage: "info.circle") { model.sheet = .certificate(certificate.id) }
+                        .labelStyle(.iconOnly).buttonStyle(.borderless).foregroundStyle(Color.pinion)
+                    }
                     .swipeActions {
                         Button("Remove", systemImage: "trash", role: .destructive) { model.certificates.remove(certificate) }
                     }
@@ -68,11 +73,80 @@ struct CertificateRow: View {
 
     private var kind: String {
         let name = switch certificate.profile.kind {
-        case .development: "Development"
-        case .adHoc: "Ad hoc"
-        case .enterprise: "Enterprise"
+        case .development: String(localized: "Development")
+        case .adHoc: String(localized: "Ad hoc")
+        case .enterprise: String(localized: "Enterprise")
         }
-        return "\(name), for \(certificate.profile.onlyBundleID ?? "any app")"
+        let more = certificate.profiles.count > 1 ? " " + String(localized: "and \(certificate.profiles.count - 1) more") : ""
+        return certificate.profile.onlyBundleID.map { String(localized: "\(name), for \($0)") + more } ?? String(localized: "\(name), for any app") + more
+    }
+}
+
+/// One certificate with its profiles.
+struct CertificateView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    let id: UUID
+    @State private var isPicking = false
+    @State private var problem: String?
+
+    var body: some View {
+        NavigationStack {
+            Locked {
+                Form {
+                    if let certificate = model.certificates[id] {
+                        Section("Certificate") {
+                            LabeledContent("Name", value: certificate.name)
+                            LabeledContent("Team", value: certificate.profile.teamID)
+                            LabeledContent("Ends") { Text(certificate.expires, format: .dateTime.day().month().year()) }
+                        }
+                        Section {
+                            ForEach(certificate.profiles, id: \.data) { profile in
+                                VStack(alignment: .leading, spacing: 4) {
+                                    HStack {
+                                        Text(profile.name).font(.headline)
+                                        Spacer()
+                                        DaysLeft(until: profile.expires)
+                                    }
+                                    if let only = profile.onlyBundleID { Text("Only for \(only)") } else { Text("For any app") }
+                                    if let devices = profile.devices { Text("Devices: \(devices.count)") }
+                                    if profile.checksPPQ { Text("Lets Apple look at what you sign") }
+                                }
+                                .font(.footnote).foregroundStyle(.secondary)
+                                .swipeActions {
+                                    if certificate.profiles.count > 1 {
+                                        Button("Remove", systemImage: "trash", role: .destructive) {
+                                            do { try model.certificates.remove(profile: profile.data, from: id) } catch { problem = error.said }
+                                        }
+                                    }
+                                }
+                            }
+                            Button("Add a Profile", systemImage: "plus") { isPicking = true }
+                        } header: {
+                            Text("Profiles")
+                        } footer: {
+                            if let problem { Text(problem).foregroundStyle(.red) } else {
+                                Text("Each app and extension is signed with the profile that fits its bundle ID best. One made just for an app can bring back notifications and widgets.")
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle(model.certificates[id]?.profile.name ?? "")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { dismiss() } } }
+            .filePicker(isPresented: $isPicking) { url in
+                do {
+                    var one = NewCertificate()
+                    try one.take(url)
+                    guard let data = one.profile else { throw SigningError(String(localized: "Choose a .mobileprovision file.")) }
+                    try model.certificates.add(profile: data, to: id)
+                    problem = nil
+                } catch {
+                    problem = error.said
+                }
+            }
+        }
     }
 }
 
@@ -113,7 +187,7 @@ struct NewCertificateView: View {
                     try model.newCertificate.take(url)
                     problem = nil
                 } catch {
-                    problem = error.localizedDescription
+                    problem = error.said
                 }
             }
         }
@@ -136,7 +210,7 @@ struct NewCertificateView: View {
             // So that Pinion can say when it's about to end.
             Task { await model.alerts.ask() }
         } catch {
-            problem = error.localizedDescription
+            problem = error.said
         }
     }
 }

@@ -134,7 +134,7 @@ final class Downloads {
                 try await finish(request, file)
                 items.removeAll { $0.id == request.id }
             } catch {
-                set(request, .failed(error.localizedDescription), addsIt: true)
+                set(request, .failed(error.said), addsIt: true)
             }
             try? FileManager.default.removeItem(at: file)
             onOver()
@@ -184,7 +184,7 @@ private final class DownloadDelegate: NSObject, URLSessionDownloadDelegate {
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         guard let request = DownloadRequest(downloadTask) else { return }
         if let status = (downloadTask.response as? HTTPURLResponse)?.statusCode, !(200..<300).contains(status) {
-            send(.failed(request, status == 404 ? "The app isn’t at the address the source gives, or it’s private." : "The server answered with error \(status)."))
+            send(.failed(request, status == 404 ? String(localized: "The app isn’t at the address the source gives, or it’s private.") : String(localized: "The server answered with error \(status).")))
             return
         }
         // iOS deletes its own copy as soon as this returns.
@@ -194,13 +194,13 @@ private final class DownloadDelegate: NSObject, URLSessionDownloadDelegate {
             try FileManager.default.moveItem(at: location, to: file)
             send(.finished(request, file))
         } catch {
-            send(.failed(request, error.localizedDescription))
+            send(.failed(request, error.said))
         }
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
         guard let error, (error as? URLError)?.code != .cancelled, let request = DownloadRequest(task) else { return }
-        send(.failed(request, error.localizedDescription))
+        send(.failed(request, error.said))
     }
 
     func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) { send(.settled) }

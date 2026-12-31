@@ -33,7 +33,7 @@ final class OwnUpdate {
             listing = try await SourceStore.fetch(Self.address).apps.first
             problem = nil
         } catch {
-            problem = error.localizedDescription
+            problem = error.said
         }
     }
 }

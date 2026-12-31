@@ -39,7 +39,7 @@ struct NotificationsView: View {
                 ForEach(model.alerts.history) { check in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(check.date.formatted(date: .abbreviated, time: .shortened))
-                        Text(check.result).font(.footnote).foregroundStyle(.secondary)
+                        Text(translated(check.result)).font(.footnote).foregroundStyle(.secondary)
                     }
                     .accessibilityElement(children: .combine)
                 }

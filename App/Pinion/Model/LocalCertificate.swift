@@ -29,7 +29,7 @@ final class LocalCertificate {
             }
             problem = nil
         } catch {
-            problem = error.localizedDescription
+            problem = error.said
         }
     }
 
@@ -59,7 +59,7 @@ final class LocalCertificate {
             try? await Task.sleep(for: .seconds(20))
             UIApplication.shared.endBackgroundTask(task)
         } catch {
-            problem = error.localizedDescription
+            problem = error.said
         }
     }
 }

@@ -47,7 +47,7 @@ struct Keychain: Sendable {
             status = SecItemAdd(query(account).merging(values) { $1 } as CFDictionary, nil)
         }
         guard status == errSecSuccess else {
-            throw SigningError("Couldn't save to the keychain: \(SecCopyErrorMessageString(status, nil) as String? ?? "\(status)")")
+            throw SigningError(String(localized: "Couldn't save to the keychain: \(SecCopyErrorMessageString(status, nil) as String? ?? "\(status)")"))
         }
     }
 

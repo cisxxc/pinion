@@ -134,7 +134,7 @@ final class Library {
     /// Makes another of an app, that installs beside it. iOS keeps files that are the same only once, so it takes up no more space.
     @discardableResult
     func duplicate(_ id: UUID, from recipe: Recipe? = nil) throws -> LibraryApp {
-        guard var app = self[id] else { throw SigningError("The app was removed from the library.") }
+        guard var app = self[id] else { throw SigningError(String(localized: "The app was removed from the library.")) }
         if let first = app.copyOf.flatMap({ self[$0] }) { app = first }
         let new = recipe?.id ?? UUID()
         try FileManager.default.copyItem(at: ipa(for: app.id), to: ipa(for: new))
@@ -289,7 +289,7 @@ final class Library {
         guard let old = self[id] else {
             try? FileManager.default.removeItem(at: ipa(for: new))
             try? FileManager.default.removeItem(at: icon(for: new))
-            throw SigningError("The app was removed from the library.")
+            throw SigningError(String(localized: "The app was removed from the library."))
         }
         let keeps = Self.keepsPrevious && old.lastInstall != nil
         // One that was never installed isn't worth going back to, but the one before it is.

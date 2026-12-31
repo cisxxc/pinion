@@ -4,7 +4,6 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @AppStorage(Installer.compatibleKey) private var isCompatible = false
     @AppStorage(Library.keepsPreviousKey) private var keepsPrevious = true
-    @AppStorage(AppModel.protectsKey) private var protectsNew = true
     @AppStorage(DownloadsAhead.key) private var ahead = DownloadsAhead.wiFi
     @State private var isImporting = false
 
@@ -24,11 +23,11 @@ struct SettingsView: View {
                             Label("Certificates", systemImage: "person.text.rectangle")
                         }
                     }
-                    Toggle(isOn: $protectsNew) { Label("PPQ Protection for New Apps", systemImage: "shield.lefthalf.filled") }
+                    NavigationLink { SigningDefaultsView() } label: { Label("Signing Defaults", systemImage: "slider.horizontal.3") }
                 } header: {
                     Text("Signing")
                 } footer: {
-                    Text("Some profiles let Apple look at the apps you sign. For those, Pinion gives each new app a bundle ID of its own that isn’t in the App Store. It makes it less likely that Apple notices, but can’t rule it out.")
+                    Text("Signing Defaults are the options that new apps start with, PPQ Protection included.")
                 }
                 Section {
                     Picker(selection: $ahead) {
@@ -58,9 +57,9 @@ struct SettingsView: View {
                         .onChange(of: keepsPrevious) {
                             if !keepsPrevious { model.library.apps.filter { $0.previous != nil }.forEach { model.library.forgetPrevious($0.id) } }
                         }
+                    NavigationLink { StorageView() } label: { Label("Storage", systemImage: "internaldrive") }
                 } footer: {
-                    let size = model.library.apps.reduce(Int64(0)) { $0 + Int64($1.previous?.size ?? 0) }
-                    Text("When an app is updated, the version before stays, so you can go back to it. \(size > 0 ? "They take up \(size.formatted(.byteCount(style: .file)))." : "")")
+                    Text("When an app is updated, the version before stays, so you can go back to it.")
                 }
                 Section {
                     NavigationLink(value: AppModel.SettingsRoute.notifications) {
@@ -75,11 +74,19 @@ struct SettingsView: View {
                 } footer: {
                     Text("Moves everything to another device, or brings it back after reinstalling Pinion.")
                 }
+                Section {
+                    let lock = PinionLock.shared
+                    Toggle(isOn: Binding(get: { lock.isOn }, set: { isOn in Task { await lock.turn(on: isOn) } })) { Label("Lock With \(lock.name)", systemImage: "lock") }
+                    Button { if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) } } label: { Label("Language", systemImage: "character.bubble") }.tint(.primary)
+                } footer: {
+                    Text("The lock keeps certificates, exports and your GitHub token out of sight. Signing still works without it.")
+                }
                 Section("GitHub") {
-                    NavigationLink { GitHubAccessView() } label: { Label("GitHub Access", systemImage: "key") }
+                    NavigationLink { Locked { GitHubAccessView() } } label: { Label("GitHub Access", systemImage: "key") }
                 }
                 Section("Help") {
                     NavigationLink { LogView() } label: { Label("Last Install", systemImage: "text.alignleft") }
+                    NavigationLink { HistoryView() } label: { Label("Install History", systemImage: "clock") }
                 }
             }
             .navigationTitle("Settings")
@@ -87,10 +94,10 @@ struct SettingsView: View {
             .navigationDestination(for: AppModel.SettingsRoute.self) { route in
                 switch route {
                 case .appearance: AppearanceView()
-                case .export: ExportView()
+                case .export: Locked { ExportView() }
                 case .about: AboutView()
                 case .notifications: NotificationsView()
-                case .certificates: CertificatesView()
+                case .certificates: Locked { CertificatesView() }
                 }
             }
         }

@@ -81,7 +81,7 @@ struct ExportView: View {
         isWorking = true
         problem = nil
         Task {
-            do { result = try await model.export(parts, password: isBackup ? password : nil) } catch { problem = error.localizedDescription }
+            do { result = try await model.export(parts, password: isBackup ? password : nil) } catch { problem = error.said }
             isWorking = false
         }
     }
@@ -172,7 +172,7 @@ struct ImportView: View {
         isWorking = true
         problems = []
         Task {
-            do { opened = try await AppModel.openBackup(url, password: password.isEmpty ? nil : password) } catch { problems = [error.localizedDescription] }
+            do { opened = try await AppModel.openBackup(url, password: password.isEmpty ? nil : password) } catch { problems = [error.said] }
             isWorking = false
             // There's no password to try again with.
             if opened == nil, !SealedFile.isSealed(url) {

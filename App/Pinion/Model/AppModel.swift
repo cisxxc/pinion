@@ -32,6 +32,7 @@ final class AppModel {
         case link(PinionLink)
         /// Signing installed apps again, with this certificate.
         case resign(UUID?)
+        case certificate(UUID)
 
         var id: String {
             switch self {
@@ -41,6 +42,7 @@ final class AppModel {
             case .queue: "queue"
             case .link(let link): "\(link)"
             case .resign: "resign"
+            case .certificate(let id): "certificate \(id)"
             case .newCertificate: "certificate"
             }
         }
@@ -213,8 +215,8 @@ final class AppModel {
         guard !ids.isEmpty else { return wanted = [] }
         // It carries on when Pinion is opened again.
         guard UIApplication.shared.applicationState == .active else {
-            let name = ids.count == 1 ? library[ids[0]]?.name : nil
-            Task { await alerts.tellReady(name ?? "\(ids.count) apps", isSeveral: name == nil) }
+            let names = ids.compactMap { library[$0]?.name }
+            Task { await alerts.tellReady(names) }
             return
         }
         // Not on top of something that's being done.
@@ -227,7 +229,7 @@ final class AppModel {
     var readyCount: Int { (ready == nil ? 0 : 1) + library.apps.count { wanted.contains($0.id) && ($0.awaitsInstall || $0.lastInstall == nil) } }
 
     func duplicate(_ id: UUID) {
-        do { sheet = .signing(try library.duplicate(id)) } catch { problem = error.localizedDescription }
+        do { sheet = .signing(try library.duplicate(id)) } catch { problem = error.said }
     }
 
     func installTogether(_ ids: [UUID]) {
@@ -252,21 +254,28 @@ final class AppModel {
 
     func checks(_ app: LibraryApp, options: SigningOptions, with certificate: SavedCertificate?) -> [SigningCheck] {
         let fixes = app.fixesFilePicker ?? needsFilePickerFix(app, options: options, with: certificate)
+        let bundleID = options.bundleID(for: app.details.bundleID)
         return SigningCheck.run(
-            app.details, with: certificate?.profile, options: options, expires: certificate?.expires,
+            app.details, with: certificate?.profile(for: bundleID), options: options, expires: certificate?.expires(for: bundleID),
             osVersion: UIDevice.current.systemVersion, isPad: UIDevice.current.userInterfaceIdiom == .pad
         ).filter { $0.kind != .otherBundleID || !fixes }
     }
 
-    /// Signs an app the way it's set up, and asks iOS to install it.
-    func install(_ id: UUID) async throws {
-        guard let app = library[id] else { throw SigningError("The app was removed from the library.") }
-        guard let certificate = certificates[app.certificateID] ?? certificates.preferred else { throw SigningError("Add a certificate first.") }
-        guard localCertificate.isTrusted, let authority = localCertificate.authority else { throw SigningError("Allow Local Installs in Settings first.") }
-        if let problem = checks(app, options: app.options, with: certificate).first(where: \.stopsSigning) { throw SigningError(problem.message) }
+    /// Everything that signing an app takes, or why it can't be signed.
+    func prepare(_ id: UUID) throws -> (app: LibraryApp, certificate: SavedCertificate, icon: CustomIcon?, mods: [Mod]) {
+        guard let app = library[id] else { throw SigningError(String(localized: "The app was removed from the library.")) }
+        guard let certificate = certificates[app.certificateID] ?? certificates.preferred else { throw SigningError(String(localized: "Add a certificate in Settings first.")) }
+        if let problem = checks(app, options: app.options, with: certificate).first(where: \.stopsSigning) { throw SigningError(translated(problem.message)) }
         var icon: CustomIcon?
         if app.iconChosen != nil, let image = UIImage(contentsOfFile: library.chosenIcon(for: id).path) { icon = CustomIcon { image.icon($0) } }
-        await installer.install(app, ipa: library.ipa(for: id), icon: icon, mods: try modsToSign(app, with: certificate), with: certificate, authority: authority, library: library)
+        return (app, certificate, icon, try modsToSign(app, with: certificate))
+    }
+
+    /// Signs an app the way it's set up, and asks iOS to install it.
+    func install(_ id: UUID) async throws {
+        guard localCertificate.isTrusted, let authority = localCertificate.authority else { throw SigningError(String(localized: "Allow Local Installs in Settings first.")) }
+        let (app, certificate, icon, mods) = try prepare(id)
+        await installer.install(app, ipa: library.ipa(for: id), icon: icon, mods: mods, with: certificate, authority: authority, library: library)
     }
 
     /// The app in the library that Pinion updates itself with, if it's done so before.
@@ -290,14 +299,14 @@ final class AppModel {
         } else {
             let had = library.waiting.count
             let new = try await library.add(file, isDownload: true).id
-            if request.following.source != OwnUpdate.address.url, library.waiting.count == had { protect(new) }
+            if request.following.source != OwnUpdate.address.url, library.waiting.count == had { setUp(new) }
             id = new
         }
         guard let id, let app = library[id] else { return }
         if request.isLoose == true {
             if UIApplication.shared.applicationState == .active { showReady(id) } else {
                 ready = id
-                await alerts.tellReady(app.name)
+                await alerts.tellReady([app.name])
             }
             return
         }
@@ -317,8 +326,7 @@ final class AppModel {
         if wanted.contains(id) { return }
         if request.isAhead == true {
             guard UIApplication.shared.applicationState != .active, UpdateAlerts.isEnabled, app.isMuted != true else { return }
-            let waiting = library.apps.filter(\.awaitsInstall)
-            await alerts.tellReady(waiting.count == 1 ? waiting[0].name : "\(waiting.count) apps", isSeveral: waiting.count != 1)
+            await tellWaiting()
             return
         }
         if isOwn, wantsOwn {
@@ -331,7 +339,7 @@ final class AppModel {
             showReady(id)
         } else {
             ready = id
-            await alerts.tellReady(request.name)
+            await alerts.tellReady([request.name])
         }
     }
 
@@ -356,6 +364,8 @@ final class AppModel {
         await own.checkIfOld()
         await alerts.tell(updates, own: own.version, isSeen: true)
         await downloadAhead()
+        await checkMods(ifOld: true)
+        tellWidget()
         await alerts.tellRevoked(await certificates.checkWithApple())
     }
 
@@ -364,6 +374,8 @@ final class AppModel {
         await own.check()
         await alerts.tell(updates, own: own.version, isSeen: true)
         await downloadAhead()
+        await checkMods()
+        tellWidget()
     }
 
     func checkInBackground() async {
@@ -374,13 +386,16 @@ final class AppModel {
         async let pinion: Void = own.check()
         async let revoked = certificates.checkWithApple()
         _ = await (apps, pinion)
+        tellWidget()
         let coming = await downloadAhead()
         let isTold = await alerts.tell(updates.filter { !coming.contains($0.id) }, own: own.version, isSeen: UIApplication.shared.applicationState == .active)
         await alerts.tellRevoked(await revoked)
+        await checkMods()
+        tellWidget()
 
         let failed = sources.all.count { $0.problem != nil }
-        let found = isTold ? "Found an update and told you" : !coming.isEmpty ? "Downloading \(coming.count == 1 ? "an update" : "\(coming.count) updates")" : updates.isEmpty && own.version == nil ? "Nothing new" : "Nothing you haven’t been told"
-        alerts.end(check, failed == 0 ? found : "\(found). \(failed) of \(sources.all.count) sources didn’t answer")
+        let found = isTold ? "Found an update and told you" : !coming.isEmpty ? "Downloading updates ahead" : updates.isEmpty && own.version == nil ? "Nothing new" : "Nothing you haven’t been told"
+        alerts.end(check, failed == 0 ? found : "Some sources didn’t answer")
     }
 
     // MARK: Mods
@@ -408,32 +423,38 @@ final class AppModel {
         Task {
             do {
                 let mod = try await mods.add(url, replacing: replacing)
-                for app in library.apps where app.mods?.contains(mod.id) == true { library.update(app.id) { $0.added = .now } }
+                markChanged(withMod: mod.id)
                 page = .mods
                 modPath = [mod.id]
             } catch {
-                problem = error.localizedDescription
+                problem = error.said
             }
         }
     }
 
     /// iOS keeps chosen files from an app if its profile names a different one.
     func needsFilePickerFix(_ app: LibraryApp, options: SigningOptions, with certificate: SavedCertificate?) -> Bool {
-        guard let only = certificate?.profile.onlyBundleID else { return false }
-        return only != options.bundleID(for: app.details.bundleID)
+        let bundleID = options.bundleID(for: app.details.bundleID)
+        guard let only = certificate?.profile(for: bundleID).onlyBundleID else { return false }
+        return only != bundleID
     }
 
-    static let protectsKey = "protectsNewApps"
-
-    /// Gives a new app a bundle ID that Apple doesn't know, if its profile says that Apple looks.
-    private func protect(_ id: UUID) {
-        guard UserDefaults.standard.object(forKey: Self.protectsKey) as? Bool ?? true, let app = library[id], !isOwn(app),
-              let profile = certificates.preferred?.profile, profile.checksPPQ, profile.onlyBundleID == nil,
-              // Nothing that has been set up or installed before, as it would end up beside itself.
+    /// Gives a new app the usual options, and a bundle ID that Apple doesn't know if it should have one.
+    private func setUp(_ id: UUID) {
+        guard let app = library[id], !isOwn(app),
+              // Nothing that has been set up or installed before, as it could end up beside itself.
               app.lastInstall == nil, app.options == SigningOptions(),
               !library.apps.contains(where: { $0.id != id && $0.details.bundleID == app.details.bundleID })
         else { return }
-        library.update(id) { $0.options.ppqSuffix = SigningOptions.newSuffix() }
+        var options = withDefaults(app)
+        let profile = certificates.preferred?.profile
+        let isWanted = switch SigningDefaults.protection {
+        case .off: false
+        case .ifChecked: profile?.checksPPQ == true && profile?.onlyBundleID == nil
+        case .always: true
+        }
+        if isWanted { options.ppqSuffix = SigningOptions.newSuffix() }
+        library.update(id) { $0.options = options }
     }
 
     /// Pinion has to keep the bundle ID it has, or it couldn't update itself.
@@ -462,14 +483,14 @@ final class AppModel {
                 // It's only added once someone taps Add.
                 do {
                     let name = try ProvisioningProfile(data: profile).name
-                    newCertificate = NewCertificate(p12: p12, p12Name: "From a link", profile: profile, profileName: name, password: password)
+                    newCertificate = NewCertificate(p12: p12, p12Name: String(localized: "From a link"), profile: profile, profileName: name, password: password)
                     sheet = .newCertificate
                 } catch {
-                    problem = error.localizedDescription
+                    problem = error.said
                 }
                 return
             case .wantsCertificate:
-                problem = "Another app or website asked for your certificate and its password. Pinion never gives those out."
+                problem = String(localized: "Another app or website asked for your certificate and its password. Pinion never gives those out.")
                 return
             case let link?:
                 sheet = .link(link)
@@ -477,7 +498,7 @@ final class AppModel {
             case nil: break
             }
             if url.host() == "open" { page = .library } else {
-                problem = "Pinion doesn’t understand this link."
+                problem = String(localized: "Pinion doesn’t understand this link.")
             }
             return
         }
@@ -487,16 +508,26 @@ final class AppModel {
                 do {
                     let had = library.waiting.count
                     let app = try await library.add(url)
-                    if library.waiting.count == had { protect(app.id) }
+                    if library.waiting.count == had { setUp(app.id) }
                     sheet = .signing(library[app.id] ?? app)
-                } catch { problem = error.localizedDescription }
+                } catch { problem = error.said }
             }
         case "p12", "pfx", "mobileprovision":
             do {
+                // A profile for a certificate that's here already belongs with that one.
+                if url.pathExtension.lowercased() == "mobileprovision", newCertificate.p12 == nil {
+                    var one = NewCertificate()
+                    try one.take(url)
+                    if let data = one.profile, let profile = try? ProvisioningProfile(data: data), let mine = certificates.all.first(where: { $0.matches(profile) }) {
+                        try certificates.add(profile: data, to: mine.id)
+                        sheet = .certificate(mine.id)
+                        return
+                    }
+                }
                 try newCertificate.take(url)
                 sheet = .newCertificate
             } catch {
-                problem = error.localizedDescription
+                problem = error.said
             }
         case "dylib", "deb", "zip": addMod(url)
         case "pinion":
@@ -509,10 +540,10 @@ final class AppModel {
                 try FileManager.default.copyItem(at: url, to: copy)
                 sheet = .backup(copy)
             } catch {
-                problem = error.localizedDescription
+                problem = error.said
             }
         default:
-            problem = "\(url.lastPathComponent) isn't a file Pinion can use. Choose an .ipa, .p12, .mobileprovision, .dylib, .deb, .zip or .pinion file."
+            problem = String(localized: "\(url.lastPathComponent) isn't a file Pinion can use. Choose an .ipa, .p12, .mobileprovision, .dylib, .deb, .zip or .pinion file.")
         }
     }
 }
@@ -537,7 +568,7 @@ struct NewCertificate {
             profileName = try ProvisioningProfile(data: data).name
             profile = data
         default:
-            throw SigningError("\(url.lastPathComponent) isn't a .p12 or .mobileprovision file.")
+            throw SigningError(String(localized: "\(url.lastPathComponent) isn't a .p12 or .mobileprovision file."))
         }
     }
 }

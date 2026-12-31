@@ -48,7 +48,7 @@ public struct SigningCheck: Sendable, Equatable, Identifiable {
         if expires <= now {
             add(.expired, stops: true, "The certificate or its profile has expired. Add a new one.")
         } else if days < 14 {
-            add(.expiresSoon, "The app will stop opening in \(days) \(days == 1 ? "day" : "days"), when the certificate expires.")
+            add(.expiresSoon, days == 1 ? "The app will stop opening tomorrow, when the certificate expires." : "The app will stop opening in \(days) days, when the certificate expires.")
         }
         let bundleID = options.bundleID(for: app.bundleID)
         if let only = profile.onlyBundleID, only != bundleID {

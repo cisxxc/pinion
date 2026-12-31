@@ -14,6 +14,9 @@ struct SigningSheet: View {
     @State private var photo: PhotosPickerItem?
     @State private var isPickingFile = false
     @State private var iconProblem: String?
+    @State private var exported: URL?
+    @State private var isExporting = false
+    @State private var exportProblem: String?
 
     /// Whether to go ahead as soon as it opens.
     private let installs: Bool
@@ -45,7 +48,7 @@ struct SigningSheet: View {
                     Section {
                         ForEach(checks) { check in
                             Label {
-                                Text(check.message)
+                                Text(translated(check.message))
                             } icon: {
                                 Image(systemName: check.stopsSigning ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
                                     .foregroundStyle(check.stopsSigning ? .red : .orange)
@@ -61,6 +64,7 @@ struct SigningSheet: View {
                 updatesSection
                 previousSection
                 copiesSection
+                exportSection
             }
             .disabled(step.map { !$0.isFinished } ?? false)
             .navigationTitle("Sign App")
@@ -127,12 +131,12 @@ struct SigningSheet: View {
     }
 
     private func setIcon(_ data: Data?) {
-        guard let data, let image = UIImage(data: data) else { return iconProblem = "That isn’t a picture Pinion can use." }
+        guard let data, let image = UIImage(data: data) else { return iconProblem = String(localized: "That isn’t a picture Pinion can use.") }
         do {
             try model.library.setIcon(image.icon(1024), for: app.id)
             iconProblem = nil
         } catch {
-            iconProblem = error.localizedDescription
+            iconProblem = error.said
         }
     }
 
@@ -145,12 +149,35 @@ struct SigningSheet: View {
         }
     }
 
-    private var extraOptions: [ExtraOption] {
-        let screen = UIApplication.shared.connectedScenes.lazy.compactMap { $0 as? UIWindowScene }.first?.screen
-        return ExtraOption.available(
-            for: current.details, with: certificate?.profile, osVersion: UIDevice.current.systemVersion,
-            isPad: UIDevice.current.userInterfaceIdiom == .pad, isSmoothScreen: (screen?.maximumFramesPerSecond ?? 60) > 60
-        )
+    private var bundleID: String { options.bundleID(for: app.details.bundleID) }
+    private var profile: ProvisioningProfile? { certificate?.profile(for: bundleID) }
+    private var extraOptions: [ExtraOption] { model.extraOptions(for: current.details, with: profile) }
+
+    // MARK: Exporting
+
+    @ViewBuilder private var exportSection: some View {
+        Section {
+            if let exported {
+                ShareLink(item: exported) { Label("Save or Share", systemImage: "square.and.arrow.up") }
+            } else if isExporting {
+                Label { Text("Making the file") } icon: { ProgressView() }
+            } else {
+                Button("Export Signed IPA", systemImage: "shippingbox") {
+                    isExporting = true
+                    Task {
+                        do { exported = try await model.exportSigned(app.id) } catch { exportProblem = error.said }
+                        isExporting = false
+                    }
+                }
+                .disabled(certificate == nil || checks.contains(where: \.stopsSigning))
+            }
+        } footer: {
+            if let exportProblem { Text(exportProblem).foregroundStyle(.red) } else {
+                Text("For installing it in another way. It only opens on devices that are in your profile.")
+            }
+        }
+        .onChange(of: options) { exported = nil }
+        .onChange(of: certificateID) { exported = nil }
     }
 
     // MARK: Copies
@@ -164,7 +191,7 @@ struct SigningSheet: View {
                 if model.library.isCopy(current) {
                     Text("This is a copy. It’s updated together with the original.")
                 } else {
-                    Text("\(count == 0 ? "" : count == 1 ? "There’s one copy. " : "There are \(count) copies. ")A copy installs beside this app with its own data, so you can use another account. It takes up no more space in Pinion, and gets the same updates.")
+                    Text("A copy installs beside this app with its own data, so you can use another account. It takes up no more space in Pinion, and gets the same updates. Copies so far: \(count)")
                 }
             }
         }
@@ -180,7 +207,7 @@ struct SigningSheet: View {
                         try model.library.goBack(app.id)
                         if let changed = model.library[app.id] { model.sheet = .signing(changed) }
                     } catch {
-                        model.problem = error.localizedDescription
+                        model.problem = error.said
                     }
                 }
                 Button("Delete That Version", systemImage: "trash", role: .destructive) { model.library.forgetPrevious(app.id) }
@@ -201,7 +228,8 @@ struct SigningSheet: View {
                     ForEach(model.certificates.all) { Text($0.profile.name).tag(Optional($0.id)) }
                 }
                 if let certificate {
-                    LabeledContent("Time Left") { DaysLeft(until: certificate.expires) }
+                    LabeledContent("Time Left") { DaysLeft(until: certificate.expires(for: bundleID)) }
+                    if certificate.profiles.count > 1, let profile { LabeledContent("Profile", value: profile.name) }
                     if model.certificates.revoked.contains(certificate.id) {
                         Label("Apple has revoked this certificate, so the app may not open.", systemImage: "xmark.octagon.fill").font(.subheadline).foregroundStyle(.red)
                     }
@@ -221,7 +249,7 @@ struct SigningSheet: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
             }
-            if let only = certificate?.profile.onlyBundleID, only != options.bundleID(for: app.details.bundleID) {
+            if let only = profile?.onlyBundleID, only != bundleID {
                 Button("Use \(only)") { (options.bundleID, options.ppqSuffix) = (only, nil) }
             }
             if !model.isOwn(current) {
@@ -230,7 +258,7 @@ struct SigningSheet: View {
             if app.details.extensionCount > 0 {
                 Toggle("Remove Extensions", isOn: $options.removesExtensions)
             }
-            NavigationLink { InsideView(app: current, profile: certificate?.profile, options: $options) } label: {
+            NavigationLink { InsideView(app: current, profile: profile, options: $options) } label: {
                 LabeledContent("Look Inside") { if let left = options.leavesOut { Text("\(left.count) left out") } }
             }
             let extra = extraOptions
@@ -251,7 +279,9 @@ struct SigningSheet: View {
             if let installed = current.lastInstall?.bundleID, installed != options.bundleID(for: app.details.bundleID) {
                 Text("You have this app as \(installed). It’s now \(options.bundleID(for: app.details.bundleID)), so it installs beside that one, and starts with none of its data.").foregroundStyle(.orange)
             } else if options.ppqSuffix != nil {
-                Text("Signed as \(options.bundleID(for: app.details.bundleID)), which Apple can’t match to an app in the App Store.\(certificate?.profile.checksPPQ == true ? " Your profile lets Apple look." : " Your profile doesn’t ask for it, so it isn’t really needed.")")
+                profile?.checksPPQ == true
+                    ? Text("Signed as \(bundleID), which Apple can’t match to an app in the App Store. Your profile lets Apple look.")
+                    : Text("Signed as \(bundleID), which Apple can’t match to an app in the App Store. Your profile doesn’t ask for it, so it isn’t really needed.")
             } else if options.bundleID != nil {
                 Text("An app under a different bundle ID installs beside the original, and starts with none of its data.")
             } else if app.details.extensionCount > 0 {
@@ -380,7 +410,7 @@ struct SigningSheet: View {
 
     private func install() {
         Task {
-            do { try await model.install(app.id) } catch { model.problem = error.localizedDescription }
+            do { try await model.install(app.id) } catch { model.problem = error.said }
         }
     }
 }
@@ -414,7 +444,7 @@ private struct ModChoiceView: View {
                     let mod = try await model.mods.add(url)
                     model.use(mod.id, in: app.id, true)
                 } catch {
-                    problem = error.localizedDescription
+                    problem = error.said
                 }
             }
         }
