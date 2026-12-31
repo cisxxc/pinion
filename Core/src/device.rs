@@ -6,6 +6,7 @@ use base64::{Engine, prelude::BASE64_STANDARD};
 use idevice::{
     RsdService,
     installation_proxy::InstallationProxyClient,
+    provider::RsdProvider,
     remote_pairing::{PairableHost, PairableHostInfo, RemotePairingClient, RpPairingFile, RpPairingSocket, connect_tls_psk_tunnel_native},
     rsd::RsdHandshake,
     tcp::{adapter::Adapter, handle::AdapterHandle},
@@ -143,15 +144,18 @@ async fn find(to: &Connection, ports: impl Iterator<Item = u16>) -> Result<(Sock
     Err(problem)
 }
 
-async fn connect(to: &Connection) -> Result<Connected, Problem> {
+async fn connect(to: &Connection, teller: Teller) -> Result<Connected, Problem> {
+    let step = |name: &str| teller.tell(json!({ "kind": "step", "name": name }));
     let mut pairing = BASE64_STANDARD.decode(&to.pairing).ok().and_then(|p| RpPairingFile::from_bytes(&p).ok()).ok_or_else(|| Problem::new("notPaired", "The pairing can't be read"))?;
     let failed = Problem::during("connection");
     let last = LAST.load(std::sync::atomic::Ordering::Relaxed);
     let (mut address, mut client) = find(to, (last > 0).then_some(last).into_iter().chain(PORTS.filter(|p| *p != last))).await?;
     LAST.store(address.port(), std::sync::atomic::Ordering::Relaxed);
+    step(&format!("Found the iPhone on port {}", address.port()));
     // The library would pair again by itself, but that takes someone who knows that it's coming.
     timeout(Duration::from_secs(15), client.validate_pairing(&mut pairing)).await.map_err(|_| Problem::new("connection", "No answer"))?.map_err(Problem::during("notPaired"))?;
 
+    step("The pairing is accepted");
     address.set_port(client.create_tcp_listener().await.map_err(&failed)?);
     let tunnel = timeout(Duration::from_secs(20), connect_tls_psk_tunnel_native(dial(address).await?, client.encryption_key())).await.map_err(|_| Problem::new("connection", "No answer"))?.map_err(&failed)?;
     let parse = |text: &str| text.parse().map_err(|_| Problem::new("connection", "Bad tunnel address"));
@@ -162,6 +166,7 @@ async fn connect(to: &Connection) -> Result<Connected, Problem> {
     let mut adapter = adapter.to_async_handle();
     let stream = adapter.connect(port).await.map_err(|e| Problem::new("connection", e.to_string()))?;
     let handshake = RsdHandshake::new(stream).await.map_err(&failed)?;
+    step("Connected");
     Ok(Connected { adapter, handshake })
 }
 
@@ -189,7 +194,7 @@ fn app(id: &str, info: &plist::Value) -> App {
 }
 
 pub async fn look(request: Connection) -> Result<Device, Problem> {
-    let Connected { mut adapter, mut handshake } = connect(&request).await?;
+    let Connected { mut adapter, mut handshake } = connect(&request, Teller::NONE).await?;
     let failed = Problem::during("connection");
     let mut client = InstallationProxyClient::connect_rsd(&mut adapter, &mut handshake).await.map_err(&failed)?;
     let apps = client.get_apps(Some("User"), None).await.map_err(&failed)?;
@@ -213,20 +218,28 @@ pub struct Installed {}
 
 pub async fn install(request: Install, teller: Teller) -> Result<Installed, Problem> {
     stoppable(&request.id, async {
-        let Connected { mut adapter, mut handshake } = connect(&request.connection).await?;
+        let Connected { mut adapter, mut handshake } = connect(&request.connection, teller).await?;
+        send(&mut adapter, &mut handshake, &request.path, teller).await
+    })
+    .await
+}
+
+async fn send(adapter: &mut impl RsdProvider, handshake: &mut RsdHandshake, path: &str, teller: Teller) -> Result<Installed, Problem> {
         teller.tell(json!({ "kind": "progress", "percent": 0 }));
         let last = std::sync::atomic::AtomicU64::new(0);
-        install_app_rsd(&mut adapter, &mut handshake, Path::new(&request.path), |percent| {
+        install_app_rsd(adapter, handshake, Path::new(path), |percent| {
             // It says so for every megabyte, whether anything has changed or not.
-            if last.swap(percent, std::sync::atomic::Ordering::Relaxed) != percent {
+            let before = last.swap(percent, std::sync::atomic::Ordering::Relaxed);
+            if before != percent {
+                if before < 70 && percent >= 70 {
+                    teller.tell(json!({ "kind": "step", "name": "Copied, so iOS is installing it" }));
+                }
                 teller.tell(json!({ "kind": "progress", "percent": percent }));
             }
         })
         .await
         .map_err(|report| Problem { kind: "install".into(), ..reason(report) })?;
         Ok(Installed {})
-    })
-    .await
 }
 
 /// iOS says why it won't take an app, somewhere inside the report.
@@ -244,6 +257,7 @@ mod tests {
     use super::*;
     use std::ffi::{CStr, c_char, c_void};
     use std::sync::Mutex;
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
     /// The code that was shown, typed in by the other side.
     static CODE: Mutex<Option<(u16, Option<String>)>> = Mutex::new(None);
@@ -266,13 +280,117 @@ mod tests {
         crate::RUNTIME.block_on(async {
             let pairing = BASE64_STANDARD.encode(RpPairingFile::generate(NAME).to_bytes());
             let to = |pairing: &str| Connection { pairing: pairing.into(), address: "127.0.0.1".into() };
-            assert_eq!(connect(&to("nonsense")).await.err().unwrap().kind, "notPaired");
+            assert_eq!(connect(&to("nonsense"), Teller::NONE).await.err().unwrap().kind, "notPaired");
             // One that nobody has, and one that hangs up on whoever calls.
             let rude = TcpListener::bind("127.0.0.1:0").await.unwrap();
             let port = rude.local_addr().unwrap().port();
             tokio::spawn(async move { while let Ok((stream, _)) = rude.accept().await { drop(stream) } });
             assert_eq!(find(&to(&pairing), [1, port].into_iter()).await.err().unwrap().kind, "refused");
         });
+    }
+
+    /// iOS gives the threads that Swift calls from half a megabyte, and running over that closes the app without a word.
+    fn on_a_small_stack(work: impl FnOnce() -> *mut c_char + Send + 'static) -> serde_json::Value {
+        struct Answer(*mut c_char);
+        unsafe impl Send for Answer {}
+        let answer = std::thread::Builder::new().stack_size(std::env::var("STACK").ok().and_then(|s| s.parse().ok()).unwrap_or(512) << 10).spawn(|| Answer(work())).unwrap().join().unwrap();
+        let text = unsafe { CStr::from_ptr(answer.0) }.to_str().unwrap().to_string();
+        unsafe { crate::pinion_free(answer.0) };
+        serde_json::from_str(&text).unwrap()
+    }
+
+    #[test]
+    fn fits_on_a_small_stack() {
+        let pairing = BASE64_STANDARD.encode(RpPairingFile::generate(NAME).to_bytes());
+        let request = std::ffi::CString::new(json!({ "id": "small", "pairing": pairing, "address": "127.0.0.1", "path": "/nowhere.app" }).to_string()).unwrap();
+        let same = request.clone();
+        assert_eq!(on_a_small_stack(move || unsafe { crate::pinion_device(same.as_ptr()) })["error"]["kind"], "refused");
+        println!("the connection fits");
+        assert_eq!(on_a_small_stack(move || unsafe { crate::pinion_install(request.as_ptr(), None, std::ptr::null_mut()) })["error"]["kind"], "refused");
+    }
+
+    /// The part of an iPhone that takes apps, as far as this needs it.
+    #[derive(Debug)]
+    struct FakePhone {
+        received: std::sync::Arc<Mutex<usize>>,
+        ends_with: &'static str,
+    }
+
+    async fn read_plist(stream: &mut tokio::io::DuplexStream) -> Option<plist::Dictionary> {
+        let mut length = [0; 4];
+        stream.read_exact(&mut length).await.ok()?;
+        let mut data = vec![0; u32::from_be_bytes(length) as usize];
+        stream.read_exact(&mut data).await.ok()?;
+        plist::from_bytes(&data).ok()
+    }
+
+    async fn write_plist(stream: &mut tokio::io::DuplexStream, value: serde_json::Value) {
+        let mut data = Vec::new();
+        plist::to_writer_xml(&mut data, &value).unwrap();
+        stream.write_all(&(data.len() as u32).to_be_bytes()).await.unwrap();
+        stream.write_all(&data).await.unwrap();
+    }
+
+    impl RsdProvider for FakePhone {
+        async fn connect_to_service_port(&mut self, port: u16) -> Result<Box<dyn idevice::ReadWrite>, idevice::IdeviceError> {
+            let (mine, mut theirs) = tokio::io::duplex(1 << 16);
+            let (received, ends_with) = (self.received.clone(), self.ends_with);
+            tokio::spawn(async move {
+                read_plist(&mut theirs).await.unwrap();
+                write_plist(&mut theirs, json!({ "Request": "RSDCheckin" })).await;
+                write_plist(&mut theirs, json!({ "Request": "StartService" })).await;
+                if port == 2 {
+                    assert_eq!(read_plist(&mut theirs).await.unwrap()["PackagePath"].as_string(), Some("PublicStaging/Demo.app"));
+                    write_plist(&mut theirs, json!({ "Status": "CreatingStagingDirectory", "PercentComplete": 5 })).await;
+                    write_plist(&mut theirs, if ends_with.is_empty() { json!({ "Status": "Complete" }) } else { json!({ "Error": "x", "ErrorDescription": ends_with }) }).await;
+                    return;
+                }
+                let mut header = [0; 40];
+                while theirs.read_exact(&mut header).await.is_ok() {
+                    let number = |i: usize| u64::from_le_bytes(header[i * 8..i * 8 + 8].try_into().unwrap());
+                    let (whole, start) = (number(1), number(2));
+                    let mut rest = vec![0; whole as usize - 40];
+                    theirs.read_exact(&mut rest).await.unwrap();
+                    *received.lock().unwrap() += (whole - start) as usize;
+                    // Opening a file gives a number for it, and everything else just works.
+                    let operation: u64 = if number(4) == 0x0d { 0x0e } else { 1 };
+                    let code: u64 = if number(4) == 0x0d { 7 } else { 0 };
+                    for value in [number(0), 48, 48, number(3), operation, code] { theirs.write_all(&value.to_le_bytes()).await.unwrap(); }
+                }
+            });
+            Ok(Box::new(mine))
+        }
+    }
+
+    fn install_on_fake(name: &str, ends_with: &'static str) -> (Result<(), Problem>, usize) {
+        let folder = std::env::temp_dir().join(format!("pinion-{name}/Demo.app"));
+        std::fs::create_dir_all(folder.join("Frameworks/A.framework")).unwrap();
+        std::fs::write(folder.join("Demo"), vec![1; 3_000_000]).unwrap();
+        std::fs::write(folder.join("Frameworks/A.framework/A"), vec![2; 200_000]).unwrap();
+        std::fs::write(folder.join("Empty"), []).unwrap();
+        let received = std::sync::Arc::new(Mutex::new(0));
+        let service = |port| idevice::rsd::RsdService { entitlement: String::new(), port, uses_remote_xpc: false, features: None, service_version: None };
+        let mut handshake = RsdHandshake {
+            services: [("com.apple.afc.shim.remote".to_string(), service(1)), ("com.apple.mobile.installation_proxy.shim.remote".to_string(), service(2))].into(),
+            protocol_version: 1, properties: Default::default(), uuid: String::new(),
+        };
+        let mut phone = FakePhone { received: received.clone(), ends_with };
+        let size: usize = std::env::var("STACK").ok().and_then(|s| s.parse().ok()).unwrap_or(512);
+        let result = std::thread::Builder::new().stack_size(size << 10).spawn(move || {
+            let teller = Teller(None, crate::Context(std::ptr::null_mut()));
+            crate::RUNTIME.block_on(async { stoppable("fake", async { send(&mut phone, &mut handshake, folder.to_str().unwrap(), teller).await }).await })
+        }).unwrap().join().unwrap();
+        let count = *received.lock().unwrap();
+        (result.map(|_| ()), count)
+    }
+
+    #[test]
+    fn installs_on_a_fake_phone() {
+        let (result, received) = install_on_fake("good", "");
+        result.unwrap();
+        assert_eq!(received, 3_200_000);
+        let problem = install_on_fake("bad", "This device has reached the maximum number of installed apps").0.unwrap_err();
+        assert!(problem.kind == "install" && problem.message.contains("maximum number"), "{problem:?}");
     }
 
     #[test]
@@ -292,3 +410,4 @@ mod tests {
         });
     }
 }
+

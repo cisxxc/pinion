@@ -33,6 +33,8 @@ jobs:
           export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
           command -v rustup > /dev/null || curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
           [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+          # The same kind of processor as an iPhone, with the same small stacks.
+          (cd Core && cargo test --release --locked)
           for platform in iphoneos iphonesimulator; do scripts/build-core.sh $platform "$PWD/PinionCore-$platform.zip"; done
           gh release create "core-$VERSION" PinionCore-*.zip --target "$GITHUB_SHA" --prerelease --latest=false \
             --title "Core $VERSION" --notes "A part that Pinion is built with. There's nothing to install here."

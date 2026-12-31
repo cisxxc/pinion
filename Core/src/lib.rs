@@ -25,7 +25,7 @@ unsafe extern "C" {
 }
 
 pub(crate) static RUNTIME: LazyLock<Runtime> = LazyLock::new(|| {
-    tokio::runtime::Builder::new_multi_thread().worker_threads(2).enable_all().build().expect("no runtime")
+    tokio::runtime::Builder::new_multi_thread().worker_threads(2).thread_stack_size(4 << 20).enable_all().build().expect("no runtime")
 });
 
 /// Calls that are running and can be stopped, by the name Swift gave them.
@@ -41,6 +41,8 @@ unsafe impl Sync for Context {}
 pub struct Teller(Option<Tell>, Context);
 
 impl Teller {
+    pub const NONE: Teller = Teller(None, Context(std::ptr::null_mut()));
+
     pub fn tell(&self, event: serde_json::Value) {
         if let (Some(tell), Ok(text)) = (self.0, CString::new(event.to_string())) {
             tell(self.1.0, text.as_ptr());
@@ -69,7 +71,7 @@ impl Asker {
 /// Runs one call from beginning to end. Nothing gets out of here but JSON, not even a panic.
 fn call<Q: DeserializeOwned, A: Serialize>(
     request: *const c_char,
-    work: impl AsyncFnOnce(Q) -> Result<A, Problem>,
+    work: impl AsyncFnOnce(Q) -> Result<A, Problem> + Send,
 ) -> *mut c_char {
     static READY: Once = Once::new();
     #[allow(deprecated)]
@@ -77,20 +79,28 @@ fn call<Q: DeserializeOwned, A: Serialize>(
         let _ = rustls::crypto::ring::default_provider().install_default();
         let _ = isideload::init();
     });
-    let result = catch_unwind(AssertUnwindSafe(|| {
-        if request.is_null() {
-            return Err(Problem::new("internal", "No request"));
-        }
-        let text = unsafe { CStr::from_ptr(request) }.to_string_lossy();
+    if request.is_null() {
+        return std::ptr::null_mut();
+    }
+    let text = unsafe { CStr::from_ptr(request) }.to_string_lossy().into_owned();
+    let run = AssertUnwindSafe(|| {
         // What's in it can be a password, so it mustn't end up in the message.
         let request = serde_json::from_str(&text).map_err(|e| Problem::new("internal", format!("Bad request at {}:{}", e.line(), e.column())))?;
         RUNTIME.block_on(work(request))
-    }))
-    .unwrap_or_else(|_| Err(Problem::new("internal", "Something went wrong inside the core")));
-    let answer = match result {
-        Ok(answer) => serde_json::json!({ "ok": answer }),
-        Err(problem) => serde_json::json!({ "error": problem }),
-    };
+    });
+    // The threads that Swift calls from have half a megabyte of stack, and an install alone can need most of that before it has
+    // even begun. Running out of it closes the app without a word, so all of this happens on a thread with plenty.
+    let answer = std::thread::scope(|scope| {
+        let thread = std::thread::Builder::new().name("pinion-core".into()).stack_size(8 << 20).spawn_scoped(scope, || {
+            let result = catch_unwind(run).unwrap_or_else(|_| Err(Problem::new("internal", "Something went wrong inside the core")));
+            match result {
+                Ok(answer) => serde_json::json!({ "ok": answer }),
+                Err(problem) => serde_json::json!({ "error": problem }),
+            }
+        });
+        thread.ok().and_then(|t| t.join().ok())
+    })
+    .unwrap_or_else(|| serde_json::json!({ "error": Problem::new("internal", "No thread to work on") }));
     CString::new(answer.to_string()).unwrap_or_default().into_raw()
 }
 
