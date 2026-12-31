@@ -84,9 +84,9 @@ struct LibraryView: View {
     /// For several that are here but not installed yet, as after an update that was put off.
     @ViewBuilder private var awaitingSection: some View {
         let ids = model.library.apps.filter(\.awaitsInstall).map(\.id)
-        if ids.count > 1, search.isEmpty {
+        if !ids.isEmpty, search.isEmpty {
             Section {
-                Button("Install \(ids.count) Changed Apps", systemImage: "square.and.arrow.down.on.square") { model.installTogether(ids) }
+                Button(ids.count == 1 ? "Install \(model.library[ids[0]]?.name ?? "")" : "Install \(ids.count) Changed Apps", systemImage: "square.and.arrow.down.on.square") { model.installTogether(ids) }
                     .disabled(model.queue.isRunning || !model.localCertificate.isTrusted)
             }
         }

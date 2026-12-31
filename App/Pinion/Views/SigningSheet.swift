@@ -40,6 +40,7 @@ struct SigningSheet: View {
         NavigationStack {
             Form {
                 header
+                changesSection
                 if !checks.isEmpty {
                     Section {
                         ForEach(checks) { check in
@@ -135,6 +136,15 @@ struct SigningSheet: View {
         }
     }
 
+    // MARK: Changes
+
+    @ViewBuilder private var changesSection: some View {
+        if let changes = current.changes, let installed = current.installed {
+            ChangesSection(changes: changes, from: installed, to: current.details, sizes: current.installedSize.map { ($0, current.size) })
+                .onAppear { if current.sawChanges != true { model.library.update(app.id) { $0.sawChanges = true } } }
+        }
+    }
+
     private var extraOptions: [ExtraOption] {
         let screen = UIApplication.shared.connectedScenes.lazy.compactMap { $0 as? UIWindowScene }.first?.screen
         return ExtraOption.available(
@@ -211,11 +221,17 @@ struct SigningSheet: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
             }
-            if let only = certificate?.profile.onlyBundleID, only != options.bundleID ?? app.details.bundleID {
-                Button("Use \(only)") { options.bundleID = only }
+            if let only = certificate?.profile.onlyBundleID, only != options.bundleID(for: app.details.bundleID) {
+                Button("Use \(only)") { (options.bundleID, options.ppqSuffix) = (only, nil) }
+            }
+            if !model.isOwn(current) {
+                Toggle("PPQ Protection", isOn: Binding(get: { options.ppqSuffix != nil }, set: { options.ppqSuffix = $0 ? SigningOptions.newSuffix() : nil }))
             }
             if app.details.extensionCount > 0 {
                 Toggle("Remove Extensions", isOn: $options.removesExtensions)
+            }
+            NavigationLink { InsideView(app: current, profile: certificate?.profile, options: $options) } label: {
+                LabeledContent("Look Inside") { if let left = options.leavesOut { Text("\(left.count) left out") } }
             }
             let extra = extraOptions
             if !extra.isEmpty {
@@ -232,7 +248,11 @@ struct SigningSheet: View {
         } header: {
             Text("Options")
         } footer: {
-            if options.bundleID != nil {
+            if let installed = current.lastInstall?.bundleID, installed != options.bundleID(for: app.details.bundleID) {
+                Text("You have this app as \(installed). It’s now \(options.bundleID(for: app.details.bundleID)), so it installs beside that one, and starts with none of its data.").foregroundStyle(.orange)
+            } else if options.ppqSuffix != nil {
+                Text("Signed as \(options.bundleID(for: app.details.bundleID)), which Apple can’t match to an app in the App Store.\(certificate?.profile.checksPPQ == true ? " Your profile lets Apple look." : " Your profile doesn’t ask for it, so it isn’t really needed.")")
+            } else if options.bundleID != nil {
                 Text("An app under a different bundle ID installs beside the original, and starts with none of its data.")
             } else if app.details.extensionCount > 0 {
                 Text("Extensions are widgets, share sheets and the like. This app has \(app.details.extensionCount).")

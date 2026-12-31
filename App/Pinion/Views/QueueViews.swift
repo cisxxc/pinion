@@ -57,7 +57,7 @@ struct QueueView: View {
         case .waiting: "Waiting"
         case .skipped: "Skipped"
         case .sent: "Sent to iOS"
-        case .failed(let message): message
+        case .failed(let message), .held(let message): message
         case .active:
             switch model.installer.step(for: item.id) {
             case .signing: "Signing"
@@ -75,6 +75,7 @@ struct QueueView: View {
         case .sent: Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
         case .skipped: Image(systemName: "forward.end").foregroundStyle(.secondary)
         case .failed: Image(systemName: "xmark.octagon.fill").foregroundStyle(.red)
+        case .held: Image(systemName: "hand.raised.fill").foregroundStyle(.orange)
         }
     }
 }

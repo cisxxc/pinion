@@ -12,6 +12,9 @@ struct DownloadRequest: Codable, Sendable, Identifiable {
     var following: Following
     /// It came from a link and not from a source, so there's nothing to follow.
     var isLoose: Bool?
+    /// Pinion started it by itself.
+    var isAhead: Bool?
+    var needsWiFi: Bool?
     /// The app this is another version of, if it's in the library already.
     var replaces: UUID?
     /// A version not to offer afterwards, for when an older one was picked on purpose.
@@ -32,6 +35,8 @@ final class Downloads {
         let request: DownloadRequest
         var state: State
         var id: UUID { request.id }
+        /// Nothing has arrived yet, most likely because there's no Wi-Fi.
+        var isWaiting: Bool { request.isAhead == true && (state == .downloading(nil) || state == .downloading(0)) }
         var isActive: Bool { if case .failed = state { false } else { true } }
     }
 
@@ -46,6 +51,7 @@ final class Downloads {
     @ObservationIgnored var onProgress: () -> Void = {}
     @ObservationIgnored private var session: URLSession!
     @ObservationIgnored private var isSettled = false
+    @ObservationIgnored private var restoring: Task<Void, Never>?
 
     init() {
         let configuration = URLSessionConfiguration.background(withIdentifier: Self.sessionID)
@@ -54,7 +60,7 @@ final class Downloads {
         let delegate = DownloadDelegate { [weak self] event in Task { @MainActor in await self?.handle(event) } }
         session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
         // Whatever was still going when Pinion last closed.
-        Task {
+        restoring = Task {
             for task in await session.allTasks {
                 if let request = DownloadRequest(task), item(request.id) == nil { items.append(Item(request: request, state: .downloading(nil))) }
             }
@@ -68,19 +74,32 @@ final class Downloads {
     }
     func item(replacing id: UUID) -> Item? { items.last { $0.request.replaces == id } }
 
-    func start(_ request: DownloadRequest) {
+    /// Waits until downloads from before Pinion was closed are known.
+    func restored() async { await restoring?.value }
+
+    @discardableResult
+    func start(_ request: DownloadRequest) -> Task<Void, Never>? {
         items.removeAll { !$0.isActive && $0.request.following.source == request.following.source && $0.request.name == request.name }
         items.append(Item(request: request, state: .downloading(0)))
         onProgress()
-        guard GitHubAccess.token != nil, request.url.host() == "github.com" else { return resume(request, from: request.url) }
-        Task {
+        guard GitHubAccess.token != nil, request.url.host() == "github.com" else {
+            resume(request, from: request.url)
+            return nil
+        }
+        return Task {
             let place = await GitHubAccess.direct(request.url)
             if item(request.id) != nil { resume(request, from: place) }
         }
     }
 
     private func resume(_ request: DownloadRequest, from url: URL) {
-        let task = session.downloadTask(with: url)
+        var address = URLRequest(url: url)
+        if request.needsWiFi == true {
+            address.allowsCellularAccess = false
+            address.allowsExpensiveNetworkAccess = false
+            address.allowsConstrainedNetworkAccess = false
+        }
+        let task = session.downloadTask(with: address)
         task.taskDescription = (try? JSONEncoder().encode(request)).map { String(decoding: $0, as: UTF8.self) }
         if let size = request.size { task.countOfBytesClientExpectsToReceive = size }
         task.resume()

@@ -87,7 +87,11 @@ Pick any accent colour, light or dark mode, and one of three icons.
 | **Second thoughts** | Go back to the version before an update |
 | **Your own icons** | Give any app a different name and icon |
 | **Two accounts?** | Duplicate an app, and both copies get its updates |
-| **More options** | Liquid Glass on or off, dark mode, Files, 120 Hz and more, where the app can use them |
+| **More options** | Liquid Glass on or off, dark mode, Files, 120 Hz, Game Mode and more, where the app can use them |
+| **Look inside** | See an app's mods, extensions and permissions, and leave out what you don't want |
+| **What's changed** | Pinion stops an update that can ask for something new, until you've seen it |
+| **Ready and waiting** | Updates download ahead on Wi-Fi, so you only tap Install |
+| **PPQ protection** | New apps get a bundle ID Apple doesn't know, if your profile lets Apple look |
 | **Live Activities** | Downloads and installs on the Lock Screen and in the Dynamic Island |
 | **Shortcuts** | Check for updates, or update everything |
 | **Mods** | Add `.dylib`, `.deb` or `.zip` files, and choose the apps they go into |
@@ -120,6 +124,8 @@ Put these on a website. Pinion shows what it is and where it's from before it ge
 | Add a source | `pinion://source?url=https://example.com/apps.json` |
 | Get an app from a source | `pinion://install?source=https://example.com/apps.json&app=com.example.app` |
 | Get an IPA | `pinion://install?url=https://example.com/App.ipa` |
+
+`feather://` links work too, for sources, apps and certificates. If you also have Feather, iOS decides which of the two opens.
 
 <br>
 

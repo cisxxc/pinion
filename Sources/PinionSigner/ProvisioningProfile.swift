@@ -7,6 +7,8 @@ public struct ProvisioningProfile: Sendable {
     /// Nil for enterprise profiles, which work on any device.
     public let devices: [String]?
     public let certificates: [Data]
+    /// Apple may look at what's signed with it when an app opens.
+    public let checksPPQ: Bool
     public let data: Data
     private let entitlementsData: Data
 
@@ -32,6 +34,7 @@ public struct ProvisioningProfile: Sendable {
         name = plist["Name"] as? String ?? "Unnamed profile"
         teamID = team
         devices = plist["ProvisionsAllDevices"] as? Bool == true ? nil : plist["ProvisionedDevices"] as? [String] ?? []
+        checksPPQ = plist["PPQCheck"] as? Bool ?? false
         certificates = plist["DeveloperCertificates"] as? [Data] ?? []
         entitlementsData = try PropertyListSerialization.data(fromPropertyList: entitlements, format: .binary, options: 0)
     }

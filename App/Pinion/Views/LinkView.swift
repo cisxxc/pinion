@@ -56,6 +56,8 @@ struct LinkView: View {
         switch link {
         case .source(let source), .app(let source, _): source.url
         case .file(let url): url
+        // These never get here.
+        case .certificate, .wantsCertificate: URL(filePath: "/")
         }
     }
 
@@ -121,6 +123,7 @@ struct LinkView: View {
                 let size = response.flatMap { (200..<300).contains($0.statusCode) && $0.expectedContentLength > 0 ? $0.expectedContentLength : nil }
                 let name = url.deletingPathExtension().lastPathComponent
                 found = .file(name: name.isEmpty || name == "/" ? link.host : name, size: size)
+            case .certificate, .wantsCertificate: break
             }
         } catch is CancellationError {
         } catch {

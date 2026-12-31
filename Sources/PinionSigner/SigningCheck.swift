@@ -50,7 +50,7 @@ public struct SigningCheck: Sendable, Equatable, Identifiable {
         } else if days < 14 {
             add(.expiresSoon, "The app will stop opening in \(days) \(days == 1 ? "day" : "days"), when the certificate expires.")
         }
-        let bundleID = options.bundleID ?? app.bundleID
+        let bundleID = options.bundleID(for: app.bundleID)
         if let only = profile.onlyBundleID, only != bundleID {
             add(.otherBundleID, "The profile is made for \(only). The app should open, but choosing files in it may not work.")
         }
@@ -62,7 +62,7 @@ public struct SigningCheck: Sendable, Equatable, Identifiable {
     }
 
     /// The ones people notice when they're gone. Most others make no difference to how an app works.
-    private static let noticeable = [
+    static let noticeable = [
         ("aps-environment", "notifications sent over the internet"),
         ("com.apple.security.application-groups", "sharing data with widgets"),
         ("com.apple.developer.icloud-services", "iCloud"),

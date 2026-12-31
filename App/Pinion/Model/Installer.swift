@@ -41,6 +41,8 @@ final class Installer {
         guard !isBusy else { return }
         finish()
         let run = self.run
+        // An update that arrives while this one is being signed is newer than it.
+        let began = Date.now
         appID = app.id
         step = .signing
         log = ["\(app.name) \(app.details.version)", "Certificate: \(certificate.name), \(certificate.profile.kind.rawValue)"]
@@ -64,7 +66,7 @@ final class Installer {
             }
             log.append("Signed as \(signed.bundleID)")
 
-            let install = LibraryApp.Install(date: .now, version: signed.version, bundleID: signed.bundleID, expires: certificate.expires)
+            let install = LibraryApp.Install(date: began, version: app.details.version, bundleID: signed.bundleID, expires: certificate.expires)
             let server = try await InstallServer(
                 app: signed, identity: authority.makeServerIdentity(),
                 encrypted: UserDefaults.standard.bool(forKey: Self.compatibleKey)

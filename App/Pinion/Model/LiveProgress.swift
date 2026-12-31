@@ -70,7 +70,7 @@ final class LiveProgress {
             )
         }
 
-        let active = model.downloads.items.filter(\.isActive)
+        let active = model.downloads.items.filter { $0.isActive && $0.request.isAhead != true }
         if !active.isEmpty {
             seen.formUnion(active.map(\.id))
             let done = seen.count - active.count

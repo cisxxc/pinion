@@ -16,6 +16,7 @@ public struct AppDetails: Sendable, Codable, Equatable {
     public var permissions: [String]
     /// Missing for apps that were added before Pinion read it.
     public var traits: AppTraits?
+    public var contents: AppContents?
 
     /// - Returns: The details, and the icon as it is in the app, if there is one outside its asset catalogue.
     public static func read(from ipa: URL) throws -> (details: AppDetails, icon: Data?) {
@@ -50,7 +51,8 @@ public struct AppDetails: Sendable, Codable, Equatable {
             isEncrypted: binary.isEncrypted,
             extensionCount: archive.entries.count { $0.path.hasPrefix("\(app)/") && $0.path.hasSuffix(".appex/Info.plist") },
             permissions: MachO.entitlements(of: temporary).keys.sorted(),
-            traits: AppTraits(info, sdk: binary.sdk)
+            traits: AppTraits(info, sdk: binary.sdk),
+            contents: AppContents(info, in: archive, at: app, loads: try MachO.libraries(of: temporary).map(\.path))
         )
         return (details, try? icon(info, in: archive, app))
     }

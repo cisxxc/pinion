@@ -38,6 +38,7 @@
 				<key>public.filename-extension</key>
 				<array>
 					<string>pinion</string>
+				<string>feather</string>
 				</array>
 			</dict>
 		</dict>

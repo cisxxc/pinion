@@ -45,14 +45,14 @@ struct UpdateRow: View {
                         .accessibilityLabel("Version \(update.version.version) is available")
                 }
                 Spacer(minLength: 8)
-                if let item, item.isActive {
+                if let item, item.isActive, !item.isWaiting {
                     DownloadProgress(item: item)
                 } else {
                     Button("Update") { model.update(update) }
                         .font(.subheadline.weight(.semibold)).buttonStyle(.bordered).buttonBorderShape(.capsule)
                 }
             }
-            if let item, !item.isActive {
+            if let item, !item.isActive || item.isWaiting {
                 DownloadStatus(item: item)
             } else if let notes = update.version.notes {
                 Text(notes).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
@@ -98,7 +98,7 @@ struct DownloadStatus: View {
 
     var body: some View {
         switch item.state {
-        case .downloading: Text("Downloading").font(.footnote).foregroundStyle(.secondary)
+        case .downloading: Text(item.isWaiting ? (item.request.needsWiFi == true ? "Downloads when there’s Wi-Fi" : "Downloads soon") : "Downloading").font(.footnote).foregroundStyle(.secondary)
         case .adding: Text("Adding to your library").font(.footnote).foregroundStyle(.secondary)
         case .failed(let message): Text(message).font(.footnote).foregroundStyle(.red)
         }

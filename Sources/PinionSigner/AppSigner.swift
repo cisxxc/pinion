@@ -23,6 +23,36 @@ public struct SigningOptions: Sendable, Codable, Equatable {
     public var getsMoreMemory: Bool?
     public var runsOnAnyDevice: Bool?
     public var runsOnAnyVersion: Bool?
+    /// Goes after the bundle ID, so that Apple can't match it to an app in the App Store. The same each time, or updates would
+    /// install as new apps.
+    public var ppqSuffix: String?
+    /// The version to show instead of its own.
+    public var version: String?
+    public var isGame: Bool?
+    /// Takes the whole screen on an iPad.
+    public var isFullScreen: Bool?
+    /// Fills the unfolded iPhone Duo.
+    public var fillsDuo: Bool?
+    /// Leaves links to the app to others.
+    public var refusesLinks: Bool?
+    /// Gets everything the profile allows, whether it asks or not.
+    public var getsEverything: Bool?
+    public var leavesOutGroups: Bool?
+    public var leavesOutProfile: Bool?
+    /// Puts mods in its extensions as well.
+    public var modsExtensions: Bool?
+    /// Libraries and extensions to leave out, by where they are in the app.
+    public var leavesOut: [String]?
+
+    public static func newSuffix() -> String {
+        let letters = "abcdefghijklmnopqrstuvwxyz"
+        return String(letters.randomElement()!) + String((0..<5).map { _ in (letters + "0123456789").randomElement()! })
+    }
+
+    /// What an app is signed as.
+    public func bundleID(for original: String) -> String {
+        [bundleID ?? original, ppqSuffix].compactMap(\.self).joined(separator: ".")
+    }
 
     public init(bundleID: String? = nil, name: String? = nil, removesExtensions: Bool = false) {
         self.bundleID = bundleID
@@ -190,6 +220,7 @@ private struct Signing {
                 if files.fileExists(atPath: folder.path) { try remove(folder) }
             }
         }
+        try leaveOut(from: app)
         if let icon {
             for (name, data) in icon.files {
                 let url = app.appendingPathComponent(name)
@@ -215,11 +246,17 @@ private struct Signing {
         }
 
         options.apply(to: &details)
-        if options.usesGlass == true, let name = details["CFBundleExecutable"] as? String {
+        if let usesGlass = options.usesGlass, let name = details["CFBundleExecutable"] as? String {
             let executable = app.appendingPathComponent(name)
             try MachO.thin(executable)
-            // iOS only gives the new design to apps that were built for it.
-            try MachO.raiseSDK(of: executable, to: 26)
+            // iOS only gives the new design to apps that were built for 26 or later, and only lets those built for 26 refuse it.
+            try MachO.changeSDK(of: executable, to: 26 << 16) { usesGlass ? $0 >> 16 < 26 : $0 >> 16 > 26 }
+            forget(executable)
+        }
+        if options.fillsDuo == true, options.usesGlass != false, let name = details["CFBundleExecutable"] as? String {
+            let executable = app.appendingPathComponent(name), first: UInt32 = 27 << 16 | 1 << 8
+            try MachO.thin(executable)
+            try MachO.changeSDK(of: executable, to: first) { $0 < first }
             forget(executable)
         }
         if options.runsOnAnyVersion == true {
@@ -233,7 +270,8 @@ private struct Signing {
 
         // Limits the app to certain models, whatever it would run on.
         details["UISupportedDevices"] = nil
-        if let identifier = options.bundleID, identifier != original {
+        let identifier = options.bundleID(for: original)
+        if identifier != original {
             details["CFBundleIdentifier"] = identifier
             for path in try files.subpathsOfDirectory(atPath: app.path) where ["app", "appex"].contains((path as NSString).pathExtension) {
                 let bundle = app.appendingPathComponent(path)
@@ -253,9 +291,31 @@ private struct Signing {
             try addMods(to: app, executable: executable)
         }
 
+        guard options.leavesOutProfile != true else { return }
         let destination = app.appendingPathComponent("embedded.mobileprovision")
         try signer.profile.data.write(to: destination)
         forget(destination)
+    }
+
+    /// Takes out libraries and extensions, and has whatever loaded them do without.
+    private mutating func leaveOut(from app: URL) throws {
+        var libraries: Set<Substring> = []
+        for path in options.leavesOut ?? [] {
+            let parts = path.split(separator: "/")
+            guard let name = parts.last, !parts.contains(".."), [".framework", ".dylib", ".appex"].contains(where: name.hasSuffix) else { continue }
+            let url = app.appendingPathComponent(path)
+            guard files.fileExists(atPath: url.path) else { continue }
+            try remove(url)
+            if !name.hasSuffix(".appex") { libraries.insert(name) }
+        }
+        guard !libraries.isEmpty else { return }
+        for path in try files.subpathsOfDirectory(atPath: app.path) {
+            let url = app.appendingPathComponent(path)
+            guard isPlainFile(url), MachO.isMachO(url) else { continue }
+            try MachO.thin(url)
+            try MachO.makeOptional(in: url) { $0.hasPrefix("/System/") ? false : !libraries.isDisjoint(with: $0.split(separator: "/")) }
+            forget(url)
+        }
     }
 
     // MARK: Mods
@@ -313,6 +373,18 @@ private struct Signing {
             path.hasPrefix("@") ? places[(path as NSString).lastPathComponent] : nil
         })
         forget(binary)
+
+        guard options.modsExtensions == true else { return }
+        for path in try files.subpathsOfDirectory(atPath: app.path) where path.hasSuffix(".appex") {
+            let bundle = app.appendingPathComponent(path)
+            guard let name = try? info(bundle)["CFBundleExecutable"] as? String else { continue }
+            let inner = bundle.appendingPathComponent(name)
+            let up = String(repeating: "../", count: path.split(separator: "/").count)
+            try MachO.thin(inner)
+            // One without room for it is better off as it was.
+            try? MachO.changeLibraries(of: inner, adding: loaded.map { "@executable_path/\(up)Frameworks/\($0)" })
+            forget(inner)
+        }
     }
 
     // MARK: Signing
@@ -332,6 +404,8 @@ private struct Signing {
         if isApp, options.getsMoreMemory == true {
             for permission in ExtraOption.memoryPermissions { requested[permission] = true }
         }
+        if isApp, options.getsEverything == true { requested.merge(ExtraOption.others(in: signer.profile)) { own, _ in own } }
+        if options.leavesOutGroups == true { requested[ExtraOption.appGroups] = nil }
 
         let resources = try ResourceSeal.make(try contents(of: bundle, except: name), executable: name)
         let folder = bundle.appendingPathComponent("_CodeSignature")

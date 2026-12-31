@@ -10,31 +10,41 @@ public struct AppTraits: Sendable, Codable, Equatable {
     public var isSmooth = false
     /// "Light" or "Dark", if it only has that one.
     public var appearance: String?
+    public var isGame: Bool?
 
     init(_ info: [String: Any], sdk: String?) {
         self.sdk = sdk
         keepsOldDesign = info["UIDesignRequiresCompatibility"] as? Bool ?? false
         sharesFiles = (info["UIFileSharingEnabled"] as? Bool ?? false) && (info["LSSupportsOpeningDocumentsInPlace"] as? Bool ?? false)
         isSmooth = info["CADisableMinimumFrameDurationOnPhone"] as? Bool ?? false
+        isGame = info["GCSupportsGameMode"] as? Bool ?? false
         appearance = (info["UIUserInterfaceStyle"] as? String).flatMap { ["Light", "Dark"].contains($0) ? $0 : nil }
     }
 
     private var sdkMajor: Int? { sdk.flatMap { Int($0.prefix { $0 != "." }) } }
-    /// Whether it has Liquid Glass as it is, or nil if that can't be changed: iOS doesn't let apps that were
-    /// built for 27 or later go without.
+    /// Whether it has Liquid Glass as it is, or nil if there's no telling.
     public var hasGlass: Bool? {
-        guard let major = sdkMajor, major < 27 else { return nil }
-        return major == 26 && !keepsOldDesign
+        sdkMajor.map { $0 >= 27 || $0 == 26 && !keepsOldDesign }
     }
+    /// iOS doesn't let apps that were built for 27 or later go without Liquid Glass, so it has to think that this one wasn't.
+    public var insistsOnGlass: Bool { sdkMajor.map { $0 >= 27 } ?? false }
 }
 
 /// The options that only make a difference to some apps.
 public enum ExtraOption: String, CaseIterable, Sendable, Identifiable {
-    case glass, appearance, files, smooth, memory, anyDevice, anyVersion
+    case glass, appearance, smooth, game, files, links, memory, everything, anyDevice, anyVersion, fullScreen, duo, modsExtensions, groups, profile
 
     public var id: Self { self }
 
     static let memoryPermissions = ["com.apple.developer.kernel.increased-memory-limit", "com.apple.developer.kernel.extended-virtual-addressing"]
+
+    static let appGroups = "com.apple.security.application-groups"
+
+    /// What a profile allows, apart from what every app gets and what an app has to fill in itself.
+    static func others(in profile: ProvisioningProfile) -> [String: Any] {
+        let usual = ["application-identifier", "com.apple.developer.team-identifier", "keychain-access-groups", "get-task-allow"]
+        return profile.entitlements.filter { !usual.contains($0.key) && $0.value as? String != "*" }
+    }
 
     /// The ones that would change something about this app, on this device, with this profile.
     public static func available(for app: AppDetails, with profile: ProvisioningProfile?, osVersion: String, isPad: Bool, isSmoothScreen: Bool) -> [ExtraOption] {
@@ -44,6 +54,14 @@ public enum ExtraOption: String, CaseIterable, Sendable, Identifiable {
             case .glass: traits.hasGlass != nil
             case .appearance: true
             case .files: !traits.sharesFiles
+            case .game: traits.isGame != true
+            case .links: app.contents?.schemes.isEmpty == false
+            case .everything: profile.map { others(in: $0).keys.contains { !app.permissions.contains($0) } } ?? false
+            case .fullScreen: isPad
+            case .duo: !isPad && traits.sdk.map { SigningCheck.isVersion("27.1", newerThan: $0) } ?? false
+            case .modsExtensions: app.extensionCount > 0
+            case .groups: app.permissions.contains(appGroups) && profile?.entitlements[appGroups] != nil
+            case .profile: true
             case .smooth: isSmoothScreen && !isPad && !traits.isSmooth
             case .memory: memoryPermissions.contains { profile?.entitlements[$0] as? Bool == true && !app.permissions.contains($0) }
             case .anyDevice: !app.families.isEmpty && !app.families.contains(isPad ? 2 : 1)
@@ -65,5 +83,12 @@ extension SigningOptions {
         if isSmooth == true { info["CADisableMinimumFrameDurationOnPhone"] = true }
         if runsOnAnyDevice == true { info["UIDeviceFamily"] = [1, 2] }
         if runsOnAnyVersion == true { info["MinimumOSVersion"] = "15.0" }
+        if isGame == true { info["GCSupportsGameMode"] = true }
+        if isFullScreen == true { info["UIRequiresFullScreen"] = true }
+        if refusesLinks == true { info["CFBundleURLTypes"] = nil }
+        if let version {
+            info["CFBundleShortVersionString"] = version
+            info["CFBundleVersion"] = version
+        }
     }
 }

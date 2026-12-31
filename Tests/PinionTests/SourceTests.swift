@@ -140,6 +140,8 @@ import Testing
     }
 }
 
+@Test func tenComesAfterNine() { #expect(VersionOrder.isNewer("0.10.0", than: "0.9") && VersionOrder.isNewer("0.10.1", than: "0.10.0")) }
+
 @Suite struct LinkTests {
     private func link(_ text: String) -> PinionLink? { URL(string: text).flatMap { PinionLink($0) } }
 
@@ -152,6 +154,17 @@ import Testing
         #expect(link("pinion://install?url=https://github.com/a/b/releases/download/v1/A.ipa") == .file(URL(string: "https://github.com/a/b/releases/download/v1/A.ipa")!))
         #expect(link("pinion://install?url=https://github.com/a/b") == .source(.gitHub(owner: "a", repository: "b")))
         #expect(link("pinion://install?source=https%3A%2F%2Fexample.com%2Fapps.json&app=com.demo")?.host == "example.com")
+    }
+
+    @Test func readsLinksForFeather() throws {
+        let feed = try #require(SourceAddress("https://example.com/apps.json"))
+        #expect(link("feather://source/https://example.com/apps.json") == .source(feed))
+        #expect(link("feather://install/https://example.com/A.ipa?x=1&y=2") == .file(URL(string: "https://example.com/A.ipa?x=1&y=2")!))
+        let certificate = PinionLink.certificate(p12: Data([0xFB, 0xEF, 0xBE]), profile: Data("profile".utf8), password: "pass word")
+        #expect(link("feather://import-certificate?p12=++++&mobileprovision=cHJvZmlsZQ==&password=cGFzcyB3b3Jk") == certificate)
+        #expect(link("feather://import-certificate?p12=%252B%252B%252B%252B&mobileprovision=cHJvZmlsZQ%3D%3D&password=cGFzcyB3b3Jk") == certificate)
+        #expect(link("feather://import-certificate?p12=++++") == nil)
+        #expect(link("feather://export-certificate?callback_template=other%3A%2F%2Fcertificate") == .wantsCertificate)
     }
 
     @Test(arguments: ["pinion://open", "pinion://install", "pinion://install?url=file:///etc/passwd", "pinion://source?url=javascript:1", "other://source?url=https://example.com"])

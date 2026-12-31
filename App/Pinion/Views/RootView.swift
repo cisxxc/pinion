@@ -9,7 +9,7 @@ struct RootView: View {
         TabView(selection: $model.page) {
             Tab("Sources", systemImage: "globe", value: .sources) { SourcesView() }
             Tab("Library", systemImage: "square.grid.2x2", value: .library) { LibraryView() }
-                .badge(model.updates.count)
+                .badge(model.updates.count + model.library.apps.count(where: \.awaitsInstall))
             Tab("Mods", systemImage: "puzzlepiece.extension", value: .mods) { ModsView() }
             Tab("Settings", systemImage: "gearshape", value: .settings) { SettingsView() }
                 .badge(model.own.version == nil ? 0 : 1)

@@ -70,7 +70,7 @@ final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
 
     /// iOS decides when this really happens, going by how often Pinion is opened.
     func schedule() {
-        guard Self.isEnabled || Self.remindsAboutCertificates else { return BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: Self.taskID) }
+        guard Self.isEnabled || Self.remindsAboutCertificates || DownloadsAhead.current != .off else { return BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: Self.taskID) }
         let request = BGAppRefreshTaskRequest(identifier: Self.taskID)
         request.earliestBeginDate = Date(timeIntervalSinceNow: 3 * 3600)
         BGTaskScheduler.shared.submitTaskRequest(request) { @Sendable _ in }

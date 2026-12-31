@@ -68,7 +68,7 @@ enum Fixture {
         return try ProvisioningProfile(data: Data([0x30, 0x80]) + plist + Data([0, 0]))
     }
 
-    static func app(in folder: TemporaryFolder) throws -> URL {
+    static func app(in folder: TemporaryFolder, change: (TemporaryFolder) throws -> Void = { _ in }) throws -> URL {
         func info(_ values: [String: Any]) throws -> Data { try PropertyListSerialization.data(fromPropertyList: values, format: .xml, options: 0) }
         try folder.write("Payload/Demo.app/Info.plist", info(["CFBundleIdentifier": "com.demo", "CFBundleExecutable": "Demo", "CFBundleName": "Demo", "UISupportedDevices": ["x"], "CFBundleIcons": ["CFBundlePrimaryIcon": ["CFBundleIconFiles": ["Icon60x60"]]], "MinimumOSVersion": "15.0", "UIDeviceFamily": [1, 2]]))
         try folder.write("Payload/Demo.app/Icon60x60@2x.png", Data("small".utf8))
@@ -82,6 +82,7 @@ enum Fixture {
         try folder.write("Payload/Demo.app/Frameworks/Kit.framework/Kit", binary(type: 6))
         try folder.write("Payload/Demo.app/PlugIns/W.appex/Info.plist", info(["CFBundleIdentifier": "com.demo.widget", "CFBundleExecutable": "W"]))
         try folder.write("Payload/Demo.app/PlugIns/W.appex/W", binary())
+        try change(folder)
         let ipa = folder.url.appendingPathComponent("in.ipa")
         let holder = try TemporaryFolder()
         let root = holder.url.appendingPathComponent("root")
@@ -296,7 +297,9 @@ struct ReadSignature {
         let folder = try TemporaryFolder()
         var (details, icon) = try AppDetails.read(from: Fixture.app(in: folder))
         #expect(details.traits?.hasGlass == nil)
-        details.traits = nil
+        #expect(details.contents?.extensions.map(\.path) == ["PlugIns/W.appex"])
+        #expect(details.contents?.libraries.map(\.path) == ["Frameworks/Kit.framework", "Frameworks/Loose.dylib"])
+        (details.traits, details.contents) = (nil, nil)
         #expect(details == AppDetails(
             name: "Demo", bundleID: "com.demo", version: "1.0", minimumOS: "15.0", families: [1, 2],
             platforms: [], isEncrypted: false, extensionCount: 1, permissions: []
@@ -403,10 +406,11 @@ struct ReadSignature {
         #expect(try details(sdk: 26 << 16 | 2 << 8).traits?.sdk == "26.2")
         #expect(try details(sdk: 26 << 16).traits?.hasGlass == true)
         #expect(try details(sdk: 26 << 16, ["UIDesignRequiresCompatibility": true]).traits?.hasGlass == false)
-        #expect(try details(sdk: 27 << 16).traits?.hasGlass == nil)
+        let newest = try details(sdk: 27 << 16 | 2 << 8).traits
+        #expect(newest?.hasGlass == true && newest?.insistsOnGlass == true)
 
-        #expect(try offered(details(sdk: 26 << 16), [memory: true]) == ExtraOption.allCases)
-        #expect(try offered(details(sdk: 27 << 16), isPad: true) == [.appearance, .files, .anyVersion])
+        #expect(try offered(details(sdk: 26 << 16), [memory: true]) == [.glass, .appearance, .smooth, .game, .files, .memory, .everything, .anyDevice, .anyVersion, .duo, .profile])
+        #expect(try offered(details(sdk: 27 << 16), isPad: true) == [.glass, .appearance, .game, .files, .anyVersion, .fullScreen, .profile])
         // Apps from before Pinion read this are read again first.
         var old = try details(sdk: 26 << 16)
         old.traits = nil
@@ -434,19 +438,84 @@ struct ReadSignature {
         #expect(MachO.entitlements(of: signed.app.appendingPathComponent("PlugIns/W.appex/W"))[memory] == nil)
     }
 
-    @Test func raisesTheSDK() throws {
+    @Test func changesTheSDK() throws {
         let folder = try TemporaryFolder()
         let file = folder.url.appendingPathComponent("a")
         try Fixture.binary(sdk: 18 << 16 | 1 << 8).write(to: file)
-        try MachO.raiseSDK(of: file, to: 26)
+        try MachO.changeSDK(of: file, to: 26 << 16) { $0 >> 16 < 26 }
         #expect(try MachO(url: file).sdk == "26.0")
         try Fixture.binary(sdk: 26 << 16 | 4 << 8).write(to: file)
-        try MachO.raiseSDK(of: file, to: 26)
+        try MachO.changeSDK(of: file, to: 26 << 16) { $0 >> 16 < 26 }
         #expect(try MachO(url: file).sdk == "26.4")
+        try Fixture.binary(sdk: 27 << 16 | 2 << 8).write(to: file)
+        try MachO.changeSDK(of: file, to: 26 << 16) { $0 >> 16 > 26 }
+        #expect(try MachO(url: file).sdk == "26.0")
     }
 
     @Test func readsOptionsFromBefore() throws {
         let options = try JSONDecoder().decode(SigningOptions.self, from: Data(#"{"removesExtensions":true,"name":"A"}"#.utf8))
         #expect(options == SigningOptions(name: "A", removesExtensions: true))
+    }
+}
+
+@Suite struct InsideTests {
+    @Test func seesWhatWasAdded() throws {
+        let folder = try TemporaryFolder()
+        let ipa = try Fixture.app(in: folder) { app in
+            try app.write("Payload/Demo.app/Demo", Fixture.binary(libraries: ["@rpath/Kit.framework/Kit", "/usr/lib/libSystem.B.dylib", "@executable_path/Frameworks/Loose.dylib"]))
+        }
+        let contents = try #require(AppDetails.read(from: ipa).details.contents)
+        #expect(contents.libraries.map(\.isLoaded) == [true, true])
+        #expect(contents.libraries.filter(\.looksAdded).map(\.name) == ["Loose.dylib"])
+    }
+
+    @Test func leavesPartsOut() throws {
+        let folder = try TemporaryFolder()
+        let identity = try FakeIdentity()
+        let ipa = try Fixture.app(in: folder) { app in
+            try app.write("Payload/Demo.app/Demo", Fixture.binary(libraries: ["@rpath/Kit.framework/Kit", "/usr/lib/libSystem.B.dylib", "@executable_path/Frameworks/Loose.dylib"]))
+        }
+        var options = SigningOptions()
+        options.leavesOut = ["Frameworks/Loose.dylib", "PlugIns/W.appex", "Frameworks/Gone.dylib", "../../../etc/a.dylib", "Info.plist"]
+        let signed = try AppSigner(identity: identity, profile: Fixture.profile(for: identity)).sign(ipa: ipa, in: folder.url.appendingPathComponent("out"), options: options)
+        let files = FileManager.default
+        #expect(!files.fileExists(atPath: signed.app.appendingPathComponent("Frameworks/Loose.dylib").path))
+        #expect(!files.fileExists(atPath: signed.app.appendingPathComponent("PlugIns/W.appex").path))
+        #expect(files.fileExists(atPath: signed.app.appendingPathComponent("Frameworks/Kit.framework/Kit").path))
+        // Still in its place, but the app opens without it.
+        #expect(try MachO.libraries(of: signed.app.appendingPathComponent("Demo")).map(\.isOptional) == [false, false, true])
+    }
+
+    @Test func comparesVersions() {
+        func details(_ contents: AppContents, _ permissions: [String] = []) -> AppDetails {
+            AppDetails(name: "A", bundleID: "a", version: "1", families: [], platforms: [], isEncrypted: false, extensionCount: 0, permissions: permissions, contents: contents)
+        }
+        let old = details(.init(libraries: [.init(path: "Frameworks/A.dylib", size: 1, isLoaded: true, looksAdded: true)], privacy: ["NSCalendarsUsageDescription": "x"]))
+        let new = details(.init(libraries: [.init(path: "Frameworks/B.dylib", size: 1, isLoaded: true, looksAdded: true)], privacy: ["NSCalendarsFullAccessUsageDescription": "x", "NSCameraUsageDescription": "y", "NSOddThingUsageDescription": "z"]), ["aps-environment"])
+        let changes = AppChanges(from: old, to: new)
+        // The calendar has two names, and it had that already.
+        #expect(changes.privacy == ["Camera", "Odd Thing"] && changes.needsLook)
+        #expect(changes.addedLibraries == ["B.dylib"] && changes.removedLibraries == ["A.dylib"] && changes.permissions.count == 1)
+        #expect(AppChanges(from: old, to: old).isEmpty)
+    }
+
+    @Test func appliesTheRest() throws {
+        let folder = try TemporaryFolder()
+        let identity = try FakeIdentity()
+        let entitlements: [String: Any] = ["aps-environment": "development", "com.apple.developer.associated-domains": "*", ExtraOption.appGroups: ["group.a"]]
+        let signer = try AppSigner(identity: identity, profile: Fixture.profile(for: identity, entitlements: entitlements))
+        var options = SigningOptions()
+        (options.ppqSuffix, options.version, options.isGame, options.refusesLinks) = ("abc123", "9.9", true, true)
+        (options.getsEverything, options.leavesOutGroups, options.leavesOutProfile) = (true, true, true)
+        let signed = try signer.sign(ipa: Fixture.app(in: folder), in: folder.url.appendingPathComponent("out"), options: options)
+        #expect(signed.bundleID == "com.demo.abc123" && signed.version == "9.9")
+        #expect(!FileManager.default.fileExists(atPath: signed.app.appendingPathComponent("embedded.mobileprovision").path))
+        let inner = try PropertyListSerialization.propertyList(from: Data(contentsOf: signed.app.appendingPathComponent("PlugIns/W.appex/Info.plist")), format: nil) as? [String: Any]
+        #expect(inner?["CFBundleIdentifier"] as? String == "com.demo.abc123.widget")
+        let given = MachO.entitlements(of: signed.app.appendingPathComponent("Demo"))
+        #expect(given["aps-environment"] as? String == "development" && given[ExtraOption.appGroups] == nil && given["com.apple.developer.associated-domains"] == nil)
+        #expect(given["application-identifier"] as? String == "TEAM.com.demo.abc123")
+        #expect(SigningOptions.newSuffix().range(of: "^[a-z][a-z0-9]{5}$", options: .regularExpression) != nil)
+        #expect(SigningOptions(bundleID: "b").bundleID(for: "a") == "b")
     }
 }

@@ -236,12 +236,12 @@ struct MachO {
         return "\(value >> 16).\((value >> 8) & 0xFF)"
     }
 
-    /// Says that the binary was built for a later iOS than it was, unless it was built for that already.
-    static func raiseSDK(of url: URL, to major: UInt32) throws {
+    /// Says that the binary was built for another iOS than it was, if the one it was built for calls for it.
+    static func changeSDK(of url: URL, to version: UInt32, if isWanted: (UInt32) -> Bool) throws {
         let binary = try MachO(url: url)
-        guard let offset = binary.sdkOffset, binary.header.u32(offset) >> 16 < major else { return }
+        guard let offset = binary.sdkOffset, isWanted(binary.header.u32(offset)) else { return }
         var value = [UInt8](repeating: 0, count: 4)
-        value.set(major << 16, at: 0)
+        value.set(version, at: 0)
         let file = try FileHandle(forUpdating: url)
         defer { try? file.close() }
         try file.seek(toOffset: UInt64(offset))
@@ -255,6 +255,29 @@ struct MachO {
             defer { offset += size }
             return Array(header[offset..<(offset + size)])
         }
+    }
+
+    /// Lets a binary open without some of the libraries it loads. They stay in its list, as it refers to the others by their place in that.
+    /// - Returns: Whether anything changed.
+    @discardableResult
+    static func makeOptional(in url: URL, _ matches: (String) -> Bool) throws -> Bool {
+        let binary = try MachO(url: url)
+        var offset = binary.header.u32(0) == 0xFEED_FACF ? 32 : 28
+        var places: [Int] = []
+        for command in binary.commands {
+            if command.u32(0) == 0x0C, let path = libraryPath(command), matches(path) { places.append(offset) }
+            offset += command.count
+        }
+        guard !places.isEmpty else { return false }
+        var value = [UInt8](repeating: 0, count: 4)
+        value.set(UInt32(0x8000_0018), at: 0)
+        let file = try FileHandle(forUpdating: url)
+        defer { try? file.close() }
+        for place in places {
+            try file.seek(toOffset: UInt64(place))
+            try file.write(contentsOf: Data(value))
+        }
+        return true
     }
 
     private static func libraryPath(_ command: [UInt8]) -> String? {

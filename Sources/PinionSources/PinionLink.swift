@@ -1,6 +1,6 @@
 import Foundation
 
-/// A link that opens Pinion, such as `pinion://install?url=https://example.com/App.ipa`.
+/// A link that opens Pinion, such as `pinion://install?url=https://example.com/App.ipa`. Links made for Feather work too.
 public enum PinionLink: Sendable, Equatable {
     /// `pinion://source?url=…`
     case source(SourceAddress)
@@ -8,12 +8,16 @@ public enum PinionLink: Sendable, Equatable {
     case file(URL)
     /// `pinion://install?source=…&app=…`, for an app that a source lists, by its bundle ID or name.
     case app(SourceAddress, String)
+    /// `feather://import-certificate?p12=…&mobileprovision=…&password=…`, each in Base64.
+    case certificate(p12: Data, profile: Data, password: String)
+    /// `feather://export-certificate`, from an app that wants to be sent the certificate and its password.
+    case wantsCertificate
 
-    public static let scheme = "pinion"
+    public static let schemes = ["pinion", "feather"]
 
     public init?(_ url: URL) {
         let text = url.absoluteString
-        guard url.scheme?.lowercased() == Self.scheme, let start = text.range(of: "://") else { return nil }
+        guard let scheme = url.scheme?.lowercased(), Self.schemes.contains(scheme), let start = text.range(of: "://") else { return nil }
         let rest = String(text[start.upperBound...])
         let action = String(rest.prefix { $0 != "?" && $0 != "/" }).lowercased()
         let items = URLComponents(string: text)?.queryItems ?? []
@@ -40,6 +44,16 @@ public enum PinionLink: Sendable, Equatable {
             } else {
                 return nil
             }
+        case "import-certificate":
+            func data(_ name: String) -> Data? {
+                // Some websites encode it twice, and a plus can arrive as a space.
+                guard let text = item(name) else { return nil }
+                return Data(base64Encoded: (text.removingPercentEncoding ?? text).replacingOccurrences(of: " ", with: "+"), options: .ignoreUnknownCharacters)
+            }
+            guard let p12 = data("p12"), !p12.isEmpty, let profile = data("mobileprovision"), !profile.isEmpty else { return nil }
+            self = .certificate(p12: p12, profile: profile, password: data("password").map { String(decoding: $0, as: UTF8.self) } ?? "")
+        case "export-certificate":
+            self = .wantsCertificate
         default:
             return nil
         }
@@ -50,6 +64,7 @@ public enum PinionLink: Sendable, Equatable {
         switch self {
         case .source(let source), .app(let source, _): source.url.host() ?? ""
         case .file(let url): url.host() ?? ""
+        case .certificate, .wantsCertificate: ""
         }
     }
 }

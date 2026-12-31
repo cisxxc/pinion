@@ -103,9 +103,13 @@ final class AppModel {
                 settingsPath = [.about]
                 return
             }
-            self?.page = .library
-            if let self, let ready { showReady(ready) }
-            self?.ready = nil
+            guard let self else { return }
+            page = .library
+            if let ready { showReady(ready) } else if identifier == "ready", wanted.isEmpty, sheet == nil {
+                let ids = library.apps.filter(\.awaitsInstall).map(\.id)
+                if !ids.isEmpty { installTogether(ids) }
+            }
+            ready = nil
         }
         // Whatever was being signed when the app last closed.
         let files = FileManager.default
@@ -159,8 +163,37 @@ final class AppModel {
         return nil
     }
 
+    /// Gets updates before anyone asks, once for each version.
+    /// - Returns: The apps whose updates are on their way, which don't need telling about until they're here.
+    @discardableResult
+    func downloadAhead() async -> Set<UUID> {
+        let mode = DownloadsAhead.current
+        guard mode != .off else { return [] }
+        await downloads.restored()
+        let updates = updates
+        let tried = Set(UserDefaults.standard.stringArray(forKey: DownloadsAhead.triedKey) ?? [])
+        var now: Set<String> = []
+        for update in updates {
+            let key = "\(update.id)|\(update.version.id)"
+            if tried.contains(key) { now.insert(key) }
+            guard !tried.contains(key), update.app.lastInstall != nil, let source = update.app.following?.source,
+                  downloads.item(replacing: update.id) == nil, DownloadsAhead.hasRoom(for: update.version.size) else { continue }
+            now.insert(key)
+            await downloads.start(DownloadRequest(
+                name: update.listing.name, iconURL: update.listing.iconURL, url: update.version.downloadURL, size: update.version.size,
+                following: Following(update.listing, update.version, from: source), replaces: update.id, isAhead: true, needsWiFi: mode == .wiFi
+            ))?.value
+        }
+        UserDefaults.standard.set(Array(now), forKey: DownloadsAhead.triedKey)
+        return Set(updates.map(\.id).filter { id in downloads.items.contains { $0.isActive && $0.request.isAhead == true && $0.request.replaces == id } })
+    }
+
     func update(_ update: AppUpdate) {
-        guard let source = update.app.following?.source, downloads.item(replacing: update.id)?.isActive != true else { return }
+        guard let source = update.app.following?.source else { return }
+        if let item = downloads.item(replacing: update.id) {
+            // Someone who asks for it now doesn't want to wait for Wi-Fi.
+            if item.isWaiting { downloads.stop(item.id) } else if item.isActive { return }
+        }
         download(update.listing, update.version, from: source, replacing: update.id)
     }
 
@@ -255,7 +288,10 @@ final class AppModel {
         if let id, library[id] != nil {
             try await library.replace(id, with: file)
         } else {
-            id = try await library.add(file, isDownload: true).id
+            let had = library.waiting.count
+            let new = try await library.add(file, isDownload: true).id
+            if request.following.source != OwnUpdate.address.url, library.waiting.count == had { protect(new) }
+            id = new
         }
         guard let id, let app = library[id] else { return }
         if request.isLoose == true {
@@ -270,15 +306,21 @@ final class AppModel {
             $0.following = request.following
             $0.skipped = request.skips
             // It has to take this app's place, whatever this one was signed as.
-            if isOwn { $0.options.bundleID = Bundle.main.bundleIdentifier.flatMap { $0 == app.details.bundleID ? nil : $0 } }
+            if isOwn { ($0.options.ppqSuffix, $0.options.bundleID) = (nil, Bundle.main.bundleIdentifier.flatMap { $0 == app.details.bundleID ? nil : $0 }) }
         }
         for copy in library.copies(of: id) {
             do { try await library.replace(copy.id, with: library.ipa(for: id)) } catch { continue }
             library.update(copy.id) { ($0.following, $0.skipped) = (request.following, request.skips) }
-            if copy.lastInstall != nil { wanted.formUnion([id, copy.id]) }
+            if copy.lastInstall != nil, request.isAhead != true { wanted.formUnion([id, copy.id]) }
         }
         // These are dealt with together.
         if wanted.contains(id) { return }
+        if request.isAhead == true {
+            guard UIApplication.shared.applicationState != .active, UpdateAlerts.isEnabled, app.isMuted != true else { return }
+            let waiting = library.apps.filter(\.awaitsInstall)
+            await alerts.tellReady(waiting.count == 1 ? waiting[0].name : "\(waiting.count) apps", isSeveral: waiting.count != 1)
+            return
+        }
         if isOwn, wantsOwn {
             wantsOwn = false
             library.update(id) { $0.certificateID = certificates.preferred?.id }
@@ -298,7 +340,7 @@ final class AppModel {
         let others = downloads.items.contains { $0.isActive && $0.state != .adding }
         guard sheet == nil, !installer.isBusy, !others, let app = library[id] else { return }
         // Something that was installed before has been set up, so all that's left is to do it again.
-        sheet = .signing(app, installs: app.lastInstall != nil || app.id == ownApp?.id)
+        sheet = .signing(app, installs: !app.needsLook && (app.lastInstall != nil || app.id == ownApp?.id))
     }
 
     func becameActive() async {
@@ -313,6 +355,7 @@ final class AppModel {
         await sources.refreshIfOld()
         await own.checkIfOld()
         await alerts.tell(updates, own: own.version, isSeen: true)
+        await downloadAhead()
         await alerts.tellRevoked(await certificates.checkWithApple())
     }
 
@@ -320,6 +363,7 @@ final class AppModel {
         await sources.refresh()
         await own.check()
         await alerts.tell(updates, own: own.version, isSeen: true)
+        await downloadAhead()
     }
 
     func checkInBackground() async {
@@ -330,11 +374,12 @@ final class AppModel {
         async let pinion: Void = own.check()
         async let revoked = certificates.checkWithApple()
         _ = await (apps, pinion)
-        let isTold = await alerts.tell(updates, own: own.version, isSeen: UIApplication.shared.applicationState == .active)
+        let coming = await downloadAhead()
+        let isTold = await alerts.tell(updates.filter { !coming.contains($0.id) }, own: own.version, isSeen: UIApplication.shared.applicationState == .active)
         await alerts.tellRevoked(await revoked)
 
         let failed = sources.all.count { $0.problem != nil }
-        let found = isTold ? "Found an update and told you" : updates.isEmpty && own.version == nil ? "Nothing new" : "Nothing you haven’t been told"
+        let found = isTold ? "Found an update and told you" : !coming.isEmpty ? "Downloading \(coming.count == 1 ? "an update" : "\(coming.count) updates")" : updates.isEmpty && own.version == nil ? "Nothing new" : "Nothing you haven’t been told"
         alerts.end(check, failed == 0 ? found : "\(found). \(failed) of \(sources.all.count) sources didn’t answer")
     }
 
@@ -375,8 +420,24 @@ final class AppModel {
     /// iOS keeps chosen files from an app if its profile names a different one.
     func needsFilePickerFix(_ app: LibraryApp, options: SigningOptions, with certificate: SavedCertificate?) -> Bool {
         guard let only = certificate?.profile.onlyBundleID else { return false }
-        return only != options.bundleID ?? app.details.bundleID
+        return only != options.bundleID(for: app.details.bundleID)
     }
+
+    static let protectsKey = "protectsNewApps"
+
+    /// Gives a new app a bundle ID that Apple doesn't know, if its profile says that Apple looks.
+    private func protect(_ id: UUID) {
+        guard UserDefaults.standard.object(forKey: Self.protectsKey) as? Bool ?? true, let app = library[id], !isOwn(app),
+              let profile = certificates.preferred?.profile, profile.checksPPQ, profile.onlyBundleID == nil,
+              // Nothing that has been set up or installed before, as it would end up beside itself.
+              app.lastInstall == nil, app.options == SigningOptions(),
+              !library.apps.contains(where: { $0.id != id && $0.details.bundleID == app.details.bundleID })
+        else { return }
+        library.update(id) { $0.options.ppqSuffix = SigningOptions.newSuffix() }
+    }
+
+    /// Pinion has to keep the bundle ID it has, or it couldn't update itself.
+    func isOwn(_ app: LibraryApp) -> Bool { app.following?.source == OwnUpdate.address.url || app.details.bundleID == "io.github.cisxxc.pinion" }
 
     /// Everything to put into an app when it's signed.
     func modsToSign(_ app: LibraryApp, with certificate: SavedCertificate) throws -> [Mod] {
@@ -395,8 +456,27 @@ final class AppModel {
     func open(_ url: URL) {
         // It would take the place of what's being installed.
         guard !queue.isRunning else { return }
-        if url.scheme?.lowercased() == PinionLink.scheme {
-            if let link = PinionLink(url) { sheet = .link(link) } else if url.host() == "open" { page = .library } else {
+        if let scheme = url.scheme?.lowercased(), PinionLink.schemes.contains(scheme) {
+            switch PinionLink(url) {
+            case .certificate(let p12, let profile, let password):
+                // It's only added once someone taps Add.
+                do {
+                    let name = try ProvisioningProfile(data: profile).name
+                    newCertificate = NewCertificate(p12: p12, p12Name: "From a link", profile: profile, profileName: name, password: password)
+                    sheet = .newCertificate
+                } catch {
+                    problem = error.localizedDescription
+                }
+                return
+            case .wantsCertificate:
+                problem = "Another app or website asked for your certificate and its password. Pinion never gives those out."
+                return
+            case let link?:
+                sheet = .link(link)
+                return
+            case nil: break
+            }
+            if url.host() == "open" { page = .library } else {
                 problem = "Pinion doesn’t understand this link."
             }
             return
@@ -404,7 +484,12 @@ final class AppModel {
         switch url.pathExtension.lowercased() {
         case "ipa":
             Task {
-                do { sheet = .signing(try await library.add(url)) } catch { problem = error.localizedDescription }
+                do {
+                    let had = library.waiting.count
+                    let app = try await library.add(url)
+                    if library.waiting.count == had { protect(app.id) }
+                    sheet = .signing(library[app.id] ?? app)
+                } catch { problem = error.localizedDescription }
             }
         case "p12", "pfx", "mobileprovision":
             do {

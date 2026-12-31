@@ -4,6 +4,8 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @AppStorage(Installer.compatibleKey) private var isCompatible = false
     @AppStorage(Library.keepsPreviousKey) private var keepsPrevious = true
+    @AppStorage(AppModel.protectsKey) private var protectsNew = true
+    @AppStorage(DownloadsAhead.key) private var ahead = DownloadsAhead.wiFi
     @State private var isImporting = false
 
     var body: some View {
@@ -16,12 +18,28 @@ struct SettingsView: View {
                 Section {
                     NavigationLink(value: AppModel.SettingsRoute.appearance) { Label("Appearance", systemImage: "paintpalette") }
                 }
-                Section("Signing") {
+                Section {
                     NavigationLink(value: AppModel.SettingsRoute.certificates) {
                         LabeledContent { Text(model.certificates.all.count, format: .number) } label: {
                             Label("Certificates", systemImage: "person.text.rectangle")
                         }
                     }
+                    Toggle(isOn: $protectsNew) { Label("PPQ Protection for New Apps", systemImage: "shield.lefthalf.filled") }
+                } header: {
+                    Text("Signing")
+                } footer: {
+                    Text("Some profiles let Apple look at the apps you sign. For those, Pinion gives each new app a bundle ID of its own that isn’t in the App Store. It makes it less likely that Apple notices, but can’t rule it out.")
+                }
+                Section {
+                    Picker(selection: $ahead) {
+                        Text("Off").tag(DownloadsAhead.off)
+                        Text("On Wi-Fi").tag(DownloadsAhead.wiFi)
+                        Text("Always").tag(DownloadsAhead.always)
+                    } label: {
+                        Label("Download Updates Ahead", systemImage: "arrow.down.circle.dotted")
+                    }
+                } footer: {
+                    Text("Updates for apps you’ve installed download in the background, so all that’s left is to tap Install. iOS decides when.")
                 }
                 Section {
                     NavigationLink { LocalCertificateView() } label: {

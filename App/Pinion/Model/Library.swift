@@ -34,6 +34,19 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     var previous: Previous?
     /// The app this is a copy of. They share a version, and nothing else.
     var copyOf: UUID?
+    /// What's installed, for comparing with what's here.
+    var installed: AppDetails?
+    var installedSize: Int?
+    /// Someone has had the chance to see how it differs.
+    var sawChanges: Bool?
+
+    /// How what's here differs from what's installed.
+    var changes: AppChanges? {
+        guard awaitsInstall, let installed, installed.version != details.version || installed.contents != details.contents else { return nil }
+        return AppChanges(from: installed, to: details)
+    }
+    /// It wants something new, and nobody has seen that yet.
+    var needsLook: Bool { sawChanges != true && changes?.needsLook == true }
 
     struct Previous: Codable, Sendable, Equatable {
         var details: AppDetails
@@ -139,6 +152,7 @@ final class Library {
             copy.mods = app.mods
             copy.fixesFilePicker = app.fixesFilePicker
             let bundleID = app.options.bundleID ?? app.details.bundleID
+            if copy.options.ppqSuffix != nil { copy.options.ppqSuffix = SigningOptions.newSuffix() }
             let taken = Set(apps.compactMap(\.options.bundleID))
             let number = (2...).first { !taken.contains("\(bundleID).copy\($0)") } ?? 2
             copy.options.bundleID = "\(bundleID).copy\(number)"
@@ -154,11 +168,11 @@ final class Library {
 
     /// Fills in what earlier versions of Pinion didn't read from an app.
     func readTraits(_ id: UUID) async {
-        guard let app = self[id], app.details.traits == nil else { return }
+        guard let app = self[id], app.details.traits == nil || app.details.contents == nil else { return }
         let file = ipa(for: id)
-        let traits = await Task.detached(priority: .userInitiated) { try? AppDetails.read(from: file).details.traits }.value
-        guard let traits, self[id]?.details.version == app.details.version else { return }
-        update(id) { $0.details.traits = traits }
+        let details = await Task.detached(priority: .userInitiated) { try? AppDetails.read(from: file).details }.value
+        guard let details, self[id]?.details.version == app.details.version else { return }
+        update(id) { ($0.details.traits, $0.details.contents) = (details.traits, details.contents) }
     }
 
     func forget(_ recipe: Recipe) {
@@ -213,6 +227,9 @@ final class Library {
             if files.fileExists(atPath: aside.path) { try files.moveItem(at: aside, to: other) }
         }
         update(id) {
+            // It was here before, so there's nothing new about it.
+            $0.sawChanges = true
+            if app.lastInstall?.version == app.details.version { ($0.installed, $0.installedSize) = (app.details, app.size) }
             $0.previous = .init(details: app.details, size: app.size, following: app.following)
             $0.details = previous.details
             $0.size = previous.size
@@ -264,6 +281,8 @@ final class Library {
 
     /// Swaps an app for another version of it. Everything that was chosen for it stays.
     func replace(_ id: UUID, with url: URL) async throws {
+        // So that there's something to compare with.
+        await readTraits(id)
         let new = UUID()
         let (details, size) = try await take(url, as: new)
         // It may have been removed in the meantime.
@@ -285,6 +304,9 @@ final class Library {
         try? FileManager.default.moveItem(at: icon(for: new), to: icon(for: id))
         update(id) {
             if !keepsEarlier { $0.previous = keeps ? .init(details: old.details, size: old.size, following: old.following) : nil }
+            // Unless this one was never installed, and the one before it still is.
+            if let install = old.lastInstall, install.version == old.details.version || old.installed == nil { ($0.installed, $0.installedSize) = (old.details, old.size) }
+            $0.sawChanges = nil
             $0.details = details
             $0.size = size
             $0.added = .now

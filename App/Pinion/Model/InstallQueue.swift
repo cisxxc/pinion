@@ -8,6 +8,8 @@ final class InstallQueue {
     enum State: Equatable {
         case waiting, active, sent, skipped
         case failed(String)
+        /// Left for someone to look at first.
+        case held(String)
     }
 
     struct Item: Identifiable {
@@ -52,6 +54,10 @@ final class InstallQueue {
         }
         while !isStopped, let id = items.first(where: { $0.state == .waiting })?.id {
             set(id, .active)
+            if let app = model.library[id], app.needsLook {
+                set(id, .held("Can now ask for \((app.changes?.privacy ?? []).formatted(.list(type: .and))). Open it in the library to go on."))
+                continue
+            }
             // iOS only takes requests to install from the app that's open, and one at a time.
             while !isStopped, UIApplication.shared.applicationState != .active || model.installer.isBusy { try? await Task.sleep(for: .milliseconds(300)) }
             if isStopped { set(id, .skipped); break }
