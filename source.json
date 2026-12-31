@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.12.0",
+          "buildVersion": "1",
+          "date": "2026-12-31T04:28:08Z",
+          "localizedDescription": "**Automatic backups.** Pinion can make an encrypted backup every week and save it to a folder you choose, such as one in iCloud Drive. Turn it on in Settings.\n\n**When apps expire.** See which apps stop opening when, and sign only those again. The library tells you when some are about to end, or if Apple has revoked their certificate.\n\n**Go back to a mod's previous version.** If an app crashes since a mod was updated, open the mod and go back. Pinion won't use that version again.\n\n**.tipa files** open like .ipa files, from Files, links and GitHub projects.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.12.0/Pinion.ipa",
+          "size": 3618981,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.11.0",
           "buildVersion": "1",
           "date": "2026-12-31T03:52:37Z",
