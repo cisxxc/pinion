@@ -9,9 +9,9 @@ final class Appearance {
         var id: Self { self }
         var name: LocalizedStringKey {
             switch self {
-            case .system: String(localized: "Automatic")
-            case .light: String(localized: "Light")
-            case .dark: String(localized: "Dark")
+            case .system: "Automatic"
+            case .light: "Light"
+            case .dark: "Dark"
             }
         }
         var style: UIUserInterfaceStyle {
@@ -28,9 +28,9 @@ final class Appearance {
         var id: Self { self }
         var name: LocalizedStringKey {
             switch self {
-            case .wing: String(localized: "Wing")
-            case .turbine: String(localized: "Turbine")
-            case .letter: String(localized: "Letter")
+            case .wing: "Wing"
+            case .turbine: "Turbine"
+            case .letter: "Letter"
             }
         }
     }
@@ -38,9 +38,9 @@ final class Appearance {
     static let shared = Appearance()
 
     static let presets: [(name: LocalizedStringKey, accent: Accent)] = [
-        (String(localized: "Lavender"), .lavender), (String(localized: "Blue"), Accent(hex: "0A84FF")!), (String(localized: "Teal"), Accent(hex: "30B0C7")!),
-        (String(localized: "Green"), Accent(hex: "34C759")!), (String(localized: "Yellow"), Accent(hex: "FFCC00")!), (String(localized: "Orange"), Accent(hex: "FF9500")!),
-        (String(localized: "Red"), Accent(hex: "FF453A")!), (String(localized: "Pink"), Accent(hex: "FF6FA5")!), (String(localized: "Graphite"), Accent(hex: "8E8E93")!),
+        ("Lavender", .lavender), ("Blue", Accent(hex: "0A84FF")!), ("Teal", Accent(hex: "30B0C7")!),
+        ("Green", Accent(hex: "34C759")!), ("Yellow", Accent(hex: "FFCC00")!), ("Orange", Accent(hex: "FF9500")!),
+        ("Red", Accent(hex: "FF453A")!), ("Pink", Accent(hex: "FF6FA5")!), ("Graphite", Accent(hex: "8E8E93")!),
     ]
 
     var mode: Mode {
