@@ -19,16 +19,17 @@ jobs:
           xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Debug -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath .build/app ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO build > build.log 2>&1 || { grep -E 'error:|BUILD' build.log | sort -u; exit 1; }
           id=io.github.cisxxc.pinion
-          device=$(xcrun simctl list devices available | grep -oE 'iPhone 1[0-9][^(]*\([0-9A-F-]{36}\)' | tail -1 | grep -oE '[0-9A-F-]{36}')
-          xcrun simctl boot "$device" && xcrun simctl bootstatus "$device" -b > /dev/null
-          xcrun simctl install "$device" .build/app/Build/Products/Debug-iphonesimulator/Pinion.app
           mkdir shots
-          process=$(xcrun simctl launch "$device" $id | grep -oE '[0-9]+$')
-          sleep 12; xcrun simctl io "$device" screenshot shots/library.png
-          xcrun simctl openurl "$device" pinion://account; sleep 6; xcrun simctl io "$device" screenshot shots/account.png
-          ps -p "$process" > /dev/null || { echo "error: it closed by itself"; cat ~/Library/Logs/DiagnosticReports/Pinion* | head -80; exit 1; }
+          for kind in 'iPhone 1[0-9]' 'iPad Pro'; do
+            device=$(xcrun simctl list devices available | grep -E "$kind" | tail -1 | grep -oE '[0-9A-F-]{36}')
+            xcrun simctl boot "$device" && xcrun simctl bootstatus "$device" -b > /dev/null
+            xcrun simctl install "$device" .build/app/Build/Products/Debug-iphonesimulator/Pinion.app
+            process=$(SIMCTL_CHILD_PINION_PAGE=account xcrun simctl launch "$device" $id | grep -oE '[0-9]+$')
+            sleep 15; xcrun simctl io "$device" screenshot "shots/${kind%% *}.png"
+            ps -p "$process" > /dev/null || { echo "error: it closed by itself"; cat ~/Library/Logs/DiagnosticReports/Pinion* | head -80; exit 1; }
+          done
           # Small enough to be read from the log.
-          for name in library account; do sips -Z 1100 -s format jpeg -s formatOptions 45 shots/$name.png --out shots/$name.jpg > /dev/null; base64 < shots/$name.jpg | fold -w 3000 | sed "s/^/picture $name /"; done
+          for name in iPhone iPad; do sips -Z 1100 -s format jpeg -s formatOptions 45 shots/$name.png --out shots/$name.jpg > /dev/null; base64 < shots/$name.jpg | fold -w 3000 | sed "s/^/picture $name /"; done
 
   # Whether Apple still answers the way that Core expects, which can change at any time.
   apple:

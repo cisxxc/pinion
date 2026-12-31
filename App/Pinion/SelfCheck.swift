@@ -9,6 +9,8 @@ import PinionSources
 enum SelfCheck {
     @MainActor
     static func runIfWanted(_ model: AppModel) async {
+        // Opens a page to look at, as links ask first in a simulator.
+        if ProcessInfo.processInfo.environment["PINION_PAGE"] == "account" { (model.page, model.settingsPath) = (.settings, [.account]) }
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("--self-check") { await run() }
         if arguments.contains("--sources-check") { await checkSources(model) }

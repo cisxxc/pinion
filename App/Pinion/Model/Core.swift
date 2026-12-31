@@ -22,7 +22,7 @@ enum Core {
             case "cancelled": String(localized: "It was stopped.")
             case "install" where message.contains("maximum number"): String(localized: "This iPhone already has three apps from a free account. Remove one, or put this one in LiveContainer.")
             case "install" where message.contains("ApplicationVerificationFailed"): String(localized: "iOS doesn’t accept the signature. Trust your account in Settings › General › VPN & Device Management, and try again. (\(message))")
-            case "auth" where code == -20101 || code == -22406: String(localized: "The email address or password isn’t right.")
+            case "auth" where [-20101, -20970, -22406].contains(code): String(localized: "The email address or password isn’t right.")
             case "auth" where code == -20209 || code == -20751: String(localized: "This account is locked. Unlock it at iforgot.apple.com first.")
             case "auth", "developer": String(localized: "Apple says: \(message)")
             default: message
