@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.15.0",
+          "buildVersion": "1",
+          "date": "2026-12-31T15:07:26Z",
+          "localizedDescription": "A polish release:\n\n**Safer:** removing an app or a certificate asks first. Settings files that are safe to share no longer have the names of your groups in them, and restoring an older backup keeps your groups and pins.\n\n**Smoother:** the Library and long sources do less work while you scroll and while something downloads.\n\n**Easier to read:** rows make room for very large text, long notes have a More button, and numbers of days are written properly in every language.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.15.0/Pinion.ipa",
+          "size": 4381533,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.14.0",
           "buildVersion": "1",
           "date": "2026-12-31T14:11:24Z",
