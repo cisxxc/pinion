@@ -6,6 +6,7 @@ use base64::{Engine, prelude::BASE64_STANDARD};
 use idevice::{
     RsdService,
     installation_proxy::InstallationProxyClient,
+    misagent::MisagentClient,
     provider::RsdProvider,
     remote_pairing::{PairableHost, PairableHostInfo, RemotePairingClient, RpPairingFile, RpPairingSocket, connect_tls_psk_tunnel_native},
     rsd::RsdHandshake,
@@ -108,9 +109,9 @@ const PORTS: std::ops::Range<u16> = 49152..49184;
 /// Where it was the last time.
 static LAST: std::sync::atomic::AtomicU16 = std::sync::atomic::AtomicU16::new(0);
 
-struct Connected {
-    adapter: AdapterHandle,
-    handshake: RsdHandshake,
+pub(crate) struct Connected {
+    pub adapter: AdapterHandle,
+    pub handshake: RsdHandshake,
 }
 
 /// Local connections are quick, so one that takes long isn't going to work.
@@ -144,7 +145,7 @@ async fn find(to: &Connection, ports: impl Iterator<Item = u16>) -> Result<(Sock
     Err(problem)
 }
 
-async fn connect(to: &Connection, teller: Teller) -> Result<Connected, Problem> {
+pub(crate) async fn connect(to: &Connection, teller: Teller) -> Result<Connected, Problem> {
     let step = |name: &str| teller.tell(json!({ "kind": "step", "name": name }));
     let mut pairing = BASE64_STANDARD.decode(&to.pairing).ok().and_then(|p| RpPairingFile::from_bytes(&p).ok()).ok_or_else(|| Problem::new("notPaired", "The pairing can't be read"))?;
     let failed = Problem::during("connection");
@@ -200,6 +201,31 @@ pub async fn look(request: Connection) -> Result<Device, Problem> {
     let apps = client.get_apps(Some("User"), None).await.map_err(&failed)?;
     let text = |key: &str| handshake.properties.get(key).and_then(|v| v.as_string()).map(str::to_string);
     Ok(Device { udid: text("UniqueDeviceID"), version: text("OSVersion"), apps: apps.iter().map(|(id, info)| app(id, info)).collect() })
+}
+
+// MARK: Renewing
+
+#[derive(Deserialize)]
+pub struct Renew {
+    #[serde(flatten)]
+    connection: Connection,
+    profiles: Vec<String>,
+}
+
+/// Gives the iPhone new profiles for apps that it has already. They open for longer after that, without being installed again.
+pub async fn renew(request: Renew) -> Result<Installed, Problem> {
+    let Connected { mut adapter, mut handshake } = connect(&request.connection, Teller::NONE).await?;
+    hand_over(&mut adapter, &mut handshake, &request.profiles).await
+}
+
+async fn hand_over(adapter: &mut impl RsdProvider, handshake: &mut RsdHandshake, profiles: &[String]) -> Result<Installed, Problem> {
+    let failed = Problem::during("renew");
+    let mut client = MisagentClient::connect_rsd(adapter, handshake).await.map_err(&failed)?;
+    for profile in profiles {
+        let profile = BASE64_STANDARD.decode(profile).map_err(|_| Problem::new("internal", "Bad profile"))?;
+        client.install(profile).await.map_err(&failed)?;
+    }
+    Ok(Installed {})
 }
 
 // MARK: Removing
@@ -276,7 +302,7 @@ fn reason(report: rootcause::Report) -> Problem {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use std::ffi::{CStr, c_char, c_void};
     use std::sync::Mutex;
@@ -334,10 +360,13 @@ mod tests {
 
     /// The part of an iPhone that takes apps, as far as this needs it.
     #[derive(Debug)]
-    struct FakePhone {
-        received: std::sync::Arc<Mutex<usize>>,
-        ends_with: &'static str,
+    pub(crate) struct FakePhone {
+        pub received: std::sync::Arc<Mutex<usize>>,
+        pub ends_with: &'static str,
+        /// What an app has saved, with nothing for folders.
+        pub files: Files,
     }
+    pub(crate) type Files = std::sync::Arc<Mutex<std::collections::BTreeMap<String, Option<Vec<u8>>>>>;
 
     async fn read_plist(stream: &mut tokio::io::DuplexStream) -> Option<plist::Dictionary> {
         let mut length = [0; 4];
@@ -357,7 +386,7 @@ mod tests {
     impl RsdProvider for FakePhone {
         async fn connect_to_service_port(&mut self, port: u16) -> Result<Box<dyn idevice::ReadWrite>, idevice::IdeviceError> {
             let (mine, mut theirs) = tokio::io::duplex(1 << 16);
-            let (received, ends_with) = (self.received.clone(), self.ends_with);
+            let (received, ends_with, files) = (self.received.clone(), self.ends_with, self.files.clone());
             tokio::spawn(async move {
                 read_plist(&mut theirs).await.unwrap();
                 write_plist(&mut theirs, json!({ "Request": "RSDCheckin" })).await;
@@ -373,6 +402,19 @@ mod tests {
                     write_plist(&mut theirs, if ends_with.is_empty() { json!({ "Status": "Complete" }) } else { json!({ "Error": "x", "ErrorDescription": ends_with }) }).await;
                     return;
                 }
+                if port == 4 {
+                    while let Some(asked) = read_plist(&mut theirs).await {
+                        assert_eq!(asked["Profile"].as_data(), Some(&b"profile"[..]));
+                        write_plist(&mut theirs, json!({ "Status": if ends_with.is_empty() { 0 } else { 1 } })).await;
+                    }
+                    return;
+                }
+                if port == 3 {
+                    let asked = read_plist(&mut theirs).await.unwrap();
+                    assert!(asked["Command"].as_string() == Some("VendContainer") && asked["Identifier"].as_string() == Some("com.demo"));
+                    write_plist(&mut theirs, json!({ "Status": "Complete" })).await;
+                }
+                let mut open: Vec<(String, usize)> = Vec::new();
                 let mut header = [0; 40];
                 while theirs.read_exact(&mut header).await.is_ok() {
                     let number = |i: usize| u64::from_le_bytes(header[i * 8..i * 8 + 8].try_into().unwrap());
@@ -380,29 +422,82 @@ mod tests {
                     let mut rest = vec![0; whole as usize - 40];
                     theirs.read_exact(&mut rest).await.unwrap();
                     *received.lock().unwrap() += (whole - start) as usize;
-                    // Opening a file gives a number for it, and everything else just works.
-                    let operation: u64 = if number(4) == 0x0d { 0x0e } else { 1 };
-                    let code: u64 = if number(4) == 0x0d { 7 } else { 0 };
-                    for value in [number(0), 48, 48, number(3), operation, code] { theirs.write_all(&value.to_le_bytes()).await.unwrap(); }
+                    let head = (start - 40) as usize;
+                    let value = |i: usize| u64::from_le_bytes(rest[i * 8..i * 8 + 8].try_into().unwrap());
+                    let text = |from: usize| String::from_utf8(rest[from..head].to_vec()).unwrap();
+                    // An operation, the number that goes with it, and data.
+                    let (operation, code, data): (u64, Option<u64>, Vec<u8>) = {
+                        let mut files = files.lock().unwrap();
+                        match number(4) {
+                            0x03 => {
+                                let folder = format!("{}/", text(0));
+                                let names: Vec<_> = files.keys().filter_map(|k| k.strip_prefix(&folder)).filter(|n| !n.contains('/')).collect();
+                                (2, None, [".", ".."].iter().chain(&names).flat_map(|n| [n.as_bytes(), &[0]].concat()).collect())
+                            }
+                            0x0a => match files.get(&text(0)) {
+                                Some(file) => {
+                                    let kind = if text(0).ends_with("link") { "S_IFLNK" } else if file.is_some() { "S_IFREG" } else { "S_IFDIR" };
+                                    (2, None, format!("st_size\0{}\0st_ifmt\0{kind}\0", file.as_ref().map_or(0, Vec::len)).into_bytes())
+                                }
+                                None => (1, Some(8), vec![]),
+                            },
+                            0x09 => { files.entry(text(0)).or_insert(None); (1, Some(0), vec![]) }
+                            // Some files can't be read, whatever the reason.
+                            0x0d if text(8).ends_with("secret") => (1, Some(10), vec![]),
+                            0x0d => {
+                                if value(0) == 3 { files.insert(text(8), Some(vec![])); }
+                                open.push((text(8), 0));
+                                (0x0e, Some(open.len() as u64 - 1), vec![])
+                            }
+                            0x0f => {
+                                let (path, position) = &mut open[value(0) as usize];
+                                let file = files[path].as_ref().unwrap();
+                                let end = file.len().min(*position + value(1) as usize);
+                                let part = file[*position..end].to_vec();
+                                *position = end;
+                                (2, None, part)
+                            }
+                            0x10 => {
+                                let path = &open[value(0) as usize].0;
+                                files.get_mut(path).unwrap().as_mut().unwrap().extend_from_slice(&rest[head..]);
+                                (1, Some(0), vec![])
+                            }
+                            _ => (1, Some(0), vec![]),
+                        }
+                    };
+                    let head = 40 + if code.is_some() { 8 } else { 0 };
+                    for value in [number(0), head + data.len() as u64, head, number(3), operation].into_iter().chain(code) { theirs.write_all(&value.to_le_bytes()).await.unwrap(); }
+                    theirs.write_all(&data).await.unwrap();
                 }
             });
             Ok(Box::new(mine))
         }
     }
 
-    fn fake_handshake() -> RsdHandshake {
+    pub(crate) fn fake_handshake() -> RsdHandshake {
         let service = |port| idevice::rsd::RsdService { entitlement: String::new(), port, uses_remote_xpc: false, features: None, service_version: None };
         RsdHandshake {
-            services: [("com.apple.afc.shim.remote".to_string(), service(1)), ("com.apple.mobile.installation_proxy.shim.remote".to_string(), service(2))].into(),
+            services: [("com.apple.afc.shim.remote".to_string(), service(1)), ("com.apple.mobile.installation_proxy.shim.remote".to_string(), service(2)),
+                ("com.apple.mobile.house_arrest.shim.remote".to_string(), service(3)), ("com.apple.misagent.shim.remote".to_string(), service(4))].into(),
             protocol_version: 1, properties: Default::default(), uuid: String::new(),
         }
     }
 
     #[test]
     fn removes_from_a_fake_phone() {
-        let remove = |ends_with| crate::RUNTIME.block_on(async { take_off(&mut FakePhone { received: Default::default(), ends_with }, &mut fake_handshake(), "com.demo").await });
+        let remove = |ends_with| crate::RUNTIME.block_on(async { take_off(&mut FakePhone { received: Default::default(), ends_with, files: Default::default() }, &mut fake_handshake(), "com.demo").await });
         assert!(remove("").is_ok());
         assert_eq!(remove("Not allowed").err().unwrap().kind, "remove");
+    }
+
+    #[test]
+    fn renews_on_a_fake_phone() {
+        let renew = |ends_with| crate::RUNTIME.block_on(async {
+            let profiles = vec![BASE64_STANDARD.encode("profile"); 2];
+            hand_over(&mut FakePhone { received: Default::default(), ends_with, files: Default::default() }, &mut fake_handshake(), &profiles).await
+        });
+        assert!(renew("").is_ok());
+        assert_eq!(renew("no").err().unwrap().kind, "renew");
     }
 
     fn install_on_fake(name: &str, ends_with: &'static str) -> (Result<(), Problem>, usize) {
@@ -413,7 +508,7 @@ mod tests {
         std::fs::write(folder.join("Empty"), []).unwrap();
         let received = std::sync::Arc::new(Mutex::new(0));
         let mut handshake = fake_handshake();
-        let mut phone = FakePhone { received: received.clone(), ends_with };
+        let mut phone = FakePhone { received: received.clone(), ends_with, files: Default::default() };
         let size: usize = std::env::var("STACK").ok().and_then(|s| s.parse().ok()).unwrap_or(512);
         let result = std::thread::Builder::new().stack_size(size << 10).spawn(move || {
             let teller = Teller(None, crate::Context(std::ptr::null_mut()));

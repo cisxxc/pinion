@@ -2,6 +2,7 @@
 //! Xcode does, and install through the services that a Mac uses. See `include/pinion_core.h`.
 
 mod account;
+mod data;
 mod device;
 mod loopback;
 mod problem;
@@ -159,6 +160,29 @@ pub unsafe extern "C" fn pinion_install(request: *const c_char, tell: Option<Tel
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn pinion_remove(request: *const c_char) -> *mut c_char {
     call(request, device::remove)
+}
+
+/// # Safety
+/// `request` has to be text.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn pinion_renew(request: *const c_char) -> *mut c_char {
+    call(request, device::renew)
+}
+
+/// # Safety
+/// `request` has to be text, and `context` whatever `tell` expects.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn pinion_save(request: *const c_char, tell: Option<Tell>, context: *mut c_void) -> *mut c_char {
+    let teller = Teller(tell, Context(context));
+    call(request, async |request| data::save(request, teller).await)
+}
+
+/// # Safety
+/// `request` has to be text, and `context` whatever `tell` expects.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn pinion_put_back(request: *const c_char, tell: Option<Tell>, context: *mut c_void) -> *mut c_char {
+    let teller = Teller(tell, Context(context));
+    call(request, async |request| data::put_back(request, teller).await)
 }
 
 /// # Safety

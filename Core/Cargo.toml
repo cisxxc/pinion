@@ -13,7 +13,7 @@ crate-type = ["staticlib", "rlib"]
 [dependencies]
 # Both under the MIT licence. This is where all the hard work is.
 isideload = { git = "https://github.com/nab138/isideload.git", rev = "1dd5bd2356afb55b33e80a6a80153d8fa13cbf37", default-features = false, features = ["install", "tokio-mt"] }
-idevice = { version = "0.1.68", default-features = false, features = ["ring", "tcp", "remote_pairing", "tunnel_tcp_stack", "rsd", "afc", "installation_proxy", "misagent"] }
+idevice = { version = "0.1.68", default-features = false, features = ["ring", "tcp", "remote_pairing", "tunnel_tcp_stack", "rsd", "afc", "installation_proxy", "misagent", "house_arrest"] }
 # WireGuard's side of the loopback, by Cloudflare. BSD.
 boringtun = { version = "0.7.1", default-features = false }
 
