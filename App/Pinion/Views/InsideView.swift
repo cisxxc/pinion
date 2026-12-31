@@ -17,7 +17,7 @@ struct InsideView: View {
                             Toggle(isOn: keeps(library.path)) {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(library.name)
-                                    Text([size(library.size), library.looksAdded ? "probably a mod" : nil].compactMap(\.self).joined(separator: " • "))
+                                    Text(size(library.size) + (library.looksAdded ? " • probably a mod" : ""))
                                         .font(.footnote).foregroundStyle(.secondary)
                                 }
                             }

@@ -181,7 +181,7 @@ final class AppModel {
             now.insert(key)
             await downloads.start(DownloadRequest(
                 name: update.listing.name, iconURL: update.listing.iconURL, url: update.version.downloadURL, size: update.version.size,
-                following: Following(update.listing, update.version, from: source), replaces: update.id, isAhead: true, needsWiFi: mode == .wiFi
+                following: Following(update.listing, update.version, from: source), isAhead: true, needsWiFi: mode == .wiFi, replaces: update.id
             ))?.value
         }
         UserDefaults.standard.set(Array(now), forKey: DownloadsAhead.triedKey)
