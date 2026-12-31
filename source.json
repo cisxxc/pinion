@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.18.0",
+          "buildVersion": "1",
+          "date": "2026-12-31T22:12:22Z",
+          "localizedDescription": "Free accounts are easier to set up, and go further.\n\n• Set It Up Step by Step: leads you through Developer Mode, pairing, signing in and the VPN, and checks each one before going on.\n• One App ID for Each App: widgets and other extensions share their app's ID, so an app takes one of the ten a week instead of several. If a widget or share button doesn't work, turn it off in Settings › Apple Account and install the app again.\n• See every app ID, when it's over, and what an app will take before you sign it.\n• Bring Its Data Along: when an app moves to another certificate or account, its files and settings can go with it.\n• LiveContainer in one place: get it, give it your certificate, and send it as many apps as you pick, from files too.\n• Report a Problem: collects what helps to find out what's wrong, without email addresses, names, passwords or keys. You see all of it first.\n\nBringing data along is new, so try it with an app that doesn't matter much first.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.18.0/Pinion.ipa",
+          "size": 9212142,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.17.0",
           "buildVersion": "1",
           "date": "2026-12-31T21:27:53Z",
