@@ -13,9 +13,9 @@ cp target/$target/release/libpinion_core.a include/* "$work/PinionCore"
 rm -f "$out"
 (cd "$work" && zip -qrX "$out" PinionCore)
 ls -l "$out" "$work/PinionCore"
-# It can't read every part of the library, which is fine.
-symbols=$(nm -gU "$work/PinionCore/libpinion_core.a" 2>/dev/null || true)
-for name in $(grep -oE 'pinion_[a-z_]+\(' include/pinion_core.h | tr -d '('); do
-    grep -q "_$name\$" <<< "$symbols" || { echo "$name is missing"; exit 1; }
-done
+# A small program that uses all of it shows that it can be linked, and with what.
+{ echo '#include "pinion_core.h"'; echo 'void *all[] = {'; grep -oE 'pinion_[a-z_]+\(' include/pinion_core.h | sed 's/(/,/'; echo '};'; echo 'int main(void) { return all[0] == 0; }'; } > "$work/test.c"
+xcrun --sdk iphoneos clang -target arm64-apple-ios27.0 -Iinclude "$work/test.c" "$work/PinionCore/libpinion_core.a" \
+    -framework Security -framework CoreFoundation -framework SystemConfiguration -Wl,-dead_strip -o "$work/test"
+ls -l "$work/test"
 shasum -a 256 "$out"
