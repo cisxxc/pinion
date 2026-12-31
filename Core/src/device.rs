@@ -90,8 +90,12 @@ pub struct Connection {
     pairing: String,
     /// The address that leads back to this iPhone through the loopback.
     address: String,
-    port: u16,
 }
+
+/// iOS has it on the first one that's free, which is nearly always the first of all.
+const PORTS: std::ops::Range<u16> = 49152..49184;
+/// Where it was the last time.
+static LAST: std::sync::atomic::AtomicU16 = std::sync::atomic::AtomicU16::new(0);
 
 struct Connected {
     adapter: AdapterHandle,
@@ -108,15 +112,33 @@ async fn dial(address: SocketAddr) -> Result<TcpStream, Problem> {
     }
 }
 
+/// Finds what answers, as other things can have these ports as well.
+async fn find(to: &Connection, ports: impl Iterator<Item = u16>) -> Result<(SocketAddr, RemotePairingClient<RpPairingSocket<TcpStream>>), Problem> {
+    let mut problem = Problem::new("refused", "Nothing is listening");
+    for port in ports {
+        let address: SocketAddr = format!("{}:{port}", to.address).parse().map_err(|_| Problem::new("unreachable", "Bad address"))?;
+        let stream = match dial(address).await {
+            Ok(stream) => stream,
+            Err(error) if error.kind == "refused" => continue,
+            // If one can't be reached, none of them can.
+            Err(error) => return Err(error),
+        };
+        let mut client = RemotePairingClient::new(RpPairingSocket::new(stream), NAME);
+        match timeout(Duration::from_secs(5), client.attempt_pair_verify()).await {
+            Ok(Ok(_)) => return Ok((address, client)),
+            Ok(Err(error)) => problem = Problem::new("refused", error.to_string()),
+            Err(_) => problem = Problem::new("refused", "Something else answered"),
+        }
+    }
+    Err(problem)
+}
+
 async fn connect(to: &Connection) -> Result<Connected, Problem> {
     let mut pairing = BASE64_STANDARD.decode(&to.pairing).ok().and_then(|p| RpPairingFile::from_bytes(&p).ok()).ok_or_else(|| Problem::new("notPaired", "The pairing can't be read"))?;
-    let mut address: SocketAddr = format!("{}:{}", to.address, to.port).parse().map_err(|_| Problem::new("unreachable", "Bad address"))?;
-    let stream = dial(address).await?;
     let failed = Problem::during("connection");
-
-    let mut client = RemotePairingClient::new(RpPairingSocket::new(stream), NAME);
-    // Something else can have this port, and then it never answers.
-    timeout(Duration::from_secs(10), client.attempt_pair_verify()).await.map_err(|_| Problem::new("refused", "Something else answered"))?.map_err(&failed)?;
+    let last = LAST.load(std::sync::atomic::Ordering::Relaxed);
+    let (mut address, mut client) = find(to, (last > 0).then_some(last).into_iter().chain(PORTS.filter(|p| *p != last))).await?;
+    LAST.store(address.port(), std::sync::atomic::Ordering::Relaxed);
     // The library would pair again by itself, but that takes someone who knows that it's coming.
     timeout(Duration::from_secs(15), client.validate_pairing(&mut pairing)).await.map_err(|_| Problem::new("connection", "No answer"))?.map_err(Problem::during("notPaired"))?;
 
@@ -233,9 +255,13 @@ mod tests {
     fn refuses_what_is_not_there() {
         crate::RUNTIME.block_on(async {
             let pairing = BASE64_STANDARD.encode(RpPairingFile::generate(NAME).to_bytes());
-            let to = |pairing: &str, port| Connection { pairing: pairing.into(), address: "127.0.0.1".into(), port };
-            assert_eq!(connect(&to("nonsense", 1)).await.err().unwrap().kind, "notPaired");
-            assert_eq!(connect(&to(&pairing, 1)).await.err().unwrap().kind, "refused");
+            let to = |pairing: &str| Connection { pairing: pairing.into(), address: "127.0.0.1".into() };
+            assert_eq!(connect(&to("nonsense")).await.err().unwrap().kind, "notPaired");
+            // One that nobody has, and one that hangs up on whoever calls.
+            let rude = TcpListener::bind("127.0.0.1:0").await.unwrap();
+            let port = rude.local_addr().unwrap().port();
+            tokio::spawn(async move { while let Ok((stream, _)) = rude.accept().await { drop(stream) } });
+            assert_eq!(find(&to(&pairing), [1, port].into_iter()).await.err().unwrap().kind, "refused");
         });
     }
 

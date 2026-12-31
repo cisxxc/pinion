@@ -43,6 +43,7 @@ pub struct Keys {
 }
 
 #[derive(Serialize, Default)]
+#[serde(rename_all = "camelCase")]
 pub struct Status {
     #[serde(skip_serializing_if = "Option::is_none")]
     keys: Option<Keys>,

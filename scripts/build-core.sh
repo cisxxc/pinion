@@ -13,5 +13,9 @@ cp target/$target/release/libpinion_core.a include/* "$work/PinionCore"
 rm -f "$out"
 (cd "$work" && zip -qrX "$out" PinionCore)
 ls -l "$out" "$work/PinionCore"
-nm -gU "$work/PinionCore/libpinion_core.a" 2>/dev/null | grep ' T _pinion_' | sort
+# It can't read every part of the library, which is fine.
+symbols=$(nm -gU "$work/PinionCore/libpinion_core.a" 2>/dev/null || true)
+for name in $(grep -oE 'pinion_[a-z_]+\(' include/pinion_core.h | tr -d '('); do
+    grep -q "_$name\$" <<< "$symbols" || { echo "$name is missing"; exit 1; }
+done
 shasum -a 256 "$out"

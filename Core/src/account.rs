@@ -12,7 +12,14 @@ use isideload::{
         apple_account::{AppToken, AppleAccount, TwoFactorCallbackParams, TwoFactorCallbackResponse},
         grandslam::GrandSlam,
     },
-    dev::developer_session::{AppId, AppIdsApi, DeveloperSession, DeveloperTeam, DevicesApi, TeamsApi},
+    dev::{
+        app_groups::AppGroupsApi,
+        app_ids::{AppId, AppIdsApi},
+        developer_session::DeveloperSession,
+        devices::DevicesApi,
+        teams::{DeveloperTeam, TeamsApi},
+        v1::capabilities::CapabilitiesApi,
+    },
     sideload::{builder::MaxCertsBehavior, cert_identity::CertificateIdentity},
     util::{callbacks::MaxCertsCallbackBox, storage::SideloadingStorage},
 };
@@ -176,7 +183,14 @@ pub struct Prepare {
 struct Bundle {
     id: String,
     name: String,
+    /// The permissions it asks for, without what it asks for in them.
+    #[serde(default)]
+    permissions: Vec<String>,
 }
+
+const GROUPS: &str = "com.apple.security.application-groups";
+/// Everyone gets these, so there's no need to ask.
+const USUAL: [&str; 5] = ["application-identifier", "com.apple.developer.team-identifier", "keychain-access-groups", "get-task-allow", GROUPS];
 
 #[derive(Serialize)]
 pub struct Prepared {
@@ -185,6 +199,10 @@ pub struct Prepared {
     profiles: Vec<String>,
     #[serde(rename = "appIDs")]
     app_ids: AppIDs,
+    /// Extensions that had to do without a profile of their own, because there are no app IDs left this week.
+    without: Vec<String>,
+    /// Permissions that couldn't be had. The app may still work without them.
+    problems: Vec<String>,
     state: State,
 }
 
@@ -215,16 +233,50 @@ pub async fn prepare(request: Prepare) -> Result<Prepared, Problem> {
     })?;
 
     let known = developer.list_app_ids(team, None).await?;
-    let missing = request.bundles.iter().filter(|b| !known.app_ids.iter().any(|a| a.identifier.eq_ignore_ascii_case(&b.id))).count() as i64;
-    if known.available_quantity.is_some_and(|left| left < missing) {
-        return Err(Problem::new("tooManyAppIDs", format!("{missing} needed, {} left", known.available_quantity.unwrap_or(0))));
+    let find = |id: &str| known.app_ids.iter().find(|a| a.identifier.eq_ignore_ascii_case(id)).cloned();
+    let (chosen, without) = choose(&request.bundles, |id| find(id).is_some(), known.available_quantity);
+    let missing = chosen.iter().filter(|b| find(&b.id).is_none()).count() as i64;
+    if chosen.is_empty() {
+        return Err(Problem::new("tooManyAppIDs", "No app IDs left"));
     }
-    let mut profiles = Vec::new();
-    for bundle in &request.bundles {
-        let app_id: AppId = match known.app_ids.iter().find(|a| a.identifier.eq_ignore_ascii_case(&bundle.id)) {
-            Some(app_id) => app_id.clone(),
+
+    let (mut profiles, mut problems) = (Vec::new(), Vec::new());
+    // The app and its extensions share one, whatever theirs was called. It's the first thing in most that share anything at all.
+    let group = match request.bundles.iter().any(|b| b.permissions.iter().any(|p| p == GROUPS)) {
+        true => match developer.ensure_app_group(team, &request.bundles[0].name, &format!("group.{}", request.bundles[0].id), None).await {
+            Ok(group) => Some(group),
+            Err(report) => {
+                problems.push(Problem::from(report).message);
+                None
+            }
+        },
+        false => None,
+    };
+    for bundle in chosen {
+        let mut app_id: AppId = match find(&bundle.id) {
+            Some(app_id) => app_id,
             None => developer.add_app_id(team, &bundle.name, &bundle.id, None).await?,
         };
+        if let Some(group) = group.as_ref().filter(|_| bundle.permissions.iter().any(|p| p == GROUPS)) {
+            let result = async {
+                app_id.ensure_group_feature(&mut developer, team).await?;
+                developer.assign_app_group(team, group, &app_id, None).await
+            };
+            if let Err(report) = result.await {
+                problems.push(Problem::from(report).message);
+            }
+        }
+        let special: plist::Dictionary = bundle.permissions.iter().filter(|p| !USUAL.contains(&p.as_str())).map(|p| (p.clone(), plist::Value::Boolean(true))).collect();
+        if !special.is_empty() {
+            // It sets all of them at once, so the usual one for groups has to be in there.
+            let mut all = special;
+            if group.is_some() && bundle.permissions.iter().any(|p| p == GROUPS) {
+                all.insert(GROUPS.into(), plist::Value::Boolean(true));
+            }
+            if let Err(report) = developer.v1_apply_capabilities_for_entitlements(team, &app_id, &all).await {
+                problems.push(Problem::from(report).message);
+            }
+        }
         let profile = developer.download_team_provisioning_profile(team, &app_id, None).await?;
         profiles.push(BASE64_STANDARD.encode(AsRef::<[u8]>::as_ref(&profile.encoded_profile)));
     }
@@ -235,8 +287,29 @@ pub async fn prepare(request: Prepare) -> Result<Prepared, Problem> {
         password,
         profiles,
         app_ids: AppIDs { left: known.available_quantity.map(|left| left - missing), max: known.max_quantity },
+        without,
+        problems,
         state: store.all(),
     })
+}
+
+/// The app comes first, and its extensions only get app IDs of their own while there are any left.
+fn choose<'a>(bundles: &'a [Bundle], is_known: impl Fn(&str) -> bool, left: Option<i64>) -> (Vec<&'a Bundle>, Vec<String>) {
+    let mut left = left.unwrap_or(i64::MAX);
+    let (mut chosen, mut without) = (Vec::new(), Vec::new());
+    for (index, bundle) in bundles.iter().enumerate() {
+        if is_known(&bundle.id) {
+            chosen.push(bundle);
+        } else if left > 0 {
+            left -= 1;
+            chosen.push(bundle);
+        } else if index == 0 {
+            return (vec![], vec![]);
+        } else {
+            without.push(bundle.id.clone());
+        }
+    }
+    (chosen, without)
 }
 
 /// Apple doesn't say in so many words that a session is over.
@@ -267,6 +340,19 @@ mod tests {
         assert_eq!(store.retrieve_data("a/key").unwrap().unwrap(), b"secret");
         assert_eq!(store.all().len(), 1);
         assert!(store.delete("a/key").unwrap() && !store.delete("a/key").unwrap());
+    }
+
+    #[test]
+    fn shares_out_app_ids() {
+        let bundles = ["a", "a.b", "a.c"].map(|id| Bundle { id: id.into(), name: id.into(), permissions: vec![] });
+        let count = |known: &'static [&str], left| {
+            let (chosen, without) = choose(&bundles, |id| known.contains(&id), left);
+            (chosen.len(), without)
+        };
+        assert_eq!(count(&[], None), (3, vec![]));
+        assert_eq!(count(&[], Some(2)), (2, vec!["a.c".to_string()]));
+        assert_eq!(count(&["a", "a.c"], Some(0)), (2, vec!["a.b".to_string()]));
+        assert_eq!(count(&["a.b"], Some(0)), (0, vec![]));
     }
 
     #[test]
