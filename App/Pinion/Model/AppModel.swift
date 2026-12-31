@@ -66,7 +66,6 @@ final class AppModel {
         case health
     }
 
-
     var page = Page.library
     var sourcePath: [SourceRoute] = []
     var settingsPath: [SettingsRoute] = []
@@ -131,16 +130,17 @@ final class AppModel {
     // MARK: Updates
 
     var updates: [AppUpdate] {
-        let os = UIDevice.current.systemVersion
-        return library.apps.compactMap { app in
-            // Copies are updated with the app they're of.
-            guard !library.isCopy(app),
-                let following = app.following, let feed = sources[following.source]?.feed,
-                let version = following.update(in: feed, osVersion: os), version.id != app.skipped,
-                let listing = following.find(in: feed)
-            else { return nil }
-            return AppUpdate(app: app, listing: listing, version: version)
-        }.sorted { $0.app.name.localizedStandardCompare($1.app.name) == .orderedAscending }
+        library.apps.compactMap(update(of:)).sorted { $0.app.name.localizedStandardCompare($1.app.name) == .orderedAscending }
+    }
+
+    func update(of app: LibraryApp) -> AppUpdate? {
+        // Copies are updated with the app they're of.
+        guard !library.isCopy(app),
+            let following = app.following, let feed = sources[following.source]?.feed,
+            let version = following.update(in: feed, osVersion: UIDevice.current.systemVersion), version.id != app.skipped,
+            let listing = following.find(in: feed)
+        else { return nil }
+        return AppUpdate(app: app, listing: listing, version: version)
     }
 
     /// The app in the library that came from this listing.
@@ -572,7 +572,7 @@ final class AppModel {
                 problem = error.said
             }
         default:
-            problem = String(localized: "\(url.lastPathComponent) isn't a file Pinion can use. Choose an .ipa, .p12, .mobileprovision, .dylib, .deb, .zip or .pinion file.")
+            problem = String(localized: "\(url.lastPathComponent) isn’t a file Pinion can use. Choose an .ipa, .p12, .mobileprovision, .dylib, .deb, .zip or .pinion file.")
         }
     }
 }
@@ -597,7 +597,7 @@ struct NewCertificate {
             profileName = try ProvisioningProfile(data: data).name
             profile = data
         default:
-            throw SigningError(String(localized: "\(url.lastPathComponent) isn't a .p12 or .mobileprovision file."))
+            throw SigningError(String(localized: "\(url.lastPathComponent) isn’t a .p12 or .mobileprovision file."))
         }
     }
 }

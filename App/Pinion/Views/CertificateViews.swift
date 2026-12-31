@@ -3,22 +3,23 @@ import SwiftUI
 
 struct CertificatesView: View {
     @Environment(AppModel.self) private var model
+    @State private var removing: SavedCertificate?
 
     var body: some View {
         List {
             Section {
                 ForEach(model.certificates.all) { certificate in
                     HStack {
-                    Button { model.certificates.prefer(certificate) } label: {
-                        CertificateRow(certificate: certificate, isPreferred: certificate.id == model.certificates.preferred?.id, isRevoked: model.certificates.revoked.contains(certificate.id))
+                        Button { model.certificates.prefer(certificate) } label: {
+                            CertificateRow(certificate: certificate, isPreferred: certificate.id == model.certificates.preferred?.id, isRevoked: model.certificates.revoked.contains(certificate.id))
+                        }
+                        .tint(.primary)
+                        .buttonStyle(.borderless)
+                        Button("Details", systemImage: "info.circle") { model.sheet = .certificate(certificate.id) }
+                            .labelStyle(.iconOnly).buttonStyle(.borderless).foregroundStyle(Color.pinion)
                     }
-                    .tint(.primary)
-                    .buttonStyle(.borderless)
-                    Button("Details", systemImage: "info.circle") { model.sheet = .certificate(certificate.id) }
-                        .labelStyle(.iconOnly).buttonStyle(.borderless).foregroundStyle(Color.pinion)
-                    }
-                    .swipeActions {
-                        Button("Remove", systemImage: "trash", role: .destructive) { model.certificates.remove(certificate) }
+                    .swipeActions(allowsFullSwipe: false) {
+                        Button("Remove", systemImage: "trash") { removing = certificate }.tint(.red)
                     }
                 }
             } footer: {
@@ -39,6 +40,11 @@ struct CertificatesView: View {
             }
         }
         .navigationTitle("Certificates")
+        .confirmationDialog("Remove \(removing?.profile.name ?? "")?", isPresented: Binding { removing != nil } set: { if !$0 { removing = nil } }, titleVisibility: .visible, presenting: removing) { certificate in
+            Button("Remove", role: .destructive) { model.certificates.remove(certificate) }
+        } message: { _ in
+            Text("Apps signed with it keep working until it ends. To sign with it again, you need its .p12 file, profile and password.")
+        }
         .toolbar {
             Button("Add Certificate", systemImage: "plus") { model.addCertificate() }
         }

@@ -478,112 +478,6 @@
     }
    }
   },
-  "%@ isn't a .p12 or .mobileprovision file.": {
-   "extractionState": "manual",
-   "localizations": {
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%@ ليس ملف .p12 أو .mobileprovision."
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%@ ist keine .p12- oder .mobileprovision-Datei."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%@ no es un archivo .p12 ni .mobileprovision."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%@ n’est pas un fichier .p12 ou .mobileprovision."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%@は.p12または.mobileprovisionファイルではありません。"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%@ não é um arquivo .p12 nem .mobileprovision."
-     }
-    },
-    "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%@ — не файл .p12 или .mobileprovision."
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%@ 不是 .p12 或 .mobileprovision 文件。"
-     }
-    }
-   }
-  },
-  "%@ isn't a file Pinion can use. Choose an .ipa, .p12, .mobileprovision, .dylib, .deb, .zip or .pinion file.": {
-   "extractionState": "manual",
-   "localizations": {
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "لا يمكن لـ Pinion استخدام %@. اختر ملف .ipa أو .p12 أو .mobileprovision أو .dylib أو .deb أو .zip أو .pinion."
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pinion kann %@ nicht verwenden. Wähle eine .ipa-, .p12-, .mobileprovision-, .dylib-, .deb-, .zip- oder .pinion-Datei."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pinion no puede usar %@. Elige un archivo .ipa, .p12, .mobileprovision, .dylib, .deb, .zip o .pinion."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pinion ne peut pas utiliser %@. Choisissez un fichier .ipa, .p12, .mobileprovision, .dylib, .deb, .zip ou .pinion."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pinionは%@を使用できません。.ipa、.p12、.mobileprovision、.dylib、.deb、.zip、.pinionのいずれかを選んでください。"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "O Pinion não pode usar %@. Escolha um arquivo .ipa, .p12, .mobileprovision, .dylib, .deb, .zip ou .pinion."
-     }
-    },
-    "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pinion не может использовать %@. Выберите файл .ipa, .p12, .mobileprovision, .dylib, .deb, .zip или .pinion."
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pinion 无法使用 %@。请选择 .ipa、.p12、.mobileprovision、.dylib、.deb、.zip 或 .pinion 文件。"
-     }
-    }
-   }
-  },
   "%@ isn't a mod. Choose a .dylib, .deb or .zip file.": {
    "extractionState": "manual",
    "localizations": {
@@ -686,6 +580,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "%@ 不适用于 iPhone 或 iPad。"
+     }
+    }
+   }
+  },
+  "%@ isn’t a .p12 or .mobileprovision file.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ ليس ملف .p12 أو .mobileprovision."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ ist keine .p12- oder .mobileprovision-Datei."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ no es un archivo .p12 ni .mobileprovision."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ n’est pas un fichier .p12 ou .mobileprovision."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@は.p12または.mobileprovisionファイルではありません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ não é um arquivo .p12 nem .mobileprovision."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ — не файл .p12 или .mobileprovision."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ 不是 .p12 或 .mobileprovision 文件。"
+     }
+    }
+   }
+  },
+  "%@ isn’t a file Pinion can use. Choose an .ipa, .p12, .mobileprovision, .dylib, .deb, .zip or .pinion file.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يمكن لـ Pinion استخدام %@. اختر ملف .ipa أو .p12 أو .mobileprovision أو .dylib أو .deb أو .zip أو .pinion."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion kann %@ nicht verwenden. Wähle eine .ipa-, .p12-, .mobileprovision-, .dylib-, .deb-, .zip- oder .pinion-Datei."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion no puede usar %@. Elige un archivo .ipa, .p12, .mobileprovision, .dylib, .deb, .zip o .pinion."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion ne peut pas utiliser %@. Choisissez un fichier .ipa, .p12, .mobileprovision, .dylib, .deb, .zip ou .pinion."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinionは%@を使用できません。.ipa、.p12、.mobileprovision、.dylib、.deb、.zip、.pinionのいずれかを選んでください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Pinion não pode usar %@. Escolha um arquivo .ipa, .p12, .mobileprovision, .dylib, .deb, .zip ou .pinion."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion не может использовать %@. Выберите файл .ipa, .p12, .mobileprovision, .dylib, .deb, .zip или .pinion."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion 无法使用 %@。请选择 .ipa、.p12、.mobileprovision、.dylib、.deb、.zip 或 .pinion 文件。"
      }
     }
    }
@@ -1277,27 +1277,117 @@
    "extractionState": "manual",
    "localizations": {
     "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%lld يوم"
+     "variations": {
+      "plural": {
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld أيام"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld يومًا"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld يوم"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld يوم"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld يوم"
+        }
+       },
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld يوم"
+        }
+       }
+      }
      }
     },
     "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%lld Tage"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld Tag"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld Tage"
+        }
+       }
+      }
+     }
+    },
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld day"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld days"
+        }
+       }
+      }
      }
     },
     "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%lld días"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld día"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld días"
+        }
+       }
+      }
      }
     },
     "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%lld jours"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld jour"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld jours"
+        }
+       }
+      }
      }
     },
     "ja": {
@@ -1307,15 +1397,51 @@
      }
     },
     "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%lld dias"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld dia"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld dias"
+        }
+       }
+      }
      }
     },
     "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%lld дн."
+     "variations": {
+      "plural": {
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld дня"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld дней"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld день"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld дня"
+        }
+       }
+      }
      }
     },
     "zh-Hans": {
@@ -1330,27 +1456,117 @@
    "extractionState": "manual",
    "localizations": {
     "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "بقي %lld يوم"
+     "variations": {
+      "plural": {
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "بقي %lld أيام"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "بقي %lld يومًا"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "بقي %lld يوم"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "بقي %lld يوم"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "بقي %lld يوم"
+        }
+       },
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "بقي %lld يوم"
+        }
+       }
+      }
      }
     },
     "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Noch %lld Tage"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Noch %lld Tag"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Noch %lld Tage"
+        }
+       }
+      }
+     }
+    },
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld day left"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld days left"
+        }
+       }
+      }
      }
     },
     "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Quedan %lld días"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Queda %lld día"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Quedan %lld días"
+        }
+       }
+      }
      }
     },
     "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%lld jours restants"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld jour restant"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld jours restants"
+        }
+       }
+      }
      }
     },
     "ja": {
@@ -1360,15 +1576,51 @@
      }
     },
     "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Restam %lld dias"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Resta %lld dia"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Restam %lld dias"
+        }
+       }
+      }
      }
     },
     "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Осталось %lld дн."
+     "variations": {
+      "plural": {
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Осталось %lld дня"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Осталось %lld дней"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Остался %lld день"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Осталось %lld дня"
+        }
+       }
+      }
      }
     },
     "zh-Hans": {
@@ -1548,21 +1800,75 @@
      }
     },
     "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%lld Sterne"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld Stern"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld Sterne"
+        }
+       }
+      }
+     }
+    },
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld star"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld stars"
+        }
+       }
+      }
      }
     },
     "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%lld estrellas"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld estrella"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld estrellas"
+        }
+       }
+      }
      }
     },
     "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%lld étoiles"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld étoile"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld étoiles"
+        }
+       }
+      }
      }
     },
     "ja": {
@@ -1572,9 +1878,21 @@
      }
     },
     "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "%lld estrelas"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld estrela"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%lld estrelas"
+        }
+       }
+      }
      }
     },
     "ru": {
@@ -5513,6 +5831,59 @@
     }
    }
   },
+  "Apps signed with it keep working until it ends. To sign with it again, you need its .p12 file, profile and password.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تستمر التطبيقات الموقّعة بها في العمل حتى تنتهي. للتوقيع بها من جديد، تحتاج إلى ملف .p12 وملف التعريف وكلمة السر."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Damit signierte Apps funktionieren, bis es endet. Um wieder damit zu signieren, brauchst du die .p12-Datei, das Profil und das Passwort."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Las apps firmadas con él siguen funcionando hasta que termine. Para volver a firmar con él necesitas su archivo .p12, el perfil y la contraseña."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les apps signées avec lui fonctionnent jusqu’à sa fin. Pour signer à nouveau avec, il vous faut son fichier .p12, son profil et son mot de passe."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "この証明書で署名したアプリは、期限まで使えます。もう一度署名に使うには、.p12ファイル、プロファイル、パスワードが必要です。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Os apps assinados com ele continuam funcionando até que acabe. Para assinar com ele de novo, você precisa do arquivo .p12, do perfil e da senha."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подписанные им приложения работают, пока он не закончится. Чтобы снова подписывать им, понадобятся файл .p12, профиль и пароль."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "用它签名的 App 在到期前仍可使用。若要再次用它签名，需要其 .p12 文件、描述文件和密码。"
+     }
+    }
+   }
+  },
   "Apps to sign again: %lld": {
    "extractionState": "manual",
    "localizations": {
@@ -8587,59 +8958,6 @@
     }
    }
   },
-  "Couldn't save to the keychain: %@": {
-   "extractionState": "manual",
-   "localizations": {
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "تعذر الحفظ في سلسلة المفاتيح: %@"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Konnte nicht im Schlüsselbund gesichert werden: %@"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "No se pudo guardar en el llavero: %@"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Impossible d’enregistrer dans le trousseau : %@"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "キーチェーンに保存できませんでした：%@"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Não foi possível salvar nas chaves: %@"
-     }
-    },
-    "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Не удалось сохранить в связку ключей: %@"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "无法存储到钥匙串：%@"
-     }
-    }
-   }
-  },
   "Couldn’t Add It": {
    "extractionState": "manual",
    "localizations": {
@@ -8901,6 +9219,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "无法检查：%@"
+     }
+    }
+   }
+  },
+  "Couldn’t save to the keychain: %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذر الحفظ في سلسلة المفاتيح: %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Konnte nicht im Schlüsselbund gesichert werden: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se pudo guardar en el llavero: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Impossible d’enregistrer dans le trousseau : %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "キーチェーンに保存できませんでした：%@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não foi possível salvar nas chaves: %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не удалось сохранить в связку ключей: %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "无法存储到钥匙串：%@"
      }
     }
    }
@@ -15583,6 +15954,59 @@
     }
    }
   },
+  "It’s removed from Pinion, with everything you set for it. If it’s installed, it stays on your Home Screen.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يُزال من Pinion مع كل ما ضبطته له. إن كان مثبّتًا، فسيبقى على الشاشة الرئيسية."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie wird mit allen Einstellungen aus Pinion entfernt. Wenn sie installiert ist, bleibt sie auf deinem Home-Bildschirm."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se quita de Pinion con todo lo que hayas ajustado. Si está instalada, sigue en la pantalla de inicio."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elle est retirée de Pinion avec tous ses réglages. Si elle est installée, elle reste sur l’écran d’accueil."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "設定した内容とともにPinionから削除されます。インストール済みの場合、ホーム画面には残ります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ele é removido do Pinion, com tudo o que você ajustou. Se estiver instalado, continua na Tela de Início."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Приложение удаляется из Pinion вместе со всеми настройками. Если оно установлено, то останется на экране «Домой»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它会连同所有设置从 Pinion 中移除。如果已安装，仍会保留在主屏幕上。"
+     }
+    }
+   }
+  },
   "Keep It": {
    "extractionState": "manual",
    "localizations": {
@@ -16215,6 +16639,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "如果 iOS 不肯安装，去掉不用的扩展可能有帮助。"
+     }
+    }
+   }
+  },
+  "Less": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أقل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Weniger"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Menos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Moins"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "閉じる"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Menos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Свернуть"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "收起"
      }
     }
    }
@@ -23851,6 +24328,59 @@
     }
    }
   },
+  "Remove %@?": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة %@؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ entfernen?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Quitar %@?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer %@ ?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@を削除しますか？"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remover %@?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалить %@?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "移除 %@？"
+     }
+    }
+   }
+  },
   "Remove Extensions": {
    "extractionState": "manual",
    "localizations": {
@@ -27724,27 +28254,117 @@
    "extractionState": "manual",
    "localizations": {
     "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "ستتوقف بعض التطبيقات عن الفتح بعد %lld يوم"
+     "variations": {
+      "plural": {
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "ستتوقف بعض التطبيقات عن الفتح بعد %lld أيام"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "ستتوقف بعض التطبيقات عن الفتح بعد %lld يومًا"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "ستتوقف بعض التطبيقات عن الفتح بعد %lld يوم"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "ستتوقف بعض التطبيقات عن الفتح بعد %lld يوم"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "ستتوقف بعض التطبيقات عن الفتح بعد %lld يوم"
+        }
+       },
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "ستتوقف بعض التطبيقات عن الفتح بعد %lld يوم"
+        }
+       }
+      }
      }
     },
     "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Einige Apps öffnen sich in %lld Tagen nicht mehr"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Einige Apps öffnen sich in %lld Tag nicht mehr"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Einige Apps öffnen sich in %lld Tagen nicht mehr"
+        }
+       }
+      }
+     }
+    },
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Some apps stop opening in %lld day"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Some apps stop opening in %lld days"
+        }
+       }
+      }
      }
     },
     "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Algunas apps dejarán de abrirse en %lld días"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Algunas apps dejarán de abrirse en %lld día"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Algunas apps dejarán de abrirse en %lld días"
+        }
+       }
+      }
      }
     },
     "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Certaines apps cesseront de s’ouvrir dans %lld jours"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Certaines apps cesseront de s’ouvrir dans %lld jour"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Certaines apps cesseront de s’ouvrir dans %lld jours"
+        }
+       }
+      }
      }
     },
     "ja": {
@@ -27754,15 +28374,51 @@
      }
     },
     "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Alguns apps param de abrir em %lld dias"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Alguns apps param de abrir em %lld dia"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Alguns apps param de abrir em %lld dias"
+        }
+       }
+      }
      }
     },
     "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Некоторые приложения перестанут открываться через %lld дн."
+     "variations": {
+      "plural": {
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Некоторые приложения перестанут открываться через %lld дня"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Некоторые приложения перестанут открываться через %lld дней"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Некоторые приложения перестанут открываться через %lld день"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Некоторые приложения перестанут открываться через %lld дня"
+        }
+       }
+      }
      }
     },
     "zh-Hans": {
@@ -34398,6 +35054,59 @@
     }
    }
   },
+  "Under a day": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أقل من يوم"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Unter einem Tag"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Menos de un día"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Moins d’un jour"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1日未満"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Menos de um dia"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Меньше дня"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "不到一天"
+     }
+    }
+   }
+  },
   "Unknown kind": {
    "extractionState": "manual",
    "localizations": {
@@ -36946,27 +37655,117 @@
    "extractionState": "manual",
    "localizations": {
     "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "تنتهي شهادتك بعد %lld يوم"
+     "variations": {
+      "plural": {
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تنتهي شهادتك بعد %lld أيام"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تنتهي شهادتك بعد %lld يومًا"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تنتهي شهادتك بعد %lld يوم"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تنتهي شهادتك بعد %lld يوم"
+        }
+       },
+       "two": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تنتهي شهادتك بعد %lld يوم"
+        }
+       },
+       "zero": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "تنتهي شهادتك بعد %lld يوم"
+        }
+       }
+      }
      }
     },
     "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Dein Zertifikat endet in %lld Tagen"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Dein Zertifikat endet in %lld Tag"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Dein Zertifikat endet in %lld Tagen"
+        }
+       }
+      }
+     }
+    },
+    "en": {
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Your certificate ends in %lld day"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Your certificate ends in %lld days"
+        }
+       }
+      }
      }
     },
     "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tu certificado termina en %lld días"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Tu certificado termina en %lld día"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Tu certificado termina en %lld días"
+        }
+       }
+      }
      }
     },
     "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Votre certificat se termine dans %lld jours"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Votre certificat se termine dans %lld jour"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Votre certificat se termine dans %lld jours"
+        }
+       }
+      }
      }
     },
     "ja": {
@@ -36976,15 +37775,51 @@
      }
     },
     "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Seu certificado acaba em %lld dias"
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Seu certificado acaba em %lld dia"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Seu certificado acaba em %lld dias"
+        }
+       }
+      }
      }
     },
     "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Сертификат закончится через %lld дн."
+     "variations": {
+      "plural": {
+       "few": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Сертификат закончится через %lld дня"
+        }
+       },
+       "many": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Сертификат закончится через %lld дней"
+        }
+       },
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Сертификат закончится через %lld день"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "Сертификат закончится через %lld дня"
+        }
+       }
+      }
      }
     },
     "zh-Hans": {
@@ -37366,6 +38201,59 @@
     }
    }
   },
+  "day left": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يوم متبقٍ"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tag übrig"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "día restante"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "jour restant"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "日で終了"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dia restante"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "дн. осталось"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "天后到期"
+     }
+    }
+   }
+  },
   "days left": {
    "extractionState": "manual",
    "localizations": {
@@ -37525,59 +38413,6 @@
     }
    }
   },
-  "iOS didn't open the install link.": {
-   "extractionState": "manual",
-   "localizations": {
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "لم يفتح iOS رابط التثبيت."
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "iOS hat den Installationslink nicht geöffnet."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "iOS no abrió el enlace de instalación."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "iOS n’a pas ouvert le lien d’installation."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "iOSがインストールリンクを開きませんでした。"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "O iOS não abriu o link de instalação."
-     }
-    },
-    "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "iOS не открыла ссылку для установки."
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "iOS 没有打开安装链接。"
-     }
-    }
-   }
-  },
   "iOS didn’t accept it.": {
    "extractionState": "manual",
    "localizations": {
@@ -37627,6 +38462,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "iOS 没有接受。"
+     }
+    }
+   }
+  },
+  "iOS didn’t open the install link.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم يفتح iOS رابط التثبيت."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS hat den Installationslink nicht geöffnet."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS no abrió el enlace de instalación."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS n’a pas ouvert le lien d’installation."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOSがインストールリンクを開きませんでした。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O iOS não abriu o link de instalação."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS не открыла ссылку для установки."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS 没有打开安装链接。"
      }
     }
    }

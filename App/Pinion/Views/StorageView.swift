@@ -33,10 +33,10 @@ struct StorageView: View {
             if !apps.isEmpty {
                 Section {
                     ForEach(apps) { app in
-                        HStack(spacing: 12) {
+                        AdaptiveRow {
                             AppIcon(app: app, size: 40)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(app.name).font(.headline).lineLimit(1)
+                                Text(app.name).font(.headline).oneLine()
                                 if model.library.isCopy(app) { Text("Shares its file with the original").font(.footnote).foregroundStyle(.secondary) }
                                 if let previous = app.previous { Text("With version \(previous.details.version): \(size(Int64(previous.size)))").font(.footnote).foregroundStyle(.secondary) }
                             }

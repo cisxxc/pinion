@@ -14,7 +14,7 @@ struct GetButton: View {
             let latest = app.latest(for: UIDevice.current.systemVersion)
             let mine = model.libraryApp(for: app, from: source)
             Group {
-                if let mine, !model.updates.contains(where: { $0.id == mine.id }) {
+                if let mine, model.update(of: mine) == nil {
                     Button(mine.lastInstall == nil ? "Sign" : mine.awaitsInstall ? "Install" : "Open") { model.sheet = .signing(mine) }
                 } else if let latest {
                     Button(mine == nil ? "Get" : "Update") { model.download(app, latest, from: source) }
@@ -36,10 +36,10 @@ struct UpdateRow: View {
     var body: some View {
         let item = model.downloads.item(replacing: update.id)
         VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 12) {
+            AdaptiveRow {
                 AppIcon(app: update.app, size: 52)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(update.app.name).font(.headline).lineLimit(1)
+                    Text(update.app.name).font(.headline).oneLine()
                     Text("\(update.app.following?.version ?? update.app.details.version) → \(update.version.version)")
                         .font(.footnote).foregroundStyle(.secondary).lineLimit(1)
                         .accessibilityLabel("Version \(update.version.version) is available")
@@ -83,7 +83,8 @@ struct DownloadProgress: View {
                     }
                 }
                 .frame(width: 28, height: 28)
-                .contentShape(.circle)
+                // Easier to hit than it looks, without taking up more room.
+                .padding(8).contentShape(.circle).padding(-8)
             }
             .buttonStyle(.borderless)
             .accessibilityLabel("Stop downloading \(item.request.name)")

@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import PinionSources
+import os
 
 /// Travels with the download itself, so that one that finishes after Pinion was closed still ends up in the right place.
 struct DownloadRequest: Codable, Sendable, Identifiable {
@@ -174,10 +175,18 @@ private final class DownloadDelegate: NSObject, URLSessionDownloadDelegate {
     }
 
     private let send: @Sendable (Event) -> Void
+    /// When progress was last passed on, by task. iOS reports it far more often than anyone can see.
+    private let told = OSAllocatedUnfairLock<[Int: Date]>(initialState: [:])
     init(send: @escaping @Sendable (Event) -> Void) { self.send = send }
 
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
-        guard let request = DownloadRequest(downloadTask) else { return }
+        let id = downloadTask.taskIdentifier, now = Date.now
+        let isDue = told.withLock { told in
+            if let last = told[id], now.timeIntervalSince(last) < 0.15 { return false }
+            told[id] = now
+            return true
+        }
+        guard isDue, let request = DownloadRequest(downloadTask) else { return }
         send(.progress(request, received: totalBytesWritten, expected: totalBytesExpectedToWrite))
     }
 
@@ -199,6 +208,7 @@ private final class DownloadDelegate: NSObject, URLSessionDownloadDelegate {
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
+        told.withLock { $0[task.taskIdentifier] = nil }
         guard let error, (error as? URLError)?.code != .cancelled, let request = DownloadRequest(task) else { return }
         send(.failed(request, error.said))
     }

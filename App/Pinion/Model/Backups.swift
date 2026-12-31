@@ -35,6 +35,9 @@ struct Backup: Codable, Sendable {
         var signing: SigningOptions?
         var protection: String?
         var presets: [SigningPreset]?
+        var reminds: Bool?
+        var ahead: String?
+        var keepsPrevious: Bool?
     }
     struct Certificate: Codable, Sendable {
         var id: UUID
@@ -89,7 +92,8 @@ extension AppModel {
                 mode: Appearance.shared.mode.rawValue, accent: Appearance.shared.accent.hex,
                 isCompatible: defaults.bool(forKey: Installer.compatibleKey), notifies: UpdateAlerts.isEnabled,
                 signing: SigningDefaults.options, protection: SigningDefaults.protection.rawValue,
-                presets: SigningDefaults.presets
+                presets: SigningDefaults.presets, reminds: UpdateAlerts.remindsAboutCertificates,
+                ahead: DownloadsAhead.current.rawValue, keepsPrevious: Library.keepsPrevious
             )
         }
         if parts.sources { backup.sources = sources.all.map(\.url.absoluteString) }
@@ -110,6 +114,7 @@ extension AppModel {
                 recipe.certificateID = nil
                 recipe.mods = nil
                 recipe.icon = nil
+                (recipe.isPinned, recipe.group) = (nil, nil)
                 return recipe
             }
             try Self.encoder.encode(backup).write(to: result)
@@ -193,6 +198,9 @@ extension AppModel {
             if let signing = look.signing { SigningDefaults.options = signing }
             if let presets = look.presets { SigningDefaults.presets += presets.filter { new in !SigningDefaults.presets.contains { $0.id == new.id } } }
             if let protection = look.protection.flatMap(SigningDefaults.Protection.init) { SigningDefaults.protection = protection }
+            if let reminds = look.reminds { UserDefaults.standard.set(reminds, forKey: UpdateAlerts.remindersKey) }
+            if let ahead = look.ahead.flatMap(DownloadsAhead.init) { UserDefaults.standard.set(ahead.rawValue, forKey: DownloadsAhead.key) }
+            if let keepsPrevious = look.keepsPrevious { UserDefaults.standard.set(keepsPrevious, forKey: Library.keepsPreviousKey) }
             if let notifies = look.notifies { UserDefaults.standard.set(notifies, forKey: UpdateAlerts.enabledKey) }
         }
         if parts.certificates {

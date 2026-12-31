@@ -1,6 +1,6 @@
 # Working on Pinion
 
-You need a Mac with Xcode 27. Open `App/Pinion.xcodeproj`, choose your team under **Signing & Capabilities**, and run it on your iPhone. A free Apple account is enough for that.
+You need a Mac with Xcode 27. Open `App/Pinion.xcodeproj`, choose your team under **Signing & Capabilities**, and run it on your iPhone. A free Apple account is enough for that, though iOS then only keeps the app going for 7 days.
 
 To sign on the Mac instead, without the app:
 
@@ -20,7 +20,7 @@ xcrun devicectl device install app --device "<your iPhone's name>" Signed/Payloa
 | `Sources/PinionSources` | Reads sources and GitHub releases, compares versions and finds updates |
 | `Sources/PinionBackup` | Encrypts backups with a password |
 | `Sources/pinion` | A command line tool, for testing on a Mac |
-| `App` | The iPhone app, the extension that draws its Live Activity, and the file picker fix it adds to other apps |
+| `App` | The iPhone app, its two extensions, and the file picker fix it adds to other apps. `PinionLive` draws the widget and Live Activity, and `PinionShare` is in the share sheet |
 | `design` | The script that draws the app icons |
 
 It depends on Apple's [swift-asn1](https://github.com/apple/swift-asn1), and has copies of ElleKit and of the decoder from [zstd](https://github.com/facebook/zstd). On Linux, the tests also use [swift-crypto](https://github.com/apple/swift-crypto).
@@ -37,9 +37,9 @@ GitHub only runs the first of these, and only publishes if it passes. Run the ot
 
 ## Releasing
 
-Change `MARKETING_VERSION`, push to `main`, and run **Actions › Publish** with a few words about what's new. It runs the tests, builds an unsigned `Pinion.ipa`, releases it, and adds it to `source.json`, which is Pinion's own source.
+Change `MARKETING_VERSION` for all three targets, push to `main`, and run **Actions › Publish** with a few words about what's new. It runs the tests, builds an unsigned `Pinion.ipa`, releases it, and adds it to `source.json`, which is Pinion's own source.
 
-Its log also lists text in the app that has no translation, under *pieces of text*. Translations are in `App/Shared/Localizable.xcstrings`.
+Its log also lists text in the app that has no translation, under *pieces of text*. Translations are in `App/Shared/Localizable.xcstrings`. Text with a number of days in it needs its plural forms there too, as languages have between one and six of them.
 
 ## How some of it works
 
@@ -53,6 +53,12 @@ Its log also lists text in the app that has no translation, under *pieces of tex
 - **Mods:** everything a mod uses is pointed at the app's own `Frameworks` folder. Mods that change methods get [ElleKit](https://github.com/tealbathingsuit/ellekit), which `scripts/build-ellekit.sh` builds from its source.
 - **Widget:** the app leaves what it shows in the keychain. An extension that Pinion signs can read its app's, whatever the profile allows, unlike an app group.
 - **Backups:** AES-GCM, with a key made from the password by 600,000 rounds of PBKDF2.
+
+## Things to keep to
+
+- Rows in lists use `AdaptiveRow` and `oneLine()`, so that they still work with the biggest text sizes.
+- Icons of library apps come from `IconCache`. Reading them from disk while a list scrolls makes it stutter.
+- Anything that can't be undone asks first, or needs more than one swipe.
 
 ## Limits for now
 

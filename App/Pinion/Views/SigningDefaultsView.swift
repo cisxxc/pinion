@@ -92,51 +92,51 @@ private struct OptionSections: View {
 
     var body: some View {
         Group {
-                Section {
-                    Picker("Liquid Glass", selection: $options.usesGlass) {
-                        Text("Up to the App").tag(Bool?.none)
-                        Text("On").tag(Optional(true))
-                        Text("Off").tag(Optional(false))
-                    }
-                    Picker("Appearance", selection: $options.appearance) {
-                        Text("Up to the App").tag(String?.none)
-                        Text("Always Light").tag(Optional("Light"))
-                        Text("Always Dark").tag(Optional("Dark"))
-                    }
-                    if AppModel.isSmoothScreen, !isPad { toggle(.smooth, \.isSmooth) }
-                    if isPad { toggle(.fullScreen, \.isFullScreen) }
-                } header: {
-                    Text("Look")
-                } footer: {
-                    Text("Turning Liquid Glass on or off doesn’t suit every app. If one looks wrong or won’t open, change it for that app.")
+            Section {
+                Picker("Liquid Glass", selection: $options.usesGlass) {
+                    Text("Up to the App").tag(Bool?.none)
+                    Text("On").tag(Optional(true))
+                    Text("Off").tag(Optional(false))
                 }
+                Picker("Appearance", selection: $options.appearance) {
+                    Text("Up to the App").tag(String?.none)
+                    Text("Always Light").tag(Optional("Light"))
+                    Text("Always Dark").tag(Optional("Dark"))
+                }
+                if AppModel.isSmoothScreen, !isPad { toggle(.smooth, \.isSmooth) }
+                if isPad { toggle(.fullScreen, \.isFullScreen) }
+            } header: {
+                Text("Look")
+            } footer: {
+                Text("Turning Liquid Glass on or off doesn’t suit every app. If one looks wrong or won’t open, change it for that app.")
+            }
 
-                Section {
-                    toggle(.files, \.sharesFiles)
-                    toggle(.game, \.isGame)
-                    toggle(.memory, \.getsMoreMemory)
-                    toggle(.anyDevice, \.runsOnAnyDevice)
-                } header: {
-                    Text("What Apps Can Do")
-                } footer: {
-                    Text("More Memory only works if your profile allows it.")
-                }
+            Section {
+                toggle(.files, \.sharesFiles)
+                toggle(.game, \.isGame)
+                toggle(.memory, \.getsMoreMemory)
+                toggle(.anyDevice, \.runsOnAnyDevice)
+            } header: {
+                Text("What Apps Can Do")
+            } footer: {
+                Text("More Memory only works if your profile allows it.")
+            }
 
-                Section {
-                    Toggle("Remove Extensions", isOn: $options.removesExtensions)
-                    toggle(.modsExtensions, \.modsExtensions)
-                    inverted(.groups, \.leavesOutGroups)
-                } header: {
-                    Text("Extensions")
-                } footer: {
-                    Text("Extensions are widgets, share sheets and the like. Remove them if your profile is made for one app and iOS often refuses to install.")
-                }
+            Section {
+                Toggle("Remove Extensions", isOn: $options.removesExtensions)
+                toggle(.modsExtensions, \.modsExtensions)
+                inverted(.groups, \.leavesOutGroups)
+            } header: {
+                Text("Extensions")
+            } footer: {
+                Text("Extensions are widgets, share sheets and the like. Remove them if your profile is made for one app and iOS often refuses to install.")
+            }
 
-                Section {
-                    toggle(.profile, \.leavesOutProfile)
-                } footer: {
-                    Text("Hides from apps that they’ve been signed again. It’s best left off here and turned on for the apps that need it, as iOS expects the file to be there and may refuse to install or open them without it.")
-                }
+            Section {
+                toggle(.profile, \.leavesOutProfile)
+            } footer: {
+                Text("Hides from apps that they’ve been signed again. It’s best left off here and turned on for the apps that need it, as iOS expects the file to be there and may refuse to install or open them without it.")
+            }
         }
     }
 

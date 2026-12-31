@@ -115,7 +115,7 @@ private struct SourceRow<Icon: View>: View {
         HStack(spacing: 12) {
             icon
             VStack(alignment: .leading, spacing: 2) {
-                Text(name).font(.headline).lineLimit(1)
+                Text(name).font(.headline).oneLine()
                 if let problem {
                     Label(problem, systemImage: "exclamationmark.triangle.fill").font(.footnote).foregroundStyle(.orange).lineLimit(2)
                 } else {
@@ -287,10 +287,10 @@ struct SourceAppsView: View {
         let listings = listings
         List(listings) { listing in
             NavigationLink(value: listing.id) {
-                HStack(spacing: 12) {
+                AdaptiveRow {
                     RemoteIcon(url: listing.app.iconURL, size: 52)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(listing.app.name).font(.headline).lineLimit(1)
+                        Text(listing.app.name).font(.headline).oneLine()
                         Text(listing.app.subtitle ?? listing.app.developer ?? listing.app.bundleID)
                             .font(.footnote).foregroundStyle(.secondary).lineLimit(1)
                         Text(details(listing.app)).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
@@ -434,14 +434,30 @@ struct LongText: View {
     var isNotes = false
     var lines = 4
     @State private var isOpen = false
+    /// Whether there's more of it than fits.
+    @State private var isCut = false
+
+    private var whole: Text { isNotes ? Text(notes: text) : Text(text) }
 
     var body: some View {
-        Group { if isNotes { Text(notes: text) } else { Text(text) } }
-            .lineLimit(isOpen ? nil : lines)
-            .contentShape(.rect)
-            .onTapGesture { withAnimation { isOpen.toggle() } }
-            .accessibilityAddTraits(.isButton)
-            .accessibilityHint(isOpen ? "Shows less" : "Shows everything")
+        VStack(alignment: .leading, spacing: 4) {
+            whole
+                .lineLimit(isOpen ? nil : lines)
+                .background {
+                    // All of it only fits behind the part that's shown if that is all of it.
+                    ViewThatFits(in: .vertical) {
+                        whole.hidden()
+                        Color.clear.onAppear { isCut = true }
+                    }
+                    .accessibilityHidden(true)
+                }
+            if isCut { Text(isOpen ? "Less" : "More").font(.footnote.weight(.semibold)).foregroundStyle(Color.pinion).accessibilityHidden(true) }
+        }
+        .contentShape(.rect)
+        .onTapGesture { if isCut { withAnimation { isOpen.toggle() } } }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isCut ? .isButton : [])
+        .accessibilityHint(isCut ? isOpen ? "Shows less" : "Shows everything" : "")
     }
 }
 

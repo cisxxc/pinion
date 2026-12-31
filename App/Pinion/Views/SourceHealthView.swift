@@ -53,7 +53,7 @@ private struct SourceIssueSection: View {
             HStack(spacing: 12) {
                 RemoteIcon(url: source.feed?.iconURL, size: 44)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(source.name).font(.headline).lineLimit(1)
+                    Text(source.name).font(.headline).oneLine()
                     Text(explanation).font(.footnote).foregroundStyle(.secondary)
                 }
             }

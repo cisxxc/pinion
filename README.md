@@ -26,7 +26,7 @@ No computer. No ads. Nothing to buy.
 <img src="docs/signing.gif" width="280" alt="An app in a source, then in the library, then ready to sign">
 
 **1 · Bring a certificate**<br>
-Any Apple developer certificate works: a `.p12` file and its `.mobileprovision`. Pinion doesn't come with one.
+Any Apple developer certificate works: a `.p12` file and its `.mobileprovision`. Pinion doesn't come with one, and works best with one from a paid account.
 
 **2 · Sign Pinion itself, this one time**<br>
 Download [`Pinion.ipa`](https://github.com/cisxxc/pinion/releases/latest) and use whichever signer you have now. From then on, Pinion updates itself.<br>
@@ -117,7 +117,7 @@ Type a name, such as `LiveContainer`. If you know the project, type `owner/proje
 **3 · Tap the project**<br>
 Its app is there with its icon, what it does and what's new. Tap **Get**, and you'll hear about every new release.
 
-<sub>In Safari, you can also share a project’s page straight to Pinion. It works for projects that put an `.ipa` or `.tipa` file in their releases. For test versions, turn on **Include Pre-releases** before you add it.</sub>
+<sub>In Safari, you can also share a project's page straight to Pinion. It works for projects that put an `.ipa` or `.tipa` file in their releases. For test versions, turn on **Include Pre-releases** before you add it.</sub>
 
 <br>
 
@@ -127,7 +127,7 @@ Its app is there with its icon, what it does and what's new. Tap **Get**, and yo
 
 | App | IPA | Unpack and sign | Hand to iOS | Together |
 | :-: | :-: | :-: | :-: | :-: |
-| [Feather 2.10.1](https://github.com/khcrysalis/Feather) | 13 MB | 0.20 s | 0.19 s | **0.39 s** |
+| [Feather 2.10.1](https://github.com/claration/Feather) | 13 MB | 0.20 s | 0.19 s | **0.39 s** |
 | [Risha 3.8.0](https://github.com/aRamadi/risha) | 18 MB | 0.25 s | 0.18 s | **0.44 s** |
 | [RyukSign 4.8.0](https://github.com/faroukbmiled/RyukSign) | 56 MB | 0.43 s | 0.36 s | **0.79 s** |
 
@@ -163,10 +163,13 @@ Put these on a website. Pinion shows what it is and where it's from before it ge
 ## If something's wrong
 
 **Pinion won't install after an update**<br>
-Open it in the library, turn on **Remove Extensions**, and try again. That leaves out the widget and Live Activities, which some profiles don't allow.
+Open it in the library, turn on **Remove Extensions**, and try again. That leaves out the widget, Live Activities and sharing links to Pinion, which some profiles don't allow.
 
 **The widget stays empty**<br>
 Sign Pinion again with itself: **Settings › Certificates › Sign Apps Again**.
+
+**A source stopped working**<br>
+Tap the stethoscope on the Sources tab. Pinion says what's wrong, and can look for a new address.
 
 **An app crashes since a mod was updated**<br>
 Open the mod, tap **Go Back**, and install the app again.
@@ -181,7 +184,7 @@ Turn on **Compatible Installs** in Settings, and try again.
 With a development certificate, turn on **Developer Mode** under Settings › Privacy & Security.
 
 **Anything else**<br>
-[Open an issue](https://github.com/cisxxc/pinion/issues) with **Settings › Install History**, or the log from **Settings › Last Install**. Neither has passwords or keys in it, but they do name your apps and certificate.
+[Open an issue](https://github.com/cisxxc/pinion/issues) with **Settings › Install History**, or the log from **Settings › Last Install**. Neither has passwords or keys in it, but they do name your apps and certificate, so have a look before you post them.
 
 <br>
 
@@ -199,7 +202,7 @@ The translations haven't been checked by native speakers yet. If something reads
 
 Pinion is written in Swift and SwiftUI. [Here's how it works](docs/development.md), and how to build it.
 
-It learnt from [Feather](https://github.com/khcrysalis/Feather), [RyukSign](https://github.com/faroukbmiled/RyukSign), [Risha](https://github.com/aRamadi/risha) and [Zsign](https://github.com/zhlynn/zsign),<br>
+It learnt from [Feather](https://github.com/claration/Feather), [RyukSign](https://github.com/faroukbmiled/RyukSign), [Risha](https://github.com/aRamadi/risha) and [Zsign](https://github.com/zhlynn/zsign),<br>
 and uses [ElleKit](https://github.com/tealbathingsuit/ellekit), [swift-asn1](https://github.com/apple/swift-asn1) and [Zstandard](https://github.com/facebook/zstd).
 
 [GPL-3.0](LICENSE)

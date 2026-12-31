@@ -19,7 +19,7 @@ struct AppExportView: View {
                             HStack(spacing: 12) {
                                 AppIcon(app: app, size: 44)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(app.name).font(.headline).lineLimit(1)
+                                    Text(app.name).font(.headline).oneLine()
                                     if let problem = problems[id] { Text(problem).font(.footnote).foregroundStyle(.red) }
                                 }
                                 Spacer(minLength: 8)

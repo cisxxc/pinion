@@ -13,10 +13,10 @@ struct QueueView: View {
                 Section {
                     ForEach(queue.items) { item in
                         if let app = model.library[item.id] {
-                            HStack(spacing: 12) {
+                            AdaptiveRow {
                                 AppIcon(app: app, size: 44)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(app.name).font(.headline).lineLimit(1)
+                                    Text(app.name).font(.headline).oneLine()
                                     Text(detail(item)).font(.footnote).foregroundStyle(.secondary)
                                 }
                                 Spacer(minLength: 8)
@@ -60,7 +60,7 @@ struct QueueView: View {
         case .failed(let message), .held(let message): message
         case .active:
             switch model.installer.step(for: item.id) {
-            case .signing: "Signing"
+            case .signing: String(localized: "Signing")
             case .asking: String(localized: "Waiting for you to tap Install")
             case .sending: String(localized: "Sending to iOS")
             default: String(localized: "Getting ready")

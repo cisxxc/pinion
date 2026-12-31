@@ -34,6 +34,7 @@ struct LibraryView: View {
     @State private var isSelecting = false
     @State private var chosen: Set<UUID> = []
     @State private var isDeleting = false
+    @State private var removing: LibraryApp?
     /// The apps that a new group is being named for.
     @State private var grouping: Set<UUID>?
     @State private var renaming: String?
@@ -50,7 +51,7 @@ struct LibraryView: View {
                 }
                 appSections
                 if !isSelecting {
-                    downloadsSection
+                    DownloadsSection()
                     waitingSection
                     ForEach(model.library.importing, id: \.self) { name in
                         Label { Text("Adding \(name)") } icon: { ProgressView() }
@@ -85,6 +86,11 @@ struct LibraryView: View {
                 }
             } message: {
                 Text("They’re removed from Pinion, with everything you set for them. Ones that are installed stay on your Home Screen.")
+            }
+            .confirmationDialog("Remove \(removing?.name ?? "")?", isPresented: Binding { removing != nil } set: { if !$0 { removing = nil } }, titleVisibility: .visible, presenting: removing) { app in
+                Button("Remove", role: .destructive) { model.library.remove(app.id) }
+            } message: { _ in
+                Text("It’s removed from Pinion, with everything you set for it. If it’s installed, it stays on your Home Screen.")
             }
             .alert("New Group", isPresented: Binding { grouping != nil } set: { if !$0 { grouping = nil } }) {
                 TextField("Name", text: $groupName)
@@ -266,37 +272,17 @@ struct LibraryView: View {
         }
     }
 
-    /// New apps on their way in. Updates show their progress where they're listed.
-    @ViewBuilder private var downloadsSection: some View {
-        let items = model.downloads.items.filter { item in item.request.replaces.map { model.library[$0] == nil } ?? true }
-        if !items.isEmpty {
-            Section("Downloads") {
-                ForEach(items) { item in
-                    HStack(spacing: 12) {
-                        RemoteIcon(url: item.request.iconURL, size: 52)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(item.request.name).font(.headline).lineLimit(1)
-                            DownloadStatus(item: item)
-                        }
-                        Spacer(minLength: 8)
-                        DownloadProgress(item: item)
-                    }
-                }
-            }
-        }
-    }
-
     /// Apps that a backup had, but whose files weren't in it.
     @ViewBuilder private var waitingSection: some View {
         let waiting = model.library.waiting.filter { $0.copyOf == nil }
         if !waiting.isEmpty {
             Section {
                 ForEach(waiting) { recipe in
-                    HStack(spacing: 12) {
+                    AdaptiveRow {
                         let listing = model.listing(for: recipe)
                         RemoteIcon(url: listing?.iconURL, size: 52)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(recipe.name).font(.headline).lineLimit(1)
+                            Text(recipe.name).font(.headline).oneLine()
                             Text(recipe.bundleID).font(.footnote).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                         }
                         Spacer(minLength: 8)
@@ -358,8 +344,8 @@ struct LibraryView: View {
         let isPinned = app.isPinned == true
         return Button { model.sheet = .signing(app) } label: { AppRow(app: app) }
             .tint(.primary)
-            .swipeActions {
-                Button("Remove", systemImage: "trash", role: .destructive) { model.library.remove(app.id) }
+            .swipeActions(allowsFullSwipe: false) {
+                Button("Remove", systemImage: "trash") { removing = app }.tint(.red)
             }
             .swipeActions(edge: .leading) {
                 Button(isPinned ? "Unpin" : "Pin", systemImage: isPinned ? "pin.slash" : "pin") { model.library.pin([app.id], !isPinned) }.tint(Color.pinion)
@@ -371,7 +357,7 @@ struct LibraryView: View {
                 if app.following?.source != OwnUpdate.address.url {
                     Button("Duplicate", systemImage: "plus.square.on.square") { model.duplicate(app.id) }
                 }
-                Button("Remove", systemImage: "trash", role: .destructive) { model.library.remove(app.id) }
+                Button("Remove", systemImage: "trash", role: .destructive) { removing = app }
             }
     }
 }
@@ -380,10 +366,10 @@ struct AppRow: View {
     let app: LibraryApp
 
     var body: some View {
-        HStack(spacing: 12) {
+        AdaptiveRow {
             AppIcon(app: app, size: 52)
             VStack(alignment: .leading, spacing: 2) {
-                Text(app.name).font(.headline).lineLimit(1)
+                Text(app.name).font(.headline).oneLine()
                 Text("\(app.details.version) • \(app.lastInstall?.bundleID ?? app.details.bundleID)")
                     .font(.footnote).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
             }
@@ -401,20 +387,46 @@ struct AppRow: View {
     }
 }
 
+/// New apps on their way in. Updates show their progress where they're listed.
+///
+/// A view of its own, so that the rest of the library isn't drawn again with every bit of progress.
+private struct DownloadsSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let items = model.downloads.items.filter { item in item.request.replaces.map { model.library[$0] == nil } ?? true }
+        if !items.isEmpty {
+            Section("Downloads") {
+                ForEach(items) { item in
+                    AdaptiveRow {
+                        RemoteIcon(url: item.request.iconURL, size: 52)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(item.request.name).font(.headline).oneLine()
+                            DownloadStatus(item: item)
+                        }
+                        Spacer(minLength: 8)
+                        DownloadProgress(item: item)
+                    }
+                }
+            }
+        }
+    }
+}
+
 /// How long until something ends, coloured by how soon that is.
 struct DaysLeft: View {
     let until: Date
 
     var body: some View {
         let days = max(0, Int(until.timeIntervalSinceNow / 86400))
-        Text(until < .now ? "Expired" : "\(days) days")
+        Text(until < .now ? "Expired" : days == 0 ? "Under a day" : "\(days) days")
             .font(.footnote.weight(.semibold))
             .monospacedDigit()
             .lineLimit(1).fixedSize()
             .padding(.horizontal, 10).padding(.vertical, 5)
             .foregroundStyle(color(days))
             .background(color(days).opacity(0.15), in: .capsule)
-            .accessibilityLabel(until < .now ? "Expired" : "\(days) days left")
+            .accessibilityLabel(until < .now ? "Expired" : days == 0 ? "Under a day" : "\(days) days left")
     }
 
     private func color(_ days: Int) -> Color {
@@ -431,8 +443,9 @@ struct AppIcon: View {
     var body: some View {
         Group {
             // Read from the library, as the app here may be from before an icon was chosen.
-            let isChosen = (model.library[app.id] ?? app).iconChosen != nil
-            if let image = UIImage(contentsOfFile: (isChosen ? model.library.chosenIcon(for: app.id) : model.library.icon(for: app.id)).path) {
+            let current = model.library[app.id] ?? app
+            let file = current.iconChosen == nil ? model.library.icon(for: app.id) : model.library.chosenIcon(for: app.id)
+            if let image = IconCache.image(at: file, version: current.iconChosen ?? current.added) {
                 Image(uiImage: image).resizable()
             } else {
                 Image(systemName: "app.dashed")

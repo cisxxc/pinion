@@ -84,7 +84,7 @@ final class Installer {
             self.server = server
             step = .asking
             log.append("Asking iOS to install it")
-            if await !UIApplication.shared.open(server.installLink) { throw SigningError(String(localized: "iOS didn't open the install link.")) }
+            if await !UIApplication.shared.open(server.installLink) { throw SigningError(String(localized: "iOS didn’t open the install link.")) }
         } catch {
             // It was stopped, and may have written more since.
             guard run == self.run else {

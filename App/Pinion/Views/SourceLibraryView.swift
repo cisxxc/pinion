@@ -76,7 +76,7 @@ private struct SuggestedSourceRow: View {
     let result: Result<SourceFeed, any Error>?
 
     var body: some View {
-        HStack(spacing: 12) {
+        AdaptiveRow {
             SuggestedSourceIcon(source: source, result: result, size: 48)
             VStack(alignment: .leading, spacing: 2) {
                 Text(source.name).font(.headline)
@@ -187,7 +187,7 @@ private struct SuggestedSourceView: View {
                         HStack(spacing: 12) {
                             RemoteIcon(url: app.iconURL, size: 44)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(app.name).font(.headline).lineLimit(1)
+                                Text(app.name).font(.headline).oneLine()
                                 if let subtitle = app.subtitle { Text(subtitle).font(.footnote).foregroundStyle(.secondary).lineLimit(2) }
                                 Text([app.versions[0].version, app.versions[0].date?.formatted(date: .abbreviated, time: .omitted)].compactMap(\.self).joined(separator: " • "))
                                     .font(.footnote).foregroundStyle(.secondary)

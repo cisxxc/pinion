@@ -2,6 +2,11 @@ import Foundation
 
 /// Finds a translation for text that the signing code made up, which only speaks English. Text it doesn't know stays as it is.
 func translated(_ text: String) -> String {
+    // The packages write plain apostrophes, and the app doesn't.
+    lookUp(text).replacingOccurrences(of: "'", with: "’")
+}
+
+private func lookUp(_ text: String) -> String {
     let missing = "\u{0}"
     func find(_ key: String) -> String? {
         let found = Bundle.main.localizedString(forKey: key, value: missing, table: nil)

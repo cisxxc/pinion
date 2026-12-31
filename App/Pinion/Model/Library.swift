@@ -76,7 +76,8 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
         isMuted = recipe.isMuted
         mods = recipe.mods
         fixesFilePicker = recipe.fixesFilePicker
-        (isPinned, group) = (recipe.isPinned, recipe.group)
+        // Backups from before 0.14 don't say.
+        (isPinned, group) = (recipe.isPinned ?? isPinned, recipe.group ?? group)
     }
 
     var name: String { options.name ?? details.name }

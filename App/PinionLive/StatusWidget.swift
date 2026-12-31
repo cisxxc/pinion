@@ -67,7 +67,7 @@ struct StatusView: View {
                 Spacer(minLength: 0)
                 if let days = entry.days {
                     Text(days, format: .number).font(.system(size: 44, weight: .bold, design: .rounded)).foregroundStyle(colour(days)).minimumScaleFactor(0.6)
-                    Text("days left").font(.footnote).foregroundStyle(.secondary)
+                    Text(days == 1 ? "day left" : "days left").font(.footnote).foregroundStyle(.secondary)
                 } else {
                     Text("None yet").font(.headline)
                 }
