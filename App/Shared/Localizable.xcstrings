@@ -9170,6 +9170,165 @@
     }
    }
   },
+  "Choose **App**, pick **Pinion**, and tick **Is Opened**.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر **التطبيق**، وحدد **Pinion**، ثم خيار الفتح."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wähle **App**, dann **Pinion**, und hake **Wird geöffnet** an."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elige **App**, selecciona **Pinion** y marca que se abra."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisissez **App**, puis **Pinion**, et cochez l’ouverture."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "**「アプリ」**を選んで**Pinion**を指定し、開いたときにチェックを付けます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolha **App**, selecione **Pinion** e marque a opção de quando é aberto."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выберите **«Приложение»**, затем **Pinion**, и отметьте открытие."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "选择 **App**，选取 **Pinion**，并勾选**“已打开”**。"
+     }
+    }
+   }
+  },
+  "Choose **Disconnect** this time.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر قطع الاتصال هذه المرة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wähle diesmal **Trennen**."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta vez elige **Desconectar**."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisissez cette fois **Se déconnecter**."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今度は**接続解除**を選びます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Desta vez, escolha **Desconectar**."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "На этот раз выберите отключение."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "这次选择**“断开连接”**。"
+     }
+    }
+   }
+  },
+  "Choose **Run Immediately**, then **Next**.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر التشغيل فورًا، ثم **التالي**."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wähle **Sofort ausführen**, dann **Weiter**."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elige que se ejecute de inmediato y toca **Siguiente**."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisissez l’exécution immédiate, puis **Suivant**."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "**「すぐに実行」**を選び、**「次へ」**をタップします。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolha executar imediatamente e toque em **Seguinte**."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выберите немедленный запуск, затем **«Далее»**."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "选择**“立即运行”**，然后轻点**“下一步”**。"
+     }
+    }
+   }
+  },
   "Choose Another Folder": {
    "extractionState": "manual",
    "localizations": {
@@ -11180,6 +11339,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "设备：%lld"
+     }
+    }
+   }
+  },
+  "Do the same again, but tick **Is Closed**.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كرّر ذلك، لكن حدد خيار الإغلاق."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mach dasselbe noch einmal, aber hake **Wird geschlossen** an."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Haz lo mismo otra vez, pero marca que se cierre."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recommencez, mais cochez la fermeture."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "同じ手順を繰り返し、今度は閉じたときにチェックを付けます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Faça o mesmo de novo, mas marque a opção de quando é fechado."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сделайте то же самое ещё раз, но отметьте закрытие."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "再做一次，但勾选**“已关闭”**。"
      }
     }
    }
@@ -17120,6 +17332,59 @@
     }
    }
   },
+  "In Shortcuts, open **Automation** and tap **+**.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "في الاختصارات، افتح **الأتمتة** واضغط على **+**."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Öffne in Kurzbefehle **Automation** und tippe auf **+**."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En Atajos, abre **Automatización** y toca **+**."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dans Raccourcis, ouvrez **Automatisation** et touchez **+**."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「ショートカット」で**「オートメーション」**を開き、**+**をタップします。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Em Atalhos, abra **Automação** e toque em **+**."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В «Быстрых командах» откройте **«Автоматизация»** и нажмите **+**."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在“快捷指令”中打开**“自动化”**，轻点 **+**。"
+     }
+    }
+   }
+  },
   "In Use": {
    "extractionState": "manual",
    "localizations": {
@@ -18123,6 +18388,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "始终存在。"
+     }
+    }
+   }
+  },
+  "It’s deleted from this iPhone, with everything it has saved. It isn’t in Pinion’s library, so you’d need its file to install it again.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يُحذف من هذا الـ iPhone مع كل ما حفظه. ليس في مكتبة Pinion، لذا ستحتاج إلى ملفه لتثبيته من جديد."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie wird mit allem, was sie gespeichert hat, von diesem iPhone gelöscht. Sie ist nicht in Pinions Bibliothek, du brauchst also ihre Datei, um sie wieder zu installieren."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se borra de este iPhone, con todo lo que haya guardado. No está en la biblioteca de Pinion, así que necesitarías su archivo para volver a instalarla."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elle est supprimée de cet iPhone, avec tout ce qu’elle a enregistré. Elle n’est pas dans la bibliothèque de Pinion, il faudrait donc son fichier pour la réinstaller."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "保存した内容とともにこのiPhoneから削除されます。Pinionのライブラリにはないので、入れ直すにはファイルが必要です。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ele é apagado deste iPhone, com tudo o que salvou. Não está na biblioteca do Pinion, então seria preciso o arquivo dele para instalar de novo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Приложение удаляется с этого iPhone вместе со всеми данными. Его нет в библиотеке Pinion, поэтому для повторной установки понадобится файл."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它会连同保存的所有内容从此 iPhone 中删除。它不在 Pinion 的资料库中，重新安装需要其文件。"
+     }
+    }
+   }
+  },
+  "It’s deleted from this iPhone, with everything it has saved. It stays in Pinion’s library, so you can install it again.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يُحذف من هذا الـ iPhone مع كل ما حفظه. يبقى في مكتبة Pinion، فيمكنك تثبيته من جديد."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie wird mit allem, was sie gespeichert hat, von diesem iPhone gelöscht. Sie bleibt in Pinions Bibliothek, du kannst sie also wieder installieren."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se borra de este iPhone, con todo lo que haya guardado. Sigue en la biblioteca de Pinion, así que puedes volver a instalarla."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elle est supprimée de cet iPhone, avec tout ce qu’elle a enregistré. Elle reste dans la bibliothèque de Pinion, vous pouvez donc la réinstaller."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "保存した内容とともにこのiPhoneから削除されます。Pinionのライブラリには残るので、入れ直せます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ele é apagado deste iPhone, com tudo o que salvou. Continua na biblioteca do Pinion, então você pode instalá-lo de novo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Приложение удаляется с этого iPhone вместе со всеми данными. Оно остаётся в библиотеке Pinion, и его можно установить снова."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它会连同保存的所有内容从此 iPhone 中删除。它仍在 Pinion 的资料库中，你可以重新安装。"
      }
     }
    }
@@ -20561,6 +20932,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "为此 App 制作"
+     }
+    }
+   }
+  },
+  "Make Room": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إفساح مجال"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Platz schaffen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hacer sitio"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Faire de la place"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "空きを作る"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abrir Espaço"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Освободить место"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "腾出名额"
      }
     }
    }
@@ -24752,6 +25176,59 @@
     }
    }
   },
+  "Open Shortcuts": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "فتح الاختصارات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kurzbefehle öffnen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abrir Atajos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ouvrir Raccourcis"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「ショートカット」を開く"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abrir Atalhos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Открыть «Быстрые команды»"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "打开“快捷指令”"
+     }
+    }
+   }
+  },
   "Opens Links That Start With": {
    "extractionState": "manual",
    "localizations": {
@@ -26126,6 +26603,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "Pinion 已是最新版本"
+     }
+    }
+   }
+  },
+  "Pinion isn’t allowed to turn on a VPN, but the Shortcuts app is. Set this up once, and the VPN is on whenever Pinion is open.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يُسمح لـ Pinion بتشغيل VPN، لكن يُسمح بذلك لتطبيق الاختصارات. أعدّ هذا مرة واحدة، وسيعمل الـ VPN كلما كان Pinion مفتوحًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion darf kein VPN einschalten, die App „Kurzbefehle“ aber schon. Richte das einmal ein, und das VPN ist an, wann immer Pinion offen ist."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion no puede activar una VPN, pero la app Atajos sí. Configúralo una vez y la VPN estará activa siempre que Pinion esté abierto."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion n’a pas le droit d’activer un VPN, mais l’app Raccourcis oui. Configurez cela une fois, et le VPN sera actif dès que Pinion est ouvert."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "PinionはVPNをオンにできませんが、「ショートカット」アプリならできます。一度設定すれば、Pinionを開いている間はVPNがオンになります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Pinion não pode ativar uma VPN, mas o app Atalhos pode. Configure uma vez, e a VPN fica ativada sempre que o Pinion estiver aberto."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion не может включать VPN, а приложение «Быстрые команды» — может. Настройте это один раз, и VPN будет включаться вместе с Pinion."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion 无权打开 VPN，但“快捷指令”App 可以。设置一次后，只要打开 Pinion，VPN 就会开启。"
      }
     }
    }
@@ -27508,6 +28038,59 @@
     }
    }
   },
+  "Remove %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ entfernen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quitar %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@を削除"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remover %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалить %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "移除 %@"
+     }
+    }
+   }
+  },
   "Remove %@?": {
    "extractionState": "manual",
    "localizations": {
@@ -27928,6 +28511,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "移出分组"
+     }
+    }
+   }
+  },
+  "Remove from iPhone": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة من الـ iPhone"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vom iPhone entfernen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quitar del iPhone"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer de l’iPhone"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iPhoneから削除"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remover do iPhone"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалить с iPhone"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "从 iPhone 移除"
      }
     }
    }
@@ -29253,6 +29889,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "搜索"
+     }
+    }
+   }
+  },
+  "Search for **VPN** and add **Set VPN**. Choose **Connect**, and **Pinion** as the VPN.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ابحث عن **VPN** وأضف الإجراء. اختر الاتصال، ثم **Pinion** كـ VPN."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suche nach **VPN** und füge die Aktion hinzu. Wähle **Verbinden** und als VPN **Pinion**."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Busca **VPN** y añade la acción. Elige **Conectar** y **Pinion** como VPN."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cherchez **VPN** et ajoutez l’action. Choisissez **Se connecter**, et **Pinion** comme VPN."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "**VPN**を検索してアクションを追加します。**接続**を選び、VPNに**Pinion**を指定します。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Busque **VPN** e adicione a ação. Escolha **Conectar** e **Pinion** como VPN."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Найдите **VPN** и добавьте действие. Выберите подключение и **Pinion** в качестве VPN."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "搜索 **VPN** 并添加该操作。选择**“连接”**，并将 VPN 设为 **Pinion**。"
      }
     }
    }
@@ -37598,6 +38287,59 @@
     }
    }
   },
+  "This app": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذا التطبيق"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese App"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta app"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette app"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このアプリ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este app"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Это приложение"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此 App"
+     }
+    }
+   }
+  },
   "This app is only made for iPad. You can try it anyway under More Options.": {
    "extractionState": "manual",
    "localizations": {
@@ -38711,6 +39453,59 @@
     }
    }
   },
+  "This part is up to you. Leaving the VPN on does no harm, as only Pinion uses it. If you do turn it off this way, stay in Pinion until an install is done.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذا الجزء اختياري. لا ضرر من إبقاء الـ VPN يعمل، فلا يستخدمه إلا Pinion. إذا أوقفته بهذه الطريقة، فابقَ في Pinion حتى ينتهي التثبيت."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieser Teil ist freiwillig. Das VPN anzulassen schadet nicht, da nur Pinion es nutzt. Wenn du es so ausschaltest, bleib in Pinion, bis eine Installation fertig ist."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta parte es opcional. Dejar la VPN activada no hace daño, porque solo la usa Pinion. Si la desactivas así, quédate en Pinion hasta que termine la instalación."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette partie est facultative. Laisser le VPN actif est sans danger, car seul Pinion l’utilise. Si vous le coupez ainsi, restez dans Pinion jusqu’à la fin d’une installation."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "この部分は任意です。VPNはPinionしか使わないので、オンのままでも問題ありません。この方法でオフにする場合は、インストールが終わるまでPinionを開いたままにしてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta parte é opcional. Deixar a VPN ativada não faz mal, pois só o Pinion a usa. Se desativá-la assim, fique no Pinion até a instalação terminar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Это по желанию. Оставлять VPN включённым не вредно: им пользуется только Pinion. Если отключать его так, оставайтесь в Pinion, пока установка не закончится."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "这部分可自行决定。VPN 只供 Pinion 使用，一直开着也没有坏处。如果这样关闭它，请在安装完成前留在 Pinion 中。"
+     }
+    }
+   }
+  },
   "This profile is for a different certificate.": {
    "extractionState": "manual",
    "localizations": {
@@ -39396,6 +40191,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "涡轮"
+     }
+    }
+   }
+  },
+  "Turn It On by Itself": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تشغيله تلقائيًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Automatisch einschalten"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Activarla automáticamente"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’activer automatiquement"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自動でオンにする"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ativar Automaticamente"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Включать автоматически"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自动打开"
      }
     }
    }
@@ -42364,6 +43212,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "App 到期时间"
+     }
+    }
+   }
+  },
+  "When Pinion Opens": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عند فتح Pinion"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wenn Pinion geöffnet wird"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al abrir Pinion"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "À l’ouverture de Pinion"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinionを開いたとき"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ao Abrir o Pinion"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "При открытии Pinion"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "打开 Pinion 时"
+     }
+    }
+   }
+  },
+  "When You Leave It": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عند مغادرته"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wenn du es verlässt"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al salir"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quand vous le quittez"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinionを離れたとき"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ao Sair Dele"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "При выходе"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "离开时"
      }
     }
    }

@@ -244,6 +244,7 @@ struct SigningSheet: View {
                         LabeledContent("Apps") { Text("\(count) of \(AppModel.freeLimit)") }
                         if model.isFull(for: current, with: certificate) {
                             Label("iOS only allows three apps from a free account. Remove one first, or send this one to LiveContainer below.", systemImage: "exclamationmark.triangle.fill").font(.subheadline).foregroundStyle(.orange)
+                            NavigationLink { List { FreeAppsSection(certificate: certificate) }.navigationTitle("Make Room").navigationBarTitleDisplayMode(.inline) } label: { Label("Make Room", systemImage: "square.stack.3d.up.slash") }
                         }
                     }
                     if !model.accounts.owns(certificate), certificate.profiles.count > 1, let profile { LabeledContent("Profile", value: profile.name) }

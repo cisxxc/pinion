@@ -202,6 +202,29 @@ pub async fn look(request: Connection) -> Result<Device, Problem> {
     Ok(Device { udid: text("UniqueDeviceID"), version: text("OSVersion"), apps: apps.iter().map(|(id, info)| app(id, info)).collect() })
 }
 
+// MARK: Removing
+
+#[derive(Deserialize)]
+pub struct Remove {
+    #[serde(flatten)]
+    connection: Connection,
+    /// The bundle ID that it's installed as.
+    app: String,
+}
+
+/// Takes an app off the iPhone, along with its data.
+pub async fn remove(request: Remove) -> Result<Installed, Problem> {
+    let Connected { mut adapter, mut handshake } = connect(&request.connection, Teller::NONE).await?;
+    take_off(&mut adapter, &mut handshake, &request.app).await
+}
+
+async fn take_off(adapter: &mut impl RsdProvider, handshake: &mut RsdHandshake, app: &str) -> Result<Installed, Problem> {
+    let failed = Problem::during("remove");
+    let mut client = InstallationProxyClient::connect_rsd(adapter, handshake).await.map_err(&failed)?;
+    client.uninstall(app, None).await.map_err(&failed)?;
+    Ok(Installed {})
+}
+
 // MARK: Installing
 
 #[derive(Deserialize)]
@@ -340,7 +363,12 @@ mod tests {
                 write_plist(&mut theirs, json!({ "Request": "RSDCheckin" })).await;
                 write_plist(&mut theirs, json!({ "Request": "StartService" })).await;
                 if port == 2 {
-                    assert_eq!(read_plist(&mut theirs).await.unwrap()["PackagePath"].as_string(), Some("PublicStaging/Demo.app"));
+                    let asked = read_plist(&mut theirs).await.unwrap();
+                    match asked["Command"].as_string() {
+                        Some("Install") => assert_eq!(asked["PackagePath"].as_string(), Some("PublicStaging/Demo.app")),
+                        Some("Uninstall") => assert_eq!(asked["ApplicationIdentifier"].as_string(), Some("com.demo")),
+                        other => panic!("{other:?}"),
+                    }
                     write_plist(&mut theirs, json!({ "Status": "CreatingStagingDirectory", "PercentComplete": 5 })).await;
                     write_plist(&mut theirs, if ends_with.is_empty() { json!({ "Status": "Complete" }) } else { json!({ "Error": "x", "ErrorDescription": ends_with }) }).await;
                     return;
@@ -362,6 +390,21 @@ mod tests {
         }
     }
 
+    fn fake_handshake() -> RsdHandshake {
+        let service = |port| idevice::rsd::RsdService { entitlement: String::new(), port, uses_remote_xpc: false, features: None, service_version: None };
+        RsdHandshake {
+            services: [("com.apple.afc.shim.remote".to_string(), service(1)), ("com.apple.mobile.installation_proxy.shim.remote".to_string(), service(2))].into(),
+            protocol_version: 1, properties: Default::default(), uuid: String::new(),
+        }
+    }
+
+    #[test]
+    fn removes_from_a_fake_phone() {
+        let remove = |ends_with| crate::RUNTIME.block_on(async { take_off(&mut FakePhone { received: Default::default(), ends_with }, &mut fake_handshake(), "com.demo").await });
+        assert!(remove("").is_ok());
+        assert_eq!(remove("Not allowed").err().unwrap().kind, "remove");
+    }
+
     fn install_on_fake(name: &str, ends_with: &'static str) -> (Result<(), Problem>, usize) {
         let folder = std::env::temp_dir().join(format!("pinion-{name}/Demo.app"));
         std::fs::create_dir_all(folder.join("Frameworks/A.framework")).unwrap();
@@ -369,11 +412,7 @@ mod tests {
         std::fs::write(folder.join("Frameworks/A.framework/A"), vec![2; 200_000]).unwrap();
         std::fs::write(folder.join("Empty"), []).unwrap();
         let received = std::sync::Arc::new(Mutex::new(0));
-        let service = |port| idevice::rsd::RsdService { entitlement: String::new(), port, uses_remote_xpc: false, features: None, service_version: None };
-        let mut handshake = RsdHandshake {
-            services: [("com.apple.afc.shim.remote".to_string(), service(1)), ("com.apple.mobile.installation_proxy.shim.remote".to_string(), service(2))].into(),
-            protocol_version: 1, properties: Default::default(), uuid: String::new(),
-        };
+        let mut handshake = fake_handshake();
         let mut phone = FakePhone { received: received.clone(), ends_with };
         let size: usize = std::env::var("STACK").ok().and_then(|s| s.parse().ok()).unwrap_or(512);
         let result = std::thread::Builder::new().stack_size(size << 10).spawn(move || {

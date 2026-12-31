@@ -157,6 +157,13 @@ pub unsafe extern "C" fn pinion_install(request: *const c_char, tell: Option<Tel
 /// # Safety
 /// `request` has to be text.
 #[unsafe(no_mangle)]
+pub unsafe extern "C" fn pinion_remove(request: *const c_char) -> *mut c_char {
+    call(request, device::remove)
+}
+
+/// # Safety
+/// `request` has to be text.
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn pinion_loopback(request: *const c_char) -> *mut c_char {
     call(request, loopback::handle)
 }

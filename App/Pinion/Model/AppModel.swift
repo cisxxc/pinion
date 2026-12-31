@@ -392,6 +392,8 @@ final class AppModel {
         link.load()
         localCertificate.check()
         tellInterrupted()
+        // In time for the VPN, if it's turned on together with Pinion. It doesn't matter here if it isn't.
+        if needsLink, !installer.isBusy { Task { await link.check() } }
         if let ready { showReady(ready) }
         ready = nil
         startWanted()

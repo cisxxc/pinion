@@ -266,6 +266,22 @@ final class DeviceLink {
         status = .ready
     }
 
+    private struct RemoveRequest: Encodable {
+        var pairing: String
+        var address = "10.7.0.1"
+        var app: String
+    }
+
+    /// Takes an app off this iPhone, along with its data.
+    func remove(_ bundleID: String) async throws {
+        guard let pairing else { throw Core.Problem(kind: "notPaired", message: "") }
+        await startLoopback()
+        struct Nothing: Decodable, Sendable {}
+        let _: Nothing = try await Core.run(RemoveRequest(pairing: pairing.pairing, app: bundleID)) { request, _ in pinion_remove(request) }
+        seen?.removeAll { $0.id == bundleID }
+        status = .ready
+    }
+
     func stopInstalling() {
         if let installID { Core.cancel(installID) }
         installID = nil

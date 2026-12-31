@@ -249,15 +249,50 @@ extension AppModel {
 
     static let freeLimit = 3
 
-    /// The apps that count towards the three. Only right about ones from elsewhere once Pinion has looked.
-    func freeApps(of certificate: SavedCertificate) -> [String] {
-        if let seen = link.seen { return seen.filter { $0.signer == certificate.name }.map(\.name).sorted() }
-        var names = library.apps.filter { app in
-            app.lastInstall.map { $0.certificateID == certificate.id && $0.expires > .now } ?? false
-        }.map(\.name)
-        if let own = OwnSignature.profile, own.isFree, own.teamID == certificate.profile.teamID, !names.contains("Pinion") { names.append("Pinion") }
-        return names.sorted()
+    /// One of the three places.
+    struct FreeApp: Identifiable {
+        /// What it's installed as.
+        var id: String
+        var name: String
+        /// If Pinion has it as well, so that it can be put back.
+        var app: LibraryApp?
+        var expires: Date?
+        var isPinion: Bool
     }
+
+    /// The apps that count towards the three. Only right about ones from elsewhere once Pinion has looked.
+    func freeApps(of certificate: SavedCertificate) -> [FreeApp] {
+        let own = Bundle.main.bundleIdentifier ?? ""
+        let ownExpires = OwnSignature.profile.flatMap { $0.isFree ? $0.expires : nil }
+        func known(_ id: String) -> LibraryApp? { library.apps.first { $0.lastInstall?.bundleID == id } }
+        var result: [FreeApp]
+        if let seen = link.seen {
+            result = seen.filter { $0.signer == certificate.name }.map { seen in
+                let app = known(seen.id)
+                return FreeApp(id: seen.id, name: app?.name ?? seen.name, app: app, expires: seen.id == own ? ownExpires : app?.lastInstall?.expires, isPinion: seen.id == own)
+            }
+        } else {
+            result = library.apps.compactMap { app in
+                guard let install = app.lastInstall, install.certificateID == certificate.id, install.expires > .now else { return nil }
+                return FreeApp(id: install.bundleID, name: app.name, app: app, expires: install.expires, isPinion: install.bundleID == own)
+            }
+            if ownExpires != nil, OwnSignature.profile?.teamID == certificate.profile.teamID, !result.contains(where: \.isPinion) {
+                result.append(FreeApp(id: own, name: "Pinion", app: nil, expires: ownExpires, isPinion: true))
+            }
+        }
+        return result.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    /// Makes room for another. The app stays in the library, but what it had saved is gone.
+    func remove(_ free: FreeApp) async throws {
+        try await link.remove(free.id)
+        for app in library.apps where app.lastInstall?.bundleID == free.id { library.update(app.id) { $0.lastInstall = nil } }
+        await remind()
+        tellWidget()
+    }
+
+    /// Whether anything goes through the VPN, so that it's worth getting it ready.
+    var needsLink: Bool { link.pairing != nil && (accounts.account?.isFree == true || certificates.all.contains(where: \.isFree)) }
 
     /// Whether an app would be one too many.
     func isFull(for app: LibraryApp, with certificate: SavedCertificate) -> Bool {

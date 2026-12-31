@@ -26,7 +26,7 @@ struct AccountView: View {
             accountSection
             if isFree { vpnSection }
             if let certificate {
-                if certificate.isFree { slotsSection(certificate) }
+                if certificate.isFree { FreeAppsSection(certificate: certificate) }
                 certificateSection(certificate)
             }
             if account == nil {
@@ -170,6 +170,7 @@ struct AccountView: View {
                 step(2, "Share the file above, and choose **WireGuard**.")
                 step(3, "Turn on **Pinion** in WireGuard, then come back.")
             }
+            NavigationLink { AutomaticVPNView() } label: { Label("Turn It On by Itself", systemImage: "bolt.badge.automatic") }
             Button("Try It", systemImage: "arrow.trianglehead.2.clockwise.rotate.90") { Task { await model.link.check() } }
                 .disabled(model.link.pairing == nil || model.link.status == .checking)
         } header: {
@@ -181,18 +182,6 @@ struct AccountView: View {
 
     // MARK: What there is
 
-    private func slotsSection(_ certificate: SavedCertificate) -> some View {
-        let apps = model.freeApps(of: certificate)
-        return Section {
-            LabeledContent("Apps") { Text("\(apps.count) of \(AppModel.freeLimit)").foregroundStyle(apps.count >= AppModel.freeLimit ? .orange : .secondary) }
-            ForEach(apps, id: \.self) { Text($0) }
-        } header: {
-            Text("In Use")
-        } footer: {
-            Text("iOS allows three apps from free accounts on each iPhone, and Pinion is one of them if it was installed that way. LiveContainer counts as one, however many apps you put in it.")
-        }
-    }
-
     private func certificateSection(_ certificate: SavedCertificate) -> some View {
         Section {
             NavigationLink { ExpiryView() } label: { Label("When Apps Expire", systemImage: "calendar") }
@@ -200,6 +189,103 @@ struct AccountView: View {
         } footer: {
             if certificate.isFree { Text("Apps from a free account open for a week. Pinion reminds you two days before that and again on the last day, and signing them again takes a tap.") }
         }
+    }
+
+    private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
+        Label { Text(text) } icon: { Image(systemName: "\(number).circle") }.font(.subheadline)
+    }
+}
+
+/// The apps that take up the three places, each of which can be given up for another one.
+struct FreeAppsSection: View {
+    @Environment(AppModel.self) private var model
+    let certificate: SavedCertificate
+    @State private var removing: AppModel.FreeApp?
+    @State private var busy: String?
+    @State private var problem: String?
+
+    var body: some View {
+        let apps = model.freeApps(of: certificate)
+        Section {
+            LabeledContent("Apps") { Text("\(apps.count) of \(AppModel.freeLimit)").foregroundStyle(apps.count >= AppModel.freeLimit ? .orange : .secondary) }
+            ForEach(apps) { row($0) }
+            if let problem { Text(problem).font(.subheadline).foregroundStyle(.red) }
+        } header: {
+            Text("In Use")
+        } footer: {
+            Text("iOS allows three apps from free accounts on each iPhone, and Pinion is one of them if it was installed that way. LiveContainer counts as one, however many apps you put in it.")
+        }
+        .confirmationDialog("Remove \(removing?.name ?? "")?", isPresented: Binding { removing != nil } set: { if !$0 { removing = nil } }, titleVisibility: .visible, presenting: removing) { free in
+            Button("Remove from iPhone", role: .destructive) { remove(free) }
+        } message: { free in
+            free.app == nil
+                ? Text("It’s deleted from this iPhone, with everything it has saved. It isn’t in Pinion’s library, so you’d need its file to install it again.")
+                : Text("It’s deleted from this iPhone, with everything it has saved. It stays in Pinion’s library, so you can install it again.")
+        }
+    }
+
+    private func row(_ free: AppModel.FreeApp) -> some View {
+        AdaptiveRow {
+            if let app = free.app { AppIcon(app: app, size: 36) } else {
+                Image(systemName: free.isPinion ? "signature" : "app.dashed").font(.title3).foregroundStyle(Color.pinion).frame(width: 36, height: 36).accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(free.name).oneLine()
+                if free.isPinion { Text("This app").font(.footnote).foregroundStyle(.secondary) }
+            }
+            Spacer(minLength: 0)
+            if let expires = free.expires { DaysLeft(until: expires, isShort: true) }
+            if busy == free.id { ProgressView() } else if !free.isPinion {
+                Button("Remove", systemImage: "minus.circle.fill") { removing = free }
+                    .labelStyle(.iconOnly).buttonStyle(.borderless).foregroundStyle(.red).disabled(busy != nil || model.installer.isBusy)
+                    .accessibilityLabel("Remove \(free.name)")
+            }
+        }
+    }
+
+    private func remove(_ free: AppModel.FreeApp) {
+        (busy, problem) = (free.id, nil)
+        Task {
+            do { try await model.remove(free) } catch { problem = error.said }
+            busy = nil
+        }
+    }
+}
+
+/// iOS can turn on the VPN together with Pinion, but only someone can tell it to.
+struct AutomaticVPNView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        List {
+            Section {
+                Text("Pinion isn’t allowed to turn on a VPN, but the Shortcuts app is. Set this up once, and the VPN is on whenever Pinion is open.")
+                Link(destination: URL(string: "shortcuts://create-automation")!) { Label("Open Shortcuts", systemImage: "arrow.up.forward.app") }
+            }
+            Section("When Pinion Opens") {
+                step(1, "In Shortcuts, open **Automation** and tap **+**.")
+                step(2, "Choose **App**, pick **Pinion**, and tick **Is Opened**.")
+                step(3, "Choose **Run Immediately**, then **Next**.")
+                step(4, "Search for **VPN** and add **Set VPN**. Choose **Connect**, and **Pinion** as the VPN.")
+            }
+            Section {
+                step(1, "Do the same again, but tick **Is Closed**.")
+                step(2, "Choose **Disconnect** this time.")
+            } header: {
+                Text("When You Leave It")
+            } footer: {
+                Text("This part is up to you. Leaving the VPN on does no harm, as only Pinion uses it. If you do turn it off this way, stay in Pinion until an install is done.")
+            }
+            Section {
+                switch model.link.status {
+                case .ready: Label { Text("This iPhone can be reached") } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
+                case .checking: Label { Text("Trying it") } icon: { ProgressView() }
+                default: Button("Try It", systemImage: "arrow.trianglehead.2.clockwise.rotate.90") { Task { await model.link.check() } }.disabled(model.link.pairing == nil)
+                }
+            }
+        }
+        .navigationTitle("Turn It On by Itself")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {

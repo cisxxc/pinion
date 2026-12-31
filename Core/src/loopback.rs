@@ -108,15 +108,25 @@ async fn start(keys: &Keys, port: u16) -> Result<Server, Problem> {
     Ok(Server { task, seen })
 }
 
-async fn serve(socket: UdpSocket, mut tunnel: Tunn, seen: Arc<Mutex<Option<Instant>>>) {
+async fn serve(mut socket: UdpSocket, mut tunnel: Tunn, seen: Arc<Mutex<Option<Instant>>>) {
     let (mut received, mut made) = (vec![0; 1 << 16], vec![0; (1 << 16) + 64]);
     let mut peer: Option<SocketAddr> = None;
+    let mut failures = 0;
     let mut clock = tokio::time::interval(Duration::from_millis(250));
     loop {
         tokio::select! {
             result = socket.recv_from(&mut received) => {
-                // An error is about something that was sent before, when nobody was listening yet.
-                let Ok((count, from)) = result else { continue };
+                let Ok((count, from)) = result else {
+                    // It can be about something that was sent before, when nobody was listening yet. But iOS also takes sockets away
+                    // from apps that it puts to sleep, and then only a new one helps. WireGuard doesn't notice, as the keys stay.
+                    failures += 1;
+                    if failures > 3 {
+                        socket = again(socket).await;
+                        failures = 0;
+                    }
+                    continue;
+                };
+                failures = 0;
                 let mut input = &received[..count];
                 loop {
                     match tunnel.decapsulate(Some(from.ip()), input, &mut made) {
@@ -152,6 +162,18 @@ async fn serve(socket: UdpSocket, mut tunnel: Tunn, seen: Arc<Mutex<Option<Insta
                 }
             }
         }
+    }
+}
+
+/// The same address, on a socket that works.
+async fn again(old: UdpSocket) -> UdpSocket {
+    let address = old.local_addr().unwrap_or_else(|_| (Ipv4Addr::LOCALHOST, PORT).into());
+    drop(old);
+    loop {
+        if let Ok(new) = UdpSocket::bind(address).await {
+            return new;
+        }
+        tokio::time::sleep(Duration::from_millis(250)).await;
     }
 }
 
@@ -218,6 +240,10 @@ mod tests {
                 assert_eq!(back, packet(BACK, OWN, &text));
             }
             assert!(server.seen.lock().await.is_some());
+            // A new socket has the address of the one before.
+            let one = UdpSocket::bind("127.0.0.1:0").await.unwrap();
+            let address = one.local_addr().unwrap();
+            assert_eq!(again(one).await.local_addr().unwrap(), address);
             server.task.abort();
         });
     }

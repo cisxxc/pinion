@@ -54,7 +54,9 @@ Turn on **Developer Mode**, tap **Pair This iPhone** in Pinion, then choose Pini
 Your password goes to Apple and nowhere else, and isn't kept. Apple has no official way for apps to do this, so an account that isn't your main one is the safer choice.
 
 **3 · Add Pinion to WireGuard**<br>
-The free WireGuard app lets your iPhone talk to itself, which iOS doesn't let apps do. It only has to be on while something installs, and nothing goes through it but that.
+The free WireGuard app lets your iPhone talk to itself, which iOS doesn't let apps do. It only has to be on while something installs, and nothing goes through it but that. **Turn It On by Itself** shows how to have your iPhone do it whenever you open Pinion.
+
+**All three taken?** Under **In Use**, see which apps have them and how long they last, and remove one to make room. What the app had saved goes with it.
 
 **Want more than three?** Install LiveContainer as one of them, and tap **Send to LiveContainer** on the rest. It counts as one, however many are in it.
 
