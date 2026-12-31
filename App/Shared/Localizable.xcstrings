@@ -1644,6 +1644,59 @@
     }
    }
   },
+  "A certificate you’ve removed": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شهادة أزلتها"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ein entferntes Zertifikat"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un certificado que quitaste"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un certificat supprimé"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "削除した証明書"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Um certificado que você removeu"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалённый сертификат"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已移除的证书"
+     }
+    }
+   }
+  },
   "A certificate: %@": {
    "extractionState": "manual",
    "localizations": {
@@ -2863,6 +2916,59 @@
     }
    }
   },
+  "Add a Newer Certificate": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة شهادة أحدث"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neueres Zertifikat hinzufügen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Añadir un certificado más nuevo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajouter un certificat plus récent"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新しい証明書を追加"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adicionar um certificado mais novo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Добавить более новый сертификат"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "添加较新的证书"
+     }
+    }
+   }
+  },
   "Add a Profile": {
    "extractionState": "manual",
    "localizations": {
@@ -3760,6 +3866,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "允许"
+     }
+    }
+   }
+  },
+  "Also Save To": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحفظ أيضًا في"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Auch sichern in"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardar también en"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enregistrer aussi dans"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "保存先の追加"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salvar também em"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сохранять также в"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "同时存储到"
      }
     }
    }
@@ -4771,6 +4930,59 @@
     }
    }
   },
+  "Apps to sign again: %lld": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التطبيقات التي تحتاج إلى توقيع: %lld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neu zu signierende Apps: %lld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps por firmar de nuevo: %lld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps à signer à nouveau : %lld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "署名し直すApp：%lld"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps para assinar de novo: %lld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подписать заново: %lld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "需重新签名的 App：%lld"
+     }
+    }
+   }
+  },
   "Apps with this mod wait to be installed again after it’s updated. Whoever runs the project decides what’s in it, so turn this off to look at each version first.": {
    "extractionState": "manual",
    "localizations": {
@@ -5036,6 +5248,59 @@
     }
    }
   },
+  "At least 8 characters. Write it down somewhere else: you need it to restore a backup on another device, and nobody can recover it.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "8 أحرف على الأقل. دوّنها في مكان آخر: تحتاجها لاستعادة نسخة على جهاز آخر، ولا يستطيع أحد استعادتها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mindestens 8 Zeichen. Notiere es woanders: Du brauchst es, um ein Backup auf einem anderen Gerät wiederherzustellen, und niemand kann es zurückholen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al menos 8 caracteres. Apúntala en otro sitio: hace falta para restaurar una copia en otro dispositivo, y nadie puede recuperarla."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Au moins 8 caractères. Notez-le ailleurs : il est nécessaire pour restaurer une sauvegarde sur un autre appareil, et personne ne peut le récupérer."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "8文字以上。別の場所に控えてください。別のデバイスで復元するときに必要で、誰にも再発行できません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pelo menos 8 caracteres. Anote em outro lugar: ela é necessária para restaurar um backup em outro dispositivo, e ninguém pode recuperá-la."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не меньше 8 символов. Запишите его в другом месте: он нужен для восстановления на другом устройстве, и никто не сможет его вернуть."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "至少 8 个字符。请记在别处：在其他设备上恢复备份时需要它，且没有人能找回。"
+     }
+    }
+   }
+  },
   "Author": {
    "extractionState": "manual",
    "localizations": {
@@ -5138,6 +5403,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "自动"
+     }
+    }
+   }
+  },
+  "Automatic Backups": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "النسخ الاحتياطي التلقائي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Automatische Backups"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copias automáticas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sauvegardes automatiques"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自動バックアップ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Backups automáticos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Автоматические копии"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自动备份"
+     }
+    }
+   }
+  },
+  "Back Up Now": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "النسخ الآن"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jetzt sichern"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copiar ahora"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sauvegarder maintenant"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今すぐバックアップ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fazer backup agora"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Создать копию"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "立即备份"
      }
     }
    }
@@ -6573,6 +6944,59 @@
     }
    }
   },
+  "Choose Another Folder": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختيار مجلد آخر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anderen Ordner wählen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elegir otra carpeta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisir un autre dossier"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "別のフォルダを選択"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolher outra pasta"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выбрать другую папку"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "选择其他文件夹"
+     }
+    }
+   }
+  },
   "Choose a .mobileprovision file.": {
    "extractionState": "manual",
    "localizations": {
@@ -6679,6 +7103,59 @@
     }
    }
   },
+  "Choose a Folder": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختيار مجلد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ordner wählen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elegir una carpeta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisir un dossier"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "フォルダを選択"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolher uma pasta"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выбрать папку"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "选择文件夹"
+     }
+    }
+   }
+  },
   "Choose a Photo": {
    "extractionState": "manual",
    "localizations": {
@@ -6728,6 +7205,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "选择照片"
+     }
+    }
+   }
+  },
+  "Choose one in iCloud Drive, so that you still have your backup if you lose this device. The last four are kept.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر مجلدًا في iCloud Drive لتبقى لديك نسختك إذا فقدت هذا الجهاز. تُحفظ آخر أربع نسخ."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wähle einen in iCloud Drive, damit du dein Backup auch hast, wenn dieses Gerät verloren geht. Die letzten vier bleiben."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elige una en iCloud Drive para conservar la copia si pierdes este dispositivo. Se guardan las cuatro últimas."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisissez-en un dans iCloud Drive pour garder votre sauvegarde si vous perdez cet appareil. Les quatre dernières sont conservées."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iCloud Drive内のフォルダを選ぶと、このデバイスをなくしてもバックアップが残ります。直近の4つを保持します。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolha uma no iCloud Drive para ainda ter o backup se perder este dispositivo. Os quatro últimos são mantidos."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выберите папку в iCloud Drive, чтобы копия осталась, если вы потеряете устройство. Хранятся последние четыре."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "选择 iCloud 云盘中的文件夹，这样即使丢失此设备也仍有备份。会保留最近四个。"
      }
     }
    }
@@ -7470,6 +8000,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "深色"
+     }
+    }
+   }
+  },
+  "Delete": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حذف"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Löschen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eliminar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "削除"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apagar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "删除"
      }
     }
    }
@@ -9912,6 +10495,59 @@
     }
    }
   },
+  "Folder": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المجلد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ordner"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carpeta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dossier"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "フォルダ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pasta"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Папка"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "文件夹"
+     }
+    }
+   }
+  },
   "Follow a GitHub Project": {
    "extractionState": "manual",
    "localizations": {
@@ -11608,6 +12244,59 @@
     }
    }
   },
+  "Go Back to the One From %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "العودة إلى الذي بتاريخ %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zurück zu dem vom %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Volver al del %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revenir à celui du %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@のものに戻す"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Voltar para o de %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вернуться к версии от %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "恢复到 %@ 的版本"
+     }
+    }
+   }
+  },
   "Go to **General › About › Certificate Trust Settings**.": {
    "extractionState": "manual",
    "localizations": {
@@ -12081,6 +12770,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "如果颜色难以辨认，Pinion 会使用稍深或稍浅的色调。"
+     }
+    }
+   }
+  },
+  "If an app crashes since this mod changed, go back and install the app again. The version you leave isn’t used again, but newer ones are.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إذا كان تطبيق يتعطل منذ تغيّر هذا التعديل، فعد إلى السابق وثبّت التطبيق مجددًا. لن يُستخدم الإصدار الذي تتركه ثانيةً، لكن الأحدث منه يُستخدم."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stürzt eine App ab, seit sich dieser Mod geändert hat, geh zurück und installiere sie neu. Die verlassene Version wird nicht mehr verwendet, neuere schon."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si una app se cierra desde que cambió este mod, vuelve atrás e instala la app de nuevo. La versión que dejas no se usará más, pero las más nuevas sí."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si une app plante depuis le changement de ce mod, revenez en arrière et réinstallez-la. La version quittée n’est plus utilisée, mais les suivantes le seront."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このModの変更後にAppが落ちる場合は、元に戻してAppを入れ直してください。やめたバージョンは再び使われませんが、より新しいものは使われます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se um app fecha desde que este mod mudou, volte e instale o app de novo. A versão deixada não é mais usada, mas as mais novas são."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Если приложение вылетает после изменения мода, вернитесь назад и установите его снова. Оставленная версия больше не используется, а более новые — да."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "如果此模组更改后某个 App 出现崩溃，请恢复并重新安装该 App。被放弃的版本不会再使用，但更新的版本会使用。"
      }
     }
    }
@@ -13410,6 +14152,59 @@
     }
    }
   },
+  "Kept in Pinion": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "محفوظة في Pinion"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In Pinion aufbewahrt"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardadas en Pinion"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conservées dans Pinion"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion内に保存"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardados no Pinion"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Хранятся в Pinion"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "保存在 Pinion 中"
+     }
+    }
+   }
+  },
   "Keyboard": {
    "extractionState": "manual",
    "localizations": {
@@ -13565,6 +14360,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "语言"
+     }
+    }
+   }
+  },
+  "Last Backup": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "آخر نسخة احتياطية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Letztes Backup"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Última copia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dernière sauvegarde"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "前回のバックアップ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Último backup"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Последняя копия"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上次备份"
      }
     }
    }
@@ -17438,6 +18286,59 @@
     }
    }
   },
+  "Nowhere else": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا مكان آخر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nirgends sonst"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ningún otro sitio"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nulle part ailleurs"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "なし"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nenhum outro lugar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Больше никуда"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "无"
+     }
+    }
+   }
+  },
   "Off": {
    "extractionState": "manual",
    "localizations": {
@@ -17593,6 +18494,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "无线局域网下"
+     }
+    }
+   }
+  },
+  "Once a week, when you open Pinion or it checks for updates. It has everything but the apps themselves.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مرة أسبوعيًا عند فتح Pinion أو عند تحققه من التحديثات. تحوي كل شيء عدا التطبيقات نفسها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Einmal pro Woche, wenn du Pinion öffnest oder es nach Updates sucht. Enthält alles außer den Apps selbst."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una vez por semana, al abrir Pinion o cuando busca actualizaciones. Tiene todo menos las propias apps."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Une fois par semaine, quand vous ouvrez Pinion ou qu’il cherche des mises à jour. Contient tout sauf les apps elles-mêmes."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "週に1回、Pinionを開いたときかアップデートの確認時に行います。App本体以外のすべてを含みます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Uma vez por semana, quando você abre o Pinion ou ele busca atualizações. Tem tudo menos os próprios apps."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Раз в неделю, когда вы открываете Pinion или он проверяет обновления. В ней всё, кроме самих приложений."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每周一次，在你打开 Pinion 或它检查更新时进行。包含除 App 本身以外的所有内容。"
      }
     }
    }
@@ -19028,6 +19982,59 @@
     }
    }
   },
+  "Pinion then makes an encrypted backup every week, with your certificates, sources, mods and how your apps are set up.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ينشئ Pinion بعدها نسخة مشفّرة كل أسبوع تحوي شهاداتك ومصادرك وتعديلاتك وإعدادات تطبيقاتك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion erstellt dann jede Woche ein verschlüsseltes Backup mit Zertifikaten, Quellen, Mods und App-Optionen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion hará cada semana una copia cifrada con tus certificados, fuentes, mods y la configuración de tus apps."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion fait alors chaque semaine une sauvegarde chiffrée avec vos certificats, sources, mods et la configuration de vos apps."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinionが毎週、証明書、ソース、Mod、Appの設定を含む暗号化バックアップを作ります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Pinion passa a fazer um backup criptografado toda semana, com certificados, fontes, mods e a configuração dos seus apps."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion будет каждую неделю создавать зашифрованную копию с сертификатами, источниками, модами и параметрами приложений."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "之后 Pinion 会每周制作一次加密备份，包含证书、软件源、模组和 App 设置。"
+     }
+    }
+   }
+  },
   "Pink": {
    "extractionState": "manual",
    "localizations": {
@@ -20455,6 +21462,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "还原为薰衣草紫"
+     }
+    }
+   }
+  },
+  "Revoked by Apple": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ألغتها Apple"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Von Apple widerrufen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revocado por Apple"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Révoqué par Apple"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appleにより失効"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revogado pela Apple"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Отозван Apple"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已被 Apple 吊销"
      }
     }
    }
@@ -21996,6 +23056,59 @@
     }
    }
   },
+  "Sign These Again": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "توقيع هذه مجددًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese neu signieren"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Volver a firmar estas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signer celles-ci à nouveau"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "これらを署名し直す"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assinar estes de novo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подписать их заново"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重新签名这些 App"
+     }
+    }
+   }
+  },
   "Sign With": {
    "extractionState": "manual",
    "localizations": {
@@ -22897,6 +24010,112 @@
     }
    }
   },
+  "Some apps stop opening in %lld days": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ستتوقف بعض التطبيقات عن الفتح بعد %lld يوم"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Einige Apps öffnen sich in %lld Tagen nicht mehr"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Algunas apps dejarán de abrirse en %lld días"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Certaines apps cesseront de s’ouvrir dans %lld jours"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一部のAppがあと%lld日で開かなくなります"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alguns apps param de abrir em %lld dias"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Некоторые приложения перестанут открываться через %lld дн."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "部分 App 将在 %lld 天后无法打开"
+     }
+    }
+   }
+  },
+  "Some apps stop opening tomorrow": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ستتوقف بعض التطبيقات عن الفتح غدًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Einige Apps öffnen sich ab morgen nicht mehr"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Algunas apps dejarán de abrirse mañana"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Certaines apps cesseront de s’ouvrir demain"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一部のAppが明日から開かなくなります"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alguns apps param de abrir amanhã"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Некоторые приложения перестанут открываться завтра"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "部分 App 明天将无法打开"
+     }
+    }
+   }
+  },
   "Some sources didn’t answer": {
    "extractionState": "manual",
    "localizations": {
@@ -23317,6 +24536,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "停止关注"
+     }
+    }
+   }
+  },
+  "Stop Saving There": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إيقاف الحفظ هناك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dort nicht mehr sichern"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dejar de guardar ahí"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ne plus enregistrer ici"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ここへの保存をやめる"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parar de salvar lá"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не сохранять туда"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "停止存储到此处"
      }
     }
    }
@@ -25335,6 +26607,59 @@
     }
    }
   },
+  "The folder for backups can’t be found any more. Choose it again.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم يعد مجلد النسخ الاحتياطية موجودًا. اختره مجددًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Der Ordner für Backups ist nicht mehr zu finden. Wähle ihn erneut."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ya no se encuentra la carpeta de las copias. Elígela otra vez."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le dossier des sauvegardes est introuvable. Choisissez-le à nouveau."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "バックアップ用のフォルダが見つかりません。もう一度選んでください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A pasta dos backups não foi encontrada. Escolha de novo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Папка для копий больше не найдена. Выберите её снова."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "找不到备份文件夹。请重新选择。"
+     }
+    }
+   }
+  },
   "The lock keeps certificates, exports and your GitHub token out of sight. Signing still works without it.": {
    "extractionState": "manual",
    "localizations": {
@@ -26130,6 +27455,112 @@
     }
    }
   },
+  "These go away if you delete Pinion. Tap one to restore it.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تختفي هذه إذا حذفت Pinion. اضغط على إحداها لاستعادتها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie verschwinden, wenn du Pinion löschst. Tippe auf eines, um es wiederherzustellen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se pierden si borras Pinion. Toca una para restaurarla."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elles disparaissent si vous supprimez Pinion. Touchez-en une pour la restaurer."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinionを削除すると消えます。タップすると復元できます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eles somem se você apagar o Pinion. Toque em um para restaurar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Они исчезнут, если удалить Pinion. Нажмите на копию, чтобы восстановить."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "如果删除 Pinion，这些备份会一并消失。轻点即可恢复。"
+     }
+    }
+   }
+  },
+  "These have stopped opening or soon will, because their certificate has ended, is about to, or was revoked.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "توقفت هذه عن الفتح أو ستتوقف قريبًا لأن شهادتها انتهت أو توشك أو أُلغيت."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie öffnen sich nicht mehr oder bald nicht mehr, weil ihr Zertifikat abgelaufen ist, bald abläuft oder widerrufen wurde."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ya no se abren o dejarán de abrirse pronto, porque su certificado ha terminado, está a punto o fue revocado."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elles ne s’ouvrent plus ou bientôt plus, car leur certificat a expiré, va expirer ou a été révoqué."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "証明書が終了したか、まもなく終了するか、失効したため、開かないか、まもなく開かなくなります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eles pararam de abrir ou vão parar logo, porque o certificado acabou, está para acabar ou foi revogado."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Они уже не открываются или скоро перестанут: сертификат истёк, скоро истечёт или отозван."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "由于证书已到期、即将到期或被吊销，这些 App 已经或即将无法打开。"
+     }
+    }
+   }
+  },
   "These stay in this device’s keychain, and are never sent anywhere.": {
    "extractionState": "manual",
    "localizations": {
@@ -26179,6 +27610,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "它们保存在此设备的钥匙串中，绝不会发送到任何地方。"
+     }
+    }
+   }
+  },
+  "They use a certificate that isn’t in Pinion any more. Apps to sign again: %lld": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تستخدم شهادة لم تعد في Pinion. التطبيقات التي تحتاج إلى توقيع: %lld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie nutzen ein Zertifikat, das nicht mehr in Pinion ist. Neu zu signierende Apps: %lld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usan un certificado que ya no está en Pinion. Apps por firmar de nuevo: %lld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elles utilisent un certificat qui n’est plus dans Pinion. Apps à signer à nouveau : %lld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinionにない証明書を使っています。署名し直すApp：%lld"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eles usam um certificado que não está mais no Pinion. Apps para assinar de novo: %lld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Они на сертификате, которого больше нет в Pinion. Подписать заново: %lld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它们使用的证书已不在 Pinion 中。需重新签名的 App：%lld"
      }
     }
    }
@@ -27610,6 +29094,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "涡轮"
+     }
+    }
+   }
+  },
+  "Turn Off": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إيقاف"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ausschalten"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Desactivar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Désactiver"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "オフにする"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Desativar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выключить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "关闭"
+     }
+    }
+   }
+  },
+  "Turn On": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تشغيل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Einschalten"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Activar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Activer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "オンにする"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ativar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Включить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "打开"
      }
     }
    }
@@ -29893,6 +31483,59 @@
     }
    }
   },
+  "When Apps Expire": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "موعد انتهاء التطبيقات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wann Apps ablaufen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuándo caducan las apps"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Expiration des apps"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appの期限"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando os apps expiram"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Когда истекают приложения"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "App 到期时间"
+     }
+    }
+   }
+  },
   "When an app is updated, the version before stays, so you can go back to it.": {
    "extractionState": "manual",
    "localizations": {
@@ -31108,6 +32751,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "iOS 目前不允许 Pinion 发送通知。"
+     }
+    }
+   }
+  },
+  "iOS doesn’t let Pinion write to that folder. This happens if its profile is made for another app. Backups are still kept in Pinion, and you can save them from here.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يسمح iOS لـ Pinion بالكتابة في هذا المجلد. يحدث ذلك إذا كان ملف تعريفه لتطبيق آخر. تبقى النسخ محفوظة في Pinion ويمكنك حفظها من هنا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS lässt Pinion nicht in diesen Ordner schreiben. Das passiert, wenn das Profil für eine andere App ist. Backups bleiben in Pinion, und du kannst sie von hier sichern."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS no deja que Pinion escriba en esa carpeta. Ocurre si su perfil es para otra app. Las copias siguen en Pinion y puedes guardarlas desde aquí."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS ne laisse pas Pinion écrire dans ce dossier. Cela arrive si son profil est fait pour une autre app. Les sauvegardes restent dans Pinion et vous pouvez les enregistrer d’ici."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOSがこのフォルダへの書き込みを許可していません。プロファイルが別のApp用の場合に起こります。バックアップはPinion内に残り、ここから保存できます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O iOS não deixa o Pinion gravar nessa pasta. Isso acontece se o perfil dele for de outro app. Os backups continuam no Pinion, e você pode salvá-los daqui."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS не разрешает Pinion запись в эту папку. Так бывает, если его профиль для другого приложения. Копии остаются в Pinion, их можно сохранить отсюда."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS 不允许 Pinion 写入该文件夹。如果 Pinion 的描述文件是为其他 App 制作的，就会这样。备份仍保存在 Pinion 中，你可以从这里存储。"
      }
     }
    }

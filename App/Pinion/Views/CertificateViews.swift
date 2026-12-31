@@ -27,6 +27,7 @@ struct CertificatesView: View {
             if !model.certificates.all.isEmpty, model.library.apps.contains(where: { $0.lastInstall != nil }) || model.canReinstallOwn {
                 Section {
                     Button("Sign Apps Again", systemImage: "arrow.trianglehead.2.clockwise.rotate.90") { model.sheet = .resign(model.certificates.preferred?.id) }
+                    NavigationLink { ExpiryView() } label: { Label("When Apps Expire", systemImage: "calendar") }
                 } footer: {
                     Text("Moves the apps you’ve installed over to another certificate, one after the other.")
                 }

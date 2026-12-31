@@ -4,11 +4,13 @@ import UniformTypeIdentifiers
 /// Asks iOS for a copy of the chosen file. SwiftUI's `fileImporter` asks for the original instead, which
 /// iOS refuses without saying so when an app was signed with a profile made for another app's identifier.
 private struct FilePicker: UIViewControllerRepresentable {
+    var isForFolder = false
     let onPick: (URL) -> Void
 
     func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
         // Any file, as iOS can grey out kinds it doesn't know. What's chosen is checked afterwards.
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.item], asCopy: true)
+        // A folder can't be a copy, as things are to go into it.
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: isForFolder ? [.folder] : [.item], asCopy: !isForFolder)
         picker.delegate = context.coordinator
         picker.shouldShowFileExtensions = true
         return picker
@@ -29,13 +31,14 @@ private struct FilePicker: UIViewControllerRepresentable {
 
 extension View {
     /// - Parameter onPick: Runs once the picker has gone, so that it can show something else.
-    func filePicker(isPresented: Binding<Bool>, onPick: @escaping (URL) -> Void) -> some View {
-        modifier(FilePickerModifier(isPresented: isPresented, onPick: onPick))
+    func filePicker(isPresented: Binding<Bool>, forFolder: Bool = false, onPick: @escaping (URL) -> Void) -> some View {
+        modifier(FilePickerModifier(isPresented: isPresented, isForFolder: forFolder, onPick: onPick))
     }
 }
 
 private struct FilePickerModifier: ViewModifier {
     @Binding var isPresented: Bool
+    let isForFolder: Bool
     let onPick: (URL) -> Void
     @State private var picked: URL?
 
@@ -46,7 +49,7 @@ private struct FilePickerModifier: ViewModifier {
                 onPick(url)
             }
         } content: {
-            FilePicker {
+            FilePicker(isForFolder: isForFolder) {
                 picked = $0
                 isPresented = false
             }

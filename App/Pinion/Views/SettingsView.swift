@@ -68,6 +68,9 @@ struct SettingsView: View {
                 }
                 Section {
                     NavigationLink(value: AppModel.SettingsRoute.export) { Label("Export", systemImage: "square.and.arrow.up") }
+                    NavigationLink { Locked { AutomaticBackupsView() } } label: {
+                        LabeledContent { Text(model.backups.isOn ? "On" : "Off") } label: { Label("Automatic Backups", systemImage: "clock.arrow.2.circlepath") }
+                    }
                     Button { isImporting = true } label: { Label("Import", systemImage: "square.and.arrow.down") }.tint(.primary)
                 } header: {
                     Text("Backup")

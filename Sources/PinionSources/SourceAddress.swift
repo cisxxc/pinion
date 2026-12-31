@@ -82,8 +82,10 @@ extension SourceFeed {
         for release in early || finished.isEmpty ? all : finished {
             guard let tag = release["tag_name"].text else { continue }
             var seen: Set<String> = []
-            for asset in release["assets"].list {
-                guard let file = asset["name"].text, file.lowercased().hasSuffix(".ipa"), let url = asset["browser_download_url"].url else { continue }
+            // The same app is sometimes there as both, and then the usual one comes first.
+            let assets = release["assets"].list, plain = assets.filter { $0["name"].text?.lowercased().hasSuffix(".ipa") == true }
+            for asset in plain + assets.filter({ $0["name"].text?.lowercased().hasSuffix(".tipa") == true }) {
+                guard let file = asset["name"].text, let url = asset["browser_download_url"].url else { continue }
                 let name = Self.name(of: file, tag: tag, repository: repository)
                 guard seen.insert(name.lowercased()).inserted else { continue }
                 if versions[name.lowercased()] == nil { names.append(name) }
@@ -106,7 +108,7 @@ extension SourceFeed {
 
     /// A file's name without its version, which would make every release look like a different app.
     private static func name(of file: String, tag: String, repository: String) -> String {
-        var name = String(file.dropLast(4))
+        var name = (file as NSString).deletingPathExtension
         if let range = name.range(of: tag, options: .caseInsensitive) { name.removeSubrange(range) }
         name = name.replacingOccurrences(of: "([-_. ]+|^)v?[0-9]+(\\.[0-9]+)+.*$", with: "", options: .regularExpression)
         name = name.trimmingCharacters(in: CharacterSet(charactersIn: "-_. "))

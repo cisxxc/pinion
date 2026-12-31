@@ -15,6 +15,8 @@ public struct ModFile: Sendable, Equatable, Identifiable {
     public let size: Int64?
 
     public var id: String { name }
+    /// Tells one version from another, and from the same one with a changed file.
+    public var key: String { "\(version)|\(date.map { "\(Int($0.timeIntervalSince1970))" } ?? "")" }
 
     /// The newest of each kind of file, from the first few releases.
     public static func read(_ data: Data) -> [ModFile] {
@@ -61,9 +63,13 @@ public struct ModOrigin: Codable, Sendable, Equatable {
         (name, version, date) = (file.name, file.version, file.date)
     }
 
+    /// The `key` of the file it is.
+    public var key: String { "\(version)|\(date.map { "\(Int($0.timeIntervalSince1970))" } ?? "")" }
+
     /// The newer file, if there is one.
-    public func update(in files: [ModFile]) -> ModFile? {
-        guard let file = files.first(where: { $0.name == name }) else { return nil }
+    /// - Parameter skipped: The `key` of a version that's not wanted.
+    public func update(in files: [ModFile], skipping skipped: String? = nil) -> ModFile? {
+        guard let file = files.first(where: { $0.name == name }), file.key != skipped else { return nil }
         if VersionOrder.isNewer(file.version, than: version) { return file }
         // Some are changed without a new version.
         if file.version == version, let date, let theirs = file.date, theirs > date { return file }

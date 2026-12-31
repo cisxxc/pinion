@@ -85,6 +85,8 @@ struct ResignView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State var certificateID: UUID?
+    /// The ones to start with, or none for whichever aren't signed with it yet.
+    var only: [UUID]?
     @State private var left: Set<UUID> = []
     @State private var includesOwn = true
 
@@ -142,7 +144,8 @@ struct ResignView: View {
             }
             .task {
                 // What's signed with it already doesn't need it.
-                left = Set(installed.filter(usesIt).map(\.id))
+                left = Set(installed.filter { app in only.map { !$0.contains(app.id) } ?? usesIt(app) }.map(\.id))
+                if only != nil { includesOwn = false }
             }
         }
     }

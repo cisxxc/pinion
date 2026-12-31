@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/icon-dark.png">
-  <img src="docs/icon-light.png" width="128" alt="Pinion's icon: three white feathers on lavender">
-</picture>
+<img src="docs/icon.png" width="128" alt="Pinion's icon: three lavender feathers on a dark background">
 
 # Pinion
 
@@ -18,10 +15,7 @@ No computer. No ads. Nothing to buy.
 
 <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screens-dark.png">
-  <img src="docs/screens-light.png" width="860" alt="Four screens: the library, signing an app, a source and mods">
-</picture>
+<img src="docs/screens.png" width="860" alt="Four screens in dark mode: the library, signing an app, a source and mods">
 
 <br><br>
 
@@ -29,7 +23,7 @@ No computer. No ads. Nothing to buy.
 
 **Add your certificate once. After that, it's one button.**
 
-<img src="docs/onboarding.gif" width="280" alt="Adding a certificate and its profile, then an app, which is ready to sign">
+<img src="docs/signing.gif" width="280" alt="An app in a source, then in the library, then ready to sign">
 
 **1 · Bring a certificate**<br>
 Any Apple developer certificate works: a `.p12` file and its `.mobileprovision`. Pinion doesn't come with one.
@@ -42,7 +36,7 @@ Once it's running, sign it again with itself under **Settings › Certificates �
 Add your certificate, then allow local installs, so that iOS accepts apps from Pinion.
 
 **4 · Tap + and pick an app**<br>
-Then tap **Sign and Install**. That's all there is to it.
+Any `.ipa` or `.tipa` file works. Then tap **Sign and Install**. That's all there is to it.
 
 <br>
 
@@ -81,6 +75,7 @@ And if you don't like it, **go back** to the version before.
 | :-: | :-: |
 | **As many as you like** | Each with the days it has left, and a reminder before it ends |
 | **New certificate?** | Sign everything you've installed again, in one go |
+| **When apps expire** | See which are about to stop opening, and sign just those again |
 | **Several profiles** | Each app and extension gets the one that fits it best |
 | **Revoked?** | Pinion asks Apple, and tells you |
 | **File picker fix** | Lets apps open your files, even with a profile made for another app |
@@ -93,6 +88,7 @@ And if you don't like it, **go back** to the version before.
 | **Any kind** | `.dylib`, `.deb` and `.zip` files, in the apps you choose |
 | **From GitHub** | Follow a mod's project, and it updates itself |
 | **Kept in place** | Added again with every update of the app |
+| **Second thoughts** | Go back to the version before, if a new one breaks something |
 
 <sub>A mod can see everything its app can, passwords included. Only add ones you trust, and only sign apps you're allowed to.</sub>
 
@@ -103,7 +99,7 @@ And if you don't like it, **go back** to the version before.
 | **Widget** | Days left and updates, on the Home or Lock Screen |
 | **Live Activities** | Downloads and installs in the Dynamic Island |
 | **Shortcuts** | Check for updates, or update everything |
-| **Backups** | Everything in one encrypted file, or just your settings to share |
+| **Backups** | Everything in one encrypted file, by itself every week if you like, or just your settings to share |
 | **Storage and history** | What takes up space, and what you installed when |
 | **Nine languages** | English, العربية, Deutsch, Español, Français, 日本語, Português, Русский, 简体中文 |
 
@@ -128,7 +124,7 @@ Downloading the app, and the time iOS takes to install what it's given, come on 
 
 ## Make it yours
 
-<img src="docs/appearance.gif" width="280" alt="Changing the accent colour, then switching to dark mode">
+<img src="docs/appearance.png" width="280" alt="The appearance page, with nine accent colours and three app icons">
 
 Pick any accent colour, light or dark mode, and one of three icons.
 
@@ -165,6 +161,9 @@ Open it in the library, turn on **Remove Extensions**, and try again. That leave
 
 **The widget stays empty**<br>
 Sign Pinion again with itself: **Settings › Certificates › Sign Apps Again**.
+
+**An app crashes since a mod was updated**<br>
+Open the mod, tap **Go Back**, and install the app again.
 
 **An app crashes after you changed its options**<br>
 Open it in the library, undo what you changed under **More Options** or **Look Inside**, and install it again. Its data stays.

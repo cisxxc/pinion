@@ -10,6 +10,7 @@ struct LibraryView: View {
         NavigationStack {
             List {
                 if model.needsSetup { SetupSection() }
+                if search.isEmpty { EndingSection() }
                 updatesSection
                 awaitingSection
                 section("Signed", apps.filter { $0.lastInstall != nil })

@@ -70,7 +70,7 @@ final class Installer {
             }
             log.append("Signed as \(signed.bundleID)")
 
-            let install = LibraryApp.Install(date: began, version: app.details.version, bundleID: signed.bundleID, expires: certificate.expires(for: signed.bundleID))
+            let install = LibraryApp.Install(date: began, version: app.details.version, bundleID: signed.bundleID, expires: certificate.expires(for: signed.bundleID), certificateID: certificate.id)
             let server = try await InstallServer(
                 app: signed, identity: authority.makeServerIdentity(),
                 encrypted: UserDefaults.standard.bool(forKey: Self.compatibleKey)

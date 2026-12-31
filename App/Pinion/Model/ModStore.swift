@@ -16,6 +16,18 @@ struct SavedMod: Identifiable, Codable, Sendable {
     var origin: ModOrigin?
     /// Whether newer versions are used without asking. They are, unless this says otherwise.
     var updatesItself: Bool?
+    /// The one before this, in case this one is no good.
+    var previous: Previous?
+    /// A version not to use, as someone went back from it.
+    var skipped: String?
+
+    struct Previous: Codable, Sendable {
+        var contents: Mod.Contents
+        var fileName: String
+        var fingerprint: String
+        var added: Date
+        var origin: ModOrigin?
+    }
 
     var name: String { contents.name }
 }
@@ -40,6 +52,7 @@ final class ModStore {
     subscript(id: UUID) -> SavedMod? { all.first { $0.id == id } }
     private var list: URL { folder.appendingPathComponent("mods.json") }
     private func files(for id: UUID) -> URL { folder.appendingPathComponent(id.uuidString) }
+    private func previousFiles(for id: UUID) -> URL { folder.appendingPathComponent("\(id.uuidString)-previous") }
 
     func mod(_ saved: SavedMod) -> Mod { Mod(files: files(for: saved.id), contents: saved.contents) }
 
@@ -59,10 +72,19 @@ final class ModStore {
         }.value
 
         let old = replacing.flatMap { self[$0] } ?? all.first { Self.isSame($0.contents, mod.contents) }
-        let saved = SavedMod(id: old?.id ?? UUID(), contents: mod.contents, fileName: url.lastPathComponent, fingerprint: fingerprint, added: .now, updatesItself: old?.updatesItself)
+        var saved = SavedMod(id: old?.id ?? UUID(), contents: mod.contents, fileName: url.lastPathComponent, fingerprint: fingerprint, added: .now, updatesItself: old?.updatesItself)
         let place = files(for: saved.id)
         do {
-            try? FileManager.default.removeItem(at: place)
+            if let old, old.fingerprint != fingerprint, Library.keepsPrevious {
+                let before = previousFiles(for: old.id)
+                try? FileManager.default.removeItem(at: before)
+                try FileManager.default.moveItem(at: place, to: before)
+                saved.previous = .init(contents: old.contents, fileName: old.fileName, fingerprint: old.fingerprint, added: old.added, origin: old.origin)
+            } else {
+                // Adding the same file again doesn't change which one came before it.
+                saved.previous = old?.fingerprint == fingerprint ? old?.previous : nil
+                try? FileManager.default.removeItem(at: place)
+            }
             try FileManager.default.moveItem(at: new, to: place)
         } catch {
             try? FileManager.default.removeItem(at: new)
@@ -73,6 +95,38 @@ final class ModStore {
         updates[saved.id] = nil
         save()
         return saved
+    }
+
+    /// Swaps a mod with the version before it. Doing it again undoes it.
+    func goBack(_ id: UUID) throws {
+        guard let mod = self[id], let previous = mod.previous else { return }
+        let manager = FileManager.default, current = files(for: id), other = previousFiles(for: id), aside = folder.appendingPathComponent("aside")
+        try? manager.removeItem(at: aside)
+        try manager.moveItem(at: current, to: aside)
+        do {
+            try manager.moveItem(at: other, to: current)
+        } catch {
+            try? manager.moveItem(at: aside, to: current)
+            throw error
+        }
+        try manager.moveItem(at: aside, to: other)
+        change(id) {
+            $0.previous = .init(contents: mod.contents, fileName: mod.fileName, fingerprint: mod.fingerprint, added: mod.added, origin: mod.origin)
+            // Otherwise it would come straight back.
+            let isOlder = previous.added < mod.added
+            $0.skipped = isOlder ? mod.origin?.key : nil
+            $0.contents = previous.contents
+            $0.fileName = previous.fileName
+            $0.fingerprint = previous.fingerprint
+            $0.added = previous.added
+            $0.origin = previous.origin ?? mod.origin
+        }
+        updates[id] = nil
+    }
+
+    func forgetPrevious(_ id: UUID) {
+        try? FileManager.default.removeItem(at: previousFiles(for: id))
+        change(id) { $0.previous = nil }
     }
 
     func follow(_ id: UUID, _ origin: ModOrigin?) { change(id) { $0.origin = origin } }
@@ -110,6 +164,7 @@ final class ModStore {
         all.removeAll { $0.id == id }
         save()
         try? FileManager.default.removeItem(at: files(for: id))
+        try? FileManager.default.removeItem(at: previousFiles(for: id))
     }
 
     private func save() { try? JSONEncoder().encode(all).write(to: list, options: .atomic) }

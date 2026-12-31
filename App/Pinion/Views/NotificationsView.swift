@@ -53,14 +53,14 @@ struct NotificationsView: View {
         .navigationTitle("Notifications")
         .navigationBarTitleDisplayMode(.inline)
         .task { await model.alerts.check() }
-        .onChange(of: certificates) { Task { await model.alerts.remind(about: model.certificates.all) } }
+        .onChange(of: certificates) { Task { await model.remind() } }
     }
 
     private func allow() {
         Task {
             await model.alerts.ask()
             // Once it's been turned down, only Settings can change it.
-            if model.alerts.isAllowed { await model.alerts.remind(about: model.certificates.all) } else { open(UIApplication.openNotificationSettingsURLString) }
+            if model.alerts.isAllowed { await model.remind() } else { open(UIApplication.openNotificationSettingsURLString) }
         }
     }
 

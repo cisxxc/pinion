@@ -136,6 +136,23 @@ struct ModView: View {
                     Text(mod.origin == nil ? "Gets new versions from the project’s releases." : "Apps with this mod wait to be installed again after it’s updated. Whoever runs the project decides what’s in it, so turn this off to look at each version first.")
                 }
             }
+            if let previous = mod.previous {
+                Section {
+                    Button(previous.origin.map { "Go Back to \($0.version)" } ?? "Go Back to the One From \(previous.added.formatted(date: .abbreviated, time: .shortened))", systemImage: "clock.arrow.circlepath") {
+                        do {
+                            try model.mods.goBack(mod.id)
+                            model.markChanged(withMod: mod.id)
+                        } catch {
+                            problem = error.said
+                        }
+                    }
+                    Button("Delete That Version", systemImage: "trash", role: .destructive) { model.mods.forgetPrevious(mod.id) }
+                } header: {
+                    Text("Other Version")
+                } footer: {
+                    Text("If an app crashes since this mod changed, go back and install the app again. The version you leave isn’t used again, but newer ones are.")
+                }
+            }
             Section("Contents") {
                 ForEach(mod.contents.items, id: \.self) { item in
                     Label(item.name, systemImage: item.kind == .bundle ? "folder" : "gearshape.2").lineLimit(1).truncationMode(.middle)

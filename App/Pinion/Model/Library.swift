@@ -11,6 +11,7 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
         var bundleID: String
         /// When the certificate it was signed with ends, and the app stops opening.
         var expires: Date
+        var certificateID: UUID?
     }
 
     let id: UUID

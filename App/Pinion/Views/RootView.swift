@@ -27,7 +27,7 @@ struct RootView: View {
                 case .queue: QueueView()
                 case .certificate(let id): CertificateView(id: id)
                 case .link(let link): LinkView(link: link)
-                case .resign(let certificate): ResignView(certificateID: certificate)
+                case .resign(let certificate, let only): ResignView(certificateID: certificate, only: only)
                 }
             }
             .tint(Color.pinion)
@@ -38,7 +38,7 @@ struct RootView: View {
             Text(model.problem ?? "")
         }
         .onOpenURL { model.open($0) }
-        .onChange(of: model.certificates.all.map(\.id)) { Task { await model.alerts.remind(about: model.certificates.all) } }
+        .onChange(of: model.certificates.all.map(\.id)) { Task { await model.remind() } }
         .onChange(of: phase, initial: true) {
             switch phase {
             case .active: Task { await model.becameActive() }

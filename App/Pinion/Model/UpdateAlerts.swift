@@ -124,11 +124,21 @@ final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
     // MARK: Certificates
 
     /// Sets the reminders for when certificates end. iOS shows them by itself, whether Pinion runs or not.
-    func remind(about certificates: [SavedCertificate]) async {
+    /// - Parameter leftovers: How many installed apps end on a day, for ones whose certificate isn't here any more.
+    func remind(about certificates: [SavedCertificate], leftovers: [Date: Int] = [:]) async {
         let center = UNUserNotificationCenter.current()
         let old = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix("certificate-") }
         center.removePendingNotificationRequests(withIdentifiers: old)
         guard Self.remindsAboutCertificates else { return }
+        for (date, count) in leftovers {
+            for reminder in ExpiryReminder.all(before: date) {
+                let content = UNMutableNotificationContent()
+                content.title = reminder.days == 1 ? String(localized: "Some apps stop opening tomorrow") : String(localized: "Some apps stop opening in \(reminder.days) days")
+                content.body = String(localized: "They use a certificate that isn’t in Pinion any more. Apps to sign again: \(count)")
+                let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: reminder.date)
+                _ = await send("certificate-left-\(Int(date.timeIntervalSince1970))-\(reminder.days)", content, at: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
+            }
+        }
         for certificate in certificates {
             for reminder in ExpiryReminder.all(before: certificate.expires) {
                 let content = UNMutableNotificationContent()

@@ -27,7 +27,7 @@ extension ModStore {
             let project = "\(origin.owner)/\(origin.repository)"
             if files[project] == nil { files[project] = (try? await Self.files(owner: origin.owner, repository: origin.repository)) ?? [] }
             // What it said before still counts if there was no answer.
-            if let found = files[project], !found.isEmpty { updates[mod.id] = origin.update(in: found) }
+            if let found = files[project], !found.isEmpty { updates[mod.id] = origin.update(in: found, skipping: mod.skipped) }
         }
     }
 

@@ -188,7 +188,17 @@ import Testing
             release("v1.3.0", ["com.a.tweak_1.3.0-1+debug_iphoneos-arm64.deb"]), release("v1.2.0", ["Tweak.dylib"], "2026-12-05T10:00:00Z"),
         ])
         #expect(origin.update(in: new)?.version == "1.3.0")
+        // One that was gone back from isn't offered again.
+        #expect(origin.update(in: new, skipping: ModOrigin(owner: "a", repository: "b", new[0]).key) == nil)
         // The same version, but a newer file.
         #expect(ModOrigin(owner: "a", repository: "b", old[2]).update(in: new)?.version == "1.2.0")
     }
+}
+
+@Test func readsTipaFiles() throws {
+    let files = ["Tool_1.0.tipa", "Tool_1.0.ipa", "Extra-1.0.tipa"]
+    let release: [String: Any] = ["tag_name": "1.0", "assets": files.map { ["name": $0, "browser_download_url": "https://github.com/a/b/releases/download/1.0/\($0)"] }]
+    let feed = try SourceAddress.gitHub(owner: "a", repository: "b").read(JSONSerialization.data(withJSONObject: [release]))
+    #expect(feed.apps.map(\.name) == ["Tool", "Extra"])
+    #expect(feed.apps.map { $0.versions[0].downloadURL.lastPathComponent } == ["Tool_1.0.ipa", "Extra-1.0.tipa"])
 }

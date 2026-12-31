@@ -19,6 +19,7 @@ final class AppModel {
     let mods = ModStore()
     let own = OwnUpdate()
     let queue = InstallQueue()
+    let backups = AutomaticBackups()
     @ObservationIgnored let live = LiveProgress()
 
     /// One at a time, so a file shared from another app can replace whatever is open.
@@ -31,7 +32,7 @@ final class AppModel {
         case queue
         case link(PinionLink)
         /// Signing installed apps again, with this certificate.
-        case resign(UUID?)
+        case resign(UUID?, only: [UUID]? = nil)
         case certificate(UUID)
 
         var id: String {
@@ -359,7 +360,7 @@ final class AppModel {
         startWanted()
         live.update(self)
         await alerts.check()
-        await alerts.remind(about: certificates.all)
+        await remind()
         await sources.refreshIfOld()
         await own.checkIfOld()
         await alerts.tell(updates, own: own.version, isSeen: true)
@@ -367,6 +368,7 @@ final class AppModel {
         await checkMods(ifOld: true)
         tellWidget()
         await alerts.tellRevoked(await certificates.checkWithApple())
+        await backups.runIfDue(self)
     }
 
     func refresh() async {
@@ -392,6 +394,7 @@ final class AppModel {
         await alerts.tellRevoked(await revoked)
         await checkMods()
         tellWidget()
+        await backups.runIfDue(self)
 
         let failed = sources.all.count { $0.problem != nil }
         let found = isTold ? "Found an update and told you" : !coming.isEmpty ? "Downloading updates ahead" : updates.isEmpty && own.version == nil ? "Nothing new" : "Nothing you haven’t been told"
@@ -503,7 +506,7 @@ final class AppModel {
             return
         }
         switch url.pathExtension.lowercased() {
-        case "ipa":
+        case "ipa", "tipa":
             Task {
                 do {
                     let had = library.waiting.count
