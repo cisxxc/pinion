@@ -219,6 +219,35 @@ struct MachO {
         try file.write(contentsOf: Data(header))
     }
 
+    /// Where a binary says which SDK it was built with: LC_BUILD_VERSION, or LC_VERSION_MIN_IPHONEOS in older ones.
+    private var sdkOffset: Int? {
+        var offset = header.u32(0) == 0xFEED_FACF ? 32 : 28
+        for command in commands {
+            if command.u32(0) == 0x32, command.count >= 20 { return offset + 16 }
+            if command.u32(0) == 0x25, command.count >= 16 { return offset + 12 }
+            offset += command.count
+        }
+        return nil
+    }
+
+    /// Such as "26.2".
+    var sdk: String? {
+        guard let sdkOffset, case let value = header.u32(sdkOffset), value != 0 else { return nil }
+        return "\(value >> 16).\((value >> 8) & 0xFF)"
+    }
+
+    /// Says that the binary was built for a later iOS than it was, unless it was built for that already.
+    static func raiseSDK(of url: URL, to major: UInt32) throws {
+        let binary = try MachO(url: url)
+        guard let offset = binary.sdkOffset, binary.header.u32(offset) >> 16 < major else { return }
+        var value = [UInt8](repeating: 0, count: 4)
+        value.set(major << 16, at: 0)
+        let file = try FileHandle(forUpdating: url)
+        defer { try? file.close() }
+        try file.seek(toOffset: UInt64(offset))
+        try file.write(contentsOf: Data(value))
+    }
+
     private var commands: [[UInt8]] {
         var offset = header.u32(0) == 0xFEED_FACF ? 32 : 28
         return (0..<header.u32(16)).map { _ in

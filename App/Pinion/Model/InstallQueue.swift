@@ -18,6 +18,7 @@ final class InstallQueue {
     private(set) var items: [Item] = []
     private(set) var isRunning = false
     @ObservationIgnored private var isStopped = false
+    @ObservationIgnored var onChange: () -> Void = {}
 
     var current: Item? { items.first { $0.state == .active } }
 
@@ -47,6 +48,7 @@ final class InstallQueue {
         defer {
             UIApplication.shared.isIdleTimerDisabled = false
             isRunning = false
+            onChange()
         }
         while !isStopped, let id = items.first(where: { $0.state == .waiting })?.id {
             set(id, .active)
@@ -80,5 +82,6 @@ final class InstallQueue {
     private func set(_ id: UUID, _ state: State) {
         guard let index = items.lastIndex(where: { $0.id == id }) else { return }
         items[index].state = state
+        onChange()
     }
 }

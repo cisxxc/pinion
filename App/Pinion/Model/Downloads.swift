@@ -10,6 +10,8 @@ struct DownloadRequest: Codable, Sendable, Identifiable {
     var url: URL
     var size: Int64?
     var following: Following
+    /// It came from a link and not from a source, so there's nothing to follow.
+    var isLoose: Bool?
     /// The app this is another version of, if it's in the library already.
     var replaces: UUID?
     /// A version not to offer afterwards, for when an older one was picked on purpose.
@@ -40,6 +42,8 @@ final class Downloads {
     @ObservationIgnored var finish: (DownloadRequest, URL) async throws -> Void = { _, _ in }
     /// Runs when a download is over, one way or another.
     @ObservationIgnored var onOver: () -> Void = {}
+    /// Runs when anything about them changes, which is often.
+    @ObservationIgnored var onProgress: () -> Void = {}
     @ObservationIgnored private var session: URLSession!
     @ObservationIgnored private var isSettled = false
 
@@ -67,6 +71,7 @@ final class Downloads {
     func start(_ request: DownloadRequest) {
         items.removeAll { !$0.isActive && $0.request.following.source == request.following.source && $0.request.name == request.name }
         items.append(Item(request: request, state: .downloading(0)))
+        onProgress()
         guard GitHubAccess.token != nil, request.url.host() == "github.com" else { return resume(request, from: request.url) }
         Task {
             let place = await GitHubAccess.direct(request.url)
@@ -130,6 +135,7 @@ final class Downloads {
         } else if addsIt {
             items.append(Item(request: request, state: state))
         }
+        onProgress()
     }
 }
 

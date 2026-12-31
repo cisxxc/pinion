@@ -25,6 +25,7 @@ struct RootView: View {
                 case .newCertificate: NewCertificateView()
                 case .backup(let url): ImportView(url: url)
                 case .queue: QueueView()
+                case .link(let link): LinkView(link: link)
                 case .resign(let certificate): ResignView(certificateID: certificate)
                 }
             }
@@ -40,7 +41,9 @@ struct RootView: View {
         .onChange(of: phase, initial: true) {
             switch phase {
             case .active: Task { await model.becameActive() }
-            case .background: model.alerts.schedule()
+            case .background:
+                model.alerts.schedule()
+                model.live.wentAway(model)
             default: break
             }
         }

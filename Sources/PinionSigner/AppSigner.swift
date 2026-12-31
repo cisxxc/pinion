@@ -10,6 +10,20 @@ public struct SigningOptions: Sendable, Codable, Equatable {
     /// Leaves out widgets, share sheets and other extensions, which often need permissions of their own.
     public var removesExtensions = false
 
+    // These came later, so apps that were set up before won't have them. Nil is "as it is in the app".
+    /// Whether it has the design that came with iOS 26.
+    public var usesGlass: Bool?
+    /// "Light" or "Dark", whatever the device uses.
+    public var appearance: String?
+    /// Shows its documents in Files.
+    public var sharesFiles: Bool?
+    /// Lets it draw 120 times a second.
+    public var isSmooth: Bool?
+    /// Lets it use more memory, if the profile does.
+    public var getsMoreMemory: Bool?
+    public var runsOnAnyDevice: Bool?
+    public var runsOnAnyVersion: Bool?
+
     public init(bundleID: String? = nil, name: String? = nil, removesExtensions: Bool = false) {
         self.bundleID = bundleID
         self.name = name
@@ -200,6 +214,23 @@ private struct Signing {
             }
         }
 
+        options.apply(to: &details)
+        if options.usesGlass == true, let name = details["CFBundleExecutable"] as? String {
+            let executable = app.appendingPathComponent(name)
+            try MachO.thin(executable)
+            // iOS only gives the new design to apps that were built for it.
+            try MachO.raiseSDK(of: executable, to: 26)
+            forget(executable)
+        }
+        if options.runsOnAnyVersion == true {
+            for path in try files.subpathsOfDirectory(atPath: app.path) where path.hasSuffix(".appex") {
+                let bundle = app.appendingPathComponent(path)
+                guard var inner = try? info(bundle) else { continue }
+                inner["MinimumOSVersion"] = details["MinimumOSVersion"]
+                try save(inner, to: bundle)
+            }
+        }
+
         // Limits the app to certain models, whatever it would run on.
         details["UISupportedDevices"] = nil
         if let identifier = options.bundleID, identifier != original {
@@ -297,7 +328,10 @@ private struct Signing {
         // Read before anything changes, as signing replaces it.
         try MachO.thin(executable)
         let identifier = details["CFBundleIdentifier"] as? String ?? name
-        let requested = MachO.entitlements(of: executable)
+        var requested = MachO.entitlements(of: executable)
+        if isApp, options.getsMoreMemory == true {
+            for permission in ExtraOption.memoryPermissions { requested[permission] = true }
+        }
 
         let resources = try ResourceSeal.make(try contents(of: bundle, except: name), executable: name)
         let folder = bundle.appendingPathComponent("_CodeSignature")

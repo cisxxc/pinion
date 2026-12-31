@@ -20,7 +20,7 @@ xcrun devicectl device install app --device "<your iPhone's name>" Signed/Payloa
 | `Sources/PinionSources` | Reads sources and GitHub releases, compares versions and finds updates |
 | `Sources/PinionBackup` | Encrypts backups with a password |
 | `Sources/pinion` | A command line tool, for testing on a Mac |
-| `App` | The iPhone app, and the file picker fix it adds to other apps |
+| `App` | The iPhone app, the extension that draws its Live Activity, and the file picker fix it adds to other apps |
 | `design` | The script that draws the app icons |
 
 It depends on Apple's [swift-asn1](https://github.com/apple/swift-asn1), and has copies of ElleKit and of the decoder from [zstd](https://github.com/facebook/zstd). On Linux, the tests also use [swift-crypto](https://github.com/apple/swift-crypto).

@@ -114,7 +114,7 @@ struct LibraryView: View {
 
     /// Apps that a backup had, but whose files weren't in it.
     @ViewBuilder private var waitingSection: some View {
-        let waiting = model.library.waiting
+        let waiting = model.library.waiting.filter { $0.copyOf == nil }
         if !waiting.isEmpty {
             Section {
                 ForEach(waiting) { recipe in
@@ -148,6 +148,12 @@ struct LibraryView: View {
                     Button { model.sheet = .signing(app) } label: { AppRow(app: app) }
                         .tint(.primary)
                         .swipeActions {
+                            Button("Remove", systemImage: "trash", role: .destructive) { model.library.remove(app.id) }
+                        }
+                        .contextMenu {
+                            if app.following?.source != OwnUpdate.address.url {
+                                Button("Duplicate", systemImage: "plus.square.on.square") { model.duplicate(app.id) }
+                            }
                             Button("Remove", systemImage: "trash", role: .destructive) { model.library.remove(app.id) }
                         }
                 }

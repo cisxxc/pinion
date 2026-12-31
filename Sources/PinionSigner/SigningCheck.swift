@@ -32,10 +32,14 @@ public struct SigningCheck: Sendable, Equatable, Identifiable {
             add(.wrongPlatform, stops: true, "This app isn't made for iPhone or iPad.")
         }
         if let needed = app.minimumOS, isVersion(needed, newerThan: osVersion) {
-            add(.needsNewerOS, stops: true, "This app needs iOS \(needed) or later. This device has \(osVersion).")
+            if options.runsOnAnyVersion == true {
+                add(.needsNewerOS, "This app was made for iOS \(needed) or later, so it may close when it needs something that’s missing.")
+            } else {
+                add(.needsNewerOS, stops: true, "This app needs iOS \(needed) or later. This device has \(osVersion). You can try it anyway under More Options.")
+            }
         }
-        if !isPad, app.families == [2] {
-            add(.iPadOnly, stops: true, "This app is only made for iPad.")
+        if !isPad, app.families == [2], options.runsOnAnyDevice != true {
+            add(.iPadOnly, stops: true, "This app is only made for iPad. You can try it anyway under More Options.")
         }
 
         guard let profile else { return result }

@@ -19,6 +19,8 @@ struct Recipe: Codable, Sendable, Identifiable, Equatable {
     var fixesFilePicker: Bool?
     /// The icon that was chosen for it.
     var icon: Data?
+    /// The one it's a copy of.
+    var copyOf: UUID?
 }
 
 /// What a backup or a settings file says. Everything's optional, so that later versions can add to it.

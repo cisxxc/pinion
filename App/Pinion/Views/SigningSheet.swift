@@ -59,6 +59,7 @@ struct SigningSheet: View {
                 optionsSection
                 updatesSection
                 previousSection
+                copiesSection
             }
             .disabled(step.map { !$0.isFinished } ?? false)
             .navigationTitle("Sign App")
@@ -70,6 +71,7 @@ struct SigningSheet: View {
             }
             .safeAreaInset(edge: .bottom) { action.padding(.horizontal, 20).padding(.bottom, 8) }
         }
+        .task { await model.library.readTraits(app.id) }
         .task { if installs, canInstall, step == nil { install() } }
         // Kept as they're changed, so that closing this can't undo what was changed elsewhere.
         .onChange(of: options) { model.library.update(app.id) { $0.options = options } }
@@ -133,6 +135,31 @@ struct SigningSheet: View {
         }
     }
 
+    private var extraOptions: [ExtraOption] {
+        let screen = UIApplication.shared.connectedScenes.lazy.compactMap { $0 as? UIWindowScene }.first?.screen
+        return ExtraOption.available(
+            for: current.details, with: certificate?.profile, osVersion: UIDevice.current.systemVersion,
+            isPad: UIDevice.current.userInterfaceIdiom == .pad, isSmoothScreen: (screen?.maximumFramesPerSecond ?? 60) > 60
+        )
+    }
+
+    // MARK: Copies
+
+    @ViewBuilder private var copiesSection: some View {
+        if current.following?.source != OwnUpdate.address.url {
+            let count = model.library.copies(of: app.id).count
+            Section {
+                Button("Duplicate", systemImage: "plus.square.on.square") { model.duplicate(app.id) }
+            } footer: {
+                if model.library.isCopy(current) {
+                    Text("This is a copy. It’s updated together with the original.")
+                } else {
+                    Text("\(count == 0 ? "" : count == 1 ? "There’s one copy. " : "There are \(count) copies. ")A copy installs beside this app with its own data, so you can use another account. It takes up no more space in Pinion, and gets the same updates.")
+                }
+            }
+        }
+    }
+
     // MARK: Going back
 
     @ViewBuilder private var previousSection: some View {
@@ -190,6 +217,13 @@ struct SigningSheet: View {
             if app.details.extensionCount > 0 {
                 Toggle("Remove Extensions", isOn: $options.removesExtensions)
             }
+            let extra = extraOptions
+            if !extra.isEmpty {
+                NavigationLink { MoreOptionsView(app: current.details, available: extra, options: $options) } label: {
+                    let count = extra.count(where: options.isChanged)
+                    LabeledContent("More Options") { if count > 0 { Text("\(count) changed") } }
+                }
+            }
             if needsFix {
                 Toggle("Fix File Picking", isOn: Binding(get: { fixes }, set: { isOn in
                     model.library.update(app.id) { $0.fixesFilePicker = isOn }
@@ -241,7 +275,7 @@ struct SigningSheet: View {
 
     @ViewBuilder private var updatesSection: some View {
         let choices = choices
-        if !choices.isEmpty {
+        if !choices.isEmpty, !model.library.isCopy(current) {
             let chosen = choices.first { $0.source.url == current.following?.source && $0.app.name == current.following?.name && $0.app.bundleID == current.following?.bundleID }
             Section("Updates") {
                 Picker("Get From", selection: Binding(get: { chosen?.id }, set: { id in

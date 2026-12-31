@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import PinionSigner
 import PinionSources
+import UIKit
 
 struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     struct Install: Codable, Sendable, Equatable {
@@ -31,6 +32,8 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     var iconChosen: Date?
     /// The version before this one, kept in case this one is no good.
     var previous: Previous?
+    /// The app this is a copy of. They share a version, and nothing else.
+    var copyOf: UUID?
 
     struct Previous: Codable, Sendable, Equatable {
         var details: AppDetails
@@ -41,7 +44,7 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     var recipe: Recipe {
         Recipe(
             id: id, bundleID: details.bundleID, name: name, options: options, certificateID: certificateID, following: following,
-            skipped: skipped, isMuted: isMuted, mods: mods, fixesFilePicker: fixesFilePicker
+            skipped: skipped, isMuted: isMuted, mods: mods, fixesFilePicker: fixesFilePicker, copyOf: copyOf
         )
     }
 
@@ -85,9 +88,12 @@ final class Library {
 
     /// Sets up an app the way a backup says, now or once it's added.
     func use(_ recipe: Recipe) {
-        if let app = self[recipe.id] ?? apps.first(where: { $0.details.bundleID == recipe.bundleID }) {
+        if let app = self[recipe.id] ?? (recipe.copyOf == nil ? original(recipe.bundleID) : nil) {
             update(app.id) { $0.use(recipe) }
             if let icon = recipe.icon { try? setIcon(icon, for: app.id) }
+            makeWaitingCopies(of: app.id, was: recipe.id)
+        } else if let first = recipe.copyOf, let app = self[first] ?? original(recipe.bundleID) {
+            _ = try? duplicate(app.id, from: recipe)
         } else {
             waiting.removeAll { $0.id == recipe.id }
             waiting.append(recipe)
@@ -95,8 +101,68 @@ final class Library {
         }
     }
 
+    /// The first app with this identifier that isn't a copy.
+    private func original(_ bundleID: String) -> LibraryApp? { apps.first { $0.details.bundleID == bundleID && !isCopy($0) } }
+
+    private func makeWaitingCopies(of id: UUID, was old: UUID) {
+        for recipe in waiting where recipe.copyOf == old {
+            waiting.removeAll { $0.id == recipe.id }
+            _ = try? duplicate(id, from: recipe)
+        }
+        saveWaiting()
+    }
+
+    // MARK: Copies
+
+    /// One whose original has gone counts as an app of its own.
+    func isCopy(_ app: LibraryApp) -> Bool { app.copyOf.map { self[$0] != nil } ?? false }
+    func copies(of id: UUID) -> [LibraryApp] { apps.filter { $0.copyOf == id } }
+
+    /// Makes another of an app, that installs beside it. iOS keeps files that are the same only once, so it takes up no more space.
+    @discardableResult
+    func duplicate(_ id: UUID, from recipe: Recipe? = nil) throws -> LibraryApp {
+        guard var app = self[id] else { throw SigningError("The app was removed from the library.") }
+        if let first = app.copyOf.flatMap({ self[$0] }) { app = first }
+        let new = recipe?.id ?? UUID()
+        try FileManager.default.copyItem(at: ipa(for: app.id), to: ipa(for: new))
+        try? FileManager.default.copyItem(at: icon(for: app.id), to: icon(for: new))
+
+        var copy = LibraryApp(id: new, details: app.details, size: app.size, added: .now)
+        copy.following = app.following
+        copy.skipped = app.skipped
+        if let recipe {
+            copy.use(recipe)
+            if let icon = recipe.icon, (try? icon.write(to: chosenIcon(for: new))) != nil { copy.iconChosen = .now }
+        } else {
+            copy.options = app.options
+            copy.certificateID = app.certificateID
+            copy.mods = app.mods
+            copy.fixesFilePicker = app.fixesFilePicker
+            let bundleID = app.options.bundleID ?? app.details.bundleID
+            let taken = Set(apps.compactMap(\.options.bundleID))
+            let number = (2...).first { !taken.contains("\(bundleID).copy\($0)") } ?? 2
+            copy.options.bundleID = "\(bundleID).copy\(number)"
+            copy.options.name = "\(app.name) \(number)"
+            let picture = app.iconChosen == nil ? icon(for: app.id) : chosenIcon(for: app.id)
+            if let badged = UIImage(contentsOfFile: picture.path)?.badged(number), (try? badged.write(to: chosenIcon(for: new))) != nil { copy.iconChosen = .now }
+        }
+        copy.copyOf = app.id
+        apps.append(copy)
+        save()
+        return copy
+    }
+
+    /// Fills in what earlier versions of Pinion didn't read from an app.
+    func readTraits(_ id: UUID) async {
+        guard let app = self[id], app.details.traits == nil else { return }
+        let file = ipa(for: id)
+        let traits = await Task.detached(priority: .userInitiated) { try? AppDetails.read(from: file).details.traits }.value
+        guard let traits, self[id]?.details.version == app.details.version else { return }
+        update(id) { $0.details.traits = traits }
+    }
+
     func forget(_ recipe: Recipe) {
-        waiting.removeAll { $0.id == recipe.id }
+        waiting.removeAll { $0.id == recipe.id || $0.copyOf == recipe.id }
         saveWaiting()
     }
 
@@ -175,20 +241,24 @@ final class Library {
         let id = UUID()
         let (details, size) = try await take(url, as: id)
         var app = LibraryApp(id: id, details: details, size: size, added: .now)
+        var old: UUID?
         // Another version of something that's here already is most likely wanted the same way.
-        if let earlier = apps.filter({ $0.details.bundleID == details.bundleID }).max(by: { $0.added < $1.added }) {
+        if let earlier = apps.filter({ $0.details.bundleID == details.bundleID && !isCopy($0) }).max(by: { $0.added < $1.added }) {
             app.options = earlier.options
             app.certificateID = earlier.certificateID
             app.mods = earlier.mods
             app.fixesFilePicker = earlier.fixesFilePicker
             if earlier.iconChosen != nil, (try? FileManager.default.copyItem(at: chosenIcon(for: earlier.id), to: chosenIcon(for: id))) != nil { app.iconChosen = .now }
-        } else if let recipe = waiting.first(where: { $0.bundleID == details.bundleID }) {
+        } else if let recipe = waiting.first(where: { $0.bundleID == details.bundleID && $0.copyOf == nil }) {
             app.use(recipe)
             if let icon = recipe.icon, (try? icon.write(to: chosenIcon(for: id))) != nil { app.iconChosen = .now }
-            forget(recipe)
+            waiting.removeAll { $0.id == recipe.id }
+            saveWaiting()
+            old = recipe.id
         }
         apps.append(app)
         save()
+        if let old { makeWaitingCopies(of: id, was: old) }
         return app
     }
 
@@ -249,6 +319,11 @@ final class Library {
 
     func remove(_ id: UUID) {
         apps.removeAll { $0.id == id }
+        // The first copy takes its place, so that the others still get updates.
+        if let heir = apps.firstIndex(where: { $0.copyOf == id }) {
+            apps[heir].copyOf = nil
+            for index in apps.indices where apps[index].copyOf == id { apps[index].copyOf = apps[heir].id }
+        }
         save()
         try? FileManager.default.removeItem(at: ipa(for: id))
         for file in [icon(for: id), chosenIcon(for: id), previousIPA(for: id), previousIcon(for: id)] { try? FileManager.default.removeItem(at: file) }

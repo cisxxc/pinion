@@ -6,6 +6,9 @@ import UIKit
 
 @MainActor @Observable
 final class AppModel {
+    /// The same one for the app and for Shortcuts.
+    static let shared = AppModel()
+
     let library = Library()
     let certificates = CertificateStore()
     let localCertificate = LocalCertificate()
@@ -16,6 +19,7 @@ final class AppModel {
     let mods = ModStore()
     let own = OwnUpdate()
     let queue = InstallQueue()
+    @ObservationIgnored let live = LiveProgress()
 
     /// One at a time, so a file shared from another app can replace whatever is open.
     enum Sheet: Identifiable {
@@ -25,6 +29,7 @@ final class AppModel {
         case newSource
         case backup(URL)
         case queue
+        case link(PinionLink)
         /// Signing installed apps again, with this certificate.
         case resign(UUID?)
 
@@ -34,6 +39,7 @@ final class AppModel {
             case .newSource: "source"
             case .backup(let url): url.path
             case .queue: "queue"
+            case .link(let link): "\(link)"
             case .resign: "resign"
             case .newCertificate: "certificate"
             }
@@ -78,7 +84,13 @@ final class AppModel {
 
     init() {
         downloads.finish = { [weak self] in try await self?.finish($0, $1) }
-        downloads.onOver = { [weak self] in self?.startWanted() }
+        downloads.onOver = { [weak self] in
+            guard let self else { return }
+            startWanted()
+            live.update(self)
+        }
+        downloads.onProgress = { [weak self] in if let self { live.update(self, isProgress: true) } }
+        queue.onChange = { [weak self] in if let self { live.update(self) } }
         alerts.onOpen = { [weak self] identifier in
             if identifier.hasPrefix("certificate") || identifier == "test" {
                 self?.page = .settings
@@ -107,7 +119,8 @@ final class AppModel {
     var updates: [AppUpdate] {
         let os = UIDevice.current.systemVersion
         return library.apps.compactMap { app in
-            guard
+            // Copies are updated with the app they're of.
+            guard !library.isCopy(app),
                 let following = app.following, let feed = sources[following.source]?.feed,
                 let version = following.update(in: feed, osVersion: os), version.id != app.skipped,
                 let listing = following.find(in: feed)
@@ -118,7 +131,7 @@ final class AppModel {
 
     /// The app in the library that came from this listing.
     func libraryApp(for listing: SourceApp, from source: URL) -> LibraryApp? {
-        library.apps.first { $0.following?.source == source && $0.following?.bundleID == listing.bundleID && $0.following?.name == listing.name }
+        library.apps.first { !library.isCopy($0) && $0.following?.source == source && $0.following?.bundleID == listing.bundleID && $0.following?.name == listing.name }
     }
 
     func download(_ listing: SourceApp, _ version: SourceVersion, from source: URL, replacing: UUID? = nil) {
@@ -129,6 +142,21 @@ final class AppModel {
             replaces: replacing ?? libraryApp(for: listing, from: source)?.id,
             skips: latest.flatMap { $0.id == version.id ? nil : $0.id }
         ))
+    }
+
+    /// Gets an IPA that no source lists.
+    func download(_ url: URL, name: String, size: Int64?) {
+        downloads.start(DownloadRequest(name: name, url: url, size: size, following: Following(file: url, name: name), isLoose: true))
+    }
+
+    /// Where a file is listed, if one of the sources has it.
+    func listing(of url: URL) -> (app: SourceApp, version: SourceVersion, source: URL)? {
+        for source in sources.all {
+            for app in source.feed?.apps ?? [] {
+                if let version = app.versions.first(where: { $0.downloadURL == url }) { return (app, version, source.url) }
+            }
+        }
+        return nil
     }
 
     func update(_ update: AppUpdate) {
@@ -160,6 +188,13 @@ final class AppModel {
         guard sheet == nil || sheet?.id == Sheet.queue.id else { return }
         wanted = []
         installTogether(ids)
+    }
+
+    /// What's been downloaded and waits for Pinion to be opened.
+    var readyCount: Int { (ready == nil ? 0 : 1) + library.apps.count { wanted.contains($0.id) && ($0.awaitsInstall || $0.lastInstall == nil) } }
+
+    func duplicate(_ id: UUID) {
+        do { sheet = .signing(try library.duplicate(id)) } catch { problem = error.localizedDescription }
     }
 
     func installTogether(_ ids: [UUID]) {
@@ -202,7 +237,7 @@ final class AppModel {
     }
 
     /// The app in the library that Pinion updates itself with, if it's done so before.
-    private var ownApp: LibraryApp? { library.apps.first { $0.following?.source == OwnUpdate.address.url } }
+    private var ownApp: LibraryApp? { library.apps.first { $0.following?.source == OwnUpdate.address.url && !library.isCopy($0) } }
     var ownDownload: Downloads.Item? { own.listing.flatMap { downloads.item(for: $0, from: OwnUpdate.address.url) } }
 
     func updateOwn() {
@@ -223,12 +258,24 @@ final class AppModel {
             id = try await library.add(file, isDownload: true).id
         }
         guard let id, let app = library[id] else { return }
+        if request.isLoose == true {
+            if UIApplication.shared.applicationState == .active { showReady(id) } else {
+                ready = id
+                await alerts.tellReady(app.name)
+            }
+            return
+        }
         let isOwn = request.following.source == OwnUpdate.address.url
         library.update(id) {
             $0.following = request.following
             $0.skipped = request.skips
             // It has to take this app's place, whatever this one was signed as.
             if isOwn { $0.options.bundleID = Bundle.main.bundleIdentifier.flatMap { $0 == app.details.bundleID ? nil : $0 } }
+        }
+        for copy in library.copies(of: id) {
+            do { try await library.replace(copy.id, with: library.ipa(for: id)) } catch { continue }
+            library.update(copy.id) { ($0.following, $0.skipped) = (request.following, request.skips) }
+            if copy.lastInstall != nil { wanted.formUnion([id, copy.id]) }
         }
         // These are dealt with together.
         if wanted.contains(id) { return }
@@ -260,6 +307,7 @@ final class AppModel {
         if let ready { showReady(ready) }
         ready = nil
         startWanted()
+        live.update(self)
         await alerts.check()
         await alerts.remind(about: certificates.all)
         await sources.refreshIfOld()
@@ -345,6 +393,14 @@ final class AppModel {
 
     /// Takes any file Pinion understands, from the file picker or another app.
     func open(_ url: URL) {
+        // It would take the place of what's being installed.
+        guard !queue.isRunning else { return }
+        if url.scheme?.lowercased() == PinionLink.scheme {
+            if let link = PinionLink(url) { sheet = .link(link) } else if url.host() == "open" { page = .library } else {
+                problem = "Pinion doesn’t understand this link."
+            }
+            return
+        }
         switch url.pathExtension.lowercased() {
         case "ipa":
             Task {

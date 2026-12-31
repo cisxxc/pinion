@@ -86,6 +86,10 @@ Pick any accent colour, light or dark mode, and one of three icons.
 | **New certificate?** | Sign everything you've installed again, in one go |
 | **Second thoughts** | Go back to the version before an update |
 | **Your own icons** | Give any app a different name and icon |
+| **Two accounts?** | Duplicate an app, and both copies get its updates |
+| **More options** | Liquid Glass on or off, dark mode, Files, 120 Hz and more, where the app can use them |
+| **Live Activities** | Downloads and installs on the Lock Screen and in the Dynamic Island |
+| **Shortcuts** | Check for updates, or update everything |
 | **Mods** | Add `.dylib`, `.deb` or `.zip` files, and choose the apps they go into |
 | **Checks first** | Finds encrypted apps, expired certificates and lost permissions before signing |
 | **Several certificates** | Each with the days it has left, and a reminder before it ends |
@@ -107,7 +111,22 @@ https://raw.githubusercontent.com/cisxxc/pinion/main/source.json
 
 <br>
 
+## Links that open Pinion
+
+Put these on a website. Pinion shows what it is and where it's from before it gets anything.
+
+| | |
+| :-: | :-: |
+| Add a source | `pinion://source?url=https://example.com/apps.json` |
+| Get an app from a source | `pinion://install?source=https://example.com/apps.json&app=com.example.app` |
+| Get an IPA | `pinion://install?url=https://example.com/App.ipa` |
+
+<br>
+
 ## If something's wrong
+
+**Pinion won't install after an update**<br>
+Open it in the library, turn on **Remove Extensions**, and try again. That leaves out Live Activities, which some profiles don't allow.
 
 **iOS asks to install, but the app never appears**<br>
 Turn on **Compatible Installs** in Settings, and try again.

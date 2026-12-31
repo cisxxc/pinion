@@ -139,3 +139,21 @@ import Testing
         #expect(gone.update(in: feed, osVersion: "27.0") == nil)
     }
 }
+
+@Suite struct LinkTests {
+    private func link(_ text: String) -> PinionLink? { URL(string: text).flatMap { PinionLink($0) } }
+
+    @Test func readsLinks() throws {
+        let feed = try #require(SourceAddress("https://example.com/apps.json?a=1&b=2"))
+        #expect(link("pinion://source?url=https%3A%2F%2Fexample.com%2Fapps.json%3Fa%3D1%26b%3D2") == .source(feed))
+        #expect(link("pinion://source?url=https://example.com/apps.json?a=1&b=2") == .source(feed))
+        #expect(link("PINION://source/https://example.com/apps.json?a=1&b=2") == .source(feed))
+        #expect(link("pinion://install?url=https://example.com/A.ipa") == .file(URL(string: "https://example.com/A.ipa")!))
+        #expect(link("pinion://install?url=https://github.com/a/b/releases/download/v1/A.ipa") == .file(URL(string: "https://github.com/a/b/releases/download/v1/A.ipa")!))
+        #expect(link("pinion://install?url=https://github.com/a/b") == .source(.gitHub(owner: "a", repository: "b")))
+        #expect(link("pinion://install?source=https%3A%2F%2Fexample.com%2Fapps.json&app=com.demo")?.host == "example.com")
+    }
+
+    @Test(arguments: ["pinion://open", "pinion://install", "pinion://install?url=file:///etc/passwd", "pinion://source?url=javascript:1", "other://source?url=https://example.com"])
+    func refusesOthers(_ text: String) { #expect(link(text) == nil) }
+}

@@ -20,7 +20,7 @@ struct FakeIdentity: SigningIdentity {
 
 enum Fixture {
     /// The least that counts as an iPhone binary: a header, a page of code, and room for a signature.
-    static func binary(type: UInt32 = 2, codeSize: Int = 0x4000, extra: Int = 100, encrypted: Bool = false, libraries: [String] = []) -> Data {
+    static func binary(type: UInt32 = 2, codeSize: Int = 0x4000, extra: Int = 100, encrypted: Bool = false, libraries: [String] = [], sdk: UInt32? = nil) -> Data {
         func segment(_ name: String, at offset: Int, size: Int) -> [UInt8] {
             var bytes = [UInt8](repeating: 0, count: 72)
             bytes.set(UInt32(0x19), at: 0)
@@ -36,6 +36,11 @@ enum Fixture {
         info.set(UInt32(24), at: 4)
         info.set(UInt32(encrypted ? 1 : 0), at: 16)
         commands += info
+        if let sdk {
+            var command = [UInt8](repeating: 0, count: 24)
+            for (index, value) in [0x32, 24, 2, 15 << 16, sdk, 0].enumerated() { command.set(UInt32(value), at: index * 4) }
+            commands += command
+        }
         for library in libraries {
             var command = [UInt8](repeating: 0, count: 24) + Array(library.utf8) + [0]
             command += [UInt8](repeating: 0, count: command.count.rounded(upTo: 8) - command.count)
@@ -43,7 +48,7 @@ enum Fixture {
             commands += command
         }
         var header = [UInt8](repeating: 0, count: 32)
-        for (index, value) in [0xFEED_FACF, MachO.arm64, 0, type, UInt32(3 + libraries.count), UInt32(commands.count)].enumerated() {
+        for (index, value) in [0xFEED_FACF, MachO.arm64, 0, type, UInt32(3 + libraries.count + (sdk == nil ? 0 : 1)), UInt32(commands.count)].enumerated() {
             header.set(value, at: index * 4)
         }
         var file = header + commands
@@ -289,7 +294,9 @@ struct ReadSignature {
 @Suite struct DetailsTests {
     @Test func readsAnAppWithoutUnpackingIt() throws {
         let folder = try TemporaryFolder()
-        let (details, icon) = try AppDetails.read(from: Fixture.app(in: folder))
+        var (details, icon) = try AppDetails.read(from: Fixture.app(in: folder))
+        #expect(details.traits?.hasGlass == nil)
+        details.traits = nil
         #expect(details == AppDetails(
             name: "Demo", bundleID: "com.demo", version: "1.0", minimumOS: "15.0", families: [1, 2],
             platforms: [], isEncrypted: false, extensionCount: 1, permissions: []
@@ -372,5 +379,74 @@ struct ReadSignature {
         }
         let seal = try String(contentsOf: signed.app.appendingPathComponent("_CodeSignature/CodeResources"), encoding: .utf8)
         #expect(seal.contains("PinionIcon60x60@3x.png"))
+    }
+}
+
+@Suite struct ExtraOptionTests {
+    private func details(sdk: UInt32?, _ info: [String: Any] = [:]) throws -> AppDetails {
+        let folder = try TemporaryFolder()
+        let file = folder.url.appendingPathComponent("a")
+        try Fixture.binary(sdk: sdk).write(to: file)
+        return AppDetails(
+            name: "A", bundleID: "com.a", version: "1", minimumOS: "27.2", families: [2], platforms: [], isEncrypted: false, extensionCount: 0,
+            permissions: [], traits: AppTraits(info, sdk: try MachO(url: file).sdk)
+        )
+    }
+
+    @Test func onlyOffersWhatMakesADifference() throws {
+        let identity = try FakeIdentity()
+        let memory = "com.apple.developer.kernel.increased-memory-limit"
+        func offered(_ app: AppDetails, _ entitlements: [String: Any] = [:], isPad: Bool = false) throws -> [ExtraOption] {
+            ExtraOption.available(for: app, with: try Fixture.profile(for: identity, entitlements: entitlements), osVersion: "27.1", isPad: isPad, isSmoothScreen: true)
+        }
+        #expect(try details(sdk: 18 << 16).traits?.hasGlass == false)
+        #expect(try details(sdk: 26 << 16 | 2 << 8).traits?.sdk == "26.2")
+        #expect(try details(sdk: 26 << 16).traits?.hasGlass == true)
+        #expect(try details(sdk: 26 << 16, ["UIDesignRequiresCompatibility": true]).traits?.hasGlass == false)
+        #expect(try details(sdk: 27 << 16).traits?.hasGlass == nil)
+
+        #expect(try offered(details(sdk: 26 << 16), [memory: true]) == ExtraOption.allCases)
+        #expect(try offered(details(sdk: 27 << 16), isPad: true) == [.appearance, .files, .anyVersion])
+        // Apps from before Pinion read this are read again first.
+        var old = try details(sdk: 26 << 16)
+        old.traits = nil
+        #expect(try offered(old).isEmpty)
+    }
+
+    @Test func changesTheApp() throws {
+        let folder = try TemporaryFolder()
+        let identity = try FakeIdentity()
+        let memory = "com.apple.developer.kernel.increased-memory-limit"
+        let signer = try AppSigner(identity: identity, profile: Fixture.profile(for: identity, entitlements: [memory: true]))
+        var options = SigningOptions()
+        (options.usesGlass, options.appearance, options.sharesFiles, options.isSmooth) = (false, "Dark", true, true)
+        (options.getsMoreMemory, options.runsOnAnyDevice, options.runsOnAnyVersion) = (true, true, true)
+        let signed = try signer.sign(ipa: Fixture.app(in: folder), in: folder.url.appendingPathComponent("out"), options: options)
+        func info(_ path: String) throws -> [String: Any] {
+            try #require(PropertyListSerialization.propertyList(from: Data(contentsOf: signed.app.appendingPathComponent(path + "Info.plist")), format: nil) as? [String: Any])
+        }
+        let app = try info("")
+        #expect(app["UIDesignRequiresCompatibility"] as? Bool == true && app["UIUserInterfaceStyle"] as? String == "Dark")
+        #expect(app["UIFileSharingEnabled"] as? Bool == true && app["CADisableMinimumFrameDurationOnPhone"] as? Bool == true)
+        #expect(app["UIDeviceFamily"] as? [Int] == [1, 2])
+        #expect(try info("PlugIns/W.appex/")["MinimumOSVersion"] as? String == "15.0")
+        #expect(MachO.entitlements(of: signed.app.appendingPathComponent("Demo"))[memory] as? Bool == true)
+        #expect(MachO.entitlements(of: signed.app.appendingPathComponent("PlugIns/W.appex/W"))[memory] == nil)
+    }
+
+    @Test func raisesTheSDK() throws {
+        let folder = try TemporaryFolder()
+        let file = folder.url.appendingPathComponent("a")
+        try Fixture.binary(sdk: 18 << 16 | 1 << 8).write(to: file)
+        try MachO.raiseSDK(of: file, to: 26)
+        #expect(try MachO(url: file).sdk == "26.0")
+        try Fixture.binary(sdk: 26 << 16 | 4 << 8).write(to: file)
+        try MachO.raiseSDK(of: file, to: 26)
+        #expect(try MachO(url: file).sdk == "26.4")
+    }
+
+    @Test func readsOptionsFromBefore() throws {
+        let options = try JSONDecoder().decode(SigningOptions.self, from: Data(#"{"removesExtensions":true,"name":"A"}"#.utf8))
+        #expect(options == SigningOptions(name: "A", removesExtensions: true))
     }
 }

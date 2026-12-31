@@ -24,6 +24,14 @@ public struct Following: Codable, Sendable, Equatable {
         self.date = date
     }
 
+    /// For a file that came from a link, which no source lists.
+    public init(file: URL, name: String) {
+        source = file
+        bundleID = ""
+        self.name = name
+        version = ""
+    }
+
     /// The same as the version's own `id`.
     public var versionID: String { SourceVersion.id(version, build, date) }
 
