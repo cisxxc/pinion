@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.13.0",
+          "buildVersion": "1",
+          "date": "2026-12-31T05:05:49Z",
+          "localizedDescription": "**Source Library:** the Sources tab now has a small library to pick from, with LiveContainer (stable and nightly), emulators, tools, modified apps and other signers. Each one shows what it has right now, and you can look at its apps before adding it. Nothing is added until you choose it.\n\n**Better GitHub projects:** apps from GitHub now have their real icon, taken from inside the IPA, and the project's description. What's new is easy to read, without the Markdown, and has its own place on each app's page.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.13.0/Pinion.ipa",
+          "size": 3747504,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.12.0",
           "buildVersion": "1",
           "date": "2026-12-31T04:28:08Z",
