@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.17.0",
+          "buildVersion": "1",
+          "date": "2026-12-31T21:27:53Z",
+          "localizedDescription": "Free accounts: apps can stay for longer than a week, and make room for each other.\n\n• Renew for Another Week: takes seconds, as the app isn't installed again. Nothing in it changes.\n• Renew by Itself: whenever Pinion is open and can reach your iPhone, apps with less than four days left get another week. You can turn it off in Settings › Apple Account.\n• Renew Apps in Shortcuts, for doing it every day without opening Pinion.\n• See which apps take up the three places and how long they last, and remove one to make room.\n• Remove and Keep Its Data: files and settings are put back when you install the app again. You may have to sign in again.\n• Steps for turning the VPN on together with Pinion, in Settings › Apple Account › Turn It On by Itself.\n• Reaching the iPhone works better after Pinion has been in the background.\n\nRenewing and keeping data are new, so try them with an app that doesn't matter much first.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.17.0/Pinion.ipa",
+          "size": 8906291,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.16.2",
           "buildVersion": "1",
           "date": "2026-12-31T19:11:34Z",
