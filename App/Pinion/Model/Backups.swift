@@ -60,6 +60,10 @@ struct Backup: Codable, Sendable {
     var mods: [SavedMod]?
     var authority: Data?
     var gitHubToken: String?
+    /// The Apple Account, the pairing and the VPN's keys, as they are in the keychain.
+    var account: [String: Data]?
+    /// Which iPhone they're for.
+    var device: String?
 }
 
 /// The parts that people can choose between.
@@ -125,6 +129,8 @@ extension AppModel {
             backup.certificates = certificates.all.map { .init(id: $0.id, files: $0.files, isPreferred: $0.id == certificates.preferred?.id) }
             backup.authority = try localCertificate.authority?.saved()
             backup.gitHubToken = GitHubAccess.token
+            backup.account = Dictionary(uniqueKeysWithValues: Self.accountItems.compactMap { name in Keychain.general.read(name).map { (name, $0) } })
+            backup.device = link.pairing?.model
         }
         var files: [(from: URL, to: String)] = []
         if parts.mods {
@@ -210,6 +216,13 @@ extension AppModel {
                 }
             }
             if let authority = backup.authority { localCertificate.restore(authority) }
+            for (name, data) in backup.account ?? [:] where Self.accountItems.contains(name) && Keychain.general.read(name) == nil {
+                // A pairing is for one iPhone, and another one has to make its own.
+                if name == "pairing", backup.device != Self.machine { continue }
+                try? Keychain.general.write(data, name)
+            }
+            accounts.load()
+            link.load()
             if GitHubAccess.token == nil, let token = backup.gitHubToken { try? GitHubAccess.save(token) }
         }
         // Before the apps, which refer to them.
@@ -236,6 +249,15 @@ extension AppModel {
         Task { await refresh() }
         return problems
     }
+
+    private static let accountItems = ["account", "accountState", "pairing", "loopback", "loopbackFile"]
+
+    /// Such as `iPhone18,1`.
+    static let machine: String = {
+        var system = utsname()
+        uname(&system)
+        return withUnsafeBytes(of: &system.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+    }()
 
     private nonisolated static var encoder: JSONEncoder {
         let encoder = JSONEncoder()

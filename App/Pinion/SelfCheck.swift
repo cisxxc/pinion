@@ -29,6 +29,12 @@ enum SelfCheck {
             return try? file.resourceValues(forKeys: [.contentTypeKey]).contentType
         }
         var lines: [String] = []
+        // Something that's written has to be there again, and gathering mustn't lose it.
+        let secret = Data("secret".utf8)
+        do { try Keychain.general.write(secret, "check") } catch { lines.append("error: \(error.localizedDescription)") }
+        let moved = Keychain.gather()
+        lines.append(Keychain.general.read("check") == secret ? "keychain: kept, \(moved) moved" : "error: the keychain lost something")
+        Keychain.general.delete("check")
         for files in PickableFiles.allCases where files != .folder {
             let allowed = files.types
             func isAllowed(_ name: String) -> Bool { type(name).map { type in allowed.contains { type.conforms(to: $0) } } ?? false }

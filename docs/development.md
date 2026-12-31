@@ -67,6 +67,7 @@ When something in `Core` changes, run **Actions › Core** with the next number,
 
 - Rows in lists use `AdaptiveRow` and `oneLine()`, so that they still work with the biggest text sizes.
 - Icons of library apps come from `IconCache`. Reading them from disk while a list scrolls makes it stutter.
+- Secrets go through `Keychain`, which keeps them in the group named after Pinion's own identifier. The default group depends on who signed the app, so an update by another tool would lose them.
 - Anything that can't be undone asks first, or needs more than one swipe.
 
 ## Limits for now

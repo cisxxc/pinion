@@ -102,7 +102,7 @@ struct ResignView: View {
 
     var body: some View {
         let chosen = installed.filter { !left.contains($0.id) }
-        let own = model.canReinstallOwn
+        let own = model.canReinstallOwn && certificate?.profile.teamID == OwnSignature.profile?.teamID ?? certificate?.profile.teamID
         let moving = chosen.filter { model.startsOver($0, with: certificate) != nil }
         NavigationStack {
             Form {

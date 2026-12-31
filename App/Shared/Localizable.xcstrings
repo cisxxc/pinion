@@ -10336,6 +10336,59 @@
     }
    }
   },
+  "Choose the certificate that it was installed with. To change accounts, export a backup with a password first, and import it in the new one.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر الشهادة التي ثُبّت بها. لتغيير الحساب، صدّر أولًا نسخة احتياطية بكلمة سر ثم استوردها في الجديد."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wähle das Zertifikat, mit dem es installiert wurde. Um den Account zu wechseln, exportiere zuerst ein Backup mit Passwort und importiere es im neuen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elige el certificado con el que se instaló. Para cambiar de cuenta, exporta antes una copia con contraseña e impórtala en el nuevo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisissez le certificat avec lequel il a été installé. Pour changer de compte, exportez d’abord une sauvegarde avec mot de passe, puis importez-la dans le nouveau."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "インストールに使った証明書を選んでください。アカウントを変えるには、先にパスワード付きのバックアップを書き出し、新しいほうで読み込みます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolha o certificado com que ele foi instalado. Para mudar de conta, exporte antes um backup com senha e importe-o no novo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выберите сертификат, с которым он был установлен. Чтобы сменить аккаунт, сначала экспортируйте резервную копию с паролем и импортируйте её в новом."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "请选择安装它时所用的证书。若要更换账户，请先导出带密码的备份，然后在新的 Pinion 中导入。"
+     }
+    }
+   }
+  },
   "Clear": {
    "extractionState": "manual",
    "localizations": {
@@ -42417,6 +42470,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "此 IPA 中没有 App。"
+     }
+    }
+   }
+  },
+  "This Pinion was installed with another account. iOS doesn’t replace it with one from this certificate, or puts a second one beside it that knows nothing of what you’ve set up.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ثُبّت Pinion هذا بحساب آخر. لا يستبدله iOS بنسخة من هذه الشهادة، أو يضع بجانبه نسخة ثانية لا تعرف شيئًا عما أعددته."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieses Pinion wurde mit einem anderen Account installiert. iOS ersetzt es nicht durch eines von diesem Zertifikat oder legt ein zweites daneben, das nichts von deinen Einstellungen weiß."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este Pinion se instaló con otra cuenta. iOS no lo sustituye por uno de este certificado, o pone otro al lado que no sabe nada de lo que has configurado."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce Pinion a été installé avec un autre compte. iOS ne le remplace pas par un Pinion signé avec ce certificat, ou en place un second à côté qui ignore tout de vos réglages."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このPinionは別のアカウントでインストールされました。iOSはこの証明書のPinionで置き換えないか、設定内容を引き継がない2つ目のPinionを並べてインストールします。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este Pinion foi instalado com outra conta. O iOS não o substitui por um deste certificado, ou coloca um segundo ao lado que não sabe nada do que você configurou."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Этот Pinion установлен с другим аккаунтом. iOS не заменит его версией с этим сертификатом или поставит рядом вторую, которая ничего не знает о ваших настройках."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此 Pinion 是用另一个账户安装的。iOS 不会用此证书签名的版本替换它，或者会在旁边安装第二个完全没有你的设置的 Pinion。"
      }
     }
    }

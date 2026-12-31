@@ -47,6 +47,13 @@ struct SigningSheet: View {
             Form {
                 header
                 changesSection
+                if model.isOtherPinion(current, with: certificate) {
+                    Section {
+                        Label("This Pinion was installed with another account. iOS doesn’t replace it with one from this certificate, or puts a second one beside it that knows nothing of what you’ve set up.", systemImage: "exclamationmark.triangle.fill").font(.subheadline).foregroundStyle(.orange)
+                    } footer: {
+                        Text("Choose the certificate that it was installed with. To change accounts, export a backup with a password first, and import it in the new one.")
+                    }
+                }
                 if !checks.isEmpty {
                     Section {
                         ForEach(checks) { check in

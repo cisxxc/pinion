@@ -24,10 +24,7 @@ extension AppModel {
         func date(_ date: Date) -> String { date.formatted(.iso8601.year().month().day()) }
 
         lines.append("# Pinion \(OwnUpdate.currentVersion)")
-        var system = utsname()
-        uname(&system)
-        let machine = withUnsafeBytes(of: &system.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
-        lines.append("\(machine), iOS \(UIDevice.current.systemVersion), \(Locale.current.language.languageCode?.identifier ?? "?"), \(ProcessInfo.processInfo.isLowPowerModeEnabled ? "Low Power Mode" : "normal power")")
+        lines.append("\(Self.machine), iOS \(UIDevice.current.systemVersion), \(Locale.current.language.languageCode?.identifier ?? "?"), \(ProcessInfo.processInfo.isLowPowerModeEnabled ? "Low Power Mode" : "normal power")")
         if let own = OwnSignature.profile { lines.append("Signed with a \(own.isFree ? "free" : own.kind.rawValue) profile until \(date(ownExpires ?? own.expires)), as \(Bundle.main.bundleIdentifier ?? "?")") }
         let free = (try? URL.documentsDirectory.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]).volumeAvailableCapacityForImportantUsage) ?? nil
         if let free { lines.append("Free space: \(free.formatted(.byteCount(style: .file)))") }

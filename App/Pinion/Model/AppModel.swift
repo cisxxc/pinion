@@ -260,6 +260,18 @@ final class AppModel {
         sheet = .queue
     }
 
+    /// iOS only replaces Pinion with one from the same team, so that's the certificate to update it with.
+    private func ownCertificate(or wished: UUID?) -> UUID? {
+        guard let team = OwnSignature.profile?.teamID, certificates[wished ?? certificates.preferred?.id]?.profile.teamID != team else { return wished }
+        return certificates.all.first { $0.profile.teamID == team && $0.reach > .now && !certificates.revoked.contains($0.id) }?.id ?? wished
+    }
+
+    /// Signed like this, it wouldn't take this one's place. It would know nothing of what's in here.
+    func isOtherPinion(_ app: LibraryApp, with certificate: SavedCertificate?) -> Bool {
+        guard isOwn(app), let team = OwnSignature.profile?.teamID, let certificate else { return false }
+        return certificate.profile.teamID != team
+    }
+
     /// Pinion can sign itself again from its own source, if it isn't in the library already.
     var canReinstallOwn: Bool { ownApp == nil && own.listing != nil }
 
@@ -379,7 +391,10 @@ final class AppModel {
             $0.following = request.following
             $0.skipped = request.skips
             // It has to take this app's place, whatever this one was signed as.
-            if isOwn { ($0.options.ppqSuffix, $0.options.bundleID) = (nil, Bundle.main.bundleIdentifier.flatMap { $0 == app.details.bundleID ? nil : $0 }) }
+            if isOwn {
+                ($0.options.ppqSuffix, $0.options.bundleID) = (nil, Bundle.main.bundleIdentifier)
+                $0.certificateID = ownCertificate(or: $0.certificateID)
+            }
         }
         for copy in library.copies(of: id) {
             do { try await library.replace(copy.id, with: library.ipa(for: id)) } catch { continue }
@@ -395,7 +410,7 @@ final class AppModel {
         }
         if isOwn, wantsOwn {
             wantsOwn = false
-            library.update(id) { $0.certificateID = certificates.preferred?.id }
+            library.update(id) { $0.certificateID = ownCertificate(or: certificates.preferred?.id) }
             wanted.insert(id)
             return
         }
@@ -412,11 +427,12 @@ final class AppModel {
         let others = downloads.items.contains { $0.isActive && $0.state != .adding }
         guard sheet == nil, !installer.isBusy, !others, let app = library[id] else { return }
         // Something that was installed before has been set up, so all that's left is to do it again.
-        sheet = .signing(app, installs: !app.needsLook && (app.lastInstall != nil || app.id == ownApp?.id))
+        sheet = .signing(app, installs: !app.needsLook && !isOtherPinion(app, with: certificates[app.certificateID] ?? certificates.preferred) && (app.lastInstall != nil || app.id == ownApp?.id))
     }
 
     func becameActive() async {
         takeShared()
+        Keychain.gather()
         certificates.loadIfMissing()
         accounts.load()
         link.load()
