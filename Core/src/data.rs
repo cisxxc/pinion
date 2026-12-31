@@ -135,6 +135,55 @@ async fn copy_out(adapter: &mut impl RsdProvider, handshake: &mut RsdHandshake, 
     Ok(copied)
 }
 
+#[derive(Deserialize)]
+pub struct Send {
+    #[serde(flatten)]
+    connection: Connection,
+    app: String,
+    file: PathBuf,
+}
+
+/// Where a file goes in an app that's given one.
+const INBOX: &str = "/Documents/Pinion";
+
+/// Puts a file where an app can find it, and takes away the one from the last time.
+pub async fn send(request: Send, teller: Teller) -> Result<Copied, Problem> {
+    let Connected { mut adapter, mut handshake } = connect(&request.connection, teller).await?;
+    drop_off(&mut adapter, &mut handshake, &request.app, &request.file, teller).await
+}
+
+async fn drop_off(adapter: &mut impl RsdProvider, handshake: &mut RsdHandshake, app: &str, file: &Path, teller: Teller) -> Result<Copied, Problem> {
+    let failed = Problem::during("data");
+    let mut client = open(adapter, handshake, app).await?;
+    match client.list_dir(INBOX).await {
+        Ok(names) => {
+            for name in names.iter().filter(|n| *n != "." && *n != "..") {
+                let _ = client.remove(format!("{INBOX}/{name}")).await;
+            }
+        }
+        Err(error) if is_about_file(&error) => {}
+        Err(error) => return Err(failed(error)),
+    }
+    match client.mk_dir(INBOX).await {
+        Err(error) if !is_about_file(&error) => return Err(failed(error)),
+        _ => {}
+    }
+    let name = file.file_name().ok_or_else(|| Problem::new("internal", "No name"))?.to_string_lossy();
+    let mut output = client.open(format!("{INBOX}/{name}"), AfcFopenMode::WrOnly).await.map_err(&failed)?;
+    let (mut input, mut part, mut copied) = (fs::File::open(file).map_err(local)?, vec![0; PART], Copied::default());
+    loop {
+        let count = input.read(&mut part).map_err(local)?;
+        if count == 0 {
+            break;
+        }
+        output.write_entire(&part[..count]).await.map_err(&failed)?;
+        copied.add(count, teller);
+    }
+    output.close().await.map_err(&failed)?;
+    copied.files = 1;
+    Ok(copied)
+}
+
 async fn copy_in(adapter: &mut impl RsdProvider, handshake: &mut RsdHandshake, app: &str, folder: &Path, teller: Teller) -> Result<Copied, Problem> {
     let failed = Problem::during("data");
     let mut client = open(adapter, handshake, app).await?;
@@ -218,6 +267,14 @@ mod tests {
             assert_eq!(back["/Documents/a folder/größe.bin"].as_ref().unwrap(), &big);
             assert_eq!(back["/Library/Preferences/com.demo.plist"].as_deref(), Some(&b"settings"[..]));
             assert_eq!(back["/Documents/empty"], Some(vec![]));
+            drop(back);
+
+            let file = std::env::temp_dir().join("Some App.ipa");
+            fs::write(&file, &big).unwrap();
+            for _ in 0..2 {
+                drop_off(&mut phone(&empty), &mut fake_handshake(), "com.demo", &file, Teller::NONE).await.unwrap();
+                assert_eq!(empty.lock().unwrap()["/Documents/Pinion/Some App.ipa"].as_ref().unwrap(), &big);
+            }
         });
     }
 }

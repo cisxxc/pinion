@@ -185,13 +185,15 @@ struct App {
     id: String,
     name: String,
     version: String,
+    /// Where iOS keeps what it saves.
+    container: Option<String>,
     /// Who it's signed by, such as `Apple Development: Robin (ABCDE12345)`.
     signer: Option<String>,
 }
 
 fn app(id: &str, info: &plist::Value) -> App {
     let text = |key: &str| info.as_dictionary().and_then(|i| i.get(key)).and_then(|v| v.as_string()).map(str::to_string);
-    App { id: id.into(), name: text("CFBundleDisplayName").or(text("CFBundleName")).unwrap_or_else(|| id.into()), version: text("CFBundleShortVersionString").unwrap_or_default(), signer: text("SignerIdentity") }
+    App { id: id.into(), name: text("CFBundleDisplayName").or(text("CFBundleName")).unwrap_or_else(|| id.into()), version: text("CFBundleShortVersionString").unwrap_or_default(), container: text("Container"), signer: text("SignerIdentity") }
 }
 
 pub async fn look(request: Connection) -> Result<Device, Problem> {

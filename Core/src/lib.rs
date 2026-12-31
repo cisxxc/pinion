@@ -188,6 +188,21 @@ pub unsafe extern "C" fn pinion_put_back(request: *const c_char, tell: Option<Te
 /// # Safety
 /// `request` has to be text.
 #[unsafe(no_mangle)]
+pub unsafe extern "C" fn pinion_app_ids(request: *const c_char) -> *mut c_char {
+    call(request, account::app_ids)
+}
+
+/// # Safety
+/// `request` has to be text, and `context` whatever `tell` expects.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn pinion_send(request: *const c_char, tell: Option<Tell>, context: *mut c_void) -> *mut c_char {
+    let teller = Teller(tell, Context(context));
+    call(request, async |request| data::send(request, teller).await)
+}
+
+/// # Safety
+/// `request` has to be text.
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn pinion_loopback(request: *const c_char) -> *mut c_char {
     call(request, loopback::handle)
 }

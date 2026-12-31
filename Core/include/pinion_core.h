@@ -19,6 +19,8 @@ char *pinion_remove(const char *request);
 char *pinion_renew(const char *request);
 char *pinion_save(const char *request, pinion_tell tell, void *context);
 char *pinion_put_back(const char *request, pinion_tell tell, void *context);
+char *pinion_app_ids(const char *request);
+char *pinion_send(const char *request, pinion_tell tell, void *context);
 char *pinion_loopback(const char *request);
 void pinion_cancel(const char *id);
 void pinion_free(char *answer);

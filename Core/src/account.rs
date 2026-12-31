@@ -3,6 +3,7 @@
 use std::{
     collections::HashMap,
     sync::{Arc, Mutex},
+    time::{SystemTime, UNIX_EPOCH},
 };
 
 use base64::{Engine, prelude::BASE64_STANDARD};
@@ -207,19 +208,58 @@ pub struct Prepared {
 }
 
 #[derive(Serialize)]
-struct AppIDs {
+pub struct AppIDs {
     /// How many more can be made this week. Missing for paid teams, which have no limit.
     left: Option<i64>,
     max: Option<u64>,
+    known: Vec<KnownID>,
+}
+
+#[derive(Serialize)]
+struct KnownID {
+    id: String,
+    name: String,
+    /// In seconds since 1970. After that it can be made again, or another one in its place.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    ends: Option<u64>,
+}
+
+impl From<&AppId> for KnownID {
+    fn from(app_id: &AppId) -> Self {
+        let ends = app_id.expiration_date.and_then(|d| SystemTime::from(d).duration_since(UNIX_EPOCH).ok()).map(|d| d.as_secs());
+        KnownID { id: app_id.identifier.clone(), name: app_id.name.clone(), ends }
+    }
+}
+
+#[derive(Deserialize)]
+pub struct List {
+    session: Session,
+    #[serde(default)]
+    state: State,
+    server: Option<String>,
+    team: String,
+}
+
+/// Every app ID that the account has at the moment.
+pub async fn app_ids(request: List) -> Result<AppIDs, Problem> {
+    let store = Store(Arc::new(Mutex::new(request.state)));
+    let mut developer = developer(&store, &request.server, request.session).await?;
+    let teams = developer.list_teams().await.map_err(signed_out)?;
+    let team = teams.iter().find(|t| t.team_id == request.team).ok_or_else(|| Problem::new("noTeam", "This Apple Account has no developer team"))?;
+    let all = developer.list_app_ids(team, None).await?;
+    Ok(AppIDs { left: all.available_quantity, max: all.max_quantity, known: all.app_ids.iter().map(KnownID::from).collect() })
+}
+
+async fn developer(store: &Store, server: &Option<String>, session: Session) -> Result<DeveloperSession, Problem> {
+    let anisette = AnisetteDataGenerator::new(Arc::new(RwLock::new(provider(store, server)?)));
+    let client = GrandSlam::new(anisette.get_client_info().await?, false, None).await?;
+    let token = AppToken { token: session.token, duration: session.duration, expiry: session.expiry };
+    Ok(DeveloperSession::new(token, session.adsid, client.into(), anisette))
 }
 
 pub async fn prepare(request: Prepare) -> Result<Prepared, Problem> {
     let store = Store(Arc::new(Mutex::new(request.state)));
-    let provider = provider(&store, &request.server)?;
-    let anisette = AnisetteDataGenerator::new(Arc::new(RwLock::new(provider)));
-    let client = GrandSlam::new(anisette.get_client_info().await?, false, None).await?;
-    let token = AppToken { token: request.session.token, duration: request.session.duration, expiry: request.session.expiry };
-    let mut developer = DeveloperSession::new(token, request.session.adsid, client.into(), anisette);
+    let mut developer = developer(&store, &request.server, request.session).await?;
 
     let teams = developer.list_teams().await.map_err(signed_out)?;
     let team = teams.iter().find(|t| t.team_id == request.team).or(teams.first()).ok_or_else(|| Problem::new("noTeam", "This Apple Account has no developer team"))?;
@@ -241,6 +281,7 @@ pub async fn prepare(request: Prepare) -> Result<Prepared, Problem> {
     }
 
     let (mut profiles, mut problems) = (Vec::new(), Vec::new());
+    let mut ids: Vec<KnownID> = known.app_ids.iter().map(KnownID::from).collect();
     // The app and its extensions share one, whatever theirs was called. It's the first thing in most that share anything at all.
     let group = match request.bundles.iter().any(|b| b.permissions.iter().any(|p| p == GROUPS)) {
         true => match developer.ensure_app_group(team, &request.bundles[0].name, &format!("group.{}", request.bundles[0].id), None).await {
@@ -255,7 +296,11 @@ pub async fn prepare(request: Prepare) -> Result<Prepared, Problem> {
     for bundle in chosen {
         let mut app_id: AppId = match find(&bundle.id) {
             Some(app_id) => app_id,
-            None => developer.add_app_id(team, &bundle.name, &bundle.id, None).await?,
+            None => {
+                let new = developer.add_app_id(team, &bundle.name, &bundle.id, None).await?;
+                ids.push(KnownID::from(&new));
+                new
+            }
         };
         if let Some(group) = group.as_ref().filter(|_| bundle.permissions.iter().any(|p| p == GROUPS)) {
             let result = async {
@@ -286,7 +331,7 @@ pub async fn prepare(request: Prepare) -> Result<Prepared, Problem> {
         p12: BASE64_STANDARD.encode(identity.as_p12(&password).await?),
         password,
         profiles,
-        app_ids: AppIDs { left: known.available_quantity.map(|left| left - missing), max: known.max_quantity },
+        app_ids: AppIDs { left: known.available_quantity.map(|left| left - missing), max: known.max_quantity, known: ids },
         without,
         problems,
         state: store.all(),
