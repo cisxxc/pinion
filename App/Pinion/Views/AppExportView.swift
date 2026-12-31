@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Signs several apps and makes a file of each.
-struct ExportView: View {
+struct AppExportView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let ids: [UUID]

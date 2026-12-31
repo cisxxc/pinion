@@ -29,7 +29,7 @@ struct RootView: View {
                 case .certificate(let id): CertificateView(id: id)
                 case .link(let link): LinkView(link: link)
                 case .compare(let update): CompareView(update: update)
-                case .export(let ids): ExportView(ids: ids)
+                case .export(let ids): AppExportView(ids: ids)
                 case .resign(let certificate, let only): ResignView(certificateID: certificate, only: only)
                 }
             }
