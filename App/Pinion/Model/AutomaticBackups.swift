@@ -9,7 +9,7 @@ final class AutomaticBackups {
     private static let isOnKey = "backsUpByItself", lastKey = "lastBackup", folderKey = "backupFolder", copiesKey = "backupCopies"
     private static let account = "backupPassword"
     /// How many to keep, in each place.
-    private static let kept = 4
+    private nonisolated static let kept = 4
 
     private(set) var isOn = UserDefaults.standard.bool(forKey: isOnKey)
     private(set) var last = UserDefaults.standard.object(forKey: lastKey) as? Date
