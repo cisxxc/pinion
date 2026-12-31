@@ -60,7 +60,8 @@ extension AppModel {
         // Installs from before 0.17 don't say which one it was, but it can't have been one that wasn't made yet.
         guard install.signer.map({ $0 == certificate.fingerprint }) ?? (certificate.starts < install.date) else { return nil }
         let profiles = certificate.profiles.filter { profile in
-            profile.onlyBundleID.map { $0 == install.bundleID || $0.hasPrefix(install.bundleID + ".") } ?? false
+            guard let id = profile.onlyBundleID else { return false }
+            return install.profiles?.contains(id) ?? (id == install.bundleID || id.hasPrefix(install.bundleID + "."))
         }
         guard profiles.contains(where: { $0.onlyBundleID == install.bundleID }) else { return nil }
         return Installed(id: app.id, name: app.name, profiles: profiles, expires: install.expires, signers: [certificate.der])

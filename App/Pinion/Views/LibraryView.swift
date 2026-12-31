@@ -477,7 +477,7 @@ struct SetupSection: View {
                 }
             }
             if model.certificates.all.isEmpty {
-                NavigationLink { Locked { AccountView() } } label: {
+                NavigationLink { Locked { AccountGuideView() } } label: {
                     row("Or use an Apple Account", "Free ones work too, for three apps at a time", "person.crop.circle")
                 }
             }

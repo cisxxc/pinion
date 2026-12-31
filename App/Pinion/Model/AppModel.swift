@@ -24,6 +24,8 @@ final class AppModel {
     let crashes = CrashReports()
     let renewals = Renewals()
     let saved = SavedDataStore()
+    let moves = Moves()
+    let setup = AccountSetup()
     let accounts = AccountStore()
     @ObservationIgnored let live = LiveProgress()
 
@@ -65,7 +67,7 @@ final class AppModel {
     enum SettingsRoute {
         case appearance, export, about, notifications, certificates, account, vpn
         #if DEBUG
-        case places
+        case places, guide, container, report
         #endif
     }
 
@@ -292,8 +294,9 @@ final class AppModel {
         let options = used(app.options, with: certificate)
         if accounts.owns(certificate) {
             let ipa = library.ipa(for: id)
-            let needs = try await Task.detached(priority: .userInitiated) { try BundleNeeds.all(in: ipa, options: options) }.value
-            certificate = try await accounts.prepare(needs, link: link, certificates: certificates)
+            var needs = try await Task.detached(priority: .userInitiated) { try BundleNeeds.all(in: ipa, options: options) }.value
+            if certificate.isFree, AccountStore.sharesID { needs = BundleNeeds.shared(needs) }
+            certificate = try await accounts.prepare(needs, link: link, certificates: certificates).limited(to: Set(needs.map(\.id)))
         }
         return (app, options, certificate, icon, try modsToSign(app, with: certificate))
     }
@@ -306,11 +309,21 @@ final class AppModel {
         if isDirect, link.pairing == nil { throw SigningError(String(localized: "Pair this iPhone in Settings › Apple Account first.")) }
         guard isDirect || localCertificate.isTrusted && localCertificate.authority != nil else { throw SigningError(String(localized: "Allow Local Installs in Settings first.")) }
         // Both would ask Apple for things at once.
-        while renewals.isBusy { try? await Task.sleep(for: .milliseconds(200)) }
+        while renewals.isBusy || moves.isBusy { try? await Task.sleep(for: .milliseconds(200)) }
         guard !installer.isBusy else { return }
         installer.prepare(wanted)
+        // Only if it's still true, as the certificate can have been changed since.
+        let move = moves.wanted[id].flatMap { startsOver(wanted, with: chosen) == $0.from ? $0 : nil }
         let ready: Ready
-        do { ready = try await prepare(id) } catch {
+        do {
+            if let move { try await beginMove(id, move) }
+            ready = try await prepare(id)
+            // iOS doesn't replace an app from one team with one from another.
+            if let move, ready.options.bundleID(for: wanted.details.bundleID) == move.from {
+                try await link.remove(move.from)
+                library.update(id) { $0.lastInstall = nil }
+            }
+        } catch {
             if installer.step(for: id) == .preparing { installer.finish() }
             throw error
         }
@@ -319,8 +332,13 @@ final class AppModel {
         await installer.install(
             ready.app, options: ready.options, ipa: library.ipa(for: id), icon: ready.icon, mods: ready.mods, with: ready.certificate, authority: localCertificate.authority, link: isDirect ? link : nil, library: library,
             // Before anyone can open it, or it would start from nothing. Not into one that was there all along, which has newer data.
-            afterwards: isDirect && wanted.lastInstall == nil && saved.all[id] != nil ? { [weak self] in try await self?.putBack(id) ?? "" } : nil
+            afterwards: !isDirect || saved.all[id] == nil ? nil : move.map { move in { [weak self] in try await self?.finishMove(id, move) ?? "" } }
+                ?? (wanted.lastInstall == nil ? { [weak self] in try await self?.putBack(id) ?? "" } : nil)
         )
+        let new = ready.options.bundleID(for: wanted.details.bundleID)
+        // What was kept from before goes back in as well, if there's a way to do it.
+        let kept = wanted.lastInstall == nil && saved.all[id] != nil && link.status == .ready ? Moves.Move(from: new, removesOld: false) : nil
+        if !isDirect, let move = move ?? kept, installer.step(for: id)?.isFinished == false { followMove(id, move, as: new) }
         if isDirect { await remind() }
     }
 

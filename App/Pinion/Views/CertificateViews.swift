@@ -145,7 +145,7 @@ struct CertificateView: View {
                         Section {
                             Button("Give to LiveContainer", systemImage: "shippingbox.and.arrow.backward") { isGiving = true }
                                 .confirmationDialog("Give LiveContainer this certificate?", isPresented: $isGiving, titleVisibility: .visible) {
-                                    Button("Give It") { Task { await model.giveToLiveContainer(certificate) } }
+                                    Button("Give It") { Task { do { try await model.giveToLiveContainer(certificate) } catch { problem = error.said } } }
                                 } message: {
                                     Text("It gets the private key and its password. Only do this with a LiveContainer that you installed yourself.")
                                 }

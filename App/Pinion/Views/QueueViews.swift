@@ -90,6 +90,7 @@ struct ResignView: View {
     var only: [UUID]?
     @State private var left: Set<UUID> = []
     @State private var includesOwn = true
+    @State private var brings = true
 
     private var certificate: SavedCertificate? { model.certificates[certificateID] ?? model.certificates.preferred }
     private func usesIt(_ app: LibraryApp) -> Bool { app.lastInstall.map { install in certificate.map { install.expires == $0.expires(for: install.bundleID) && !isRenewed($0) } ?? false } ?? false }
@@ -102,6 +103,7 @@ struct ResignView: View {
     var body: some View {
         let chosen = installed.filter { !left.contains($0.id) }
         let own = model.canReinstallOwn
+        let moving = chosen.filter { model.startsOver($0, with: certificate) != nil }
         NavigationStack {
             Form {
                 Section {
@@ -130,7 +132,18 @@ struct ResignView: View {
                 } header: {
                     Text("Apps")
                 } footer: {
-                    Text("Each keeps its data, name and mods. iOS asks about every one, and Pinion goes last, as installing it closes it.")
+                    moving.isEmpty
+                        ? Text("Each keeps its data, name and mods. iOS asks about every one, and Pinion goes last, as installing it closes it.")
+                        : Text("Each keeps its name and mods. Pinion goes last, as installing it closes it.")
+                }
+                if !moving.isEmpty {
+                    Section {
+                        Toggle(isOn: $brings) { Label("Bring Their Data Along", systemImage: "arrow.right.arrow.left") }.disabled(!model.canMoveData)
+                    } footer: {
+                        model.canMoveData
+                            ? Text("To iOS, these become new apps: \(moving.map(\.name).formatted(.list(type: .and))). Pinion copies their files and settings over, and removes the old ones. You may have to sign in to them again.")
+                            : Text("To iOS, these become new apps, and start with none of their data: \(moving.map(\.name).formatted(.list(type: .and))). Pair this iPhone in Settings › Apple Account, and Pinion can bring it along.")
+                    }
                 }
             }
             .navigationTitle("Sign Again")
@@ -140,9 +153,10 @@ struct ResignView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Start") {
                         guard let certificate else { return }
+                        for app in moving { model.moves.wanted[app.id] = brings && model.canMoveData ? model.startsOver(app, with: certificate).map { .init(from: $0) } : nil }
                         model.resign(chosen.map(\.id), with: certificate, own: own && includesOwn)
                     }
-                    .disabled(certificate == nil || !model.localCertificate.isTrusted || chosen.isEmpty && !(own && includesOwn))
+                    .disabled(certificate == nil || !(model.usesLink(certificate) ? model.link.pairing != nil : model.localCertificate.isTrusted) || chosen.isEmpty && !(own && includesOwn))
                 }
             }
             .task {

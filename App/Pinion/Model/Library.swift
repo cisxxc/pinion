@@ -16,6 +16,9 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
         var isFree: Bool?
         /// Which certificate it was signed with, as an account can have another one by now.
         var signer: String?
+        var team: String?
+        /// The app IDs whose profiles it opens with.
+        var profiles: [String]?
 
         var isShort: Bool { isFree == true }
     }

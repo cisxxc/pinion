@@ -307,10 +307,12 @@ private struct Signing {
             forget(destination)
         }
         try embed(main, in: app)
-        guard !signer.others.isEmpty else { return }
+        // Extensions that have none of their own open with the app's. A free account's has just the one ID in it, so they get a copy.
+        let shares = main.isFree && main.onlyBundleID != nil
+        guard !signer.others.isEmpty || shares else { return }
         for path in try files.subpathsOfDirectory(atPath: app.path) where path.hasSuffix(".appex") {
             let bundle = app.appendingPathComponent(path)
-            guard let inner = try? info(bundle)["CFBundleIdentifier"] as? String, case let profile = signer.profile(for: inner), profile.data != main.data else { continue }
+            guard let inner = try? info(bundle)["CFBundleIdentifier"] as? String, case let profile = signer.profile(for: inner), profile.data != main.data || shares else { continue }
             try embed(profile, in: bundle)
         }
     }

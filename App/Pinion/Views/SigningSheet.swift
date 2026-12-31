@@ -64,6 +64,7 @@ struct SigningSheet: View {
                 certificateSection
                 modsSection
                 optionsSection
+                moveSection
                 updatesSection
                 previousSection
                 copiesSection
@@ -244,6 +245,10 @@ struct SigningSheet: View {
                     if certificate.isFree {
                         let count = model.freeApps(of: certificate).count
                         LabeledContent("Apps") { Text("\(count) of \(AppModel.freeLimit)") }
+                        if let new = model.newIDs(for: current, options: options, with: certificate), let left = model.accounts.account?.idsLeft {
+                            LabeledContent("New App IDs") { Text("\(new), with \(left) left").foregroundStyle(new > left ? .red : .secondary) }
+                            if new > left { Text(AccountStore.sharesID || current.details.extensionCount == 0 ? "There’s none left this week. You can send the app to LiveContainer instead." : "There aren’t enough left this week. Turn on One App ID for Each App in Settings › Apple Account, or remove the extensions.").font(.subheadline).foregroundStyle(.red) }
+                        }
                         if model.isFull(for: current, with: certificate) {
                             Label("iOS only allows three apps from a free account. Remove one first, or send this one to LiveContainer below.", systemImage: "exclamationmark.triangle.fill").font(.subheadline).foregroundStyle(.orange)
                             NavigationLink { List { FreeAppsSection(apps: model.freeApps(of: certificate)) }.navigationTitle("Make Room").navigationBarTitleDisplayMode(.inline) } label: { Label("Make Room", systemImage: "square.stack.3d.up.slash") }
@@ -253,6 +258,28 @@ struct SigningSheet: View {
                     if model.certificates.revoked.contains(certificate.id) {
                         Label("Apple has revoked this certificate, so the app may not open.", systemImage: "xmark.octagon.fill").font(.subheadline).foregroundStyle(.red)
                     }
+                }
+            }
+        }
+    }
+
+    // MARK: Moving
+
+    /// What it's installed as, if this would make another app of it.
+    @ViewBuilder private var moveSection: some View {
+        if let status = model.moves.status[app.id] { Section { Label(status, systemImage: "arrow.right.arrow.left").font(.subheadline) } }
+        if let old = model.startsOver(current, options: options, with: certificate) {
+            let move = model.moves.wanted[app.id]
+            Section {
+                Toggle(isOn: Binding(get: { move != nil }, set: { model.moves.wanted[app.id] = $0 ? .init(from: old) : nil })) { Label("Bring Its Data Along", systemImage: "arrow.right.arrow.left") }.disabled(!model.canMoveData)
+                if move != nil, old != bundleID {
+                    Toggle("Remove the Old One Afterwards", isOn: Binding(get: { move?.removesOld ?? true }, set: { model.moves.wanted[app.id]?.removesOld = $0 }))
+                }
+            } footer: {
+                if !model.canMoveData { Text("To iOS, this is a new app that knows nothing of the old one. Pinion can bring its data along if you pair this iPhone in Settings › Apple Account first.") } else if old == bundleID {
+                    Text("iOS doesn’t replace an app from one team with one from another, so the old one is removed first. Its data is copied into Pinion before that, and put back afterwards. You may have to sign in again.")
+                } else {
+                    Text("Copies its files and settings into the new app. This only works if the old one was signed with a development certificate, and the VPN has to be on. You may have to sign in again.")
                 }
             }
         }

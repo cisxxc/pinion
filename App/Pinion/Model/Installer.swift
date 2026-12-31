@@ -118,7 +118,8 @@ final class Installer {
             }
             log.append("Signed as \(signed.bundleID)")
 
-            let install = LibraryApp.Install(date: began, version: app.details.version, bundleID: signed.bundleID, expires: certificate.expires(for: signed.bundleID), certificateID: certificate.id, isFree: certificate.isFree ? true : nil, signer: certificate.fingerprint)
+            let install = LibraryApp.Install(date: began, version: app.details.version, bundleID: signed.bundleID, expires: certificate.expires(for: signed.bundleID), certificateID: certificate.id, isFree: certificate.isFree ? true : nil, signer: certificate.fingerprint,
+                team: certificate.profile.teamID, profiles: certificate.files.account == nil ? nil : certificate.profiles.compactMap(\.onlyBundleID))
             if let link {
                 self.link = link
                 step = .sending(0)

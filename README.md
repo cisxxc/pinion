@@ -45,7 +45,7 @@ Any `.ipa` or `.tipa` file works. Then tap **Sign and Install**. That's all ther
 
 **Three apps at a time. Each lasts a week, and Pinion can renew them by itself.**
 
-This is new and still being tested, so [say so](https://github.com/cisxxc/pinion/issues) if something doesn't work. Everything's under **Settings › Apple Account**.
+This is new and still being tested, so [say so](https://github.com/cisxxc/pinion/issues) if something doesn't work. **Set It Up Step by Step**, under **Settings › Apple Account**, leads you through it:
 
 **1 · Pair your iPhone with Pinion**<br>
 Turn on **Developer Mode**, tap **Pair This iPhone** in Pinion, then choose Pinion at the bottom of Settings › Privacy & Security › Developer Mode. The code comes in a notification.
@@ -60,9 +60,11 @@ The free WireGuard app lets your iPhone talk to itself, which iOS doesn't let ap
 
 **Every week?** Whenever Pinion is open and can reach your iPhone, apps with less than four days left get another week in a few seconds, without being installed again. The **Renew Apps** action in Shortcuts does it without opening Pinion.
 
-**Want more than three?** Install LiveContainer as one of them, and tap **Send to LiveContainer** on the rest. It counts as one, however many are in it.
+**Want more than three?** **Settings › LiveContainer** gets it, lets it sign, and sends it as many apps as you pick. It counts as one, however many are in it.
 
-<sub>iOS sets the limit of three, and Apple the one of ten new app IDs a week. Pinion shows how many of each you have left. Pinion counts as one of the three if you installed it with a free account too. Notifications sent over the internet, Siri and iCloud need a paid account. Kept data is what's in the app's own folder: sign-ins and what it shares with its widgets aren't in there.<br>
+**Changing certificates?** Apps from another account are new ones to iOS. Pinion can **bring their data along**, so they start where they left off.
+
+<sub>iOS sets the limit of three, and Apple the one of ten new app IDs a week. Pinion shows how many of each you have left. Each app only takes one, as its widgets and other extensions share it. Pinion counts as one of the three if you installed it with a free account too. Notifications sent over the internet, Siri and iCloud need a paid account. Kept data is what's in the app's own folder: sign-ins and what it shares with its widgets aren't in there.<br>
 Pinion asks a server run by the makers of iloader how a Mac introduces itself to Apple. It gets neither your address nor your password, and you can use another one.</sub>
 
 <br>
@@ -214,7 +216,7 @@ With a development certificate, turn on **Developer Mode** under Settings › Pr
 Turn on Pinion in the WireGuard app, go back to Pinion, and tap **Try It** under Settings › Apple Account. Restarting the iPhone helps if Developer Mode was only just turned on.
 
 **Anything else**<br>
-[Open an issue](https://github.com/cisxxc/pinion/issues) with **Settings › Install History**, or the log from **Settings › Last Install**. Neither has passwords or keys in it, but they do name your apps and certificate, so have a look before you post them.
+Go to **Settings › Report a Problem** and tap **Copy and Open GitHub**. Email addresses, names, passwords, keys and device numbers are left out. It does name your apps, so have a look before you post it.
 
 <br>
 

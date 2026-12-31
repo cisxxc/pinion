@@ -12,7 +12,7 @@ enum SelfCheck {
     static func runIfWanted(_ model: AppModel) async {
         if ProcessInfo.processInfo.environment["PINION_PAGE"] != nil { checkPickers() }
         // Opens a page to look at, as links ask first in a simulator.
-        if let page = ProcessInfo.processInfo.environment["PINION_PAGE"] { (model.page, model.settingsPath) = (.settings, page == "vpn" ? [.account, .vpn] : page == "places" ? [.places] : [.account]) }
+        if let page = ProcessInfo.processInfo.environment["PINION_PAGE"] { (model.page, model.settingsPath) = (.settings, page == "vpn" ? [.account, .vpn] : page == "places" ? [.places] : page == "guide" ? [.guide] : page == "container" ? [.container] : page == "report" ? [.report] : [.account]) }
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("--self-check") { await run() }
         if arguments.contains("--sources-check") { await checkSources(model) }

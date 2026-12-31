@@ -15,6 +15,13 @@ public struct BundleNeeds: Sendable, Equatable {
         self.permissions = permissions
     }
 
+    /// One for the app and everything in it. Extensions can use the app's own ID, as long as that allows what they ask for.
+    public static func shared(_ all: [BundleNeeds]) -> [BundleNeeds] {
+        guard var app = all.first else { return [] }
+        app.permissions = Set(all.flatMap(\.permissions)).sorted()
+        return [app]
+    }
+
     /// The app first, and then every extension that stays in it.
     public static func all(in ipa: URL, options: SigningOptions) throws -> [BundleNeeds] {
         let details = try AppDetails.read(from: ipa).details

@@ -595,6 +595,32 @@ struct ReadSignature {
         #expect(try BundleNeeds.all(in: ipa, options: options).count == 1)
     }
 
+    @Test func extensionsShareTheAppsOwnID() throws {
+        let needs = [BundleNeeds(id: "a", name: "A", permissions: ["x"]), .init(id: "a.b", name: "B", permissions: ["y", "x"])]
+        #expect(BundleNeeds.shared(needs) == [.init(id: "a", name: "A", permissions: ["x", "y"])])
+
+        let identity = try FakeIdentity(), folder = try TemporaryFolder()
+        func signed(_ days: Double, _ name: String) throws -> URL {
+            let now = Date()
+            let plist = try PropertyListSerialization.data(fromPropertyList: [
+                "TeamIdentifier": ["TEAM"], "CreationDate": now, "ExpirationDate": now + days * 86400, "DeveloperCertificates": [identity.certificate.der],
+                "Entitlements": ["application-identifier": "TEAM.com.demo", "get-task-allow": true, "keychain-access-groups": ["TEAM.*"]] as [String: Any],
+            ] as [String: Any], format: .xml, options: 0)
+            return try AppSigner(identity: identity, profile: ProvisioningProfile(data: plist)).sign(ipa: Fixture.app(in: folder), in: folder.url.appendingPathComponent(name)).app
+        }
+        let free = try signed(7, "free")
+        #expect(FileManager.default.fileExists(atPath: free.appendingPathComponent("PlugIns/W.appex/embedded.mobileprovision").path))
+        let entitlements = MachO.entitlements(of: free.appendingPathComponent("PlugIns/W.appex/W"))
+        #expect(entitlements["application-identifier"] as? String == "TEAM.com.demo" && entitlements["keychain-access-groups"] as? [String] == ["TEAM.com.demo"])
+        #expect(try !FileManager.default.fileExists(atPath: signed(365, "paid").appendingPathComponent("PlugIns/W.appex/embedded.mobileprovision").path))
+    }
+
+    @Test func takesOutWhatIsPrivate() {
+        let clean = Redaction(["robin": "<name>", "Robin's iPhone": "<iPhone>", "ab": "no"])
+        #expect(clean("Robin's iPhone, robin, r.b+c@example.co.uk, 00008140-001A2B3C4D5E6F70, ab") == "<iPhone>, <name>, <email>, <device>, ab")
+        #expect(clean("com.demo.app 1.2.3 \(String(repeating: "Ab1/", count: 30))==") == "com.demo.app 1.2.3 <data>")
+    }
+
     @Test func knowsFreeProfiles() throws {
         func profile(_ days: Double) throws -> ProvisioningProfile {
             let created = Date(timeIntervalSince1970: 1_800_000_000)

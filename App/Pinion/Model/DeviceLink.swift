@@ -20,6 +20,8 @@ final class DeviceLink {
         var id: String
         var name: String
         var version: String
+        /// Where iOS keeps what it saves.
+        var container: String?
         var signer: String?
     }
 
@@ -316,6 +318,26 @@ final class DeviceLink {
     /// Copies what an app has saved out of it.
     func copyOut(_ app: String, to folder: URL) async throws -> Copied { try await copy(app, folder) { pinion_save($0, Core.tell, $1) } }
     func copyIn(_ app: String, from folder: URL) async throws -> Copied { try await copy(app, folder) { pinion_put_back($0, Core.tell, $1) } }
+
+    private struct SendRequest: Encodable {
+        var pairing: String
+        var address = "10.7.0.1"
+        var app: String
+        var file: String
+    }
+
+    /// Puts a file into an app's own folder, under `Documents/Pinion`.
+    func send(_ file: URL, to app: String) async throws {
+        guard let pairing else { throw Core.Problem(kind: "notPaired", message: "") }
+        await startLoopback()
+        copying = 0
+        defer { copying = nil }
+        let _: Copied = try await Core.run(SendRequest(pairing: pairing.pairing, app: app, file: file.path), hear: { [weak self] data in
+            guard let bytes = (try? JSONDecoder().decode(Event.self, from: data))?.bytes else { return nil }
+            Task { @MainActor in if self?.copying != nil { self?.copying = bytes } }
+            return nil
+        }) { pinion_send($0, Core.tell, $1) }
+    }
 
     private func copy(_ app: String, _ folder: URL, _ call: @escaping Core.Call) async throws -> Copied {
         guard let pairing else { throw Core.Problem(kind: "notPaired", message: "") }

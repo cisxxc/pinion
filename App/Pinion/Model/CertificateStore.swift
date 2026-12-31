@@ -58,6 +58,14 @@ struct SavedCertificate: Identifiable, Sendable {
     var isFree: Bool { profile.isFree }
     /// When an app would stop opening if it were signed today.
     var reach: Date { files.account == nil ? expires : isFree ? min(ends, .now + 7 * 86400) : ends }
+    /// With only the profiles for these IDs, so that nothing is signed with one that's left from another time.
+    func limited(to ids: Set<String>) -> SavedCertificate {
+        let fitting = profiles.filter { profile in profile.onlyBundleID.map { id in ids.contains { $0.caseInsensitiveCompare(id) == .orderedSame } } ?? false }
+        guard let first = fitting.first else { return self }
+        var files = files
+        (files.profile, files.others) = (first.data, fitting.count > 1 ? fitting.dropFirst().map(\.data) : nil)
+        return (try? SavedCertificate(id: id, files: files)) ?? self
+    }
     func matches(_ profile: ProvisioningProfile) -> Bool { profile.certificates.contains(der) }
 }
 

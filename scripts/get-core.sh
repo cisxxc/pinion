@@ -2,11 +2,11 @@
 # Gets the Rust part of Pinion, which is built separately as it takes a while and rarely changes. See Core and core.yml.
 # usage: scripts/get-core.sh [iphoneos|iphonesimulator]
 set -euo pipefail
-version=5
+version=6
 platform=${1:-iphoneos}
 case $platform in
-    iphoneos) sum=bee0f16a69b6651788868d06861d34de0a42ded515f2f146c99d4d8f43538ad1;;
-    iphonesimulator) sum=2bb4fe17a31549fee8e74abf820314c1fa4b657306a6407ac7f6c3fbeba66f19;;
+    iphoneos) sum=5e6f024920ef38968bd4f3679b4cfae4127ebb04ed0702f890a09ddf76f2ccac;;
+    iphonesimulator) sum=382852150fa662d9147ec38844bba286538c5bdad00945bc50b73c173ec80c14;;
 esac
 folder="$(cd "$(dirname "$0")/.." && pwd)/App/PinionCore"
 [ "$(cat "$folder/$platform/version" 2>/dev/null)" = "$version" ] && exit

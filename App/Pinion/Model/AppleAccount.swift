@@ -28,10 +28,25 @@ final class AccountStore {
         /// How many app IDs can still be made this week, and out of how many. Missing if there's no limit.
         var idsLeft: Int?
         var idsMax: Int?
+        /// The ones it has, as of the last time that Apple said so.
+        var ids: [AppID]?
 
         var team: Team? { teams.first { $0.id == teamID } }
         var isFree: Bool { team?.isFree ?? true }
     }
+
+    /// Something that Apple knows an app by. They go away after a week with a free account.
+    struct AppID: Codable, Sendable, Identifiable {
+        var id: String
+        var name: String
+        var ends: TimeInterval?
+
+        var date: Date? { ends.map(Date.init(timeIntervalSince1970:)) }
+    }
+
+    static let sharesKey = "oneAppID"
+    /// Extensions use the ID of the app that they're in.
+    static var sharesID: Bool { UserDefaults.standard.object(forKey: sharesKey) as? Bool ?? true }
 
     /// What Apple wants to know before it lets someone in.
     struct Question: Decodable, Sendable {
@@ -155,7 +170,7 @@ final class AccountStore {
 
     func use(_ team: Team) {
         guard var new = account else { return }
-        (new.teamID, new.idsLeft, new.idsMax) = (team.id, nil, nil)
+        (new.teamID, new.idsLeft, new.idsMax, new.ids) = (team.id, nil, nil, nil)
         try? save(new)
     }
 
@@ -178,11 +193,33 @@ final class AccountStore {
         var replacesCertificate: Bool
     }
 
+    private struct AppIDs: Decodable, Sendable {
+        var left: Int?
+        var max: Int?
+        var known: [AppID]
+    }
+
+    private struct ListRequest: Encodable {
+        var session: Session
+        var state: [String: String]
+        var server: String?
+        var team: String
+    }
+
+    /// Asks Apple which app IDs there are.
+    func listIDs() async throws {
+        guard let account else { return }
+        let request = ListRequest(session: account.session, state: state, server: server, team: account.teamID)
+        note(try await Core.run(request) { request, _ in pinion_app_ids(request) }, for: account)
+    }
+
+    private func note(_ ids: AppIDs, for old: Account) {
+        guard var new = account, new.email == old.email, new.teamID == old.teamID else { return }
+        (new.idsLeft, new.idsMax, new.ids) = (ids.left, ids.max, ids.known)
+        try? save(new)
+    }
+
     private struct Prepared: Decodable, Sendable {
-        struct AppIDs: Decodable, Sendable {
-            var left: Int?
-            var max: Int?
-        }
         var p12: Data
         var password: String
         var profiles: [Data]
@@ -202,10 +239,7 @@ final class AccountStore {
         )
         let result: Prepared = try await Core.run(request) { request, _ in pinion_prepare(request) }
         state = result.state
-        if var new = self.account, new.email == account.email {
-            (new.idsLeft, new.idsMax) = (result.appIDs.left, result.appIDs.max)
-            try? save(new)
-        }
+        note(result.appIDs, for: account)
         return try certificates.take(p12: result.p12, password: result.password, profiles: result.profiles, account: "\(account.email)|\(account.teamID)")
     }
 
@@ -294,41 +328,23 @@ extension AppModel {
     /// Whether anything goes through the VPN, so that it's worth getting it ready.
     var needsLink: Bool { link.pairing != nil && (accounts.account?.isFree == true || certificates.all.contains(where: \.isFree)) }
 
+    /// How many new app IDs signing an app takes, going by what Apple said last.
+    func newIDs(for app: LibraryApp, options: SigningOptions, with certificate: SavedCertificate) -> Int? {
+        guard certificate.isFree, accounts.owns(certificate), let account = accounts.account else { return nil }
+        let id = used(options, with: certificate).bundleID(for: app.details.bundleID)
+        let known = Set((account.ids ?? []).filter { $0.date.map { $0 > .now } ?? true }.map { $0.id.lowercased() })
+        let own = known.contains(id.lowercased()) ? 0 : 1
+        if AccountStore.sharesID || options.removesExtensions { return own }
+        let extensions = app.details.extensionCount - (options.leavesOut ?? []).count { $0.hasSuffix(".appex") }
+        let had = known.count { $0.hasPrefix(id.lowercased() + ".") }
+        return own + max(0, extensions - had)
+    }
+
     /// Whether an app would be one too many.
     func isFull(for app: LibraryApp, with certificate: SavedCertificate) -> Bool {
         guard certificate.isFree, freeApps(of: certificate).count >= Self.freeLimit else { return false }
         let id = used(app.options, with: certificate).bundleID(for: app.details.bundleID)
         if let seen = link.seen { return !seen.contains { $0.id == id } }
         return app.lastInstall?.bundleID != id
-    }
-
-    // MARK: LiveContainer
-
-    /// Hands over an app by its address, if it's from a source that still has this version. Otherwise it has to go as a file.
-    func liveContainerLink(for app: LibraryApp) -> URL? {
-        guard let following = app.following, let feed = sources[following.source]?.feed, let listing = following.find(in: feed),
-              let version = listing.versions.first(where: { $0.version == following.version && $0.build == following.build }) else { return nil }
-        return liveContainer("install", ["url": version.downloadURL.absoluteString])
-    }
-
-    private func liveContainer(_ action: String, _ items: [String: String]) -> URL? {
-        var parts = URLComponents()
-        (parts.scheme, parts.host) = ("livecontainer", action)
-        parts.queryItems = items.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }
-        // Plus signs would be read as spaces by some.
-        parts.percentEncodedQuery = parts.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
-        return parts.url
-    }
-
-    func openLiveContainer(_ url: URL) async {
-        if await !UIApplication.shared.open(url) {
-            problem = String(localized: "LiveContainer isn’t installed. Add its source from the Source Library, and install it first.")
-        }
-    }
-
-    /// LiveContainer signs what's in it by itself, and needs the certificate that it was signed with for that.
-    func giveToLiveContainer(_ certificate: SavedCertificate) async {
-        guard let url = liveContainer("certificate", ["cert": certificate.files.p12.base64EncodedString(), "password": certificate.files.password]) else { return }
-        await openLiveContainer(url)
     }
 }

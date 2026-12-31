@@ -3,13 +3,8 @@ import SwiftUI
 /// Everything that signing with an Apple Account takes, in the order that it has to be done.
 struct AccountView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.scenePhase) private var phase
-    @State private var isSigningIn = false
-    @State private var isSigningOut = false
-    @State private var isReplacing = false
-    @State private var isMaking = false
-    @State private var problem: String?
     @AppStorage(AccountStore.serverKey) private var server = ""
+    @AppStorage(AccountStore.sharesKey) private var sharesID = true
 
     private var account: AccountStore.Account? { model.accounts.account }
     private var certificate: SavedCertificate? { model.certificates.all.first(where: model.accounts.owns) }
@@ -19,15 +14,34 @@ struct AccountView: View {
         List {
             Section {
                 Text("Sign apps without a certificate file. Pinion asks Apple for one, the way that Xcode does on a Mac. It works with a free account, for up to three apps at a time.")
+                if !model.isAccountReady {
+                    NavigationLink { AccountGuideView() } label: { Label("Set It Up Step by Step", systemImage: "list.number").font(.headline).foregroundStyle(Color.pinion) }
+                }
             } footer: {
                 Text("This is new and still being tested. Apple has no official way for apps to do this, so an account that isn’t your main one is the safer choice.")
             }
-            pairingSection
-            accountSection
-            if isFree { vpnSection }
+            PairingSection()
+            AccountSection()
+            if isFree { VPNSection() }
             if let certificate {
-                if certificate.isFree { FreeAppsSection(apps: model.freeApps(of: certificate)) }
-                certificateSection(certificate)
+                if certificate.isFree {
+                    FreeAppsSection(apps: model.freeApps(of: certificate))
+                    Section {
+                        Toggle(isOn: $sharesID) { Label("One App ID for Each App", systemImage: "square.on.square.dashed") }
+                        NavigationLink { AppIDsView() } label: {
+                            LabeledContent { if let left = account?.idsLeft { Text("\(left) left") } } label: { Label("App IDs", systemImage: "number") }
+                        }
+                    } footer: {
+                        Text("Widgets and other extensions then use the ID of their app, instead of one each. A free account can only make ten in a week. If an app’s widget or share button doesn’t work, turn this off and install the app again.")
+                    }
+                }
+                Section {
+                    NavigationLink { LiveContainerView() } label: { Label("LiveContainer", systemImage: "square.stack.3d.up") }
+                    NavigationLink { ExpiryView() } label: { Label("When Apps Expire", systemImage: "calendar") }
+                    Button("Get a New Certificate", systemImage: "arrow.trianglehead.2.clockwise.rotate.90") { model.setup.isReplacing = true }.disabled(model.setup.isMaking)
+                } footer: {
+                    if certificate.isFree { Text("Apps from a free account open for a week. Pinion reminds you two days before that and again on the last day, if they haven’t been renewed by then.") }
+                }
             }
             if account == nil {
                 Section {
@@ -38,40 +52,94 @@ struct AccountView: View {
                     Text("Apple only lets Macs sign in like this, and this server knows how a Mac introduces itself. It never gets your address or password. Leave it empty to use the usual one, which belongs to the makers of iloader.")
                 }
             }
+            Section { NavigationLink { ProblemReportView() } label: { Label("Report a Problem", systemImage: "ladybug") } }
         }
         .navigationTitle("Apple Account")
-        .sheet(isPresented: $isSigningIn, onDismiss: { make() }) { SignInView().tint(Color.pinion) }
-        .confirmationDialog("Sign out?", isPresented: $isSigningOut, titleVisibility: .visible) {
-            Button("Sign Out", role: .destructive) { model.accounts.signOut() }
-        } message: {
-            Text("Apps that are installed keep working until their week is over. To sign them again, you’ll have to sign in again.")
-        }
-        .confirmationDialog("Replace a certificate?", isPresented: $isReplacing, titleVisibility: .visible) {
-            Button("Replace", role: .destructive) { make(replacing: true) }
-        } message: {
-            if OwnSignature.profile?.teamID == account?.teamID {
-                Text("Pinion itself was signed with this account. If its certificate is the one that’s ended, Pinion stops opening until you install it again the way you did before.")
-            } else {
-                Text("One that this account already has is ended to make room. Apps that were signed with it by another tool, such as SideStore or Xcode, stop opening until you sign them again there.")
-            }
-        }
-        .onChange(of: phase) {
-            // Back from Settings or from WireGuard.
-            if phase == .active, model.link.pairing != nil, isFree, model.link.status != .ready { Task { await model.link.check() } }
-        }
-        .task {
-            await model.link.startLoopback()
-            if model.link.pairing != nil, isFree, model.link.status == .unknown { await model.link.check() }
-        }
+        .accountSetup()
+    }
+}
+
+/// What the steps have in common, wherever they're shown.
+@MainActor @Observable
+final class AccountSetup {
+    var isSigningIn = false
+    var isReplacing = false
+    fileprivate(set) var isMaking = false
+    fileprivate(set) var problem: String?
+}
+
+extension AppModel {
+    var isAccountReady: Bool {
+        guard let account = accounts.account, link.pairing != nil, certificates.all.contains(where: accounts.owns) else { return false }
+        return !account.isFree || link.status == .ready
     }
 
-    // MARK: Pairing
+    /// As soon as there's an account and a pairing, as Apple needs both.
+    func makeCertificateIfReady(replacing: Bool = false) {
+        guard accounts.account != nil, link.pairing != nil, !setup.isMaking, !certificates.all.contains(where: accounts.owns) || replacing else { return }
+        setup.isMaking = true
+        setup.problem = nil
+        Task {
+            do { try await makeCertificate(replacing: replacing) } catch {
+                setup.problem = error.said
+                if (error as? Core.Problem)?.kind == "tooManyCertificates" { setup.isReplacing = true }
+            }
+            setup.isMaking = false
+        }
+    }
+}
 
-    private var pairingSection: some View {
+private struct AccountSetupModifier: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var phase
+
+    private var needsVPN: Bool { model.link.pairing != nil && model.accounts.account?.isFree ?? true }
+
+    func body(content: Content) -> some View {
+        @Bindable var setup = model.setup
+        content
+            .sheet(isPresented: $setup.isSigningIn, onDismiss: { model.makeCertificateIfReady() }) { SignInView().tint(Color.pinion) }
+            .confirmationDialog("Replace a certificate?", isPresented: $setup.isReplacing, titleVisibility: .visible) {
+                Button("Replace", role: .destructive) { model.makeCertificateIfReady(replacing: true) }
+            } message: {
+                if OwnSignature.profile?.teamID == model.accounts.account?.teamID {
+                    Text("Pinion itself was signed with this account. If its certificate is the one that’s ended, Pinion stops opening until you install it again the way you did before.")
+                } else {
+                    Text("One that this account already has is ended to make room. Apps that were signed with it by another tool, such as SideStore or Xcode, stop opening until you sign them again there.")
+                }
+            }
+            .onChange(of: phase) {
+                // Back from Settings or from WireGuard.
+                if phase == .active, needsVPN, model.link.status != .ready { Task { await model.link.check() } }
+            }
+            .task {
+                await model.link.startLoopback()
+                if needsVPN, model.link.status == .unknown { await model.link.check() }
+            }
+    }
+}
+
+extension View {
+    func accountSetup() -> some View { modifier(AccountSetupModifier()) }
+}
+
+struct NumberedStep: View {
+    let number: Int
+    let text: LocalizedStringKey
+
+    init(_ number: Int, _ text: LocalizedStringKey) { (self.number, self.text) = (number, text) }
+
+    var body: some View { Label { Text(text) } icon: { Image(systemName: "\(number).circle") }.font(.subheadline) }
+}
+
+struct PairingSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
         Section {
             if let pairing = model.link.pairing, !model.link.isPairing {
                 Label { Text("Paired with \(pairing.name)") } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
-                Button("Pair Again", systemImage: "arrow.clockwise") { Task { await pair() } }
+                Button("Pair Again", systemImage: "arrow.clockwise") { pair() }
             } else if model.link.isPairing {
                 switch model.link.pairingStep {
                 case .code(let code):
@@ -81,12 +149,12 @@ struct AccountView: View {
                 default:
                     Label { Text("Waiting for you to choose Pinion in Settings") } icon: { ProgressView() }
                 }
-                step(1, "Open **Settings › Privacy & Security › Developer Mode**.")
-                step(2, "At the bottom, tap **Pair with Pinion**.")
-                step(3, "Type in the code that shows up in a notification.")
+                NumberedStep(1, "Open **Settings › Privacy & Security › Developer Mode**.")
+                NumberedStep(2, "At the bottom, tap **Pair with Pinion**.")
+                NumberedStep(3, "Type in the code that shows up in a notification.")
                 Button("Stop", role: .cancel) { model.link.stopPairing() }
             } else {
-                Button("Pair This iPhone", systemImage: "link") { Task { await pair() } }
+                Button("Pair This iPhone", systemImage: "link") { pair() }
             }
             if case .failed(let message) = model.link.pairingStep { Text(message).font(.subheadline).foregroundStyle(.red) }
         } header: {
@@ -96,14 +164,22 @@ struct AccountView: View {
         }
     }
 
-    private func pair() async {
-        await model.link.pair()
-        make()
+    private func pair() {
+        Task {
+            await model.link.pair()
+            model.makeCertificateIfReady()
+        }
     }
+}
 
-    // MARK: The account
+struct AccountSection: View {
+    @Environment(AppModel.self) private var model
+    @State private var isSigningOut = false
 
-    private var accountSection: some View {
+    private var account: AccountStore.Account? { model.accounts.account }
+
+    var body: some View {
+        let setup = model.setup
         Section {
             if let account {
                 LabeledContent("Signed In") { Text(account.email).privacySensitive() }
@@ -111,49 +187,41 @@ struct AccountView: View {
                     Picker("Team", selection: Binding(get: { account.teamID }, set: { id in
                         if let team = account.teams.first(where: { $0.id == id }) {
                             model.accounts.use(team)
-                            make()
+                            model.makeCertificateIfReady()
                         }
                     })) { ForEach(account.teams) { Text($0.name).tag($0.id) } }
                 }
                 LabeledContent("Kind") { Text(account.isFree ? "Free" : "Paid") }
-                if let left = account.idsLeft { LabeledContent("App IDs Left This Week") { Text(left, format: .number) } }
-                if isMaking {
+                if setup.isMaking {
                     Label { Text("Asking Apple for a certificate") } icon: { ProgressView() }
-                } else if certificate == nil {
-                    Button("Get a Certificate", systemImage: "person.text.rectangle") { make(again: true) }.disabled(model.link.pairing == nil)
+                } else if model.certificates.all.contains(where: model.accounts.owns) {
+                    Label { Text("It has a certificate") } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
+                } else {
+                    Button("Get a Certificate", systemImage: "person.text.rectangle") { model.makeCertificateIfReady() }.disabled(model.link.pairing == nil)
                 }
-                Button("Sign In Again", systemImage: "arrow.clockwise") { isSigningIn = true }
+                Button("Sign In Again", systemImage: "arrow.clockwise") { setup.isSigningIn = true }
                 Button("Sign Out", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive) { isSigningOut = true }
+                    .confirmationDialog("Sign out?", isPresented: $isSigningOut, titleVisibility: .visible) {
+                        Button("Sign Out", role: .destructive) { model.accounts.signOut() }
+                    } message: {
+                        Text("Apps that are installed keep working until their week is over. To sign them again, you’ll have to sign in again.")
+                    }
             } else {
-                Button("Sign In", systemImage: "person.crop.circle") { isSigningIn = true }
+                Button("Sign In", systemImage: "person.crop.circle") { setup.isSigningIn = true }
             }
-            if let problem { Text(problem).font(.subheadline).foregroundStyle(.red) }
+            if let problem = setup.problem { Text(problem).font(.subheadline).foregroundStyle(.red) }
         } header: {
             Text("2. Account")
         } footer: {
-            account == nil
-                ? Text("Your password goes to Apple and nowhere else, and Pinion doesn’t keep it.")
-                : Text("Each new app and each of its extensions takes one app ID. A free account can make ten in a week.")
+            if account == nil { Text("Your password goes to Apple and nowhere else, and Pinion doesn’t keep it.") }
         }
     }
+}
 
-    /// As soon as there's an account and a pairing, as Apple needs both.
-    private func make(replacing: Bool = false, again: Bool = false) {
-        guard account != nil, model.link.pairing != nil, !isMaking, certificate == nil || replacing else { return }
-        isMaking = true
-        problem = nil
-        Task {
-            do { try await model.makeCertificate(replacing: replacing) } catch {
-                problem = error.said
-                if (error as? Core.Problem)?.kind == "tooManyCertificates" { isReplacing = true }
-            }
-            isMaking = false
-        }
-    }
+struct VPNSection: View {
+    @Environment(AppModel.self) private var model
 
-    // MARK: The VPN
-
-    private var vpnSection: some View {
+    var body: some View {
         Section {
             switch model.link.status {
             case .ready: Label { Text("This iPhone can be reached") } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
@@ -166,9 +234,9 @@ struct AccountView: View {
                 if let file = model.link.file {
                     ShareLink(item: file) { Label("Add Pinion to WireGuard", systemImage: "square.and.arrow.up") }
                 }
-                step(1, "Get the free WireGuard app from the App Store.")
-                step(2, "Share the file above, and choose **WireGuard**.")
-                step(3, "Turn on **Pinion** in WireGuard, then come back.")
+                NumberedStep(1, "Get the free WireGuard app from the App Store.")
+                NumberedStep(2, "Share the file above, and choose **WireGuard**.")
+                NumberedStep(3, "Turn on **Pinion** in WireGuard, then come back.")
             }
             NavigationLink { AutomaticVPNView() } label: { Label("Turn It On by Itself", systemImage: "bolt.badge.automatic") }
             Button("Try It", systemImage: "arrow.trianglehead.2.clockwise.rotate.90") { Task { await model.link.check() } }
@@ -179,20 +247,52 @@ struct AccountView: View {
             Text("iOS doesn’t let apps talk to the iPhone they’re on, except through a VPN. This one ends in Pinion and goes nowhere else, so the rest of your connections stay as they are. It only has to be on while something is being installed. If you already use LocalDevVPN, that works too.")
         }
     }
+}
 
-    // MARK: What there is
+/// What Apple knows this account's apps by, and when that's over.
+struct AppIDsView: View {
+    @Environment(AppModel.self) private var model
+    @State private var isAsking = false
+    @State private var problem: String?
 
-    private func certificateSection(_ certificate: SavedCertificate) -> some View {
-        Section {
-            NavigationLink { ExpiryView() } label: { Label("When Apps Expire", systemImage: "calendar") }
-            Button("Get a New Certificate", systemImage: "arrow.trianglehead.2.clockwise.rotate.90") { isReplacing = true }.disabled(isMaking)
-        } footer: {
-            if certificate.isFree { Text("Apps from a free account open for a week. Pinion reminds you two days before that and again on the last day, if they haven’t been renewed by then.") }
+    var body: some View {
+        let account = model.accounts.account
+        let ids = (account?.ids ?? []).sorted { ($0.ends ?? .infinity, $0.name) < ($1.ends ?? .infinity, $1.name) }
+        List {
+            Section {
+                if let left = account?.idsLeft {
+                    LabeledContent("Left This Week") { if let max = account?.idsMax { Text("\(left) of \(max)") } else { Text(left, format: .number) } }
+                }
+                if let problem { Text(problem).font(.subheadline).foregroundStyle(.red) }
+            } footer: {
+                Text("Every new app takes one, and it comes back a week later. Installing or renewing an app that has one already is free. Removing an app doesn’t give its ID back any sooner.")
+            }
+            Section {
+                ForEach(ids) { one in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(library(one)?.name ?? one.name).font(.headline).oneLine()
+                        Text(one.id).font(.footnote.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
+                        if let date = one.date { Text("Until \(date.formatted(date: .abbreviated, time: .shortened))").font(.footnote).foregroundStyle(.secondary) }
+                    }
+                }
+            }
         }
+        .overlay { if ids.isEmpty, isAsking { ProgressView() } }
+        .navigationTitle("App IDs")
+        .navigationBarTitleDisplayMode(.inline)
+        .task { await ask() }
+        .refreshable { await ask() }
     }
 
-    private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
-        Label { Text(text) } icon: { Image(systemName: "\(number).circle") }.font(.subheadline)
+    private func library(_ one: AccountStore.AppID) -> LibraryApp? { model.library.apps.first { $0.lastInstall?.bundleID.lowercased() == one.id.lowercased() } }
+
+    private func ask() async {
+        isAsking = true
+        do {
+            try await model.accounts.listIDs()
+            problem = nil
+        } catch { problem = error.said }
+        isAsking = false
     }
 }
 
@@ -293,7 +393,7 @@ struct KeptDataSection: View {
         Section {
             LabeledContent("From \(kept.date.formatted(date: .abbreviated, time: .shortened))") { Text(kept.size, format: .byteCount(style: .file)) }
             // Something went wrong the first time, or it was installed in some other way.
-            if app.lastInstall?.isShort == true {
+            if app.lastInstall != nil {
                 if isPuttingBack { Label { Text("Putting it back") } icon: { ProgressView() } } else {
                     Button("Put It Back Now", systemImage: "arrow.uturn.backward") {
                         (isPuttingBack, problem) = (true, nil)
@@ -314,7 +414,7 @@ struct KeptDataSection: View {
         } header: {
             Text("Kept Data")
         } footer: {
-            app.lastInstall?.isShort == true
+            app.lastInstall != nil
                 ? Text("Putting it back replaces files with the same name in the app. Close the app first.")
                 : Text("It’s put back by itself when you install the app again.")
         }
@@ -366,9 +466,7 @@ struct AutomaticVPNView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
-        Label { Text(text) } icon: { Image(systemName: "\(number).circle") }.font(.subheadline)
-    }
+    private func step(_ number: Int, _ text: LocalizedStringKey) -> some View { NumberedStep(number, text) }
 }
 
 /// Asks for the address and password, and then for the code that Apple sends.
@@ -465,34 +563,134 @@ struct LiveContainerSection: View {
     @Environment(AppModel.self) private var model
     let app: LibraryApp
     @State private var file: URL?
+    @State private var isSending = false
 
     var body: some View {
         Section {
-            if let link = model.liveContainerLink(for: app) {
-                Button("Send to LiveContainer", systemImage: "shippingbox.and.arrow.backward") { Task { await model.openLiveContainer(link) } }
+            if model.canSend(app) {
+                Button { send() } label: {
+                    if isSending { Label { Text("Sending") } icon: { ProgressView() } } else { Label("Send to LiveContainer", systemImage: "shippingbox.and.arrow.backward") }
+                }
+                .disabled(isSending)
             } else if let file {
                 ShareLink(item: file) { Label("Choose LiveContainer", systemImage: "square.and.arrow.up") }
             } else {
-                Button("Send to LiveContainer", systemImage: "shippingbox.and.arrow.backward") { makeFile() }
+                Button("Send to LiveContainer", systemImage: "shippingbox.and.arrow.backward") {
+                    do { file = try model.named(app) } catch { model.problem = error.said }
+                }
             }
+            NavigationLink("Set Up LiveContainer") { LiveContainerView() }
         } footer: {
             Text("Runs the app inside LiveContainer, so it doesn’t count towards the three. It goes there as it came, without mods or options from here. Notifications from the internet and widgets don’t work in there.")
         }
     }
 
-    /// The library's own has no name that means anything.
-    private func makeFile() {
-        let files = FileManager.default
-        let folder = files.temporaryDirectory.appendingPathComponent("Signing-\(UUID().uuidString)")
-        let name = app.name.map { "/:\\?*\"<>|".contains($0) ? "-" : String($0) }.joined()
-        let copy = folder.appendingPathComponent("\(name).ipa")
-        do {
-            try files.createDirectory(at: folder, withIntermediateDirectories: true)
-            // The same data under another name, so it takes up no room.
-            if (try? files.linkItem(at: model.library.ipa(for: app.id), to: copy)) == nil { try files.copyItem(at: model.library.ipa(for: app.id), to: copy) }
-            file = copy
-        } catch {
-            model.problem = error.said
+    private func send() {
+        isSending = true
+        Task {
+            do { try await model.sendToLiveContainer(app) } catch { model.problem = error.said }
+            isSending = false
+        }
+    }
+}
+
+/// Everything about LiveContainer in one place: getting it, letting it sign, and filling it.
+struct LiveContainerView: View {
+    @Environment(AppModel.self) private var model
+    @State private var chosen: [UUID] = []
+    @State private var sent: Set<UUID> = []
+    @State private var isSending = false
+    @State private var isGiving = false
+    @State private var problem: String?
+
+    private var apps: [LibraryApp] {
+        model.library.apps.filter { $0.id != model.liveContainerApp?.id && !model.isOwn($0) && !model.library.isCopy($0) }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+    private var next: LibraryApp? { chosen.first { !sent.contains($0) }.flatMap { model.library[$0] } }
+
+    var body: some View {
+        List {
+            Section {
+                if model.hasLiveContainer {
+                    Label { Text("LiveContainer is installed") } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
+                } else if let item = model.liveContainerDownload, item.isActive {
+                    LabeledContent("Downloading") { DownloadProgress(item: item) }
+                } else {
+                    Button("Get LiveContainer", systemImage: "arrow.down.circle") { Task { await model.getLiveContainer() } }
+                }
+            } header: {
+                Text("1. Install It")
+            } footer: {
+                Text("It runs other apps inside itself. They need no place, no app ID and no renewing of their own.")
+            }
+            Section {
+                if model.hasGivenCertificate {
+                    Label { Text("It has your certificate") } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
+                }
+                Button(model.hasGivenCertificate ? "Give It Again" : "Give It Your Certificate", systemImage: "key") { isGiving = true }
+                    .disabled(!model.hasLiveContainer || model.liveContainerCertificate == nil)
+                    .confirmationDialog("Give LiveContainer this certificate?", isPresented: $isGiving, titleVisibility: .visible) {
+                        Button("Give It") {
+                            guard let certificate = model.liveContainerCertificate else { return }
+                            Task { do { try await model.giveToLiveContainer(certificate) } catch { problem = error.said } }
+                        }
+                    } message: {
+                        Text("It gets the private key and its password. Only do this with a LiveContainer that you installed yourself.")
+                    }
+            } header: {
+                Text("2. Let It Sign")
+            } footer: {
+                Text("LiveContainer signs the apps in it by itself, with the certificate that it was installed with.")
+            }
+            Section {
+                ForEach(apps) { app in
+                    Button { toggle(app.id) } label: {
+                        AdaptiveRow {
+                            Image(systemName: chosen.contains(app.id) ? "checkmark.circle.fill" : "circle").foregroundStyle(chosen.contains(app.id) ? Color.pinion : .secondary)
+                            AppIcon(app: app, size: 36)
+                            Text(app.name).oneLine()
+                            Spacer(minLength: 0)
+                            if sent.contains(app.id) { Text("Sent").font(.footnote).foregroundStyle(.green) } else if !model.canSend(app) { Text("Needs the VPN").font(.footnote).foregroundStyle(.secondary) }
+                        }
+                    }
+                    .tint(.primary)
+                    .accessibilityAddTraits(chosen.contains(app.id) ? .isSelected : [])
+                }
+                if let next {
+                    Button { send(next) } label: {
+                        if isSending {
+                            Label { if let copied = model.link.copying { Text("Copying: \(copied.formatted(.byteCount(style: .file)))") } else { Text("Sending") } } icon: { ProgressView() }
+                        } else { Label("Send \(next.name)", systemImage: "paperplane").font(.headline) }
+                    }
+                    .disabled(isSending || !model.hasLiveContainer)
+                    LabeledContent("Sent") { Text("\(chosen.count { sent.contains($0) }) of \(chosen.count)") }
+                }
+                if let problem { Text(problem).font(.subheadline).foregroundStyle(.red) }
+            } header: {
+                Text("3. Put Apps in It")
+            } footer: {
+                Text("Pick as many as you like. LiveContainer takes one at a time: when it’s done with an app, come back here and send the next.")
+            }
+        }
+        .navigationTitle("LiveContainer")
+        .navigationBarTitleDisplayMode(.inline)
+        .task { if model.link.pairing != nil, model.link.status != .ready || model.link.seen == nil { await model.link.check() } }
+    }
+
+    private func toggle(_ id: UUID) {
+        if let index = chosen.firstIndex(of: id) { chosen.remove(at: index) } else { chosen.append(id) }
+        sent.remove(id)
+    }
+
+    private func send(_ app: LibraryApp) {
+        (isSending, problem) = (true, nil)
+        Task {
+            do {
+                try await model.sendToLiveContainer(app)
+                sent.insert(app.id)
+            } catch { problem = error.said }
+            isSending = false
         }
     }
 }

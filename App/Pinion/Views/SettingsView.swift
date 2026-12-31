@@ -26,6 +26,7 @@ struct SettingsView: View {
                     NavigationLink(value: AppModel.SettingsRoute.account) {
                         LabeledContent { if let account = model.accounts.account { Text(account.isFree ? "Free" : "On") } } label: { Label("Apple Account", systemImage: "person.crop.circle") }
                     }
+                    NavigationLink { LiveContainerView() } label: { Label("LiveContainer", systemImage: "square.stack.3d.up") }
                     NavigationLink { SigningDefaultsView() } label: { Label("Signing Defaults", systemImage: "slider.horizontal.3") }
                 } header: {
                     Text("Signing")
@@ -93,6 +94,7 @@ struct SettingsView: View {
                 Section("Help") {
                     NavigationLink { LogView() } label: { Label("Last Install", systemImage: "text.alignleft") }
                     NavigationLink { HistoryView() } label: { Label("Install History", systemImage: "clock") }
+                    NavigationLink { ProblemReportView() } label: { Label("Report a Problem", systemImage: "ladybug") }
                 }
             }
             .navigationTitle("Settings")
@@ -107,6 +109,9 @@ struct SettingsView: View {
                 case .account: Locked { AccountView() }
                 case .vpn: AutomaticVPNView()
                 #if DEBUG
+                case .guide: AccountGuideView()
+                case .container: LiveContainerView()
+                case .report: ProblemReportView()
                 case .places:
                     List {
                         FreeAppsSection(apps: [

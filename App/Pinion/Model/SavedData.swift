@@ -44,9 +44,13 @@ extension AppModel {
     /// - Returns: How many files couldn't be copied.
     func saveData(of free: FreeApp) async throws -> Int {
         guard let id = free.app?.id else { return 0 }
+        return try await saveData(from: free.id, for: id)
+    }
+
+    func saveData(from bundleID: String, for id: UUID) async throws -> Int {
         saved.remove(id)
         do {
-            let copied = try await link.copyOut(free.id, to: saved.files(for: id))
+            let copied = try await link.copyOut(bundleID, to: saved.files(for: id))
             saved.keep(id, size: copied.bytes)
             return copied.missing.count
         } catch {

@@ -5,7 +5,7 @@ import SwiftUI
 struct AboutView: View {
     @Environment(AppModel.self) private var model
 
-    private static let project = URL(string: "https://github.com/cisxxc/pinion")!
+    static let project = URL(string: "https://github.com/cisxxc/pinion")!
     private static let creator = URL(string: "https://github.com/cisxxc")!
 
     var body: some View {
