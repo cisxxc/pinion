@@ -50,7 +50,7 @@ Then tap **Sign and Install**. That's all there is to it.
 **A new version comes out. You get one notification. Tap it, then tap Update.**
 
 Follow any AltStore-style source, or a **GitHub project** straight from its releases.<br>
-Each update keeps the name, certificate, options and mods you chose.
+Each update keeps the name, icon, certificate, options and mods you chose. **Update All** installs them one after the other.
 
 <sub>iOS decides when Pinion can check in the background, and stops if you swipe it away in the app switcher.</sub>
 
@@ -83,6 +83,9 @@ Pick any accent colour, light or dark mode, and one of three icons.
 
 | | |
 | :-: | :-: |
+| **New certificate?** | Sign everything you've installed again, in one go |
+| **Second thoughts** | Go back to the version before an update |
+| **Your own icons** | Give any app a different name and icon |
 | **Mods** | Add `.dylib`, `.deb` or `.zip` files, and choose the apps they go into |
 | **Checks first** | Finds encrypted apps, expired certificates and lost permissions before signing |
 | **Several certificates** | Each with the days it has left, and a reminder before it ends |

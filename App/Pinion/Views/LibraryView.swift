@@ -11,6 +11,7 @@ struct LibraryView: View {
             List {
                 if model.needsSetup { SetupSection() }
                 updatesSection
+                awaitingSection
                 section("Signed", apps.filter { $0.lastInstall != nil })
                 section("Imported", apps.filter { $0.lastInstall == nil })
                 downloadsSection
@@ -73,9 +74,20 @@ struct LibraryView: View {
                     Text(updates.count, format: .number).foregroundStyle(.secondary)
                     Spacer()
                     if updates.count > 1 {
-                        Button("Update All") { updates.forEach(model.update) }.font(.subheadline)
+                        Button("Update All") { model.updateAll(updates) }.font(.subheadline)
                     }
                 }
+            }
+        }
+    }
+
+    /// For several that are here but not installed yet, as after an update that was put off.
+    @ViewBuilder private var awaitingSection: some View {
+        let ids = model.library.apps.filter(\.awaitsInstall).map(\.id)
+        if ids.count > 1, search.isEmpty {
+            Section {
+                Button("Install \(ids.count) Changed Apps", systemImage: "square.and.arrow.down.on.square") { model.installTogether(ids) }
+                    .disabled(model.queue.isRunning || !model.localCertificate.isTrusted)
             }
         }
     }
@@ -203,7 +215,9 @@ struct AppIcon: View {
 
     var body: some View {
         Group {
-            if let image = UIImage(contentsOfFile: model.library.icon(for: app.id).path) {
+            // Read from the library, as the app here may be from before an icon was chosen.
+            let isChosen = (model.library[app.id] ?? app).iconChosen != nil
+            if let image = UIImage(contentsOfFile: (isChosen ? model.library.chosenIcon(for: app.id) : model.library.icon(for: app.id)).path) {
                 Image(uiImage: image).resizable()
             } else {
                 Image(systemName: "app.dashed")

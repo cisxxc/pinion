@@ -28,6 +28,8 @@ final class Installer {
     private(set) var log: [String] = []
     private var server: InstallServer?
     private var folder: URL?
+    /// Changes with each install, so that one that was stopped can tell.
+    private var run = UUID()
 
     static let compatibleKey = "compatibleInstalls"
 
@@ -35,9 +37,10 @@ final class Installer {
 
     func step(for id: UUID) -> Step? { appID == id ? step : nil }
 
-    func install(_ app: LibraryApp, ipa: URL, mods: [Mod], with certificate: SavedCertificate, authority: LocalAuthority, library: Library) async {
+    func install(_ app: LibraryApp, ipa: URL, icon: CustomIcon?, mods: [Mod], with certificate: SavedCertificate, authority: LocalAuthority, library: Library) async {
         guard !isBusy else { return }
         finish()
+        let run = self.run
         appID = app.id
         step = .signing
         log = ["\(app.name) \(app.details.version)", "Certificate: \(certificate.name), \(certificate.profile.kind.rawValue)"]
@@ -46,15 +49,16 @@ final class Installer {
         let task = UIApplication.shared.beginBackgroundTask()
         defer { UIApplication.shared.endBackgroundTask(task) }
 
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Signing-\(UUID().uuidString)")
         do {
-            let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Signing-\(UUID().uuidString)")
             self.folder = folder
             let options = app.options
             let signed = try await Task.detached(priority: .userInitiated) {
                 try certificate.signer().sign(
-                    ipa: ipa, in: folder, options: options, mods: mods, hooks: Bundle.main.url(forResource: "ElleKit", withExtension: "zip")
+                    ipa: ipa, in: folder, options: options, icon: icon, mods: mods, hooks: Bundle.main.url(forResource: "ElleKit", withExtension: "zip")
                 )
             }.value
+            guard run == self.run else { throw CancellationError() }
             for timing in signed.timings {
                 log.append("\(timing.step): \(timing.seconds.formatted(.number.precision(.fractionLength(3)))) s")
             }
@@ -66,14 +70,21 @@ final class Installer {
                 encrypted: UserDefaults.standard.bool(forKey: Self.compatibleKey)
             ) { [weak self] event in
                 Task { @MainActor in
+                    guard self?.run == run else { return }
                     self?.handle(event) { library.update(app.id) { $0.lastInstall = install } }
                 }
             }
+            guard run == self.run else { return server.stop() }
             self.server = server
             step = .asking
             log.append("Asking iOS to install it")
             if await !UIApplication.shared.open(server.installLink) { throw SigningError("iOS didn't open the install link.") }
         } catch {
+            // It was stopped, and may have written more since.
+            guard run == self.run else {
+                try? FileManager.default.removeItem(at: folder)
+                return
+            }
             step = .failed(error.localizedDescription)
             log.append("Failed: \(error.localizedDescription)")
         }
@@ -81,6 +92,7 @@ final class Installer {
 
     /// Stops the server and clears up. iOS doesn't say when it has finished, or if someone tapped Cancel.
     func finish() {
+        run = UUID()
         server?.stop()
         server = nil
         if let folder { try? FileManager.default.removeItem(at: folder) }

@@ -24,6 +24,8 @@ struct RootView: View {
                 case .newSource: NewSourceView()
                 case .newCertificate: NewCertificateView()
                 case .backup(let url): ImportView(url: url)
+                case .queue: QueueView()
+                case .resign(let certificate): ResignView(certificateID: certificate)
                 }
             }
             .tint(Color.pinion)

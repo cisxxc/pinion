@@ -131,6 +131,8 @@ import Testing
         #expect(update("2.0", "2026-01-15") == "2.0", "a new build of the same version")
         #expect(update("2.0", "2026-02-01") == nil)
 
+        #expect(Following(app, app.versions[1], from: address).versionID == app.versions[1].id)
+
         // A variant that's gone must not turn into another one.
         var gone = Following(app, version: "1.0", from: address)
         gone.name = "Tube Lite"

@@ -63,7 +63,7 @@ enum SelfCheck {
             case "sign": model.library.apps.last.map { model.sheet = .signing($0) }
             case "certificates": model.page = .settings
             case "export": (model.page, model.settingsPath) = (.settings, [.export])
-            case "own": (model.page, model.settingsPath) = (.settings, [.own])
+            case "own": (model.page, model.settingsPath) = (.settings, [.about])
             case "new-source": model.sheet = .newSource
             case "appearance", "custom": (model.page, model.settingsPath) = (.settings, [.appearance])
             case "certificate": model.addCertificate()

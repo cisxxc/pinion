@@ -150,10 +150,10 @@ final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
         }
     }
 
-    func tellReady(_ name: String) async {
+    func tellReady(_ name: String, isSeveral: Bool = false) async {
         let content = UNMutableNotificationContent()
-        content.title = "\(name) is ready to install"
-        content.body = "Tap to sign and install it."
+        content.title = isSeveral ? "\(name) are ready to install" : "\(name) is ready to install"
+        content.body = isSeveral ? "Tap to sign and install them." : "Tap to sign and install it."
         _ = await send("ready", content)
     }
 

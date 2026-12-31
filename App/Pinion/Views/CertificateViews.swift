@@ -19,6 +19,13 @@ struct CertificatesView: View {
             } footer: {
                 if model.certificates.all.count > 1 { Text("New apps are signed with the one that’s ticked.") }
             }
+            if !model.certificates.all.isEmpty, model.library.apps.contains(where: { $0.lastInstall != nil }) || model.canReinstallOwn {
+                Section {
+                    Button("Sign Apps Again", systemImage: "arrow.trianglehead.2.clockwise.rotate.90") { model.sheet = .resign(model.certificates.preferred?.id) }
+                } footer: {
+                    Text("Moves the apps you’ve installed over to another certificate, one after the other.")
+                }
+            }
         }
         .overlay {
             if model.certificates.all.isEmpty {
@@ -122,8 +129,10 @@ struct NewCertificateView: View {
     private func add() {
         guard let p12 = certificate.p12, let profile = certificate.profile else { return }
         do {
-            try model.certificates.add(p12: p12, password: certificate.password, profile: profile)
-            dismiss()
+            let isFirst = model.certificates.all.isEmpty
+            let added = try model.certificates.add(p12: p12, password: certificate.password, profile: profile)
+            // A new certificate usually takes over from an old one.
+            if !isFirst, model.library.apps.contains(where: { $0.lastInstall != nil }) { model.sheet = .resign(added.id) } else { dismiss() }
             // So that Pinion can say when it's about to end.
             Task { await model.alerts.ask() }
         } catch {

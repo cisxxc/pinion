@@ -57,9 +57,10 @@ public struct AppSigner: Sendable {
 
     /// Unpacks an IPA into `folder` and signs it there.
     /// - Parameters:
+    ///   - icon: What to show on the Home Screen instead of the app's own icon.
     ///   - mods: What to add to the app. Of files with the same name, the last one counts.
     ///   - hooks: A zip with the `CydiaSubstrate.framework` to add for mods that need it.
-    public func sign(ipa: URL, in folder: URL, options: SigningOptions = .init(), mods: [Mod] = [], hooks: URL? = nil, date: Date = Date()) throws -> SignedApp {
+    public func sign(ipa: URL, in folder: URL, options: SigningOptions = .init(), icon: CustomIcon? = nil, mods: [Mod] = [], hooks: URL? = nil, date: Date = Date()) throws -> SignedApp {
         let clock = ContinuousClock()
         var digests: [String: FileDigest] = [:]
         let unpacking = try clock.measure { digests = try ZipReader(url: ipa).extract(to: folder) }
@@ -73,7 +74,7 @@ public struct AppSigner: Sendable {
         let apps = ((try? files.contentsOfDirectory(atPath: payload.path)) ?? []).filter { $0.hasSuffix(".app") }
         guard apps.count == 1 else { throw SigningError("This IPA doesn't have an app in it.") }
 
-        var signing = Signing(signer: self, options: options, mods: mods, hooks: hooks, date: date, root: folder, digests: digests)
+        var signing = Signing(signer: self, options: options, icon: icon, mods: mods, hooks: hooks, date: date, root: folder, digests: digests)
         let app = payload.appendingPathComponent(apps[0])
         var info: [String: Any] = [:]
         let time = try clock.measure { info = try signing.run(app) }
@@ -100,6 +101,7 @@ extension Duration {
 private struct Signing {
     let signer: AppSigner
     let options: SigningOptions
+    let icon: CustomIcon?
     let mods: [Mod]
     let hooks: URL?
     let date: Date
@@ -107,9 +109,10 @@ private struct Signing {
     var digests: [String: FileDigest]
     private let files = FileManager.default
 
-    init(signer: AppSigner, options: SigningOptions, mods: [Mod], hooks: URL?, date: Date, root: URL, digests: [String: FileDigest]) {
+    init(signer: AppSigner, options: SigningOptions, icon: CustomIcon?, mods: [Mod], hooks: URL?, date: Date, root: URL, digests: [String: FileDigest]) {
         self.signer = signer
         self.options = options
+        self.icon = icon
         self.mods = mods
         self.hooks = hooks
         self.date = date
@@ -172,6 +175,14 @@ private struct Signing {
                 let folder = app.appendingPathComponent(name)
                 if files.fileExists(atPath: folder.path) { try remove(folder) }
             }
+        }
+        if let icon {
+            for (name, data) in icon.files {
+                let url = app.appendingPathComponent(name)
+                try data.write(to: url)
+                forget(url)
+            }
+            CustomIcon.use(in: &details)
         }
         if let name = options.name {
             details["CFBundleDisplayName"] = name

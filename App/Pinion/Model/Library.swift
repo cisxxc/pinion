@@ -27,6 +27,16 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     var mods: [UUID]?
     /// Not set unless someone chose, as Pinion can tell when it's needed.
     var fixesFilePicker: Bool?
+    /// When an icon was chosen for it, if one was.
+    var iconChosen: Date?
+    /// The version before this one, kept in case this one is no good.
+    var previous: Previous?
+
+    struct Previous: Codable, Sendable, Equatable {
+        var details: AppDetails
+        var size: Int
+        var following: Following?
+    }
 
     var recipe: Recipe {
         Recipe(
@@ -77,6 +87,7 @@ final class Library {
     func use(_ recipe: Recipe) {
         if let app = self[recipe.id] ?? apps.first(where: { $0.details.bundleID == recipe.bundleID }) {
             update(app.id) { $0.use(recipe) }
+            if let icon = recipe.icon { try? setIcon(icon, for: app.id) }
         } else {
             waiting.removeAll { $0.id == recipe.id }
             waiting.append(recipe)
@@ -93,6 +104,9 @@ final class Library {
     func restore(_ app: LibraryApp, from folder: URL) throws {
         try FileManager.default.copyItem(at: folder.appendingPathComponent("\(app.id).ipa"), to: ipa(for: app.id))
         try? FileManager.default.copyItem(at: folder.appendingPathComponent("\(app.id).png"), to: icon(for: app.id))
+        var app = app
+        // Backups don't have these. The icon comes with the recipe.
+        (app.previous, app.iconChosen) = (nil, nil)
         apps.append(app)
         save()
     }
@@ -103,6 +117,51 @@ final class Library {
     subscript(id: UUID) -> LibraryApp? { apps.first { $0.id == id } }
     nonisolated func ipa(for id: UUID) -> URL { folder.appendingPathComponent("\(id).ipa") }
     nonisolated func icon(for id: UUID) -> URL { folder.appendingPathComponent("\(id).png") }
+    nonisolated func chosenIcon(for id: UUID) -> URL { folder.appendingPathComponent("\(id)-chosen.png") }
+    nonisolated private func previousIPA(for id: UUID) -> URL { folder.appendingPathComponent("\(id)-previous.ipa") }
+    nonisolated private func previousIcon(for id: UUID) -> URL { folder.appendingPathComponent("\(id)-previous.png") }
+
+    static let keepsPreviousKey = "keepsPreviousVersions"
+    static var keepsPrevious: Bool { UserDefaults.standard.object(forKey: keepsPreviousKey) as? Bool ?? true }
+
+    /// - Parameter icon: A square PNG, or nothing to go back to the app's own.
+    func setIcon(_ icon: Data?, for id: UUID) throws {
+        let file = chosenIcon(for: id)
+        if let icon { try icon.write(to: file, options: .atomic) } else { try? FileManager.default.removeItem(at: file) }
+        update(id) {
+            $0.iconChosen = icon == nil ? nil : .now
+            // What's installed isn't what's here any more.
+            $0.added = .now
+        }
+    }
+
+    /// Swaps an app with the version before it. Doing it again undoes it.
+    func goBack(_ id: UUID) throws {
+        guard let app = self[id], let previous = app.previous else { return }
+        let files = FileManager.default
+        for (current, other) in [(ipa(for: id), previousIPA(for: id)), (icon(for: id), previousIcon(for: id))] {
+            let aside = folder.appendingPathComponent("\(id)-aside")
+            try? files.removeItem(at: aside)
+            if files.fileExists(atPath: current.path) { try files.moveItem(at: current, to: aside) }
+            if files.fileExists(atPath: other.path) { try files.moveItem(at: other, to: current) }
+            if files.fileExists(atPath: aside.path) { try files.moveItem(at: aside, to: other) }
+        }
+        update(id) {
+            $0.previous = .init(details: app.details, size: app.size, following: app.following)
+            $0.details = previous.details
+            $0.size = previous.size
+            $0.following = previous.following ?? app.following
+            // Leaving a version behind is a reason not to be offered it again.
+            $0.skipped = VersionOrder.isNewer(app.details.version, than: previous.details.version) ? app.following?.versionID : nil
+            $0.added = .now
+        }
+    }
+
+    func forgetPrevious(_ id: UUID) {
+        try? FileManager.default.removeItem(at: previousIPA(for: id))
+        try? FileManager.default.removeItem(at: previousIcon(for: id))
+        update(id) { $0.previous = nil }
+    }
     private var list: URL { folder.appendingPathComponent("library.json") }
 
     /// - Parameter url: A file that's Pinion's own to move, such as a copy from the file picker.
@@ -122,8 +181,10 @@ final class Library {
             app.certificateID = earlier.certificateID
             app.mods = earlier.mods
             app.fixesFilePicker = earlier.fixesFilePicker
+            if earlier.iconChosen != nil, (try? FileManager.default.copyItem(at: chosenIcon(for: earlier.id), to: chosenIcon(for: id))) != nil { app.iconChosen = .now }
         } else if let recipe = waiting.first(where: { $0.bundleID == details.bundleID }) {
             app.use(recipe)
+            if let icon = recipe.icon, (try? icon.write(to: chosenIcon(for: id))) != nil { app.iconChosen = .now }
             forget(recipe)
         }
         apps.append(app)
@@ -136,15 +197,24 @@ final class Library {
         let new = UUID()
         let (details, size) = try await take(url, as: new)
         // It may have been removed in the meantime.
-        guard self[id] != nil else {
+        guard let old = self[id] else {
             try? FileManager.default.removeItem(at: ipa(for: new))
             try? FileManager.default.removeItem(at: icon(for: new))
             throw SigningError("The app was removed from the library.")
+        }
+        let keeps = Self.keepsPrevious && old.lastInstall != nil
+        // One that was never installed isn't worth going back to, but the one before it is.
+        let keepsEarlier = keeps && old.previous != nil && old.lastInstall?.version != old.details.version
+        if !keepsEarlier { for file in [previousIPA(for: id), previousIcon(for: id)] { try? FileManager.default.removeItem(at: file) } }
+        if keeps, !keepsEarlier {
+            try FileManager.default.copyItem(at: ipa(for: id), to: previousIPA(for: id))
+            try? FileManager.default.copyItem(at: icon(for: id), to: previousIcon(for: id))
         }
         _ = try FileManager.default.replaceItemAt(ipa(for: id), withItemAt: ipa(for: new))
         try? FileManager.default.removeItem(at: icon(for: id))
         try? FileManager.default.moveItem(at: icon(for: new), to: icon(for: id))
         update(id) {
+            if !keepsEarlier { $0.previous = keeps ? .init(details: old.details, size: old.size, following: old.following) : nil }
             $0.details = details
             $0.size = size
             $0.added = .now
@@ -181,7 +251,7 @@ final class Library {
         apps.removeAll { $0.id == id }
         save()
         try? FileManager.default.removeItem(at: ipa(for: id))
-        try? FileManager.default.removeItem(at: icon(for: id))
+        for file in [icon(for: id), chosenIcon(for: id), previousIPA(for: id), previousIcon(for: id)] { try? FileManager.default.removeItem(at: file) }
     }
 
     private func save() {

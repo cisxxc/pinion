@@ -15,6 +15,7 @@ final class AppModel {
     let alerts = UpdateAlerts()
     let mods = ModStore()
     let own = OwnUpdate()
+    let queue = InstallQueue()
 
     /// One at a time, so a file shared from another app can replace whatever is open.
     enum Sheet: Identifiable {
@@ -23,12 +24,17 @@ final class AppModel {
         case newCertificate
         case newSource
         case backup(URL)
+        case queue
+        /// Signing installed apps again, with this certificate.
+        case resign(UUID?)
 
         var id: String {
             switch self {
-            case .signing(let app, _): "\(app.id)|\(app.details.version)"
+            case .signing(let app, _): "\(app.id)|\(app.details.version)|\(app.added.timeIntervalSince1970)"
             case .newSource: "source"
             case .backup(let url): url.path
+            case .queue: "queue"
+            case .resign: "resign"
             case .newCertificate: "certificate"
             }
         }
@@ -36,7 +42,7 @@ final class AppModel {
 
     enum Page { case sources, library, mods, settings }
 
-    enum SettingsRoute { case appearance, own, export, about, notifications, certificates }
+    enum SettingsRoute { case appearance, export, about, notifications, certificates }
 
     enum SourceRoute: Hashable {
         case all
@@ -51,7 +57,20 @@ final class AppModel {
     var modPath: [UUID] = []
     /// Finished downloading while Pinion wasn't open, and waits for it to be.
     private var ready: UUID?
-    var sheet: Sheet?
+    /// Being downloaded to be installed together, once all of them are here.
+    private var wanted: Set<UUID> = []
+    /// Pinion is on its way, to be signed again after the rest.
+    private(set) var wantsOwn = false
+    var sheet: Sheet? {
+        didSet {
+            guard sheet == nil, !wanted.isEmpty else { return }
+            // Once whatever was in the way has gone.
+            Task {
+                try? await Task.sleep(for: .milliseconds(600))
+                startWanted()
+            }
+        }
+    }
     var newCertificate = NewCertificate()
     var problem: String?
 
@@ -59,10 +78,17 @@ final class AppModel {
 
     init() {
         downloads.finish = { [weak self] in try await self?.finish($0, $1) }
+        downloads.onOver = { [weak self] in self?.startWanted() }
         alerts.onOpen = { [weak self] identifier in
             if identifier.hasPrefix("certificate") || identifier == "test" {
                 self?.page = .settings
                 self?.settingsPath = [identifier == "test" ? .notifications : .certificates]
+                return
+            }
+            // An update of Pinion itself isn't in the library.
+            if identifier == "updates", let self, updates.isEmpty, own.version != nil {
+                page = .settings
+                settingsPath = [.about]
                 return
             }
             self?.page = .library
@@ -110,6 +136,71 @@ final class AppModel {
         download(update.listing, update.version, from: source, replacing: update.id)
     }
 
+    // MARK: Several at once
+
+    /// Downloads them all, and then installs them one after the other.
+    func updateAll(_ updates: [AppUpdate]) {
+        wanted.formUnion(updates.map(\.id))
+        updates.forEach(update)
+        startWanted()
+    }
+
+    private func startWanted() {
+        if wantsOwn, ownDownload?.isActive != true { wantsOwn = false }
+        guard !wanted.isEmpty, !wanted.contains(where: { downloads.item(replacing: $0)?.isActive == true }) else { return }
+        let ids = library.apps.filter { wanted.contains($0.id) && ($0.awaitsInstall || $0.lastInstall == nil) }.map(\.id)
+        guard !ids.isEmpty else { return wanted = [] }
+        // It carries on when Pinion is opened again.
+        guard UIApplication.shared.applicationState == .active else {
+            let name = ids.count == 1 ? library[ids[0]]?.name : nil
+            Task { await alerts.tellReady(name ?? "\(ids.count) apps", isSeveral: name == nil) }
+            return
+        }
+        // Not on top of something that's being done.
+        guard sheet == nil || sheet?.id == Sheet.queue.id else { return }
+        wanted = []
+        installTogether(ids)
+    }
+
+    func installTogether(_ ids: [UUID]) {
+        // Installing Pinion closes it, so that goes last.
+        let ordered = ids.filter { $0 != ownApp?.id } + ids.filter { $0 == ownApp?.id }
+        queue.start(ordered, with: self)
+        sheet = .queue
+    }
+
+    /// Pinion can sign itself again from its own source, if it isn't in the library already.
+    var canReinstallOwn: Bool { ownApp == nil && own.listing != nil }
+
+    func resign(_ ids: [UUID], with certificate: SavedCertificate, own includesOwn: Bool) {
+        certificates.prefer(certificate)
+        for id in ids { library.update(id) { $0.certificateID = certificate.id } }
+        if includesOwn, let listing = own.listing, let version = listing.latest(for: UIDevice.current.systemVersion) {
+            wantsOwn = true
+            download(listing, version, from: OwnUpdate.address.url)
+        }
+        installTogether(ids)
+    }
+
+    func checks(_ app: LibraryApp, options: SigningOptions, with certificate: SavedCertificate?) -> [SigningCheck] {
+        let fixes = app.fixesFilePicker ?? needsFilePickerFix(app, options: options, with: certificate)
+        return SigningCheck.run(
+            app.details, with: certificate?.profile, options: options, expires: certificate?.expires,
+            osVersion: UIDevice.current.systemVersion, isPad: UIDevice.current.userInterfaceIdiom == .pad
+        ).filter { $0.kind != .otherBundleID || !fixes }
+    }
+
+    /// Signs an app the way it's set up, and asks iOS to install it.
+    func install(_ id: UUID) async throws {
+        guard let app = library[id] else { throw SigningError("The app was removed from the library.") }
+        guard let certificate = certificates[app.certificateID] ?? certificates.preferred else { throw SigningError("Add a certificate first.") }
+        guard localCertificate.isTrusted, let authority = localCertificate.authority else { throw SigningError("Allow Local Installs in Settings first.") }
+        if let problem = checks(app, options: app.options, with: certificate).first(where: \.stopsSigning) { throw SigningError(problem.message) }
+        var icon: CustomIcon?
+        if app.iconChosen != nil, let image = UIImage(contentsOfFile: library.chosenIcon(for: id).path) { icon = CustomIcon { image.icon($0) } }
+        await installer.install(app, ipa: library.ipa(for: id), icon: icon, mods: try modsToSign(app, with: certificate), with: certificate, authority: authority, library: library)
+    }
+
     /// The app in the library that Pinion updates itself with, if it's done so before.
     private var ownApp: LibraryApp? { library.apps.first { $0.following?.source == OwnUpdate.address.url } }
     var ownDownload: Downloads.Item? { own.listing.flatMap { downloads.item(for: $0, from: OwnUpdate.address.url) } }
@@ -139,6 +230,14 @@ final class AppModel {
             // It has to take this app's place, whatever this one was signed as.
             if isOwn { $0.options.bundleID = Bundle.main.bundleIdentifier.flatMap { $0 == app.details.bundleID ? nil : $0 } }
         }
+        // These are dealt with together.
+        if wanted.contains(id) { return }
+        if isOwn, wantsOwn {
+            wantsOwn = false
+            library.update(id) { $0.certificateID = certificates.preferred?.id }
+            wanted.insert(id)
+            return
+        }
         if UIApplication.shared.applicationState == .active {
             showReady(id)
         } else {
@@ -160,6 +259,7 @@ final class AppModel {
         localCertificate.check()
         if let ready { showReady(ready) }
         ready = nil
+        startWanted()
         await alerts.check()
         await alerts.remind(about: certificates.all)
         await sources.refreshIfOld()

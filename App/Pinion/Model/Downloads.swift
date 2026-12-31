@@ -38,6 +38,8 @@ final class Downloads {
     private(set) var items: [Item] = []
     /// Takes the finished file. Set before anything can finish.
     @ObservationIgnored var finish: (DownloadRequest, URL) async throws -> Void = { _, _ in }
+    /// Runs when a download is over, one way or another.
+    @ObservationIgnored var onOver: () -> Void = {}
     @ObservationIgnored private var session: URLSession!
     @ObservationIgnored private var isSettled = false
 
@@ -81,6 +83,7 @@ final class Downloads {
 
     func stop(_ id: UUID) {
         items.removeAll { $0.id == id }
+        onOver()
         Task {
             for task in await session.allTasks where DownloadRequest(task)?.id == id { task.cancel() }
         }
@@ -110,8 +113,10 @@ final class Downloads {
                 set(request, .failed(error.localizedDescription), addsIt: true)
             }
             try? FileManager.default.removeItem(at: file)
+            onOver()
         case .failed(let request, let message):
             set(request, .failed(message), addsIt: true)
+            onOver()
         case .settled:
             isSettled = true
         }

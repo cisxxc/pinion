@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @AppStorage(Installer.compatibleKey) private var isCompatible = false
+    @AppStorage(Library.keepsPreviousKey) private var keepsPrevious = true
     @State private var isImporting = false
 
     var body: some View {
@@ -10,12 +11,10 @@ struct SettingsView: View {
         NavigationStack(path: $model.settingsPath) {
             Form {
                 Section {
+                    NavigationLink(value: AppModel.SettingsRoute.about) { PinionCard() }
+                }
+                Section {
                     NavigationLink(value: AppModel.SettingsRoute.appearance) { Label("Appearance", systemImage: "paintpalette") }
-                    NavigationLink(value: AppModel.SettingsRoute.own) {
-                        LabeledContent { Text(model.own.version.map { "\($0.version) is available" } ?? OwnUpdate.currentVersion) } label: {
-                            Label("Pinion", systemImage: "arrow.down.app")
-                        }
-                    }
                 }
                 Section("Signing") {
                     NavigationLink(value: AppModel.SettingsRoute.certificates) {
@@ -37,6 +36,15 @@ struct SettingsView: View {
                     Text("Compatible Installs is slower. Turn it on if iOS asks to install an app, but the app never appears.")
                 }
                 Section {
+                    Toggle(isOn: $keepsPrevious) { Label("Keep Previous Versions", systemImage: "clock.arrow.circlepath") }
+                        .onChange(of: keepsPrevious) {
+                            if !keepsPrevious { model.library.apps.filter { $0.previous != nil }.forEach { model.library.forgetPrevious($0.id) } }
+                        }
+                } footer: {
+                    let size = model.library.apps.reduce(Int64(0)) { $0 + Int64($1.previous?.size ?? 0) }
+                    Text("When an app is updated, the version before stays, so you can go back to it. \(size > 0 ? "They take up \(size.formatted(.byteCount(style: .file)))." : "")")
+                }
+                Section {
                     NavigationLink(value: AppModel.SettingsRoute.notifications) {
                         LabeledContent { Text(model.alerts.isAllowed ? "On" : "Off") } label: { Label("Notifications", systemImage: "bell.badge") }
                     }
@@ -55,16 +63,12 @@ struct SettingsView: View {
                 Section("Help") {
                     NavigationLink { LogView() } label: { Label("Last Install", systemImage: "text.alignleft") }
                 }
-                Section {
-                    NavigationLink(value: AppModel.SettingsRoute.about) { Label("About", systemImage: "info.circle") }
-                }
             }
             .navigationTitle("Settings")
             .filePicker(isPresented: $isImporting) { model.open($0) }
             .navigationDestination(for: AppModel.SettingsRoute.self) { route in
                 switch route {
                 case .appearance: AppearanceView()
-                case .own: OwnUpdateView()
                 case .export: ExportView()
                 case .about: AboutView()
                 case .notifications: NotificationsView()
@@ -72,6 +76,31 @@ struct SettingsView: View {
                 }
             }
         }
+    }
+}
+
+/// Leads to everything about Pinion itself, and says so when there's a new version.
+private struct PinionCard: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image("Preview\(Appearance.shared.icon.rawValue)")
+                .resizable()
+                .frame(width: 56, height: 56)
+                .clipShape(.rect(cornerRadius: 13, style: .continuous))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Pinion").font(.title3.bold())
+                if let version = model.own.version {
+                    Text("\(version.version) is available").font(.subheadline.weight(.semibold)).foregroundStyle(Color.pinion)
+                } else {
+                    Text("Version \(OwnUpdate.currentVersion)").font(.subheadline).foregroundStyle(.secondary)
+                }
+                Text("Updates and about").font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
     }
 }
 

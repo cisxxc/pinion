@@ -1,3 +1,4 @@
+import PhotosUI
 import PinionSigner
 import PinionSources
 import SwiftUI
@@ -9,6 +10,10 @@ struct SigningSheet: View {
     let app: LibraryApp
     @State private var options: SigningOptions
     @State private var certificateID: UUID?
+    @State private var isPickingPhoto = false
+    @State private var photo: PhotosPickerItem?
+    @State private var isPickingFile = false
+    @State private var iconProblem: String?
 
     /// Whether to go ahead as soon as it opens.
     private let installs: Bool
@@ -28,10 +33,7 @@ struct SigningSheet: View {
     private var fixes: Bool { current.fixesFilePicker ?? needsFix }
 
     private var checks: [SigningCheck] {
-        SigningCheck.run(
-            app.details, with: certificate?.profile, options: options, expires: certificate?.expires,
-            osVersion: UIDevice.current.systemVersion, isPad: UIDevice.current.userInterfaceIdiom == .pad
-        ).filter { $0.kind != .otherBundleID || !fixes }
+        model.checks(current, options: options, with: certificate)
     }
 
     var body: some View {
@@ -56,6 +58,7 @@ struct SigningSheet: View {
                 modsSection
                 optionsSection
                 updatesSection
+                previousSection
             }
             .disabled(step.map { !$0.isFinished } ?? false)
             .navigationTitle("Sign App")
@@ -79,16 +82,77 @@ struct SigningSheet: View {
     private var header: some View {
         Section {
             HStack(spacing: 14) {
-                AppIcon(app: app, size: 60)
+                iconMenu
                 VStack(alignment: .leading, spacing: 2) {
                     Text(app.name).font(.title3.bold())
                     Text("Version \(app.details.version)").foregroundStyle(.secondary)
                     Text(Int64(app.size), format: .byteCount(style: .file)).font(.footnote).foregroundStyle(.secondary)
                 }
             }
-            .accessibilityElement(children: .combine)
+        } footer: {
+            if let iconProblem { Text(iconProblem).foregroundStyle(.red) }
         }
         .listRowBackground(Color.clear)
+    }
+
+    private var iconMenu: some View {
+        Menu {
+            Button("Choose a Photo", systemImage: "photo") { isPickingPhoto = true }
+            Button("Choose a File", systemImage: "folder") { isPickingFile = true }
+            if current.iconChosen != nil {
+                Button("Use the App’s Own", systemImage: "arrow.uturn.backward") { try? model.library.setIcon(nil, for: app.id) }
+            }
+        } label: {
+            AppIcon(app: app, size: 60)
+                .overlay(alignment: .bottomTrailing) {
+                    Image(systemName: "pencil.circle.fill")
+                        .font(.title3)
+                        .symbolRenderingMode(.palette)
+                        .foregroundStyle(Color.onPinion, Color.pinion)
+                        .offset(x: 6, y: 6)
+                }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Change Icon")
+        .photosPicker(isPresented: $isPickingPhoto, selection: $photo, matching: .images)
+        .onChange(of: photo) {
+            guard let photo else { return }
+            self.photo = nil
+            Task { setIcon(try? await photo.loadTransferable(type: Data.self)) }
+        }
+        .filePicker(isPresented: $isPickingFile) { setIcon(try? Data(contentsOf: $0)) }
+    }
+
+    private func setIcon(_ data: Data?) {
+        guard let data, let image = UIImage(data: data) else { return iconProblem = "That isn’t a picture Pinion can use." }
+        do {
+            try model.library.setIcon(image.icon(1024), for: app.id)
+            iconProblem = nil
+        } catch {
+            iconProblem = error.localizedDescription
+        }
+    }
+
+    // MARK: Going back
+
+    @ViewBuilder private var previousSection: some View {
+        if let previous = current.previous {
+            Section {
+                Button("Go Back to \(previous.details.version)", systemImage: "clock.arrow.circlepath") {
+                    do {
+                        try model.library.goBack(app.id)
+                        if let changed = model.library[app.id] { model.sheet = .signing(changed) }
+                    } catch {
+                        model.problem = error.localizedDescription
+                    }
+                }
+                Button("Delete That Version", systemImage: "trash", role: .destructive) { model.library.forgetPrevious(app.id) }
+            } header: {
+                Text("Other Version")
+            } footer: {
+                Text("It’s kept from before the last change, and takes up \(Int64(previous.size).formatted(.byteCount(style: .file))). Some apps can’t read data that a newer version has saved.")
+            }
+        }
     }
 
     private var certificateSection: some View {
@@ -261,14 +325,8 @@ struct SigningSheet: View {
     }
 
     private func install() {
-        guard let certificate, let authority = model.localCertificate.authority else { return }
-        guard let current = model.library[app.id] else { return }
-        let mods: [Mod]
-        do { mods = try model.modsToSign(current, with: certificate) } catch { return model.problem = error.localizedDescription }
         Task {
-            await model.installer.install(
-                current, ipa: model.library.ipa(for: app.id), mods: mods, with: certificate, authority: authority, library: model.library
-            )
+            do { try await model.install(app.id) } catch { model.problem = error.localizedDescription }
         }
     }
 }

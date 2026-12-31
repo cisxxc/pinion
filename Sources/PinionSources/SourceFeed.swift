@@ -43,7 +43,11 @@ public struct SourceVersion: Codable, Sendable, Hashable, Identifiable {
     public var minimumOS: String?
     public var maximumOS: String?
 
-    public var id: String { [version, build ?? "", date.map { "\(Int($0.timeIntervalSince1970))" } ?? ""].joined(separator: "|") }
+    public var id: String { Self.id(version, build, date) }
+
+    static func id(_ version: String, _ build: String?, _ date: Date?) -> String {
+        [version, build ?? "", date.map { "\(Int($0.timeIntervalSince1970))" } ?? ""].joined(separator: "|")
+    }
 
     public func runs(on osVersion: String) -> Bool {
         if let minimumOS, VersionOrder.isNewer(minimumOS, than: osVersion) { return false }

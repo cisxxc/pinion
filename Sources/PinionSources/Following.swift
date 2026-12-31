@@ -24,6 +24,9 @@ public struct Following: Codable, Sendable, Equatable {
         self.date = date
     }
 
+    /// The same as the version's own `id`.
+    public var versionID: String { SourceVersion.id(version, build, date) }
+
     public func find(in feed: SourceFeed) -> SourceApp? {
         let candidates = feed.apps.filter { $0.bundleID == bundleID }
         // Still the same app if it's been renamed, unless there are variants to mix it up with.

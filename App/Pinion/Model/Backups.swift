@@ -17,6 +17,8 @@ struct Recipe: Codable, Sendable, Identifiable, Equatable {
     var isMuted: Bool?
     var mods: [UUID]?
     var fixesFilePicker: Bool?
+    /// The icon that was chosen for it.
+    var icon: Data?
 }
 
 /// What a backup or a settings file says. Everything's optional, so that later versions can add to it.
@@ -82,7 +84,11 @@ extension AppModel {
             )
         }
         if parts.sources { backup.sources = sources.all.map(\.url.absoluteString) }
-        if parts.apps { backup.apps = library.apps.map(\.recipe) + library.waiting }
+        if parts.apps { backup.apps = library.apps.map { app in
+                var recipe = app.recipe
+                if app.iconChosen != nil { recipe.icon = try? Data(contentsOf: library.chosenIcon(for: app.id)) }
+                return recipe
+            } + library.waiting }
 
         let place = FileManager.default.temporaryDirectory.appendingPathComponent("Backup-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
@@ -94,6 +100,7 @@ extension AppModel {
                 var recipe = recipe
                 recipe.certificateID = nil
                 recipe.mods = nil
+                recipe.icon = nil
                 return recipe
             }
             try Self.encoder.encode(backup).write(to: result)

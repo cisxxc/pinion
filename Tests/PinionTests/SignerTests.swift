@@ -356,3 +356,21 @@ struct ReadSignature {
         #expect(try ExpiryReminder.all(before: expiry, now: date(5, 1, 0), calendar: calendar).isEmpty)
     }
 }
+
+@Suite struct IconTests {
+    @Test func givesAnAppAnotherIcon() throws {
+        let folder = try TemporaryFolder()
+        let identity = try FakeIdentity()
+        let signer = try AppSigner(identity: identity, profile: Fixture.profile(for: identity))
+        let icon = CustomIcon { Data("icon of \($0)".utf8) }
+        let signed = try signer.sign(ipa: Fixture.app(in: folder), in: folder.url.appendingPathComponent("out"), icon: icon)
+        let info = try #require(PropertyListSerialization.propertyList(from: Data(contentsOf: signed.app.appendingPathComponent("Info.plist")), format: nil) as? [String: Any])
+        let primary = (info["CFBundleIcons"] as? [String: Any])?["CFBundlePrimaryIcon"] as? [String: Any]
+        #expect(primary?["CFBundleIconFiles"] as? [String] == ["PinionIcon60x60"] && primary?["CFBundleIconName"] == nil)
+        for (name, pixels) in CustomIcon.sizes {
+            #expect(try Data(contentsOf: signed.app.appendingPathComponent(name)) == Data("icon of \(pixels)".utf8))
+        }
+        let seal = try String(contentsOf: signed.app.appendingPathComponent("_CodeSignature/CodeResources"), encoding: .utf8)
+        #expect(seal.contains("PinionIcon60x60@3x.png"))
+    }
+}

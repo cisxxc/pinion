@@ -1,6 +1,10 @@
+import PinionSources
 import SwiftUI
 
+/// Everything about Pinion itself: its version, its updates and who made it.
 struct AboutView: View {
+    @Environment(AppModel.self) private var model
+
     private static let project = URL(string: "https://github.com/cisxxc/pinion")!
     private static let creator = URL(string: "https://github.com/cisxxc")!
 
@@ -21,6 +25,7 @@ struct AboutView: View {
                 .frame(maxWidth: .infinity)
             }
             .listRowBackground(Color.clear)
+            updateSection
             Section("Created By") {
                 Link(destination: Self.creator) {
                     HStack(spacing: 12) {
@@ -51,8 +56,44 @@ struct AboutView: View {
                 Text("Free and open source. No ads, no accounts, and nothing to buy.")
             }
         }
-        .navigationTitle("About")
+        .navigationTitle("Pinion")
         .navigationBarTitleDisplayMode(.inline)
+        .task { await model.own.checkIfOld() }
+        .refreshable { await model.own.check() }
+    }
+
+    private var updateSection: some View {
+        let own = model.own
+        return Section {
+            if let version = own.version {
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Version \(version.version)").font(.headline)
+                        Text([version.date?.formatted(date: .abbreviated, time: .omitted), version.size?.formatted(.byteCount(style: .file))].compactMap(\.self).joined(separator: " • "))
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if let item = model.ownDownload, item.isActive {
+                        DownloadProgress(item: item)
+                    } else {
+                        Button("Update", action: model.updateOwn)
+                            .font(.subheadline.weight(.semibold)).buttonStyle(.bordered).buttonBorderShape(.capsule)
+                    }
+                }
+                if let item = model.ownDownload, !item.isActive { DownloadStatus(item: item) }
+                if let notes = version.notes { Text(notes).font(.subheadline) }
+            } else if own.isChecking {
+                Label { Text("Checking for updates") } icon: { ProgressView() }
+            } else if own.problem == nil, own.listing != nil {
+                Label { Text("Pinion is up to date") } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
+            }
+            if let problem = own.problem {
+                Label("Couldn’t check: \(problem)", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+            }
+            Button("Check for Updates") { Task { await own.check() } }.disabled(own.isChecking)
+        } footer: {
+            if own.version != nil { Text("Pinion signs its own update with your certificate. iOS closes it to put the new version in place, and your library stays.") }
+        }
     }
 
     private func link(_ title: LocalizedStringKey, _ image: String, _ url: URL) -> some View {
