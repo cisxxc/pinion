@@ -44,7 +44,7 @@ Any `.ipa` or `.tipa` file works. Then tap **Sign and Install**. That's all ther
 
 **A new version comes out. Pinion downloads it on Wi-Fi and tells you. All that's left is to tap Install.**
 
-Follow any AltStore-style source, or a **GitHub project** straight from its releases.<br>
+Pick from a small **library of sources**, with LiveContainer, emulators, tools and more, or follow any AltStore-style source or **GitHub project** of your own.<br>
 Each update keeps the name, icon, certificate, options and mods you chose. **Update All** installs them one after the other.
 
 If an update can suddenly ask for something new, such as your camera, it waits until you've seen that.<br>

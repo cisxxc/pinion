@@ -28,6 +28,7 @@ final class AppModel {
         case signing(LibraryApp, installs: Bool = false)
         case newCertificate
         case newSource
+        case sourceLibrary
         case backup(URL)
         case queue
         case link(PinionLink)
@@ -39,6 +40,7 @@ final class AppModel {
             switch self {
             case .signing(let app, _): "\(app.id)|\(app.details.version)|\(app.added.timeIntervalSince1970)"
             case .newSource: "source"
+            case .sourceLibrary: "source library"
             case .backup(let url): url.path
             case .queue: "queue"
             case .link(let link): "\(link)"

@@ -18,6 +18,19 @@ struct SourcesView: View {
                         }
                     }
                 }
+                if !model.sources.all.isEmpty {
+                    Button { model.sheet = .sourceLibrary } label: {
+                        SourceRow(name: String(localized: "Source Library"), detail: String(localized: "LiveContainer, emulators, tools and more")) {
+                            Image(systemName: "books.vertical.fill")
+                                .font(.title2).foregroundStyle(Color.pinion)
+                                .frame(width: 44, height: 44)
+                                .background(Color.pinion.opacity(0.15), in: .rect(cornerRadius: 10, style: .continuous))
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(.rect)
+                    }
+                    .tint(.primary)
+                }
                 Section {
                     ForEach(model.sources.all) { source in
                         NavigationLink(value: AppModel.SourceRoute.source(source.url)) {
@@ -39,9 +52,10 @@ struct SourcesView: View {
                     ContentUnavailableView {
                         Label("No Sources", systemImage: "globe")
                     } description: {
-                        Text("A source is a list of apps on the web. Add one to download its apps, and to hear about updates.")
+                        Text("A source is a list of apps on the web. Pick one from the library, or add your own by its address.")
                     } actions: {
-                        Button { model.sheet = .newSource } label: { Text("Add Source").foregroundStyle(Color.onPinion) }.buttonStyle(.borderedProminent)
+                        Button { model.sheet = .sourceLibrary } label: { Text("Browse Library").foregroundStyle(Color.onPinion) }.buttonStyle(.borderedProminent)
+                        Button("Add by Address") { model.sheet = .newSource }
                     }
                 }
             }

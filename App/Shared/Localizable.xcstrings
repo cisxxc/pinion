@@ -1644,6 +1644,59 @@
     }
    }
   },
+  "A Linux command line on your iPhone.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سطر أوامر Linux على iPhone."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eine Linux-Kommandozeile auf deinem iPhone."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una línea de comandos de Linux en tu iPhone."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Une ligne de commande Linux sur votre iPhone."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iPhoneで使えるLinuxのコマンドラインです。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Uma linha de comando do Linux no seu iPhone."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Командная строка Linux на iPhone."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在 iPhone 上使用 Linux 命令行。"
+     }
+    }
+   }
+  },
   "A certificate you’ve removed": {
    "extractionState": "manual",
    "localizations": {
@@ -1799,6 +1852,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "副本会与此 App 并存，数据独立，可用于另一个账户。它在 Pinion 中不占更多空间，并获得相同的更新。现有副本：%lld"
+     }
+    }
+   }
+  },
+  "A free, open source manga reader.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قارئ مانغا مجاني ومفتوح المصدر."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ein kostenloser Manga-Reader mit offenem Quellcode."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un lector de manga gratuito y de código abierto."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un lecteur de mangas gratuit et open source."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "無料でオープンソースのマンガリーダーです。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Um leitor de mangá gratuito e de código aberto."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Бесплатная программа для чтения манги с открытым кодом."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "免费开源的漫画阅读器。"
      }
     }
    }
@@ -1962,55 +2068,161 @@
     }
    }
   },
-  "A source is a list of apps on the web. Add one to download its apps, and to hear about updates.": {
+  "A signer based on Feather, with more options.": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "المصدر قائمة تطبيقات على الويب. أضف واحدًا لتنزيل تطبيقاته ومعرفة تحديثاتها."
+      "value": "تطبيق توقيع مبني على Feather، بخيارات أكثر."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Eine Quelle ist eine App-Liste im Web. Füge eine hinzu, um ihre Apps zu laden und von Updates zu erfahren."
+      "value": "Eine Signier-App auf Basis von Feather, mit mehr Optionen."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Una fuente es una lista de apps en la web. Añade una para descargar sus apps y enterarte de las actualizaciones."
+      "value": "Un firmador basado en Feather, con más opciones."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Une source est une liste d’apps sur le web. Ajoutez-en une pour télécharger ses apps et être averti des mises à jour."
+      "value": "Un outil de signature basé sur Feather, avec plus d’options."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "ソースはWeb上のAppリストです。追加すると、Appをダウンロードしたりアップデートを知ったりできます。"
+      "value": "Featherをもとに、オプションを増やした署名アプリです。"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Uma fonte é uma lista de apps na web. Adicione uma para baixar os apps e saber das atualizações."
+      "value": "Um assinador baseado no Feather, com mais opções."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Источник — это список приложений в интернете. Добавьте его, чтобы загружать приложения и узнавать об обновлениях."
+      "value": "Приложение для подписи на основе Feather, с большим числом параметров."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "软件源是网上的 App 列表。添加一个即可下载其中的 App 并获知更新。"
+      "value": "基于 Feather 的签名工具，选项更多。"
+     }
+    }
+   }
+  },
+  "A signer that can also install on Apple TV.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تطبيق توقيع يمكنه التثبيت على Apple TV أيضًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eine Signier-App, die auch auf Apple TV installieren kann."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un firmador que también puede instalar en el Apple TV."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un outil de signature qui peut aussi installer sur l’Apple TV."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple TVにもインストールできる署名アプリです。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Um assinador que também instala no Apple TV."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Приложение для подписи, которое умеет устанавливать и на Apple TV."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "还能安装到 Apple TV 的签名工具。"
+     }
+    }
+   }
+  },
+  "A source is a list of apps on the web. Pick one from the library, or add your own by its address.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المصدر قائمة تطبيقات على الويب. اختر واحدًا من المكتبة، أو أضف مصدرك بعنوانه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eine Quelle ist eine Liste von Apps im Web. Wähle eine aus der Bibliothek oder füge deine eigene über ihre Adresse hinzu."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una fuente es una lista de apps en la web. Elige una de la biblioteca o añade la tuya con su dirección."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Une source est une liste d’apps sur le web. Choisissez-en une dans la bibliothèque, ou ajoutez la vôtre avec son adresse."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ソースとは、Web上にあるアプリの一覧です。ライブラリから選ぶか、アドレスで追加してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Uma fonte é uma lista de apps na web. Escolha uma na biblioteca ou adicione a sua pelo endereço."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Источник — это список приложений в интернете. Выберите его в библиотеке или добавьте свой по адресу."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "软件源是网络上的 App 列表。从库中选择，或通过地址添加自己的软件源。"
      }
     }
    }
@@ -2435,6 +2647,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "添加"
+     }
+    }
+   }
+  },
+  "Add %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ hinzufügen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Añadir %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajouter %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@を追加"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adicionar %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Добавить %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "添加 %@"
      }
     }
    }
@@ -3124,6 +3389,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "从“文件”添加 IPA 以签名并安装。"
+     }
+    }
+   }
+  },
+  "Add by Address": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة بالعنوان"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Über Adresse hinzufügen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Añadir con una dirección"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajouter avec une adresse"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アドレスで追加"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adicionar pelo endereço"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Добавить по адресу"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "通过地址添加"
      }
     }
    }
@@ -5831,6 +6149,59 @@
     }
    }
   },
+  "Browse Library": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تصفّح المكتبة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bibliothek durchsuchen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Explorar la biblioteca"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parcourir la bibliothèque"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ライブラリを見る"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Explorar a biblioteca"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Открыть библиотеку"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "浏览软件源库"
+     }
+    }
+   }
+  },
   "Built For": {
    "extractionState": "manual",
    "localizations": {
@@ -6622,6 +6993,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "更改"
+     }
+    }
+   }
+  },
+  "Changed versions of well-known apps, by independent developers. They can break the original app’s terms, so think about which account you sign in with.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نسخ معدّلة من تطبيقات معروفة، من مطوّرين مستقلين. قد تخالف شروط التطبيق الأصلي، ففكّر في الحساب الذي تسجّل الدخول به."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Veränderte Versionen bekannter Apps von unabhängigen Entwicklern. Sie können gegen die Bedingungen der Original-App verstoßen. Überlege dir also, mit welchem Account du dich anmeldest."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Versiones modificadas de apps conocidas, hechas por desarrolladores independientes. Pueden incumplir las condiciones de la app original, así que piensa con qué cuenta inicias sesión."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Des versions modifiées d’apps connues, par des développeurs indépendants. Elles peuvent enfreindre les conditions de l’app d’origine : réfléchissez au compte avec lequel vous vous connectez."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "個人の開発者が有名なアプリに手を加えたものです。元のアプリの規約に反することがあるので、どのアカウントでサインインするかよく考えてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Versões modificadas de apps conhecidos, feitas por desenvolvedores independentes. Elas podem violar os termos do app original, então pense em qual conta usar para entrar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Изменённые версии известных приложений от независимых разработчиков. Они могут нарушать условия исходного приложения, поэтому подумайте, с какой учётной записью входить."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "由独立开发者修改的知名 App。它们可能违反原 App 的条款，请慎重选择登录的账户。"
      }
     }
    }
@@ -7735,6 +8159,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "无法添加"
+     }
+    }
+   }
+  },
+  "Couldn’t Add Source": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذّرت إضافة المصدر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quelle konnte nicht hinzugefügt werden"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se pudo añadir la fuente"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Impossible d’ajouter la source"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ソースを追加できませんでした"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não foi possível adicionar a fonte"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не удалось добавить источник"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "无法添加软件源"
      }
     }
    }
@@ -9435,6 +9912,59 @@
     }
    }
   },
+  "Emulators and Games": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المحاكيات والألعاب"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Emulatoren und Spiele"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Emuladores y juegos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Émulateurs et jeux"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "エミュレータとゲーム"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Emuladores e jogos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Эмуляторы и игры"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "模拟器与游戏"
+     }
+    }
+   }
+  },
   "Ends": {
    "extractionState": "manual",
    "localizations": {
@@ -9537,6 +10067,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "企业"
+     }
+    }
+   }
+  },
+  "Essentials": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأساسيات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grundausstattung"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esenciales"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Essentiels"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "基本"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Essenciais"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Основное"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "必备"
      }
     }
    }
@@ -13463,6 +14046,59 @@
     }
    }
   },
+  "Instagram with extra features, by the maker of RyukSign.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Instagram بميزات إضافية، من مطوّر RyukSign."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Instagram mit zusätzlichen Funktionen, vom Entwickler von RyukSign."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Instagram con funciones extra, del creador de RyukSign."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Instagram avec des fonctions en plus, par le créateur de RyukSign."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "機能を追加したInstagramです。RyukSignの作者によるものです。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Instagram com recursos extras, do criador do RyukSign."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Instagram с дополнительными функциями от автора RyukSign."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "带有额外功能的 Instagram，由 RyukSign 作者制作。"
+     }
+    }
+   }
+  },
   "Install": {
    "extractionState": "manual",
    "localizations": {
@@ -15000,6 +15636,59 @@
     }
    }
   },
+  "LiveContainer, emulators, tools and more": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer ومحاكيات وأدوات وغيرها"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer, Emulatoren, Werkzeuge und mehr"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer, emuladores, herramientas y más"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer, émulateurs, outils et plus encore"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer、エミュレータ、ツールなど"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer, emuladores, ferramentas e mais"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer, эмуляторы, инструменты и другое"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer、模拟器、工具等"
+     }
+    }
+   }
+  },
   "Loads the app’s mods in its widgets, share sheet and so on. Few mods need it.": {
    "extractionState": "manual",
    "localizations": {
@@ -15901,6 +16590,59 @@
     }
    }
   },
+  "Modified Apps": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تطبيقات معدّلة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Veränderte Apps"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps modificadas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps modifiées"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "改造アプリ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps modificados"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Изменённые приложения"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "修改版 App"
+     }
+    }
+   }
+  },
   "Mods": {
    "extractionState": "manual",
    "localizations": {
@@ -16003,6 +16745,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "模组和独立库"
+     }
+    }
+   }
+  },
+  "Mods for Geometry Dash. You need the game itself.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعديلات للعبة Geometry Dash. تحتاج إلى اللعبة نفسها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mods für Geometry Dash. Du brauchst das Spiel selbst."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mods para Geometry Dash. Necesitas el juego."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Des mods pour Geometry Dash. Il vous faut le jeu."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Geometry DashのModです。ゲーム本体が必要です。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mods para Geometry Dash. Você precisa ter o jogo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Моды для Geometry Dash. Нужна сама игра."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Geometry Dash 的模组，需要拥有游戏本体。"
      }
     }
    }
@@ -18551,6 +19346,59 @@
     }
    }
   },
+  "One app for dozens of emulators.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تطبيق واحد لعشرات المحاكيات."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eine App für Dutzende Emulatoren."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una sola app para decenas de emuladores."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Une seule app pour des dizaines d’émulateurs."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "数十種類のエミュレータを1つにまとめたアプリです。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Um só app para dezenas de emuladores."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Одно приложение для десятков эмуляторов."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一个 App 集成数十种模拟器。"
+     }
+    }
+   }
+  },
   "Only Full Screen": {
    "extractionState": "manual",
    "localizations": {
@@ -19346,6 +20194,59 @@
     }
    }
   },
+  "Other Signers": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تطبيقات توقيع أخرى"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Andere Signier-Apps"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Otros firmadores"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Autres outils de signature"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ほかの署名アプリ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Outros assinadores"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Другие приложения для подписи"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "其他签名工具"
+     }
+    }
+   }
+  },
   "Other Version": {
    "extractionState": "manual",
    "localizations": {
@@ -20084,6 +20985,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "粉色"
+     }
+    }
+   }
+  },
+  "Plays GameCube and Wii games.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يشغّل ألعاب GameCube وWii."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spielt GameCube- und Wii-Spiele."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ejecuta juegos de GameCube y Wii."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fait tourner les jeux GameCube et Wii."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ゲームキューブとWiiのゲームを遊べます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Roda jogos de GameCube e Wii."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Запускает игры для GameCube и Wii."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "可玩 GameCube 和 Wii 游戏。"
+     }
+    }
+   }
+  },
+  "Plays games from many older consoles.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يشغّل ألعاب العديد من الأجهزة القديمة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spielt Spiele vieler älterer Konsolen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ejecuta juegos de muchas consolas antiguas."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fait tourner les jeux de nombreuses anciennes consoles."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "さまざまな昔のゲーム機のゲームを遊べます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Roda jogos de vários consoles antigos."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Запускает игры для многих старых консолей."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "可玩多种老式主机的游戏。"
      }
     }
    }
@@ -21621,6 +22628,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "在 iPhone 上运行"
+     }
+    }
+   }
+  },
+  "Runs Windows, Linux and other systems in a virtual machine.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يشغّل Windows وLinux وأنظمة أخرى في جهاز افتراضي."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Führt Windows, Linux und andere Systeme in einer virtuellen Maschine aus."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ejecuta Windows, Linux y otros sistemas en una máquina virtual."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fait tourner Windows, Linux et d’autres systèmes dans une machine virtuelle."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "WindowsやLinuxなどを仮想マシンで動かします。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Executa Windows, Linux e outros sistemas em uma máquina virtual."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Запускает Windows, Linux и другие системы в виртуальной машине."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在虚拟机中运行 Windows、Linux 等系统。"
+     }
+    }
+   }
+  },
+  "Runs apps inside one app, so they don’t each need installing.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يشغّل التطبيقات داخل تطبيق واحد، فلا يلزم تثبيت كل منها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Führt Apps in einer einzigen App aus, sodass nicht jede installiert werden muss."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ejecuta apps dentro de una sola, sin tener que instalar cada una."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lance des apps dans une seule app, sans devoir installer chacune d’elles."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1つのアプリの中でほかのアプリを動かすので、それぞれをインストールする必要がありません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Executa apps dentro de um só, sem precisar instalar cada um."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Запускает приложения внутри одного, поэтому их не нужно устанавливать по отдельности."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在一个 App 内运行其他 App，无需逐个安装。"
      }
     }
    }
@@ -24275,6 +25388,59 @@
     }
    }
   },
+  "Source Library": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مكتبة المصادر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quellen-Bibliothek"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Biblioteca de fuentes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bibliothèque de sources"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ソースライブラリ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Biblioteca de fontes"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Библиотека источников"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "软件源库"
+     }
+    }
+   }
+  },
   "Sources": {
    "extractionState": "manual",
    "localizations": {
@@ -25547,6 +26713,59 @@
     }
    }
   },
+  "The Reddit app, kept working by its community.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تطبيق Reddit الذي يبقيه مجتمعه يعمل."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die Reddit-App, von ihrer Community am Laufen gehalten."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La app de Reddit, que su comunidad mantiene en marcha."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’app Reddit, que sa communauté maintient en état de marche."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "コミュニティが使えるように保っているRedditアプリです。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O app do Reddit, mantido funcionando pela comunidade."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Приложение для Reddit, которое поддерживает сообщество."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "由社区维护、仍可使用的 Reddit 客户端。"
+     }
+    }
+   }
+  },
   "The app asks for all of it already.": {
    "extractionState": "manual",
    "localizations": {
@@ -26713,6 +27932,59 @@
     }
    }
   },
+  "The newest changes to LiveContainer, before they’re finished. Expect some bugs.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أحدث تغييرات LiveContainer قبل اكتمالها. توقّع بعض الأخطاء."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die neuesten Änderungen an LiveContainer, bevor sie fertig sind. Rechne mit Fehlern."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Los últimos cambios de LiveContainer, antes de estar terminados. Puede haber errores."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les derniers changements de LiveContainer, avant qu’ils soient terminés. Attendez-vous à quelques bugs."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "開発途中のLiveContainerの最新版です。不具合が含まれることがあります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "As mudanças mais recentes do LiveContainer, antes de ficarem prontas. Pode haver erros."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Новейшие изменения LiveContainer, ещё не законченные. Возможны ошибки."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer 尚未完成的最新改动，可能存在一些问题。"
+     }
+    }
+   }
+  },
   "The one that was chosen when this backup was made.": {
    "extractionState": "manual",
    "localizations": {
@@ -27137,6 +28409,59 @@
     }
    }
   },
+  "The signer whose design inspired Pinion.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تطبيق التوقيع الذي ألهم تصميمه Pinion."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die Signier-App, deren Design Pinion inspiriert hat."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El firmador cuyo diseño inspiró Pinion."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’outil de signature dont le design a inspiré Pinion."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinionのデザインの元になった署名アプリです。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O assinador cujo design inspirou o Pinion."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Приложение для подписи, дизайн которого вдохновил Pinion."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion 的设计灵感来自这款签名工具。"
+     }
+    }
+   }
+  },
   "The ticked ones are in your profile. The others are left out when it’s signed.": {
    "extractionState": "manual",
    "localizations": {
@@ -27557,6 +28882,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "由于证书已到期、即将到期或被吊销，这些 App 已经或即将无法打开。"
+     }
+    }
+   }
+  },
+  "These sources belong to other people, not to Pinion. You can add any other with its address.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذه المصادر تخص أشخاصًا آخرين، لا Pinion. يمكنك إضافة أي مصدر آخر بعنوانه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese Quellen gehören anderen, nicht Pinion. Jede andere kannst du über ihre Adresse hinzufügen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estas fuentes son de otras personas, no de Pinion. Puedes añadir cualquier otra con su dirección."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ces sources appartiennent à d’autres personnes, pas à Pinion. Vous pouvez en ajouter une autre avec son adresse."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "これらのソースはPinionではなく、ほかの人が運営しています。ほかのソースもアドレスを使って追加できます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estas fontes são de outras pessoas, não do Pinion. Você pode adicionar qualquer outra pelo endereço."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Эти источники принадлежат другим людям, а не Pinion. Любой другой можно добавить по адресу."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "这些软件源属于他人，与 Pinion 无关。你也可以通过地址添加其他软件源。"
      }
     }
    }
@@ -28992,6 +30370,59 @@
     }
    }
   },
+  "Tools": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أدوات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Werkzeuge"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Herramientas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Outils"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ツール"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ferramentas"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Инструменты"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "工具"
+     }
+    }
+   }
+  },
   "Tracking you across apps": {
    "extractionState": "manual",
    "localizations": {
@@ -29518,6 +30949,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "更改 Liquid Glass 并不适合所有 App。如果某个 App 显示异常或无法打开，请单独为它更改。"
+     }
+    }
+   }
+  },
+  "Turns on JIT for apps that need it, such as emulators.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يفعّل JIT للتطبيقات التي تحتاج إليه، مثل المحاكيات."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Schaltet JIT für Apps ein, die es brauchen, etwa Emulatoren."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Activa JIT en las apps que lo necesitan, como los emuladores."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Active le JIT pour les apps qui en ont besoin, comme les émulateurs."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "エミュレータなど、JITを必要とするアプリでJITを有効にします。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ativa o JIT para apps que precisam dele, como emuladores."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Включает JIT для приложений, которым он нужен, например эмуляторов."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "为需要 JIT 的 App（如模拟器）启用 JIT。"
      }
     }
    }
@@ -32009,6 +33493,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "你已有此软件源。"
+     }
+    }
+   }
+  },
+  "YouTube with extra features, from its GitHub releases.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "YouTube بميزات إضافية، من إصداراته على GitHub."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "YouTube mit zusätzlichen Funktionen, aus den Releases auf GitHub."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "YouTube con funciones extra, desde sus versiones en GitHub."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "YouTube avec des fonctions en plus, depuis ses versions sur GitHub."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "機能を追加したYouTubeです。GitHubのリリースから取得します。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "YouTube com recursos extras, a partir das versões no GitHub."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "YouTube с дополнительными функциями, из выпусков на GitHub."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "带有额外功能的 YouTube，来自其 GitHub 发布版本。"
      }
     }
    }

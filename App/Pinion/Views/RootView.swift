@@ -22,6 +22,7 @@ struct RootView: View {
                 switch sheet {
                 case .signing(let app, let installs): SigningSheet(app: app, installs: installs)
                 case .newSource: NewSourceView()
+                case .sourceLibrary: SourceLibraryView()
                 case .newCertificate: NewCertificateView()
                 case .backup(let url): ImportView(url: url)
                 case .queue: QueueView()
