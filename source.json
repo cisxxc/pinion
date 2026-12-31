@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.18.1",
+          "buildVersion": "1",
+          "date": "2026-12-31T22:32:40Z",
+          "localizedDescription": "**Updating Pinion should no longer reset it**\n\n- The Apple Account, the pairing and the VPN's keys are now saved in a place that stays the same whichever tool signs Pinion.\n- Pinion updates itself with the certificate that it was installed with, if it's available, and warns you if you choose one from another account.\n- Backups with a password that include \"Certificates and Access\" also hold the Apple Account, the pairing and the VPN's keys. The pairing is only restored on the same iPhone model.\n\nIf your copy was installed with a tool on a computer, this update may reset these once more.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.18.1/Pinion.ipa",
+          "size": 9230077,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.18.0",
           "buildVersion": "1",
           "date": "2026-12-31T22:12:22Z",
