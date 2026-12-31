@@ -105,6 +105,7 @@ struct SettingsView: View {
                 case .notifications: NotificationsView()
                 case .certificates: Locked { CertificatesView() }
                 case .account: Locked { AccountView() }
+                case .vpn: AutomaticVPNView()
                 }
             }
         }
