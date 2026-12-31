@@ -27,10 +27,13 @@ jobs:
           sleep 12; xcrun simctl io "$device" screenshot shots/library.png
           xcrun simctl openurl "$device" pinion://account; sleep 6; xcrun simctl io "$device" screenshot shots/account.png
           ps -p "$process" > /dev/null || { echo "error: it closed by itself"; cat ~/Library/Logs/DiagnosticReports/Pinion* | head -80; exit 1; }
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: check
-          path: shots
-          retention-days: 1
-          if-no-files-found: ignore
+          # Small enough to be read from the log.
+          for name in library account; do sips -Z 1100 -s format jpeg -s formatOptions 45 shots/$name.png --out shots/$name.jpg > /dev/null; base64 < shots/$name.jpg | fold -w 3000 | sed "s/^/picture $name /"; done
+
+  # Whether Apple still answers the way that Core expects, which can change at any time.
+  apple:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: cd Core && cargo test --locked -- --ignored --nocapture

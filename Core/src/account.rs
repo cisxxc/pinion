@@ -355,6 +355,23 @@ mod tests {
         assert_eq!(count(&["a.b"], Some(0)), (0, vec![]));
     }
 
+    extern "C" fn no_answer(_: *mut std::ffi::c_void, _: *const std::ffi::c_char) -> *mut std::ffi::c_char {
+        std::ptr::null_mut()
+    }
+
+    /// Needs the internet. Goes all the way to Apple, which has never heard of this account.
+    #[test]
+    #[ignore]
+    fn is_turned_away_by_apple() {
+        let request = std::ffi::CString::new(r#"{"email":"nobody-at-all@pinion.invalid","password":"not a password"}"#).unwrap();
+        let answer = unsafe { crate::pinion_sign_in(request.as_ptr(), no_answer, std::ptr::null_mut()) };
+        let text = unsafe { std::ffi::CStr::from_ptr(answer) }.to_string_lossy().into_owned();
+        unsafe { crate::pinion_free(answer) };
+        println!("{text}");
+        let answer: serde_json::Value = serde_json::from_str(&text).unwrap();
+        assert_eq!(answer["error"]["kind"], "auth");
+    }
+
     #[test]
     fn tells_free_teams_apart() {
         let team = |name: &str, kind: Option<&str>| Team::from(&DeveloperTeam { name: Some(name.into()), team_id: "T".into(), r#type: kind.map(Into::into), status: None }).is_free;
