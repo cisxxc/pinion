@@ -27,20 +27,19 @@ Some are for people with a certificate. Others are for people with a free Apple 
 
 It also looks after your apps once they're installed. It tells you about updates, keeps your mods in place, renews what's about to run out, and takes your data along when you change certificates.
 
-| | Pinion | Feather, RyukSign, Risha | SideStore |
-| :-- | :-: | :-: | :-: |
-| **Made for** | **Certificates and Apple Accounts** | Certificates | Apple Accounts |
-| Renews free apps by itself | ✅ | – | ✅ |
-| Tells you about app updates while it's closed | ✅ | – | ✅ |
-| Follows GitHub projects as if they were sources | ✅ | RyukSign | – |
-| Adds mods to apps | ✅ | ✅ | – |
-| **Updates those mods from GitHub** | ✅ | – | – |
-| Keeps an app's data when you make room | ✅ | – | ✅ |
-| **Brings data along to a new certificate** | ✅ | – | – |
-| **Can back itself up every week, encrypted** | ✅ | – | – |
+| | Pinion | Others |
+| :-- | :-: | :-: |
+| Certificates **and** free Apple Accounts, both built in | ✅ | – |
+| Updates your mods from GitHub | ✅ | – |
+| Brings data along to a new certificate | ✅ | – |
+| Can back itself up every week, encrypted | ✅ | – |
+| Adds mods to apps | ✅ | Most |
+| Follows GitHub projects for updates | ✅ | Some |
+| Tells you about updates while it's closed | ✅ | Some |
+| Renews free apps by itself | ✅ | Some |
+| Keeps an app's data when you make room | ✅ | Some |
 
-<sub>From each project's code and documentation on 31 December 2026. A dash means that it wasn't found there. Has something changed? <a href="https://github.com/cisxxc/pinion/issues">Say so</a>.<br>
-Pinion needs iOS 27. On an older version, those four are where to look, and they're good at what they do.</sub>
+<sub>Compared with four popular signing apps, from their code and documentation on 31 December 2026. A dash means that it wasn't found in any of them.</sub>
 
 <br>
 
@@ -256,7 +255,7 @@ Put these on a website. Pinion shows what it is and where it's from before it ge
 | Get an app from a source | `pinion://install?source=https://example.com/apps.json&app=com.example.app` |
 | Get an IPA | `pinion://install?url=https://example.com/App.ipa` |
 
-`feather://` links work too, for sources, apps and certificates. If you also have Feather, iOS decides which of the two opens.
+`feather://` links work too, for sources, apps and certificates. If another app on your iPhone opens them too, iOS decides which one does.
 
 </details>
 
@@ -274,6 +273,6 @@ Made by <a href="https://github.com/cisxxc"><b>cisxxc</b></a> in Swift and Swift
 </p>
 
 <p align="center"><sub>
-It learnt from <a href="https://github.com/claration/Feather">Feather</a>, <a href="https://github.com/faroukbmiled/RyukSign">RyukSign</a>, <a href="https://github.com/aRamadi/risha">Risha</a> and <a href="https://github.com/zhlynn/zsign">Zsign</a>, and uses <a href="https://github.com/nab138/isideload">isideload</a>, <a href="https://github.com/jkcoxson/idevice">idevice</a>, <a href="https://github.com/cloudflare/boringtun">boringtun</a>, <a href="https://github.com/tealbathingsuit/ellekit">ElleKit</a>, <a href="https://github.com/apple/swift-asn1">swift-asn1</a> and <a href="https://github.com/facebook/zstd">Zstandard</a>.<br>
+It uses <a href="https://github.com/nab138/isideload">isideload</a>, <a href="https://github.com/jkcoxson/idevice">idevice</a>, <a href="https://github.com/cloudflare/boringtun">boringtun</a>, <a href="https://github.com/tealbathingsuit/ellekit">ElleKit</a>, <a href="https://github.com/apple/swift-asn1">swift-asn1</a> and <a href="https://github.com/facebook/zstd">Zstandard</a>. <a href="docs/development.md#thanks">Thanks to everyone it learnt from</a>.<br>
 <a href="LICENSE">GPL-3.0</a>
 </sub></p>

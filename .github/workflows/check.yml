@@ -23,6 +23,7 @@ jobs:
           for kind in 'iPhone 1[0-9]'; do
             device=$(xcrun simctl list devices available | grep -E "$kind" | tail -1 | grep -oE '[0-9A-F-]{36}')
             xcrun simctl boot "$device" && xcrun simctl bootstatus "$device" -b > /dev/null
+            xcrun simctl ui "$device" appearance dark
             xcrun simctl install "$device" .build/app/Build/Products/Debug-iphonesimulator/Pinion.app
             for page in container wifi; do
               SIMCTL_CHILD_PINION_PAGE=$page xcrun simctl launch --terminate-running-process "$device" $id > /dev/null; sleep 10

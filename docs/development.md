@@ -75,3 +75,7 @@ When something in `Core` changes, run **Actions › Core** with the next number,
 - Free accounts can't be tested on GitHub or in a simulator, as they need a real iPhone and a real account
 - RSA certificates only, which is what Apple issues for iPhone apps
 - Apps under 4 GB
+
+## Thanks
+
+Pinion learnt from [Feather](https://github.com/claration/Feather), [RyukSign](https://github.com/faroukbmiled/RyukSign), [Risha](https://github.com/aRamadi/risha) and [Zsign](https://github.com/zhlynn/zsign).
