@@ -9,6 +9,12 @@ public struct BundleNeeds: Sendable, Equatable {
     /// The permissions it asks for, by their technical names.
     public var permissions: [String]
 
+    public init(id: String, name: String, permissions: [String]) {
+        self.id = id
+        self.name = name
+        self.permissions = permissions
+    }
+
     /// The app first, and then every extension that stays in it.
     public static func all(in ipa: URL, options: SigningOptions) throws -> [BundleNeeds] {
         let details = try AppDetails.read(from: ipa).details

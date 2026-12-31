@@ -122,7 +122,7 @@ final class AccountStore {
             guard let question = try? JSONDecoder().decode(Question.self, from: data) else { return nil }
             let waiting = Waiting()
             Task { @MainActor in
-                guard let self, !hasGivenUp else { return waiting.answer(nil) }
+                guard let self, !self.hasGivenUp else { return waiting.answer(nil) }
                 (self.waiting, self.question) = (waiting, question)
             }
             return waiting.wait()
