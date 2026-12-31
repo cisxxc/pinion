@@ -18,11 +18,13 @@ extension KeychainIdentity {
         guard SecTrustCreateWithCertificates(certificates as CFArray, [SecPolicyCreateBasicX509(), policy] as CFArray, &trust) == errSecSuccess, let trust else { return .unknown }
         var error: CFError?
         if SecTrustEvaluateWithError(trust, &error) { return .valid }
-        if let error, CFErrorGetCode(error) == Int(errSecCertificateRevoked) { return .revoked }
-        // Certificates for signing have parts that the general rules don't know, which is no reason to worry.
-        let details = SecTrustCopyResult(trust) as? [String: Any] ?? [:]
-        if details[kSecTrustRevocationReason as String] != nil { return .revoked }
-        return details[kSecTrustRevocationChecked as String] as? Bool == true ? .valid : .unknown
+        // Certificates for signing have parts that the general rules don't know, so other complaints mean nothing here.
+        var reason = error.map { $0 as any Error as NSError }
+        while let current = reason {
+            if current.code == Int(errSecCertificateRevoked) { return .revoked }
+            reason = current.userInfo[NSUnderlyingErrorKey] as? NSError
+        }
+        return .unknown
     }
 }
 #endif
