@@ -104,6 +104,7 @@ final class AppModel {
     var needsSetup: Bool { certificates.all.isEmpty || !localCertificate.isTrusted && !usesLink(certificates.preferred) }
 
     init() {
+        WiFi.watch()
         downloads.finish = { [weak self] in try await self?.finish($0, $1) }
         downloads.onOver = { [weak self] in
             guard let self else { return }
@@ -253,11 +254,18 @@ final class AppModel {
         do { sheet = .signing(try library.duplicate(id)) } catch { problem = error.said }
     }
 
+    /// Whether installing it goes through the connection that a Mac uses.
+    func needsWiFi(_ id: UUID) -> Bool { library[id].map { usesLink(certificates[$0.certificateID] ?? certificates.preferred) } == true || moves.wanted[id] != nil }
+
     func installTogether(_ ids: [UUID]) {
         // Installing Pinion closes it, so that goes last.
         let ordered = ids.filter { $0 != ownApp?.id } + ids.filter { $0 == ownApp?.id }
-        queue.start(ordered, with: self)
-        sheet = .queue
+        Task {
+            // They stay in the library as ready to install if it has to wait.
+            if ids.contains(where: needsWiFi), await !WiFi.confirm() { return }
+            queue.start(ordered, with: self)
+            sheet = .queue
+        }
     }
 
     /// iOS only replaces Pinion with one from the same team, so that's the certificate to update it with.

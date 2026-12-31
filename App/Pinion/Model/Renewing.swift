@@ -132,7 +132,7 @@ extension AppModel {
 
     /// Whenever Pinion can reach the iPhone, so that nobody has to think of it.
     func renewIfDue(within days: Double = 4) async {
-        guard Renewals.isOn, needsLink, renewals.tried.timeIntervalSinceNow < -1800 else { return }
+        guard Renewals.isOn, needsLink, !WiFi.isMissing, renewals.tried.timeIntervalSinceNow < -1800 else { return }
         let dates = library.apps.compactMap { installed($0)?.expires } + [ownInstalled?.expires].compactMap(\.self)
         guard let first = dates.min(), first.timeIntervalSinceNow < days * 86400 else { return }
         if link.status != .ready { await link.check(tries: 1) }

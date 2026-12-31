@@ -48,7 +48,7 @@ struct RenewButton: View {
     @State private var result: Renewals.Result?
 
     var body: some View {
-        Button { Task { result = await model.renew(only: only) } } label: {
+        Button { Task { if await WiFi.confirm() { result = await model.renew(only: only) } } } label: {
             if model.renewals.isBusy { Label { Text("Renewing") } icon: { ProgressView() } } else {
                 Label("Renew for Another Week", systemImage: "arrow.trianglehead.2.clockwise.rotate.90")
             }

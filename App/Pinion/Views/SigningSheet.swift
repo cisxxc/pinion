@@ -471,6 +471,7 @@ struct SigningSheet: View {
 
     private func install() {
         Task {
+            if model.needsWiFi(app.id), await !WiFi.confirm() { return }
             do { try await model.install(app.id) } catch { model.problem = error.said }
         }
     }

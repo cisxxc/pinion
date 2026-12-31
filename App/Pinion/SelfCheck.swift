@@ -13,6 +13,14 @@ enum SelfCheck {
         if ProcessInfo.processInfo.environment["PINION_PAGE"] != nil { checkPickers() }
         // Opens a page to look at, as links ask first in a simulator.
         if let page = ProcessInfo.processInfo.environment["PINION_PAGE"] { (model.page, model.settingsPath) = (.settings, page == "vpn" ? [.account, .vpn] : page == "places" ? [.places] : page == "guide" ? [.guide] : page == "container" ? [.container] : page == "report" ? [.report] : [.account]) }
+        // On top of a sheet, which is where most installs start.
+        if ProcessInfo.processInfo.environment["PINION_PAGE"] == "wifi" {
+            model.sheet = .newSource
+            Task {
+                try? await Task.sleep(for: .seconds(2))
+                _ = await WiFi.ask()
+            }
+        }
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("--self-check") { await run() }
         if arguments.contains("--sources-check") { await checkSources(model) }
@@ -35,6 +43,7 @@ enum SelfCheck {
         let moved = Keychain.gather()
         lines.append(Keychain.general.read("check") == secret ? "keychain: kept, \(moved) moved" : "error: the keychain lost something")
         Keychain.general.delete("check")
+        lines.append("Wi-Fi: \(WiFi.isMissing ? "missing" : "there, or not known yet")")
         for files in PickableFiles.allCases where files != .folder {
             let allowed = files.types
             func isAllowed(_ name: String) -> Bool { type(name).map { type in allowed.contains { type.conforms(to: $0) } } ?? false }

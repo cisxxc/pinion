@@ -166,6 +166,7 @@ struct PairingSection: View {
 
     private func pair() {
         Task {
+            guard await WiFi.confirm() else { return }
             await model.link.pair()
             model.makeCertificateIfReady()
         }
@@ -365,6 +366,7 @@ struct FreeAppsSection: View {
     private func remove(_ free: AppModel.FreeApp, keeps: Bool, forgets: Bool = true) {
         (busy, problem) = (free.id, nil)
         Task {
+            guard await WiFi.confirm() else { return busy = nil }
             do {
                 if keeps {
                     let missing = try await model.saveData(of: free)
@@ -398,7 +400,7 @@ struct KeptDataSection: View {
                     Button("Put It Back Now", systemImage: "arrow.uturn.backward") {
                         (isPuttingBack, problem) = (true, nil)
                         Task {
-                            do { _ = try await model.putBack(app.id) } catch { problem = error.said }
+                            if await WiFi.confirm() { do { _ = try await model.putBack(app.id) } catch { problem = error.said } }
                             isPuttingBack = false
                         }
                     }

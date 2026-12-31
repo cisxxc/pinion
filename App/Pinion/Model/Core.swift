@@ -12,6 +12,7 @@ enum Core {
 
         var errorDescription: String? {
             switch kind {
+            case "unreachable" where WiFi.isMissing, "refused" where WiFi.isMissing: String(localized: "Connect to Wi-Fi and try again. Over mobile data, Pinion can’t reach this iPhone, even with the VPN on.")
             case "unreachable": String(localized: "This iPhone can’t reach itself. Turn on the VPN from Reaching This iPhone, and try again.")
             case "refused": String(localized: "This iPhone doesn’t answer. Check that Developer Mode is on, then restart it and try again.")
             case "notPaired": String(localized: "The pairing isn’t valid any more. Pair again in Settings › Apple Account.")

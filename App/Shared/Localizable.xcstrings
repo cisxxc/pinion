@@ -10707,6 +10707,112 @@
     }
    }
   },
+  "Connect to Wi-Fi First": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اتصل بشبكة Wi-Fi أولًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zuerst mit WLAN verbinden"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conéctate antes a una red Wi-Fi"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Connectez-vous d’abord au Wi-Fi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "先にWi-Fiに接続してください"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conecte-se ao Wi-Fi primeiro"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сначала подключитесь к Wi-Fi"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "请先连接 Wi-Fi"
+     }
+    }
+   }
+  },
+  "Connect to Wi-Fi and try again. Over mobile data, Pinion can’t reach this iPhone, even with the VPN on.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اتصل بشبكة Wi-Fi وحاول مرة أخرى. لا يستطيع Pinion الوصول إلى هذا الـ iPhone عبر بيانات الهاتف، حتى مع تشغيل VPN."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verbinde dich mit einem WLAN und versuche es noch einmal. Über mobile Daten kann Pinion dieses iPhone nicht erreichen, auch wenn das VPN an ist."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conéctate a una red Wi-Fi e inténtalo de nuevo. Con datos móviles, Pinion no puede conectar con este iPhone, ni siquiera con la VPN activada."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Connectez-vous au Wi-Fi et réessayez. En données cellulaires, Pinion ne peut pas joindre cet iPhone, même avec le VPN activé."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wi-Fiに接続して、もう一度試してください。モバイルデータ通信では、VPNがオンでもPinionはこのiPhoneに接続できません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conecte-se ao Wi-Fi e tente de novo. Com dados móveis, o Pinion não consegue acessar este iPhone, mesmo com a VPN ativada."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подключитесь к Wi-Fi и попробуйте ещё раз. По мобильной сети Pinion не может связаться с этим iPhone, даже если VPN включён."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "请连接 Wi-Fi 后重试。使用移动数据时，即使已打开 VPN，Pinion 也无法连接到这台 iPhone。"
+     }
+    }
+   }
+  },
   "Contacts": {
    "extractionState": "manual",
    "localizations": {
@@ -28250,6 +28356,59 @@
     }
    }
   },
+  "Over mobile data, Pinion can’t reach this iPhone, even with the VPN on. Wi-Fi is needed to pair, and to install, renew or remove apps with a free Apple Account.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يستطيع Pinion الوصول إلى هذا الـ iPhone عبر بيانات الهاتف، حتى مع تشغيل VPN. يلزم اتصال Wi-Fi للاقتران ولتثبيت التطبيقات أو تجديدها أو إزالتها بحساب Apple مجاني."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Über mobile Daten kann Pinion dieses iPhone nicht erreichen, auch wenn das VPN an ist. WLAN ist nötig, um zu koppeln und um Apps mit einem kostenlosen Apple Account zu installieren, zu erneuern oder zu entfernen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con datos móviles, Pinion no puede conectar con este iPhone, ni siquiera con la VPN activada. Hace falta Wi-Fi para enlazar y para instalar, renovar o eliminar apps con una cuenta de Apple gratuita."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En données cellulaires, Pinion ne peut pas joindre cet iPhone, même avec le VPN activé. Le Wi-Fi est nécessaire pour jumeler, et pour installer, renouveler ou supprimer des apps avec un compte Apple gratuit."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "モバイルデータ通信では、VPNがオンでもPinionはこのiPhoneに接続できません。ペアリングや、無料のApple Accountでのアプリのインストール、更新、削除にはWi-Fiが必要です。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Com dados móveis, o Pinion não consegue acessar este iPhone, mesmo com a VPN ativada. O Wi-Fi é necessário para emparelhar e para instalar, renovar ou remover apps com uma Conta Apple gratuita."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "По мобильной сети Pinion не может связаться с этим iPhone, даже если VPN включён. Wi-Fi нужен для создания пары, а также для установки, продления и удаления приложений с бесплатным аккаунтом Apple."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "使用移动数据时，即使已打开 VPN，Pinion 也无法连接到这台 iPhone。配对，以及使用免费 Apple 账户安装、续期或移除 App 都需要 Wi-Fi。"
+     }
+    }
+   }
+  },
   "PPQ Protection": {
    "extractionState": "manual",
    "localizations": {
@@ -44855,6 +45014,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "跨 App 跟踪你"
+     }
+    }
+   }
+  },
+  "Try Anyway": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المحاولة على أي حال"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trotzdem versuchen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Intentar de todos modos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Essayer quand même"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "それでも試す"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tentar mesmo assim"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Всё равно попробовать"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "仍然尝试"
      }
     }
    }

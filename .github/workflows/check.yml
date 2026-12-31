@@ -24,7 +24,7 @@ jobs:
             device=$(xcrun simctl list devices available | grep -E "$kind" | tail -1 | grep -oE '[0-9A-F-]{36}')
             xcrun simctl boot "$device" && xcrun simctl bootstatus "$device" -b > /dev/null
             xcrun simctl install "$device" .build/app/Build/Products/Debug-iphonesimulator/Pinion.app
-            for page in container report; do
+            for page in container wifi; do
               SIMCTL_CHILD_PINION_PAGE=$page xcrun simctl launch --terminate-running-process "$device" $id > /dev/null; sleep 10
               xcrun simctl io "$device" screenshot shots/$page.png
             done
@@ -35,7 +35,7 @@ jobs:
             ps -p "$process" > /dev/null || { echo "error: it closed by itself"; cat ~/Library/Logs/DiagnosticReports/Pinion* | head -80; exit 1; }
           done
           # Small enough to be read from the log.
-          for name in iPhone container report; do sips -Z 1100 -s format jpeg -s formatOptions 45 shots/$name.png --out shots/$name.jpg > /dev/null; base64 < shots/$name.jpg | fold -w 3000 | sed "s/^/picture $name /"; done
+          for name in iPhone container wifi; do sips -Z 1100 -s format jpeg -s formatOptions 45 shots/$name.png --out shots/$name.jpg > /dev/null; base64 < shots/$name.jpg | fold -w 3000 | sed "s/^/picture $name /"; done
 
   # Whether Apple still answers the way that Core expects, which can change at any time.
   apple:
