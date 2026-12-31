@@ -644,6 +644,7 @@ struct LiveContainerView: View {
                 Text("LiveContainer signs the apps in it by itself, with the certificate that it was installed with.")
             }
             Section {
+                if apps.isEmpty { Text("Your library is empty.").foregroundStyle(.secondary) }
                 ForEach(apps) { app in
                     Button { toggle(app.id) } label: {
                         AdaptiveRow {

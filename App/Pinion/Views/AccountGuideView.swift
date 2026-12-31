@@ -37,10 +37,12 @@ struct AccountGuideView: View {
                         Text(title(current)).font(.title2.bold())
                         Text(why(current)).foregroundStyle(.secondary)
                     }
+                    // Clear of the rounded corners, which cut off what's in them.
+                    .padding(.vertical, 12)
                     .accessibilityElement(children: .combine)
                 }
                 .listRowBackground(Color.clear)
-                .listRowInsets(.init(top: 0, leading: 4, bottom: 0, trailing: 4))
+                .listRowInsets(.init(top: 0, leading: 12, bottom: 0, trailing: 12))
             }
             content(current)
         }
