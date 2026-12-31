@@ -96,7 +96,7 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
-            .filePicker(isPresented: $isImporting) { model.open($0) }
+            .filePicker(isPresented: $isImporting, for: .backup) { model.open($0) }
             .navigationDestination(for: AppModel.SettingsRoute.self) { route in
                 switch route {
                 case .appearance: AppearanceView()

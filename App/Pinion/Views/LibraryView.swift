@@ -78,7 +78,7 @@ struct LibraryView: View {
                 if isSelecting { selectionToolbar } else { usualToolbar }
             }
             .toolbar(isSelecting ? .hidden : .automatic, for: .tabBar)
-            .filePicker(isPresented: $isPicking) { model.open($0) }
+            .filePicker(isPresented: $isPicking, for: .apps) { model.open($0) }
             .confirmationDialog(chosen.count == 1 ? "Delete 1 app?" : "Delete \(chosen.count) apps?", isPresented: $isDeleting, titleVisibility: .visible) {
                 Button("Delete", role: .destructive) {
                     chosen.forEach(model.library.remove)

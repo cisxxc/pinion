@@ -131,7 +131,7 @@ struct SigningSheet: View {
             self.photo = nil
             Task { setIcon(try? await photo.loadTransferable(type: Data.self)) }
         }
-        .filePicker(isPresented: $isPickingFile) { setIcon(try? Data(contentsOf: $0)) }
+        .filePicker(isPresented: $isPickingFile, for: .picture) { setIcon(try? Data(contentsOf: $0)) }
     }
 
     private func setIcon(_ data: Data?) {
@@ -462,7 +462,7 @@ private struct ModChoiceView: View {
         }
         .navigationTitle("Mods")
         .navigationBarTitleDisplayMode(.inline)
-        .filePicker(isPresented: $isPicking) { url in
+        .filePicker(isPresented: $isPicking, for: .mods) { url in
             Task {
                 do {
                     let mod = try await model.mods.add(url)

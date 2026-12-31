@@ -25,7 +25,9 @@ jobs:
             xcrun simctl boot "$device" && xcrun simctl bootstatus "$device" -b > /dev/null
             xcrun simctl install "$device" .build/app/Build/Products/Debug-iphonesimulator/Pinion.app
             process=$(SIMCTL_CHILD_PINION_PAGE=account xcrun simctl launch "$device" $id | grep -oE '[0-9]+$')
-            sleep 15; xcrun simctl io "$device" screenshot "shots/${kind%% *}.png"
+            sleep 15; pickers="$(xcrun simctl get_app_container "$device" $id data)/Documents/pickers.txt"
+            cat "$pickers"; ! grep -q error: "$pickers"
+            xcrun simctl io "$device" screenshot "shots/${kind%% *}.png"
             ps -p "$process" > /dev/null || { echo "error: it closed by itself"; cat ~/Library/Logs/DiagnosticReports/Pinion* | head -80; exit 1; }
           done
           # Small enough to be read from the log.

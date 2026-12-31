@@ -81,7 +81,7 @@ struct AutomaticBackupsView: View {
         }
         .navigationTitle("Automatic Backups")
         .navigationBarTitleDisplayMode(.inline)
-        .filePicker(isPresented: $isPicking, forFolder: true) { folder in
+        .filePicker(isPresented: $isPicking, for: .folder) { folder in
             do {
                 try backups.use(folder)
                 problem = nil

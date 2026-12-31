@@ -41,7 +41,7 @@ struct ModsView: View {
                     }
                 }
             }
-            .filePicker(isPresented: $isPicking) { model.open($0) }
+            .filePicker(isPresented: $isPicking, for: .mods) { model.open($0) }
             .sheet(isPresented: $isSearching) { GitHubModView(replacing: nil) }
             .refreshable { await model.checkMods() }
             .navigationDestination(for: UUID.self) { id in
@@ -171,7 +171,7 @@ struct ModView: View {
         }
         .navigationTitle(mod.name)
         .navigationBarTitleDisplayMode(.inline)
-        .filePicker(isPresented: $isPicking) { model.addMod($0, replacing: mod.id) }
+        .filePicker(isPresented: $isPicking, for: .mods) { model.addMod($0, replacing: mod.id) }
         .sheet(isPresented: $isSearching) { GitHubModView(replacing: mod.id) }
     }
 

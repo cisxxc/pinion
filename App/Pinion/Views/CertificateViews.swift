@@ -158,7 +158,7 @@ struct CertificateView: View {
             .navigationTitle(model.certificates[id]?.title ?? "")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { dismiss() } } }
-            .filePicker(isPresented: $isPicking) { url in
+            .filePicker(isPresented: $isPicking, for: .profile) { url in
                 do {
                     var one = NewCertificate()
                     try one.take(url)
@@ -177,6 +177,7 @@ struct NewCertificateView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var isPicking = false
+    @State private var wanted = PickableFiles.certificate
     @State private var problem: String?
 
     private var certificate: NewCertificate { model.newCertificate }
@@ -186,8 +187,8 @@ struct NewCertificateView: View {
         NavigationStack {
             Form {
                 Section {
-                    file("Certificate", certificate.p12Name ?? ".p12")
-                    file("Profile", certificate.profileName ?? ".mobileprovision")
+                    file("Certificate", certificate.p12Name ?? ".p12", .certificate)
+                    file("Profile", certificate.profileName ?? ".mobileprovision", .profile)
                     SecureField("Password for the .p12", text: $model.newCertificate.password)
                 } footer: {
                     if let problem {
@@ -205,7 +206,7 @@ struct NewCertificateView: View {
                     Button("Add", systemImage: "checkmark", action: add).disabled(certificate.p12 == nil || certificate.profile == nil)
                 }
             }
-            .filePicker(isPresented: $isPicking) { url in
+            .filePicker(isPresented: $isPicking, for: wanted) { url in
                 do {
                     try model.newCertificate.take(url)
                     problem = nil
@@ -219,8 +220,8 @@ struct NewCertificateView: View {
         .onDisappear { model.newCertificate = NewCertificate() }
     }
 
-    private func file(_ title: LocalizedStringKey, _ value: String) -> some View {
-        Button { isPicking = true } label: { LabeledContent(title) { Text(value) } }.tint(.primary)
+    private func file(_ title: LocalizedStringKey, _ value: String, _ files: PickableFiles) -> some View {
+        Button { (wanted, isPicking) = (files, true) } label: { LabeledContent(title) { Text(value) } }.tint(.primary)
     }
 
     private func add() {

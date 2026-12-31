@@ -3,18 +3,42 @@ import Foundation
 import PinionInstall
 import PinionSigner
 import PinionSources
+import UniformTypeIdentifiers
 
 /// Signs and serves an app without asking iOS to install it, which is as far as a simulator can go.
 /// scripts/check-app.sh runs this, and puts the files it needs in the app's Documents folder.
 enum SelfCheck {
     @MainActor
     static func runIfWanted(_ model: AppModel) async {
+        if ProcessInfo.processInfo.environment["PINION_PAGE"] != nil { checkPickers() }
         // Opens a page to look at, as links ask first in a simulator.
         if ProcessInfo.processInfo.environment["PINION_PAGE"] == "account" { (model.page, model.settingsPath) = (.settings, [.account]) }
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("--self-check") { await run() }
         if arguments.contains("--sources-check") { await checkSources(model) }
         if arguments.contains("--demo") { await showDemo(model, arguments.last ?? "") }
+    }
+
+    /// Whether the files that each picker is for can be chosen in it, going by what iOS makes of real ones, and others can't.
+    private static func checkPickers() {
+        let folder = URL.documentsDirectory
+        func type(_ name: String) -> UTType? {
+            let file = folder.appendingPathComponent("picker check.\(name)")
+            try? Data("x".utf8).write(to: file)
+            defer { try? FileManager.default.removeItem(at: file) }
+            return try? file.resourceValues(forKeys: [.contentTypeKey]).contentType
+        }
+        var lines: [String] = []
+        for files in PickableFiles.allCases where files != .folder {
+            let allowed = files.types
+            func isAllowed(_ name: String) -> Bool { type(name).map { type in allowed.contains { type.conforms(to: $0) } } ?? false }
+            let right = files == .picture ? ["png", "jpg", "heic"] : files.extensions + files.extensions.map { $0.uppercased() }
+            for name in right where !isAllowed(name) { lines.append("error: \(files) can't take .\(name), which is \(type(name)?.identifier ?? "nothing")") }
+            let others = Set(PickableFiles.allCases.flatMap(\.extensions) + ["txt", "pdf", "png", "mov", "docx", "json", "swift", "abcxyz"]).subtracting(right)
+            let wrong = others.filter(isAllowed).sorted()
+            lines.append("\(files): \(allowed.map(\.identifier).sorted()) also takes \(wrong)")
+        }
+        try? lines.joined(separator: "\n").write(to: folder.appendingPathComponent("pickers.txt"), atomically: true, encoding: .utf8)
     }
 
     /// Fills the app with something to look at, for taking pictures of it.
