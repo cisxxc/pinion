@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.9",
+          "buildVersion": "1",
+          "date": "2026-12-31T02:44:46Z",
+          "localizedDescription": "**Duplicate an app.** Hold an app in the library, or open it, and tap Duplicate. The copy gets its own name, numbered icon and data, takes up no more space in Pinion, and is updated together with the original.\n\n**More Options when signing.** Turn Liquid Glass on or off, keep an app light or dark, show it in Files, allow 120 Hz or more memory. You only see the ones that change something for that app.\n\n**Live Activities.** Follow downloads and installs on the Lock Screen and in the Dynamic Island.\n\n**Links and Shortcuts.** Websites can link to an app or source, and Pinion shows what it is and where it's from first. Shortcuts can check for updates or update everything.\n\n**If this update won't install,** open Pinion in the library, turn on Remove Extensions and try again. That leaves out Live Activities, which some profiles don't allow.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.9/Pinion.ipa",
+          "size": 2556487,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.8",
           "buildVersion": "1",
           "date": "2026-12-31T02:08:38Z",
