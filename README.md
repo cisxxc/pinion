@@ -49,8 +49,6 @@ Then tap **Sign and Install**. That's all there is to it.
 
 **A new version comes out. You get one notification. Tap it, then tap Update.**
 
-<img src="docs/update.gif" width="280" alt="A notification about an update, which is tapped, downloaded and ready to install">
-
 Follow any AltStore-style source, or a **GitHub project** straight from its releases.<br>
 Each update keeps the name, certificate, options and mods you chose.
 
@@ -60,11 +58,15 @@ Each update keeps the name, certificate, options and mods you chose.
 
 ## How fast is it?
 
-**@HEADLINE@**
+**A 56 MB app is signed in under half a second, and handed to iOS in about another third.**
 
-@TABLE@
+| App | IPA | Unpack and sign | Hand to iOS | Together |
+| :-: | :-: | :-: | :-: | :-: |
+| [Feather 2.10.1](https://github.com/khcrysalis/Feather) | 13 MB | 0.20 s | 0.19 s | **0.39 s** |
+| [Risha 3.8.0](https://github.com/aRamadi/risha) | 18 MB | 0.25 s | 0.18 s | **0.44 s** |
+| [RyukSign 4.8.0](https://github.com/faroukbmiled/RyukSign) | 56 MB | 0.43 s | 0.36 s | **0.79 s** |
 
-<sub>Medians of seven runs with real apps, in a release build in the iPhone simulator on GitHub's M1 Mac.<br>
+<sub>Medians of 14 runs with real apps, in a release build in the iPhone simulator on GitHub's M1 Macs.<br>
 Downloading the app, and the time iOS takes to install what it's given, come on top. Your iPhone's own times are under **Settings › Last Install**.</sub>
 
 <br>

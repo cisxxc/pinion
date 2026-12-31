@@ -35,6 +35,7 @@ for look in ("light", "dark"):
     rounded(icon, 58).save(f"{target}/icon-{look}.png", optimize=True)
     screens(["library", "signing", "source", "mods"], look).quantize(255, method=Image.Quantize.FASTOCTREE).save(f"{target}/screens-{look}.png", optimize=True)
 for name in ("onboarding", "update", "appearance"):
+    if not os.path.exists(f"{source}/{name}.txt"): continue
     start, end = map(float, open(f"{source}/{name}.txt").read().split())
     colours = "split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle"
     subprocess.run([
