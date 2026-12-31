@@ -1,0 +1,40 @@
+name: Publish
+
+# Builds Pinion, releases it, and adds it to source.json. The version is MARKETING_VERSION in the project.
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: What's new
+        required: true
+
+permissions:
+  contents: write
+
+concurrency: publish
+
+jobs:
+  publish:
+    runs-on: xcode-27
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NOTES: ${{ inputs.notes }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Build
+        run: |
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath .build/app CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO DEBUG_INFORMATION_FORMAT=dwarf build > build.log 2>&1 ||
+            { grep -E 'error:|BUILD' build.log | sort -u; exit 1; }
+          mkdir Payload && cp -R .build/app/Build/Products/Release-iphoneos/Pinion.app Payload && zip -qry Pinion.ipa Payload
+      - name: Publish
+        run: |
+          version=$(scripts/release.py Pinion.ipa "$NOTES")
+          gh release create "v$version" Pinion.ipa --target "$(git rev-parse HEAD)" --title "Pinion $version" --notes "$NOTES"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source.json && git commit -qm "Add $version to the source" && git push -q origin HEAD:main

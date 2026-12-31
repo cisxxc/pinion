@@ -33,15 +33,11 @@ KEEP=/tmp/pinion scripts/check-signature.sh   # signs an app and has Apple's cod
 scripts/check-app.sh /tmp/pinion              # runs the app in a simulator: mods, updates, and a full backup and restore
 ```
 
-GitHub runs all of these when code reaches `main`, and builds an unsigned `Pinion.ipa`.
+GitHub doesn't run these, so run them on your Mac before a release.
 
 ## Releasing
 
-Change `MARKETING_VERSION`, wait for **Check** to pass on `main`, and run **Actions › Release**. It publishes the IPA from that check and adds it to `source.json`, which is Pinion's own source.
-
-## The pictures in the readme
-
-`scripts/tour.sh` taps through Pinion in a simulator while recording it, and times it with real apps. `scripts/readme-media.py` turns that into what's in this folder. **Actions › Tour** does the first part on GitHub's Mac. The apps shown are made up.
+Change `MARKETING_VERSION`, push to `main`, and run **Actions › Publish** with a few words about what's new. It builds an unsigned `Pinion.ipa`, releases it, and adds it to `source.json`, which is Pinion's own source.
 
 ## How some of it works
 

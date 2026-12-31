@@ -168,8 +168,10 @@ final class AppModel {
 
     func checkInBackground() async {
         alerts.schedule()
-        await sources.refresh()
-        await own.check()
+        // Together, as iOS only gives about half a minute, and one slow server could use all of it.
+        async let apps: Void = sources.refresh()
+        async let pinion: Void = own.check()
+        _ = await (apps, pinion)
         await alerts.tell(updates, own: own.version, isSeen: UIApplication.shared.applicationState == .active)
     }
 
