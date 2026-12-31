@@ -32,11 +32,14 @@ struct SigningSheet: View {
     private var step: Installer.Step? { model.installer.step(for: app.id) }
 
     private var current: LibraryApp { model.library[app.id] ?? app }
-    private var needsFix: Bool { model.needsFilePickerFix(app, options: options, with: certificate) }
+    /// With what the certificate adds to them.
+    private var used: SigningOptions { model.used(options, with: certificate) }
+    private var isDirect: Bool { model.usesLink(certificate) }
+    private var needsFix: Bool { model.needsFilePickerFix(app, options: used, with: certificate) }
     private var fixes: Bool { current.fixesFilePicker ?? needsFix }
 
     private var checks: [SigningCheck] {
-        model.checks(current, options: options, with: certificate)
+        model.checks(current, options: used, with: certificate)
     }
 
     var body: some View {
@@ -64,6 +67,7 @@ struct SigningSheet: View {
                 updatesSection
                 previousSection
                 copiesSection
+                if certificate?.isFree == true { LiveContainerSection(app: current) }
                 exportSection
             }
             .disabled(step.map { !$0.isFinished } ?? false)
@@ -149,7 +153,7 @@ struct SigningSheet: View {
         }
     }
 
-    private var bundleID: String { options.bundleID(for: app.details.bundleID) }
+    private var bundleID: String { used.bundleID(for: app.details.bundleID) }
     private var profile: ProvisioningProfile? { certificate?.profile(for: bundleID) }
     private var extraOptions: [ExtraOption] { model.extraOptions(for: current.details, with: profile) }
 
@@ -227,11 +231,22 @@ struct SigningSheet: View {
                 Text("None yet").foregroundStyle(.secondary)
             } else {
                 Picker("Certificate", selection: Binding(get: { certificate?.id }, set: { certificateID = $0 })) {
-                    ForEach(model.certificates.all) { Text($0.profile.name).tag(Optional($0.id)) }
+                    ForEach(model.certificates.all) { Text($0.title).tag(Optional($0.id)) }
                 }
                 if let certificate {
-                    LabeledContent("Time Left") { DaysLeft(until: certificate.expires(for: bundleID)) }
-                    if certificate.profiles.count > 1, let profile { LabeledContent("Profile", value: profile.name) }
+                    if model.accounts.owns(certificate) {
+                        LabeledContent("Lasts Until") { Text(certificate.reach, format: .dateTime.day().month().year()) }
+                    } else {
+                        LabeledContent("Time Left") { DaysLeft(until: certificate.expires(for: bundleID), isShort: certificate.isFree) }
+                    }
+                    if certificate.isFree {
+                        let count = model.freeApps(of: certificate).count
+                        LabeledContent("Apps") { Text("\(count) of \(AppModel.freeLimit)") }
+                        if model.isFull(for: current, with: certificate) {
+                            Label("iOS only allows three apps from a free account. Remove one first, or send this one to LiveContainer below.", systemImage: "exclamationmark.triangle.fill").font(.subheadline).foregroundStyle(.orange)
+                        }
+                    }
+                    if !model.accounts.owns(certificate), certificate.profiles.count > 1, let profile { LabeledContent("Profile", value: profile.name) }
                     if model.certificates.revoked.contains(certificate.id) {
                         Label("Apple has revoked this certificate, so the app may not open.", systemImage: "xmark.octagon.fill").font(.subheadline).foregroundStyle(.red)
                     }
@@ -251,7 +266,7 @@ struct SigningSheet: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
             }
-            if let only = profile?.onlyBundleID, only != bundleID {
+            if let certificate, !model.accounts.owns(certificate), let only = profile?.onlyBundleID, only != bundleID {
                 Button("Use \(only)") { (options.bundleID, options.ppqSuffix) = (only, nil) }
             }
             if !model.isOwn(current) {
@@ -278,8 +293,10 @@ struct SigningSheet: View {
         } header: {
             Text("Options")
         } footer: {
-            if let installed = current.lastInstall?.bundleID, installed != options.bundleID(for: app.details.bundleID) {
-                Text("You have this app as \(installed). It’s now \(options.bundleID(for: app.details.bundleID)), so it installs beside that one, and starts with none of its data.").foregroundStyle(.orange)
+            if let installed = current.lastInstall?.bundleID, installed != bundleID {
+                Text("You have this app as \(installed). It’s now \(bundleID), so it installs beside that one, and starts with none of its data.").foregroundStyle(.orange)
+            } else if used.ppqSuffix != options.ppqSuffix {
+                Text("Signed as \(bundleID), as Apple only gives an account bundle IDs that nobody else has.")
             } else if options.ppqSuffix != nil {
                 profile?.checksPPQ == true
                     ? Text("Signed as \(bundleID), which Apple can’t match to an app in the App Store. Your profile lets Apple look.")
@@ -362,17 +379,21 @@ struct SigningSheet: View {
     @ViewBuilder private var action: some View {
         VStack(spacing: 10) {
             switch step {
+            case .preparing: progress("Asking Apple for a profile", nil)
             case .signing: progress("Signing", nil)
             case .asking: progress("Waiting for you to tap Install", nil)
-            case .sending(let fraction): progress("Sending to iOS", fraction)
+            case .sending(let fraction): progress(model.installer.isDirect ? "Installing" : "Sending to iOS", fraction)
             case .sent:
                 Label("Sent to iOS. Look for it on the Home Screen.", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+            case .installed:
+                Label("Installed. Look for it on the Home Screen.", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                if isDirect { Text("If it doesn’t open, trust your account in Settings › General › VPN & Device Management.").foregroundStyle(.secondary).multilineTextAlignment(.center) }
             case .failed(let message):
                 Label(message, systemImage: "xmark.octagon.fill").foregroundStyle(.red)
             case nil:
                 if let missing { Text(missing).foregroundStyle(.secondary).multilineTextAlignment(.center) }
             }
-            if step == .asking {
+            if step == .asking || step == .preparing || model.installer.isDirect && step?.isFinished == false {
                 // iOS doesn't say when someone taps Cancel.
                 Button("Stop", role: .cancel) { model.installer.finish() }.buttonStyle(.glass)
             } else {
@@ -400,13 +421,14 @@ struct SigningSheet: View {
     }
 
     private var canInstall: Bool {
-        certificate != nil && model.localCertificate.isTrusted && !model.installer.isBusy && !checks.contains(where: \.stopsSigning)
+        certificate != nil && (isDirect ? model.link.pairing != nil : model.localCertificate.isTrusted) && !model.installer.isBusy && !checks.contains(where: \.stopsSigning)
     }
 
     /// Why the button can't be used, where the checks don't already say.
     private var missing: LocalizedStringKey? {
         if certificate == nil { return "Add a certificate in Settings first." }
-        if !model.localCertificate.isTrusted { return "Allow Local Installs in Settings first." }
+        if isDirect, model.link.pairing == nil { return "Pair this iPhone in Settings › Apple Account first." }
+        if !isDirect, !model.localCertificate.isTrusted { return "Allow Local Installs in Settings first." }
         return model.installer.isBusy ? "Another app is being installed." : nil
     }
 

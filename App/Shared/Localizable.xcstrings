@@ -2121,6 +2121,165 @@
     }
    }
   },
+  "1. Pairing": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. الإقران"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. Koppeln"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. Enlace"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. Jumelage"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. ペアリング"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. Emparelhamento"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. Создание пары"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. 配对"
+     }
+    }
+   }
+  },
+  "2. Account": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. الحساب"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Account"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Cuenta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Compte"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. アカウント"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Conta"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Аккаунт"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. 账户"
+     }
+    }
+   }
+  },
+  "3. Reaching This iPhone": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. الوصول إلى هذا الـ iPhone"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Dieses iPhone erreichen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Llegar a este iPhone"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Joindre cet iPhone"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. このiPhoneへの接続"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Alcançar este iPhone"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Связь с этим iPhone"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. 连接此 iPhone"
+     }
+    }
+   }
+  },
   "A Linux command line on your iPhone.": {
    "extractionState": "manual",
    "localizations": {
@@ -3389,6 +3548,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "添加模组"
+     }
+    }
+   }
+  },
+  "Add Pinion to WireGuard": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة Pinion إلى WireGuard"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion zu WireGuard hinzufügen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Añadir Pinion a WireGuard"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajouter Pinion à WireGuard"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "PinionをWireGuardに追加"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adicionar o Pinion ao WireGuard"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Добавить Pinion в WireGuard"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "将 Pinion 添加到 WireGuard"
      }
     }
    }
@@ -5195,6 +5407,59 @@
     }
    }
   },
+  "App IDs Left This Week": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "معرّفات التطبيقات المتبقية هذا الأسبوع"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "App-IDs übrig diese Woche"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Identificadores restantes esta semana"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Identifiants restants cette semaine"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今週の残りApp ID"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "IDs de app restantes na semana"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Осталось App ID на неделю"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "本周剩余 App ID"
+     }
+    }
+   }
+  },
   "App Icon": {
    "extractionState": "manual",
    "localizations": {
@@ -5407,6 +5672,165 @@
     }
    }
   },
+  "Apple Account": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حساب Apple"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple Account"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuenta de Apple"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compte Apple"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple Account"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conta Apple"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Аккаунт Apple"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple 账户"
+     }
+    }
+   }
+  },
+  "Apple didn’t accept that. Try again, or get a new code.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم تقبل Apple ذلك. حاول مجددًا أو اطلب رمزًا جديدًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple hat das nicht akzeptiert. Versuche es noch einmal oder hol dir einen neuen Code."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple no lo ha aceptado. Inténtalo de nuevo o pide otro código."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple ne l’a pas accepté. Réessayez ou demandez un nouveau code."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appleに受け付けられませんでした。もう一度試すか、新しいコードを取得してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A Apple não aceitou. Tente de novo ou peça outro código."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple не приняла код. Попробуйте снова или запросите новый."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple 未接受。请重试或获取新的验证码。"
+     }
+    }
+   }
+  },
+  "Apple didn’t send a profile.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم ترسل Apple ملف تعريف."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple hat kein Profil geschickt."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple no ha enviado ningún perfil."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple n’a pas envoyé de profil."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appleからプロファイルが届きませんでした。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A Apple não enviou um perfil."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple не прислала профиль."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple 没有发来描述文件。"
+     }
+    }
+   }
+  },
   "Apple has revoked a certificate": {
    "extractionState": "manual",
    "localizations": {
@@ -5566,6 +5990,271 @@
     }
    }
   },
+  "Apple has sent it in a text message.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أرسلته Apple في رسالة نصية."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple hat ihn per SMS geschickt."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple lo ha enviado en un mensaje de texto."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple l’a envoyé par SMS."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "AppleからSMSで届きます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A Apple o enviou por mensagem de texto."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple отправила его в СМС."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple 已通过短信发送。"
+     }
+    }
+   }
+  },
+  "Apple only allows a few certificates at once, and this account has all of them. Replace one in Settings › Apple Account.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تسمح Apple بعدد قليل من الشهادات في الوقت نفسه، وقد استُخدمت كلها في هذا الحساب. استبدل واحدة في الإعدادات › حساب Apple."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple erlaubt nur wenige Zertifikate gleichzeitig, und dieser Account hat schon alle. Ersetze eines unter Einstellungen › Apple Account."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple solo permite unos pocos certificados a la vez, y esta cuenta ya los tiene todos. Sustituye uno en Ajustes › Cuenta de Apple."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple n’autorise que quelques certificats à la fois, et ce compte les a déjà tous. Remplacez-en un dans Réglages › Compte Apple."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appleが同時に許可する証明書は数個だけで、このアカウントは上限に達しています。「設定」›「Apple Account」で1つ置き換えてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A Apple só permite alguns certificados ao mesmo tempo, e esta conta já tem todos. Substitua um em Ajustes › Conta Apple."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple разрешает лишь несколько сертификатов одновременно, и у этого аккаунта они все заняты. Замените один в разделе «Настройки» › «Аккаунт Apple»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple 同时只允许少量证书，此账户已用满。请在“设置”›“Apple 账户”中替换一个。"
+     }
+    }
+   }
+  },
+  "Apple only lets Macs sign in like this, and this server knows how a Mac introduces itself. It never gets your address or password. Leave it empty to use the usual one, which belongs to the makers of iloader.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا تسمح Apple بهذا النوع من تسجيل الدخول إلا لأجهزة Mac، وهذا الخادم يعرف كيف يعرّف الـ Mac عن نفسه. لا يصله بريدك أو كلمة السر أبدًا. اتركه فارغًا لاستخدام الخادم المعتاد، وهو لمطوّري iloader."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple lässt nur Macs sich so anmelden, und dieser Server weiß, wie sich ein Mac vorstellt. Er bekommt nie deine Adresse oder dein Passwort. Lass das Feld leer, um den üblichen Server der Macher von iloader zu nutzen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple solo deja que los Mac inicien sesión así, y este servidor sabe cómo se presenta un Mac. Nunca recibe tu correo ni tu contraseña. Déjalo vacío para usar el habitual, que es de los creadores de iloader."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple ne laisse que les Mac se connecter ainsi, et ce serveur sait comment un Mac se présente. Il ne reçoit jamais votre adresse ni votre mot de passe. Laissez vide pour utiliser le serveur habituel, celui des auteurs d’iloader."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "この方法でサインインできるのはMacだけで、このサーバはMacの名乗り方を知っています。メールアドレスやパスワードが送られることはありません。空欄にすると、iloaderの開発者による通常のサーバを使います。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A Apple só deixa Macs iniciarem sessão assim, e este servidor sabe como um Mac se apresenta. Ele nunca recebe seu e-mail nem sua senha. Deixe vazio para usar o de sempre, dos criadores do iloader."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple разрешает такой вход только компьютерам Mac, а этот сервер знает, как Mac представляется. Он никогда не получает адрес или пароль. Оставьте поле пустым, чтобы использовать обычный сервер от авторов iloader."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple 只允许 Mac 以这种方式登录，此服务器知道 Mac 如何表明身份。它绝不会收到你的邮箱或密码。留空则使用 iloader 开发者提供的常用服务器。"
+     }
+    }
+   }
+  },
+  "Apple says: %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تقول Apple: %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple sagt: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple dice: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Réponse d’Apple : %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appleからの返答: %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A Apple diz: %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ответ Apple: %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple 提示：%@"
+     }
+    }
+   }
+  },
+  "Apple wants you to sign in again. Go to Settings › Apple Account.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تطلب Apple تسجيل الدخول من جديد. انتقل إلى الإعدادات › حساب Apple."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple möchte, dass du dich noch einmal anmeldest. Öffne Einstellungen › Apple Account."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple quiere que inicies sesión de nuevo. Ve a Ajustes › Cuenta de Apple."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple vous demande de vous reconnecter. Allez dans Réglages › Compte Apple."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appleに再度サインインする必要があります。「設定」›「Apple Account」を開いてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A Apple quer que você inicie sessão de novo. Vá para Ajustes › Conta Apple."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple просит войти снова. Откройте «Настройки» › «Аккаунт Apple»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple 要求你重新登录。请前往“设置”›“Apple 账户”。"
+     }
+    }
+   }
+  },
   "Apps": {
    "extractionState": "manual",
    "localizations": {
@@ -5668,6 +6357,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "你签名的 App 和扩展可通过它共享数据。关闭后 App 会独立，但小组件可能失效。"
+     }
+    }
+   }
+  },
+  "Apps from a free account open for a week, and theirs is nearly over.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعمل تطبيقات الحساب المجاني لمدة أسبوع، وقد أوشك أسبوع هذه على الانتهاء."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps von einem kostenlosen Account öffnen sich eine Woche lang, und die ist hier fast um."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Las apps de una cuenta gratuita se abren durante una semana, y la de estas casi ha acabado."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les apps d’un compte gratuit s’ouvrent pendant une semaine, et celle de ces apps est presque finie."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "無料アカウントのアプリは1週間使えます。これらはまもなく期限です。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps de uma conta gratuita abrem por uma semana, e a destes está acabando."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Приложения от бесплатного аккаунта открываются неделю, и у этих она почти закончилась."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "来自免费账户的 App 可使用一周，这些 App 的一周即将结束。"
+     }
+    }
+   }
+  },
+  "Apps from a free account open for a week. Pinion reminds you two days before that and again on the last day, and signing them again takes a tap.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعمل تطبيقات الحساب المجاني لمدة أسبوع. يذكّرك Pinion قبل انتهائه بيومين ثم في اليوم الأخير، وتوقيعها من جديد يتم بضغطة واحدة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps von einem kostenlosen Account öffnen sich eine Woche lang. Pinion erinnert dich zwei Tage vorher und am letzten Tag, und neu signieren ist nur ein Tippen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Las apps de una cuenta gratuita se abren durante una semana. Pinion te avisa dos días antes y otra vez el último día, y volver a firmarlas es un toque."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les apps d’un compte gratuit s’ouvrent pendant une semaine. Pinion vous prévient deux jours avant puis le dernier jour, et il suffit d’un geste pour les signer à nouveau."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "無料アカウントのアプリは1週間使えます。Pinionが2日前と最終日にお知らせし、タップするだけで署名し直せます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps de uma conta gratuita abrem por uma semana. O Pinion avisa dois dias antes e de novo no último dia, e basta um toque para assiná-los outra vez."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Приложения от бесплатного аккаунта открываются неделю. Pinion напомнит за два дня и ещё раз в последний день, а подписать их заново можно одним нажатием."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "来自免费账户的 App 可使用一周。Pinion 会在到期前两天和最后一天提醒你，轻点一下即可重新签名。"
      }
     }
    }
@@ -5884,6 +6679,59 @@
     }
    }
   },
+  "Apps that are installed keep working until their week is over. To sign them again, you’ll have to sign in again.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تستمر التطبيقات المثبّتة في العمل حتى ينتهي أسبوعها. لتوقيعها من جديد، عليك تسجيل الدخول مرة أخرى."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Installierte Apps funktionieren, bis ihre Woche um ist. Um sie neu zu signieren, musst du dich wieder anmelden."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Las apps instaladas siguen funcionando hasta que acabe su semana. Para volver a firmarlas tendrás que iniciar sesión otra vez."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les apps installées fonctionnent jusqu’à la fin de leur semaine. Pour les signer à nouveau, il faudra vous reconnecter."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "インストール済みのアプリは1週間の期限まで使えます。署名し直すには、もう一度サインインが必要です。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Os apps instalados continuam funcionando até a semana deles acabar. Para assiná-los de novo, será preciso iniciar sessão outra vez."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Установленные приложения работают до конца своей недели. Чтобы подписать их заново, придётся войти снова."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已安装的 App 在一周有效期内仍可使用。若要重新签名，需要再次登录。"
+     }
+    }
+   }
+  },
   "Apps to sign again: %lld": {
    "extractionState": "manual",
    "localizations": {
@@ -6096,6 +6944,112 @@
     }
    }
   },
+  "Asking Apple for a certificate": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جارٍ طلب شهادة من Apple"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fragt Apple nach einem Zertifikat"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pidiendo un certificado a Apple"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Demande d’un certificat à Apple"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appleに証明書を申請中"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pedindo um certificado à Apple"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Запрос сертификата у Apple"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "正在向 Apple 申请证书"
+     }
+    }
+   }
+  },
+  "Asking Apple for a profile": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جارٍ طلب ملف تعريف من Apple"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fragt Apple nach einem Profil"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pidiendo un perfil a Apple"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Demande d’un profil à Apple"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appleにプロファイルを申請中"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pedindo um perfil à Apple"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Запрос профиля у Apple"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "正在向 Apple 申请描述文件"
+     }
+    }
+   }
+  },
   "Asks iOS For": {
    "extractionState": "manual",
    "localizations": {
@@ -6251,6 +7205,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "至少 8 个字符。请记在别处：在其他设备上恢复备份时需要它，且没有人能找回。"
+     }
+    }
+   }
+  },
+  "At the bottom, tap **Pair with Pinion**.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "في الأسفل، اضغط على **Pair with Pinion**."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tippe ganz unten auf **Mit Pinion koppeln**."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abajo del todo, toca **Enlazar con Pinion**."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tout en bas, touchez **Jumeler avec Pinion**."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一番下の**「Pinionとペアリング」**をタップします。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No fim da tela, toque em **Emparelhar com Pinion**."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Внизу нажмите **«Создать пару с Pinion»**."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在底部轻点**“与 Pinion 配对”**。"
      }
     }
    }
@@ -8216,6 +9223,59 @@
     }
    }
   },
+  "Choose LiveContainer": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر LiveContainer"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer wählen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elegir LiveContainer"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisir LiveContainer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainerを選ぶ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolher LiveContainer"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выбрать LiveContainer"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "选择 LiveContainer"
+     }
+    }
+   }
+  },
   "Choose a .mobileprovision file.": {
    "extractionState": "manual",
    "localizations": {
@@ -8587,6 +9647,59 @@
     }
    }
   },
+  "Code": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الرمز"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Code"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Código"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Code"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "コード"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Código"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Код"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "代码"
+     }
+    }
+   }
+  },
   "Compare": {
    "extractionState": "manual",
    "localizations": {
@@ -8848,6 +9961,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "内容"
+     }
+    }
+   }
+  },
+  "Continue": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "متابعة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Weiter"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Continuar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Continuer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "続ける"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Continuar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Продолжить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "继续"
      }
     }
    }
@@ -10972,6 +12138,59 @@
     }
    }
   },
+  "Each new app and each of its extensions takes one app ID. A free account can make ten in a week.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يستهلك كل تطبيق جديد وكل ملحق فيه معرّفًا واحدًا. يستطيع الحساب المجاني إنشاء عشرة في الأسبوع."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jede neue App und jede ihrer Erweiterungen braucht eine App-ID. Ein kostenloser Account kann zehn pro Woche anlegen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada app nueva y cada una de sus extensiones gasta un identificador. Una cuenta gratuita puede crear diez por semana."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chaque nouvelle app et chacune de ses extensions utilise un identifiant. Un compte gratuit peut en créer dix par semaine."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新しいアプリとその機能拡張ごとに、App IDを1つ使います。無料アカウントでは週に10個まで作れます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada app novo e cada extensão dele usa um ID de app. Uma conta gratuita pode criar dez por semana."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Каждое новое приложение и каждое его расширение занимает один App ID. Бесплатный аккаунт может создать десять в неделю."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每个新 App 及其每个扩展都会占用一个 App ID。免费账户每周可创建十个。"
+     }
+    }
+   }
+  },
   "Edits in Photos": {
    "extractionState": "manual",
    "localizations": {
@@ -11021,6 +12240,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "在“照片”中编辑"
+     }
+    }
+   }
+  },
+  "Email": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "البريد الإلكتروني"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "E-Mail"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Correo electrónico"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "E-mail"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "メールアドレス"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "E-mail"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Эл. почта"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "电子邮件"
      }
     }
    }
@@ -12562,6 +13834,59 @@
     }
    }
   },
+  "Free": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مجاني"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kostenlos"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gratuita"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gratuit"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "無料"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gratuita"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Бесплатный"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "免费"
+     }
+    }
+   }
+  },
   "Free and open source. No ads, no accounts, and nothing to buy.": {
    "extractionState": "manual",
    "localizations": {
@@ -12611,6 +13936,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "自由开源。无广告、无账户、无需付费。"
+     }
+    }
+   }
+  },
+  "Free ones work too, for three apps at a time": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعمل الحسابات المجانية أيضًا، لثلاثة تطبيقات في الوقت نفسه"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kostenlose gehen auch, für drei Apps gleichzeitig"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Las gratuitas también sirven, para tres apps a la vez"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les comptes gratuits conviennent aussi, pour trois apps à la fois"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "無料アカウントでも、同時に3つまで使えます"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "As gratuitas também servem, para três apps ao mesmo tempo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подойдёт и бесплатный, для трёх приложений одновременно"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "免费账户也可以，最多同时三个 App"
      }
     }
    }
@@ -12876,6 +14254,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "来自链接"
+     }
+    }
+   }
+  },
+  "From your Apple Account": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "من حساب Apple"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Von deinem Apple Account"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De tu cuenta de Apple"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De votre compte Apple"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple Accountから取得"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Da sua Conta Apple"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "От вашего аккаунта Apple"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "来自你的 Apple 账户"
+     }
+    }
+   }
+  },
+  "From your Apple Account, for three apps at a time": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "من حساب Apple، لثلاثة تطبيقات في الوقت نفسه"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Von deinem Apple Account, für drei Apps gleichzeitig"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De tu cuenta de Apple, para tres apps a la vez"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De votre compte Apple, pour trois apps à la fois"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple Accountから取得、同時に3つまで"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Da sua Conta Apple, para três apps ao mesmo tempo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "От вашего аккаунта Apple, для трёх приложений одновременно"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "来自你的 Apple 账户，最多同时三个 App"
      }
     }
    }
@@ -13198,6 +14682,218 @@
     }
    }
   },
+  "Get WireGuard": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحصول على WireGuard"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "WireGuard laden"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obtener WireGuard"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obtenir WireGuard"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "WireGuardを入手"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obter o WireGuard"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Загрузить WireGuard"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "获取 WireGuard"
+     }
+    }
+   }
+  },
+  "Get a Certificate": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحصول على شهادة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zertifikat holen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obtener un certificado"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obtenir un certificat"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "証明書を取得"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obter um Certificado"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Получить сертификат"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "获取证书"
+     }
+    }
+   }
+  },
+  "Get a New Certificate": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحصول على شهادة جديدة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neues Zertifikat holen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obtener un certificado nuevo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obtenir un nouveau certificat"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新しい証明書を取得"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obter um Certificado Novo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Получить новый сертификат"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "获取新证书"
+     }
+    }
+   }
+  },
+  "Get the free WireGuard app from the App Store.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "احصل على تطبيق WireGuard المجاني من App Store."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lade die kostenlose App WireGuard aus dem App Store."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Descarga la app gratuita WireGuard del App Store."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Téléchargez l’app gratuite WireGuard sur l’App Store."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "App Storeから無料のWireGuardアプリを入手します。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Baixe o app gratuito WireGuard na App Store."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Загрузите бесплатное приложение WireGuard из App Store."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "从 App Store 获取免费的 WireGuard App。"
+     }
+    }
+   }
+  },
   "Get these again, or add their IPA files, and they’ll be set up the way they were.": {
    "extractionState": "manual",
    "localizations": {
@@ -13353,6 +15049,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "获取版本 %@"
+     }
+    }
+   }
+  },
+  "Gets a certificate from Apple by itself. Free accounts work too, for three apps at a time.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يحصل على شهادة من Apple تلقائيًا. تعمل الحسابات المجانية أيضًا، لثلاثة تطبيقات في الوقت نفسه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Holt selbst ein Zertifikat von Apple. Kostenlose Accounts gehen auch, für drei Apps gleichzeitig."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obtiene un certificado de Apple por sí solo. Las cuentas gratuitas también sirven, para tres apps a la vez."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obtient tout seul un certificat auprès d’Apple. Les comptes gratuits conviennent aussi, pour trois apps à la fois."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appleから自動で証明書を取得します。無料アカウントでも、同時に3つまで使えます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obtém um certificado da Apple sozinho. Contas gratuitas também servem, para três apps ao mesmo tempo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сам получает сертификат от Apple. Бесплатные аккаунты тоже подходят, для трёх приложений одновременно."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自动从 Apple 获取证书。免费账户也可使用，最多同时三个 App。"
      }
     }
    }
@@ -13781,6 +15530,165 @@
     }
    }
   },
+  "Give It": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إعطاء"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Geben"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Donner"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "渡す"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Передать"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "提供"
+     }
+    }
+   }
+  },
+  "Give LiveContainer this certificate?": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إعطاء LiveContainer هذه الشهادة؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer dieses Zertifikat geben?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Dar este certificado a LiveContainer?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Donner ce certificat à LiveContainer ?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "この証明書をLiveContainerに渡しますか？"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dar este certificado ao LiveContainer?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Передать этот сертификат в LiveContainer?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "要将此证书提供给 LiveContainer 吗？"
+     }
+    }
+   }
+  },
+  "Give to LiveContainer": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إعطاؤها لـ LiveContainer"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "An LiveContainer geben"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dar a LiveContainer"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Donner à LiveContainer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainerに渡す"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dar ao LiveContainer"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Передать в LiveContainer"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "提供给 LiveContainer"
+     }
+    }
+   }
+  },
   "Gives standard buttons and bars the newer look. The app wasn’t made for it, so some screens may look wrong.": {
    "extractionState": "manual",
    "localizations": {
@@ -13989,6 +15897,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "恢复到 %@ 的版本"
+     }
+    }
+   }
+  },
+  "Go back to Pinion to carry on.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عُد إلى Pinion للمتابعة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Geh zurück zu Pinion, um weiterzumachen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vuelve a Pinion para continuar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revenez dans Pinion pour continuer."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinionに戻って続けてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Volte ao Pinion para continuar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вернитесь в Pinion, чтобы продолжить."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "返回 Pinion 继续。"
      }
     }
    }
@@ -14682,6 +16643,59 @@
     }
    }
   },
+  "If it doesn’t open, trust your account in Settings › General › VPN & Device Management.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إذا لم يُفتح، فثِق بحسابك في الإعدادات › عام › VPN وإدارة الجهاز."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wenn sie sich nicht öffnet, vertraue deinem Account unter Einstellungen › Allgemein › VPN und Geräteverwaltung."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si no se abre, confía en tu cuenta en Ajustes › General › VPN y gestión de dispositivos."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si elle ne s’ouvre pas, faites confiance à votre compte dans Réglages › Général › VPN et gestion de l’appareil."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "開けない場合は、「設定」›「一般」›「VPNとデバイス管理」でアカウントを信頼してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se não abrir, confie na sua conta em Ajustes › Geral › VPN e Gerenciamento de Dispositivo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Если не открывается, подтвердите доверие аккаунту в разделе «Настройки» › «Основные» › «VPN и управление устройством»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "如果无法打开，请在“设置”›“通用”›“VPN 与设备管理”中信任你的账户。"
+     }
+    }
+   }
+  },
   "If the Profile Asks": {
    "extractionState": "manual",
    "localizations": {
@@ -15102,6 +17116,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "在“信息”中"
+     }
+    }
+   }
+  },
+  "In Use": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قيد الاستخدام"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Belegt"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En uso"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Utilisées"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "使用中"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Em Uso"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Занято"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "使用中"
      }
     }
    }
@@ -15530,6 +17597,59 @@
     }
    }
   },
+  "Installed. Look for it on the Home Screen.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم التثبيت. ستجده على الشاشة الرئيسية."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Installiert. Du findest sie auf dem Home-Bildschirm."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Instalada. Búscala en la pantalla de inicio."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Installée. Vous la trouverez sur l’écran d’accueil."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "インストールしました。ホーム画面で確認してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Instalado. Procure-o na Tela de Início."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Установлено. Ищите на экране «Домой»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已安装。可在主屏幕上找到。"
+     }
+    }
+   }
+  },
   "Installing": {
    "extractionState": "manual",
    "localizations": {
@@ -15689,6 +17809,59 @@
     }
    }
   },
+  "It gets the private key and its password. Only do this with a LiveContainer that you installed yourself.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيحصل على المفتاح الخاص وكلمة السر. لا تفعل ذلك إلا مع LiveContainer ثبّته بنفسك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Es bekommt den privaten Schlüssel und sein Passwort. Mach das nur mit einem LiveContainer, den du selbst installiert hast."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recibe la clave privada y su contraseña. Hazlo solo con un LiveContainer que hayas instalado tú."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il reçoit la clé privée et son mot de passe. Ne le faites qu’avec un LiveContainer que vous avez installé vous-même."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "秘密鍵とそのパスワードが渡されます。自分でインストールしたLiveContainerにだけ行ってください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ele recebe a chave privada e a senha dela. Só faça isso com um LiveContainer que você mesmo instalou."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Он получит закрытый ключ и пароль к нему. Делайте это только с LiveContainer, который установили сами."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它会获得私钥及其密码。请仅对你自己安装的 LiveContainer 执行此操作。"
+     }
+    }
+   }
+  },
   "It hasn’t worked since %@. %@": {
    "extractionState": "manual",
    "localizations": {
@@ -15791,6 +17964,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "通知应立即出现。如果没有，请检查是否开启了专注模式，以及设置中 Pinion 的横幅是否打开。"
+     }
+    }
+   }
+  },
+  "It was stopped.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم إيقافه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Es wurde gestoppt."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se detuvo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Interrompu."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "停止しました。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Foi interrompido."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Остановлено."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已停止。"
      }
     }
    }
@@ -15950,6 +18176,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "保留自上次更改之前，占用 %@。有些 App 无法读取较新版本存储的数据。"
+     }
+    }
+   }
+  },
+  "It’s on your other Apple devices, or on this one.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ستجده على أجهزة Apple الأخرى أو على هذا الجهاز."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Er ist auf deinen anderen Apple-Geräten oder auf diesem."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Está en tus otros dispositivos Apple o en este."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il est sur vos autres appareils Apple ou sur celui-ci."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ほかのAppleデバイスか、このデバイスに表示されます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ele está nos seus outros dispositivos Apple ou neste."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Он на других ваших устройствах Apple или на этом."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它会显示在你的其他 Apple 设备或本机上。"
      }
     }
    }
@@ -16537,6 +18816,59 @@
     }
    }
   },
+  "Lasts Until": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تنتهي في"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hält bis"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dura hasta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Valable jusqu’au"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "期限"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dura até"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Действует до"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "有效期至"
+     }
+    }
+   }
+  },
   "Lavender": {
    "extractionState": "manual",
    "localizations": {
@@ -16745,6 +19077,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "允许 Apple 查看你签名的内容"
+     }
+    }
+   }
+  },
+  "Lets Pinion do what a Mac does with an iPhone that’s plugged in. Developer Mode has to be on, and the iPhone has to be on Wi-Fi. If Pinion isn’t in the list, allow Local Network for it in Settings.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يتيح لـ Pinion ما يفعله الـ Mac مع iPhone موصول به. يجب تشغيل نمط المطوّر واتصال الـ iPhone بشبكة Wi-Fi. إذا لم يظهر Pinion في القائمة، فاسمح له بالشبكة المحلية في الإعدادات."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Damit kann Pinion, was ein Mac mit einem angeschlossenen iPhone kann. Der Entwicklermodus muss an und das iPhone im WLAN sein. Wenn Pinion nicht in der Liste steht, erlaube ihm in den Einstellungen das lokale Netzwerk."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Permite a Pinion hacer lo que hace un Mac con un iPhone conectado. El modo de desarrollador tiene que estar activado y el iPhone, en una red Wi-Fi. Si Pinion no sale en la lista, permítele la red local en Ajustes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Permet à Pinion de faire ce qu’un Mac fait avec un iPhone branché. Le mode développeur doit être activé et l’iPhone connecté au Wi-Fi. Si Pinion n’est pas dans la liste, autorisez-lui le réseau local dans Réglages."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Macに接続したiPhoneと同じことをPinionができるようになります。デベロッパモードをオンにし、Wi-Fiに接続してください。一覧にPinionがない場合は、「設定」でローカルネットワークを許可してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Permite ao Pinion fazer o que um Mac faz com um iPhone conectado. O Modo de Desenvolvedor precisa estar ativado e o iPhone, no Wi-Fi. Se o Pinion não estiver na lista, permita a Rede Local para ele nos Ajustes."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Позволяет Pinion делать то же, что Mac делает с подключённым iPhone. Режим разработчика должен быть включён, а iPhone подключён к Wi-Fi. Если Pinion нет в списке, разрешите ему доступ к локальной сети в «Настройках»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "让 Pinion 能做 Mac 对已连接的 iPhone 所做的事。需要打开开发者模式，并连接 Wi-Fi。如果列表中没有 Pinion，请在“设置”中为它允许本地网络。"
      }
     }
    }
@@ -17116,6 +19501,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "Liquid Glass"
+     }
+    }
+   }
+  },
+  "LiveContainer isn’t installed. Add its source from the Source Library, and install it first.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تطبيق LiveContainer غير مثبّت. أضف مصدره من مكتبة المصادر وثبّته أولًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer ist nicht installiert. Füge die Quelle aus der Quellensammlung hinzu und installiere es zuerst."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer no está instalado. Añade su fuente desde la biblioteca de fuentes e instálalo primero."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer n’est pas installé. Ajoutez sa source depuis la bibliothèque de sources et installez-le d’abord."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainerがインストールされていません。ソースライブラリからソースを追加し、先にインストールしてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O LiveContainer não está instalado. Adicione a fonte dele pela biblioteca de fontes e instale-o primeiro."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer не установлен. Добавьте его источник из библиотеки источников и сначала установите его."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "尚未安装 LiveContainer。请先从来源库添加它的来源并安装。"
+     }
+    }
+   }
+  },
+  "LiveContainer signs the apps in it by itself, with the certificate that it was installed with.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يوقّع LiveContainer التطبيقات التي بداخله بنفسه، بالشهادة التي ثُبّت بها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer signiert die Apps darin selbst, mit dem Zertifikat, mit dem es installiert wurde."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer firma por sí mismo las apps que contiene, con el certificado con el que se instaló."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer signe lui-même les apps qu’il contient, avec le certificat utilisé pour l’installer."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainerは、自身のインストールに使われた証明書で、中のアプリに自分で署名します。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O LiveContainer assina sozinho os apps que estão nele, com o certificado com que foi instalado."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer сам подписывает приложения внутри себя тем сертификатом, с которым был установлен."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainer 会用安装它时所用的证书自行签名其中的 App。"
      }
     }
    }
@@ -21519,6 +24010,59 @@
     }
    }
   },
+  "One that this account already has is ended to make room. Apps that were signed with it by another tool, such as SideStore or Xcode, stop opening until you sign them again there.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تُنهى شهادة موجودة في هذا الحساب لإفساح المجال. التطبيقات التي وقّعتها بها أداة أخرى، مثل SideStore أو Xcode، ستتوقف عن الفتح حتى تعيد توقيعها هناك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ein vorhandenes Zertifikat dieses Accounts wird beendet, um Platz zu machen. Apps, die ein anderes Programm wie SideStore oder Xcode damit signiert hat, öffnen sich erst wieder, wenn du sie dort neu signierst."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se termina uno que esta cuenta ya tiene para hacer sitio. Las apps firmadas con él por otra herramienta, como SideStore o Xcode, dejan de abrirse hasta que las vuelvas a firmar allí."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un certificat existant de ce compte est révoqué pour faire de la place. Les apps signées avec lui par un autre outil, comme SideStore ou Xcode, ne s’ouvriront plus tant que vous ne les aurez pas signées à nouveau là-bas."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "空きを作るため、このアカウントの既存の証明書を1つ終了します。SideStoreやXcodeなど別のツールがその証明書で署名したアプリは、そちらで署名し直すまで開けなくなります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Um que esta conta já tem é encerrado para abrir espaço. Apps assinados com ele por outra ferramenta, como SideStore ou Xcode, param de abrir até você assiná-los de novo por lá."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Один из сертификатов этого аккаунта будет отозван, чтобы освободить место. Приложения, подписанные им в другой программе, например в SideStore или Xcode, перестанут открываться, пока вы не подпишете их там заново."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "将终止此账户已有的一个证书以腾出名额。由 SideStore 或 Xcode 等其他工具用该证书签名的 App 将无法打开，直到你在那里重新签名。"
+     }
+    }
+   }
+  },
   "Only Full Screen": {
    "extractionState": "manual",
    "localizations": {
@@ -21780,6 +24324,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "打开"
+     }
+    }
+   }
+  },
+  "Open **Settings › Privacy & Security › Developer Mode**.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "افتح **الإعدادات › الخصوصية والأمن › نمط المطوّر**."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Öffne **Einstellungen › Datenschutz & Sicherheit › Entwicklermodus**."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abre **Ajustes › Privacidad y seguridad › Modo de desarrollador**."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ouvrez **Réglages › Confidentialité et sécurité › Mode développeur**."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "**「設定」›「プライバシーとセキュリティ」›「デベロッパモード」**を開きます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abra **Ajustes › Privacidade e Segurança › Modo de Desenvolvedor**."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Откройте **«Настройки» › «Конфиденциальность и безопасность» › «Режим разработчика»**."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "打开**“设置”›“隐私与安全性”›“开发者模式”**。"
      }
     }
    }
@@ -22314,6 +24911,59 @@
     }
    }
   },
+  "Or use an Apple Account": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أو استخدم حساب Apple"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Oder nutze einen Apple Account"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O usa una cuenta de Apple"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ou utilisez un compte Apple"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "またはApple Accountを使う"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ou use uma Conta Apple"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Или используйте аккаунт Apple"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "或使用 Apple 账户"
+     }
+    }
+   }
+  },
   "Orange": {
    "extractionState": "manual",
    "localizations": {
@@ -22522,6 +25172,377 @@
      "stringUnit": {
       "state": "translated",
       "value": "PPQ 保护"
+     }
+    }
+   }
+  },
+  "Paid": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مدفوع"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bezahlt"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De pago"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Payant"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "有料"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Paga"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Платный"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "付费"
+     }
+    }
+   }
+  },
+  "Pair Again": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إعادة الإقران"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noch einmal koppeln"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enlazar de nuevo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jumeler à nouveau"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "もう一度ペアリング"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Emparelhar de Novo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Создать пару снова"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重新配对"
+     }
+    }
+   }
+  },
+  "Pair This iPhone": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إقران هذا الـ iPhone"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieses iPhone koppeln"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enlazar este iPhone"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jumeler cet iPhone"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このiPhoneをペアリング"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Emparelhar Este iPhone"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Создать пару с этим iPhone"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "配对此 iPhone"
+     }
+    }
+   }
+  },
+  "Pair this iPhone in Settings › Apple Account first.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قم بإقران هذا الـ iPhone أولًا في الإعدادات › حساب Apple."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kopple zuerst dieses iPhone unter Einstellungen › Apple Account."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Primero enlaza este iPhone en Ajustes › Cuenta de Apple."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jumelez d’abord cet iPhone dans Réglages › Compte Apple."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "先に「設定」›「Apple Account」でこのiPhoneをペアリングしてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Primeiro emparelhe este iPhone em Ajustes › Conta Apple."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сначала создайте пару с этим iPhone в разделе «Настройки» › «Аккаунт Apple»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "请先在“设置”›“Apple 账户”中配对此 iPhone。"
+     }
+    }
+   }
+  },
+  "Paired": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم الإقران"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gekoppelt"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enlazado"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jumelé"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ペアリングしました"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Emparelhado"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Пара создана"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已配对"
+     }
+    }
+   }
+  },
+  "Paired with %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مقترن بـ %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gekoppelt mit %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enlazado con %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jumelé avec %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@とペアリング済み"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Emparelhado com %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Создана пара с %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已与 %@ 配对"
+     }
+    }
+   }
+  },
+  "Pairing code: %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "رمز الإقران: %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kopplungscode: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Código de enlace: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Code de jumelage : %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ペアリングコード: %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Código de emparelhamento: %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Код пары: %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "配对码：%@"
      }
     }
    }
@@ -24964,6 +27985,59 @@
     }
    }
   },
+  "Replace": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "استبدال"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ersetzen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sustituir"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remplacer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "置き換える"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Substituir"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Заменить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "替换"
+     }
+    }
+   }
+  },
   "Replace With Another File": {
    "extractionState": "manual",
    "localizations": {
@@ -25013,6 +28087,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "替换为其他文件"
+     }
+    }
+   }
+  },
+  "Replace a certificate?": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "استبدال شهادة؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ein Zertifikat ersetzen?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Sustituir un certificado?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remplacer un certificat ?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "証明書を置き換えますか？"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Substituir um certificado?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Заменить сертификат?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "要替换证书吗？"
      }
     }
    }
@@ -25490,6 +28617,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "在一个 App 内运行其他 App，无需逐个安装。"
+     }
+    }
+   }
+  },
+  "Runs the app inside LiveContainer, so it doesn’t count towards the three. It goes there as it came, without mods or options from here. Notifications from the internet and widgets don’t work in there.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يشغّل التطبيق داخل LiveContainer فلا يُحسب ضمن الثلاثة. يُرسل كما هو، بدون التعديلات أو الخيارات المحددة هنا. لا تعمل هناك الإشعارات القادمة من الإنترنت ولا الأدوات."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Führt die App in LiveContainer aus, sodass sie nicht zu den dreien zählt. Sie kommt dort im Original an, ohne Mods oder Optionen von hier. Mitteilungen aus dem Internet und Widgets funktionieren dort nicht."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ejecuta la app dentro de LiveContainer, así que no cuenta entre las tres. Llega allí tal cual, sin mods ni opciones de aquí. Las notificaciones de internet y los widgets no funcionan dentro."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Exécute l’app dans LiveContainer, elle ne compte donc pas parmi les trois. Elle y arrive telle quelle, sans les mods ni les options d’ici. Les notifications venant d’Internet et les widgets n’y fonctionnent pas."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アプリをLiveContainerの中で動かすので、3つには数えません。ここで設定したModやオプションなしの、元のままの状態で渡されます。インターネット経由の通知とウィジェットは使えません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Executa o app dentro do LiveContainer, então ele não conta entre os três. Ele vai como veio, sem mods nem opções daqui. Notificações da internet e widgets não funcionam lá dentro."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Запускает приложение внутри LiveContainer, поэтому оно не входит в число трёх. Оно передаётся в исходном виде, без модов и параметров отсюда. Уведомления из интернета и виджеты там не работают."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在 LiveContainer 中运行此 App，因此不计入三个名额。App 会以原样传过去，不含此处的模组或选项。网络推送通知和小组件在其中无法使用。"
      }
     }
    }
@@ -26236,6 +29416,112 @@
     }
    }
   },
+  "Send Again": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إعادة الإرسال"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noch einmal senden"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enviar de nuevo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renvoyer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "もう一度送信"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enviar de Novo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Отправить снова"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重新发送"
+     }
+    }
+   }
+  },
+  "Send It to My Devices": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إرساله إلى أجهزتي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "An meine Geräte senden"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enviarlo a mis dispositivos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’envoyer à mes appareils"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自分のデバイスに送信"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enviar aos Meus Dispositivos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Отправить на мои устройства"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "发送到我的设备"
+     }
+    }
+   }
+  },
   "Send a Test": {
    "extractionState": "manual",
    "localizations": {
@@ -26285,6 +29571,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "发送测试"
+     }
+    }
+   }
+  },
+  "Send to LiveContainer": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إرسال إلى LiveContainer"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "An LiveContainer senden"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enviar a LiveContainer"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Envoyer à LiveContainer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "LiveContainerに送る"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enviar ao LiveContainer"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Отправить в LiveContainer"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "发送到 LiveContainer"
      }
     }
    }
@@ -26603,6 +29942,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "请分享 App、软件源或 GitHub 项目的链接。"
+     }
+    }
+   }
+  },
+  "Share the file above, and choose **WireGuard**.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شارك الملف أعلاه واختر **WireGuard**."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Teile die Datei oben und wähle **WireGuard**."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comparte el archivo de arriba y elige **WireGuard**."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Partagez le fichier ci-dessus et choisissez **WireGuard**."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上のファイルを共有し、**WireGuard**を選びます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compartilhe o arquivo acima e escolha **WireGuard**."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Поделитесь файлом выше и выберите **WireGuard**."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "共享上面的文件，并选择 **WireGuard**。"
      }
     }
    }
@@ -27296,6 +30688,165 @@
     }
    }
   },
+  "Sign In": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تسجيل الدخول"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anmelden"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Iniciar sesión"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se connecter"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "サインイン"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Iniciar Sessão"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Войти"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "登录"
+     }
+    }
+   }
+  },
+  "Sign In Again": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تسجيل الدخول من جديد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neu anmelden"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Iniciar sesión de nuevo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se reconnecter"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "もう一度サインイン"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Iniciar Sessão de Novo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Войти снова"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重新登录"
+     }
+    }
+   }
+  },
+  "Sign Out": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تسجيل الخروج"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abmelden"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cerrar sesión"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se déconnecter"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "サインアウト"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Encerrar Sessão"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выйти"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "退出登录"
+     }
+    }
+   }
+  },
   "Sign These Again": {
    "extractionState": "manual",
    "localizations": {
@@ -27508,6 +31059,112 @@
     }
    }
   },
+  "Sign apps without a certificate file. Pinion asks Apple for one, the way that Xcode does on a Mac. It works with a free account, for up to three apps at a time.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "وقّع التطبيقات بدون ملف شهادة. يطلب Pinion شهادة من Apple كما يفعل Xcode على الـ Mac. يعمل ذلك مع حساب مجاني، لثلاثة تطبيقات كحد أقصى في الوقت نفسه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signiere Apps ohne Zertifikatsdatei. Pinion fragt Apple nach einem Zertifikat, so wie Xcode auf dem Mac. Das geht mit einem kostenlosen Account, für bis zu drei Apps gleichzeitig."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Firma apps sin archivo de certificado. Pinion se lo pide a Apple, como hace Xcode en un Mac. Funciona con una cuenta gratuita, para un máximo de tres apps a la vez."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signez des apps sans fichier de certificat. Pinion en demande un à Apple, comme Xcode sur un Mac. Cela marche avec un compte gratuit, pour trois apps à la fois au maximum."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "証明書ファイルなしでアプリに署名できます。MacのXcodeと同じように、PinionがAppleに証明書を求めます。無料アカウントでも、同時に3つまで使えます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assine apps sem arquivo de certificado. O Pinion pede um à Apple, como o Xcode faz no Mac. Funciona com uma conta gratuita, para até três apps ao mesmo tempo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подписывайте приложения без файла сертификата. Pinion запрашивает его у Apple, как Xcode на Mac. Работает и с бесплатным аккаунтом, до трёх приложений одновременно."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "无需证书文件即可签名 App。Pinion 会像 Mac 上的 Xcode 一样向 Apple 申请证书。免费账户也可使用，最多同时三个 App。"
+     }
+    }
+   }
+  },
+  "Sign in to your Apple Account in Settings first.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سجّل الدخول إلى حساب Apple في الإعدادات أولًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Melde dich zuerst in den Einstellungen mit deinem Apple Account an."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Primero inicia sesión en tu cuenta de Apple en Ajustes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Connectez-vous d’abord à votre compte Apple dans Réglages."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "先に「設定」でApple Accountにサインインしてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Primeiro inicie sessão na sua Conta Apple em Ajustes."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сначала войдите в аккаунт Apple в настройках."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "请先在“设置”中登录你的 Apple 账户。"
+     }
+    }
+   }
+  },
   "Sign in with Apple": {
    "extractionState": "manual",
    "localizations": {
@@ -27561,6 +31218,218 @@
     }
    }
   },
+  "Sign out?": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تسجيل الخروج؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abmelden?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Cerrar sesión?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se déconnecter ?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "サインアウトしますか？"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Encerrar sessão?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выйти?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "要退出登录吗？"
+     }
+    }
+   }
+  },
+  "Sign your apps again by tomorrow": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "وقّع تطبيقاتك من جديد قبل الغد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signiere deine Apps bis morgen neu"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vuelve a firmar tus apps antes de mañana"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signez à nouveau vos apps d’ici demain"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "明日までにアプリに署名し直してください"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assine seus apps de novo até amanhã"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подпишите приложения заново до завтра"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "请在明天之前重新签名你的 App"
+     }
+    }
+   }
+  },
+  "Sign your apps again in the next two days": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "وقّع تطبيقاتك من جديد خلال اليومين القادمين"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signiere deine Apps in den nächsten zwei Tagen neu"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vuelve a firmar tus apps en los próximos dos días"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signez à nouveau vos apps dans les deux jours"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2日以内にアプリに署名し直してください"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assine seus apps de novo nos próximos dois dias"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подпишите приложения заново в ближайшие два дня"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "请在两天内重新签名你的 App"
+     }
+    }
+   }
+  },
+  "Sign-In Server": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خادم تسجيل الدخول"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anmeldeserver"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Servidor de inicio de sesión"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Serveur de connexion"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "サインイン用サーバ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Servidor de início de sessão"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сервер входа"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "登录服务器"
+     }
+    }
+   }
+  },
   "Signed": {
    "extractionState": "manual",
    "localizations": {
@@ -27610,6 +31479,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "已签名"
+     }
+    }
+   }
+  },
+  "Signed In": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم تسجيل الدخول"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Angemeldet"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sesión iniciada"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Connecté"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "サインイン中"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sessão Iniciada"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вход выполнен"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已登录"
+     }
+    }
+   }
+  },
+  "Signed as %@, as Apple only gives an account bundle IDs that nobody else has.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يُوقّع باسم %@، لأن Apple لا تمنح الحساب إلا معرّفات حِزم لا يملكها أحد غيره."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wird als %@ signiert, da Apple einem Account nur Bundle-IDs gibt, die sonst niemand hat."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se firma como %@, porque Apple solo da a una cuenta identificadores que nadie más tiene."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signée en tant que %@, car Apple ne donne à un compte que des identifiants que personne d’autre n’a."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@として署名します。Appleは、ほかの人が使っていないバンドルIDだけをアカウントに割り当てるためです。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assinado como %@, pois a Apple só dá a uma conta IDs de pacote que ninguém mais tem."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подписывается как %@: Apple выдаёт аккаунту только те Bundle ID, которых ни у кого нет."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "将以 %@ 签名，因为 Apple 只会给账户分配他人未使用的 Bundle ID。"
      }
     }
    }
@@ -29860,6 +33835,112 @@
     }
    }
   },
+  "Text %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "رسالة إلى %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "SMS an %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mensaje a %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "SMS au %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@にSMSを送信"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "SMS para %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "СМС на %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "发短信至 %@"
+     }
+    }
+   }
+  },
+  "That didn’t work. Choose Pinion in Settings again.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم ينجح ذلك. اختر Pinion في الإعدادات مجددًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das hat nicht geklappt. Wähle Pinion noch einmal in den Einstellungen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No ha funcionado. Elige Pinion otra vez en Ajustes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cela n’a pas marché. Choisissez à nouveau Pinion dans Réglages."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "うまくいきませんでした。「設定」でもう一度Pinionを選んでください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não deu certo. Escolha o Pinion de novo nos Ajustes."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не получилось. Снова выберите Pinion в «Настройках»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "未成功。请在“设置”中再次选择 Pinion。"
+     }
+    }
+   }
+  },
   "That isn’t a picture Pinion can use.": {
    "extractionState": "manual",
    "localizations": {
@@ -31185,6 +35266,59 @@
     }
    }
   },
+  "The email address or password isn’t right.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "البريد الإلكتروني أو كلمة السر غير صحيحة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die E-Mail-Adresse oder das Passwort stimmt nicht."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El correo o la contraseña no son correctos."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’adresse e-mail ou le mot de passe est incorrect."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "メールアドレスまたはパスワードが違います。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O e-mail ou a senha está incorreto."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Неверный адрес почты или пароль."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "电子邮件地址或密码不正确。"
+     }
+    }
+   }
+  },
   "The file picker fix is missing from Pinion.": {
    "extractionState": "manual",
    "localizations": {
@@ -31499,6 +35633,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "制作此备份时选择的那个。"
+     }
+    }
+   }
+  },
+  "The pairing isn’t valid any more. Pair again in Settings › Apple Account.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم يعد الإقران صالحًا. أعد الإقران في الإعدادات › حساب Apple."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die Kopplung gilt nicht mehr. Kopple noch einmal unter Einstellungen › Apple Account."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El enlace ya no es válido. Enlaza de nuevo en Ajustes › Cuenta de Apple."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le jumelage n’est plus valide. Recommencez dans Réglages › Compte Apple."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ペアリングが無効になりました。「設定」›「Apple Account」でもう一度ペアリングしてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O emparelhamento não é mais válido. Emparelhe de novo em Ajustes › Conta Apple."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Пара больше не действует. Создайте её снова в разделе «Настройки» › «Аккаунт Apple»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "配对已失效。请在“设置”›“Apple 账户”中重新配对。"
      }
     }
    }
@@ -32033,6 +36220,59 @@
     }
    }
   },
+  "Their week is nearly over: %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أوشك أسبوعها على الانتهاء: %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ihre Woche ist fast um: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Su semana está a punto de acabar: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Leur semaine est presque finie : %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "まもなく1週間の期限です: %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A semana deles está acabando: %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Их неделя почти закончилась: %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它们的一周有效期即将结束：%@"
+     }
+    }
+   }
+  },
   "There's no source at this address.": {
    "extractionState": "manual",
    "localizations": {
@@ -32241,6 +36481,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "此地址没有内容。"
+     }
+    }
+   }
+  },
+  "There’s nothing to tap": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يلزم الضغط على شيء"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du musst nichts antippen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No tienes que tocar nada"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rien à toucher"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "タップは不要です"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não precisa tocar em nada"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Нажимать ничего не нужно"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "无需点按"
      }
     }
    }
@@ -32881,6 +37174,165 @@
     }
    }
   },
+  "This account can’t make certificates yet. Sign in at developer.apple.com once, accept the agreement, and try again.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يستطيع هذا الحساب إنشاء شهادات بعد. سجّل الدخول مرة واحدة على developer.apple.com واقبل الاتفاقية ثم حاول مجددًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieser Account kann noch keine Zertifikate erstellen. Melde dich einmal auf developer.apple.com an, stimme der Vereinbarung zu und versuche es noch einmal."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta cuenta aún no puede crear certificados. Inicia sesión una vez en developer.apple.com, acepta el acuerdo e inténtalo de nuevo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce compte ne peut pas encore créer de certificats. Connectez-vous une fois sur developer.apple.com, acceptez l’accord et réessayez."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このアカウントではまだ証明書を作れません。一度developer.apple.comにサインインして契約に同意し、もう一度試してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta conta ainda não pode criar certificados. Inicie sessão uma vez em developer.apple.com, aceite o contrato e tente de novo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Этот аккаунт пока не может создавать сертификаты. Один раз войдите на developer.apple.com, примите соглашение и попробуйте снова."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此账户还不能创建证书。请在 developer.apple.com 登录一次并接受协议，然后重试。"
+     }
+    }
+   }
+  },
+  "This account has used up its ten app IDs for this week. Apps you’ve signed before still work, and new ones can be added again in a few days.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "استخدم هذا الحساب معرّفات التطبيقات العشرة لهذا الأسبوع. التطبيقات التي وقّعتها سابقًا ما زالت تعمل، ويمكن إضافة تطبيقات جديدة بعد بضعة أيام."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieser Account hat seine zehn App-IDs für diese Woche aufgebraucht. Bereits signierte Apps funktionieren weiter, und neue gehen in ein paar Tagen wieder."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta cuenta ha gastado sus diez identificadores de app de esta semana. Las apps que ya firmaste siguen funcionando, y en unos días podrás añadir más."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce compte a utilisé ses dix identifiants d’app de la semaine. Les apps déjà signées fonctionnent toujours, et vous pourrez en ajouter dans quelques jours."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このアカウントは今週分のApp ID 10個を使い切りました。署名済みのアプリは引き続き使え、数日後にまた追加できます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta conta usou os dez IDs de app desta semana. Os apps já assinados continuam funcionando, e novos poderão ser adicionados em alguns dias."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Этот аккаунт израсходовал десять App ID на эту неделю. Уже подписанные приложения работают, а новые можно будет добавить через несколько дней."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此账户已用完本周的十个 App ID。之前签名的 App 仍可使用，几天后可再添加新的。"
+     }
+    }
+   }
+  },
+  "This account is locked. Unlock it at iforgot.apple.com first.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذا الحساب مقفل. افتحه أولًا على iforgot.apple.com."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieser Account ist gesperrt. Entsperre ihn zuerst auf iforgot.apple.com."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta cuenta está bloqueada. Desbloquéala primero en iforgot.apple.com."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce compte est verrouillé. Déverrouillez-le d’abord sur iforgot.apple.com."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このアカウントはロックされています。先にiforgot.apple.comで解除してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta conta está bloqueada. Desbloqueie-a primeiro em iforgot.apple.com."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Этот аккаунт заблокирован. Сначала разблокируйте его на iforgot.apple.com."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此账户已锁定。请先在 iforgot.apple.com 解锁。"
+     }
+    }
+   }
+  },
   "This address can’t be used.": {
    "extractionState": "manual",
    "localizations": {
@@ -33464,6 +37916,218 @@
     }
    }
   },
+  "This iPhone already has three apps from a free account. Remove one, or put this one in LiveContainer.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يوجد على هذا الـ iPhone ثلاثة تطبيقات من حساب مجاني بالفعل. أزل واحدًا أو ضع هذا في LiveContainer."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Auf diesem iPhone sind schon drei Apps von einem kostenlosen Account. Entferne eine, oder nutze diese in LiveContainer."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este iPhone ya tiene tres apps de una cuenta gratuita. Quita una o mete esta en LiveContainer."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cet iPhone a déjà trois apps d’un compte gratuit. Supprimez-en une ou placez celle-ci dans LiveContainer."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このiPhoneには無料アカウントのアプリがすでに3つあります。1つ削除するか、このアプリをLiveContainerに入れてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este iPhone já tem três apps de uma conta gratuita. Remova um ou coloque este no LiveContainer."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "На этом iPhone уже три приложения от бесплатного аккаунта. Удалите одно или поместите это в LiveContainer."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此 iPhone 上已有三个来自免费账户的 App。请移除一个，或将此 App 放入 LiveContainer。"
+     }
+    }
+   }
+  },
+  "This iPhone can be reached": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يمكن الوصول إلى هذا الـ iPhone"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieses iPhone ist erreichbar"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se puede llegar a este iPhone"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cet iPhone est joignable"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このiPhoneに接続できます"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este iPhone pode ser alcançado"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Связь с этим iPhone есть"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "可以连接此 iPhone"
+     }
+    }
+   }
+  },
+  "This iPhone can’t reach itself. Turn on the VPN from Reaching This iPhone, and try again.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يستطيع هذا الـ iPhone الوصول إلى نفسه. شغّل VPN من قسم «الوصول إلى هذا الـ iPhone» وحاول مجددًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieses iPhone erreicht sich selbst nicht. Schalte das VPN aus „Dieses iPhone erreichen“ ein und versuche es noch einmal."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este iPhone no puede llegar a sí mismo. Activa la VPN de «Llegar a este iPhone» e inténtalo de nuevo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cet iPhone ne parvient pas à se joindre lui-même. Activez le VPN de « Joindre cet iPhone » et réessayez."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このiPhoneが自分自身に接続できません。「このiPhoneへの接続」のVPNをオンにして、もう一度試してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este iPhone não consegue alcançar a si mesmo. Ative a VPN de “Alcançar este iPhone” e tente de novo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Этот iPhone не может подключиться к самому себе. Включите VPN из раздела «Связь с этим iPhone» и попробуйте снова."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此 iPhone 无法连接到自身。请打开“连接此 iPhone”中的 VPN，然后重试。"
+     }
+    }
+   }
+  },
+  "This iPhone doesn’t answer. Check that Developer Mode is on, then restart it and try again.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذا الـ iPhone لا يستجيب. تأكد من تشغيل نمط المطوّر، ثم أعد تشغيله وحاول مجددًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieses iPhone antwortet nicht. Prüfe, ob der Entwicklermodus an ist, starte es neu und versuche es noch einmal."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este iPhone no responde. Comprueba que el modo de desarrollador está activado, reinícialo e inténtalo de nuevo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cet iPhone ne répond pas. Vérifiez que le mode développeur est activé, redémarrez-le et réessayez."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このiPhoneが応答しません。デベロッパモードがオンか確認し、再起動してからもう一度試してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este iPhone não responde. Verifique se o Modo de Desenvolvedor está ativado, reinicie e tente de novo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Этот iPhone не отвечает. Проверьте, включён ли режим разработчика, перезагрузите его и попробуйте снова."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此 iPhone 没有响应。请确认已打开开发者模式，重新启动后再试。"
+     }
+    }
+   }
+  },
   "This is a copy. It’s updated together with the original.": {
    "extractionState": "manual",
    "localizations": {
@@ -33619,6 +38283,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "Pinion 会这样通知你有更新。"
+     }
+    }
+   }
+  },
+  "This is new and still being tested. Apple has no official way for apps to do this, so an account that isn’t your main one is the safer choice.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذه الميزة جديدة وما زالت قيد الاختبار. لا توفّر Apple طريقة رسمية للتطبيقات للقيام بذلك، لذا فالأسلم استخدام حساب غير حسابك الأساسي."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das ist neu und wird noch getestet. Apple sieht keinen offiziellen Weg dafür vor, daher ist ein Account, der nicht dein wichtigster ist, die sicherere Wahl."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esto es nuevo y aún está a prueba. Apple no ofrece una forma oficial de hacerlo desde una app, así que es más seguro usar una cuenta que no sea la principal."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "C’est nouveau et encore en test. Apple n’a pas prévu de moyen officiel pour cela, il est donc plus prudent d’utiliser un compte autre que le principal."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新しい機能で、まだテスト中です。Appleが公式に用意した方法ではないため、メインではないアカウントを使うほうが安全です。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Isto é novo e ainda está em teste. A Apple não tem um meio oficial para apps fazerem isso, então é mais seguro usar uma conta que não seja a principal."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Это новая функция, она ещё проверяется. Официального способа для приложений у Apple нет, поэтому безопаснее использовать не основной аккаунт."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此功能较新，仍在测试中。Apple 没有为 App 提供官方途径，因此使用非主要账户更稳妥。"
      }
     }
    }
@@ -34365,6 +39082,112 @@
     }
    }
   },
+  "Try It": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تجربة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ausprobieren"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Probar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Essayer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "試す"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Testar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Проверить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "试一试"
+     }
+    }
+   }
+  },
+  "Trying it": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جارٍ التجربة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wird ausprobiert"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Probando"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Essai en cours"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "確認中"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Testando"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Проверка"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "正在尝试"
+     }
+    }
+   }
+  },
   "Turbine": {
    "extractionState": "manual",
    "localizations": {
@@ -34573,6 +39396,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "打开 **Pinion Local Authority**，然后返回。"
+     }
+    }
+   }
+  },
+  "Turn on **Pinion** in WireGuard, then come back.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شغّل **Pinion** في WireGuard ثم عُد."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Schalte **Pinion** in WireGuard ein und komm zurück."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Activa **Pinion** en WireGuard y vuelve."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Activez **Pinion** dans WireGuard, puis revenez."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "WireGuardで**Pinion**をオンにして、戻ってきます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ative **Pinion** no WireGuard e volte."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Включите **Pinion** в WireGuard и вернитесь."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在 WireGuard 中打开 **Pinion**，然后返回。"
      }
     }
    }
@@ -34895,6 +39771,59 @@
     }
    }
   },
+  "Type in the code that shows up in a notification.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أدخل الرمز الذي يظهر في الإشعار."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gib den Code ein, der in einer Mitteilung erscheint."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escribe el código que aparece en una notificación."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Saisissez le code qui apparaît dans une notification."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "通知に表示されるコードを入力します。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Digite o código que aparece em uma notificação."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Введите код, который появится в уведомлении."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "输入通知中显示的代码。"
+     }
+    }
+   }
+  },
   "Type it as owner/project.": {
    "extractionState": "manual",
    "localizations": {
@@ -34944,6 +39873,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "请按 所有者/项目 的格式输入。"
+     }
+    }
+   }
+  },
+  "Type it in where Settings asks for it.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أدخله حيث تطلبه الإعدادات."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gib ihn ein, wo die Einstellungen danach fragen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escríbelo donde lo pida Ajustes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Saisissez-le là où Réglages le demande."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「設定」で求められたら入力してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Digite-o onde os Ajustes pedirem."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Введите его там, где просят «Настройки»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在“设置”要求时输入。"
      }
     }
    }
@@ -36432,6 +41414,59 @@
     }
    }
   },
+  "Verification Code": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "رمز التحقق"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bestätigungscode"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Código de verificación"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Code de vérification"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "確認コード"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Código de Verificação"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Код проверки"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "验证码"
+     }
+    }
+   }
+  },
   "Version": {
    "extractionState": "manual",
    "localizations": {
@@ -36693,6 +41728,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "等待中"
+     }
+    }
+   }
+  },
+  "Waiting for you to choose Pinion in Settings": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "في انتظار اختيارك Pinion في الإعدادات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wartet, bis du Pinion in den Einstellungen wählst"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esperando a que elijas Pinion en Ajustes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En attente que vous choisissiez Pinion dans Réglages"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「設定」でPinionが選ばれるのを待っています"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esperando você escolher o Pinion nos Ajustes"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ожидание выбора Pinion в «Настройках»"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "正在等待你在“设置”中选择 Pinion"
      }
     }
    }
@@ -37989,6 +43077,59 @@
     }
    }
   },
+  "Your password goes to Apple and nowhere else, and Pinion doesn’t keep it.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تُرسل كلمة السر إلى Apple فقط، ولا يحتفظ بها Pinion."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Passwort geht nur an Apple, und Pinion speichert es nicht."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu contraseña va solo a Apple, y Pinion no la guarda."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Votre mot de passe n’est envoyé qu’à Apple, et Pinion ne le conserve pas."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "パスワードはAppleにだけ送られ、Pinionには保存されません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sua senha vai só para a Apple, e o Pinion não a guarda."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Пароль отправляется только в Apple, и Pinion его не хранит."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的密码只会发送给 Apple，Pinion 不会保存。"
+     }
+    }
+   }
+  },
   "Your profile allows it, but the app doesn’t ask. It can stop emulators and other heavy apps from closing.": {
    "extractionState": "manual",
    "localizations": {
@@ -38307,6 +43448,59 @@
     }
    }
   },
+  "iOS allows three apps from free accounts on each iPhone, and Pinion is one of them if it was installed that way. LiveContainer counts as one, however many apps you put in it.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يسمح iOS بثلاثة تطبيقات من الحسابات المجانية على كل iPhone، وPinion أحدها إذا ثُبّت بهذه الطريقة. يُحسب LiveContainer تطبيقًا واحدًا مهما وضعت فيه من تطبيقات."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS erlaubt auf jedem iPhone drei Apps von kostenlosen Accounts, und Pinion ist eine davon, wenn es so installiert wurde. LiveContainer zählt als eine, egal wie viele Apps darin sind."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS permite tres apps de cuentas gratuitas en cada iPhone, y Pinion es una de ellas si se instaló así. LiveContainer cuenta como una, por muchas apps que metas dentro."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS autorise trois apps de comptes gratuits par iPhone, et Pinion en fait partie s’il a été installé ainsi. LiveContainer compte pour une, quel que soit le nombre d’apps que vous y mettez."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOSでは、無料アカウントのアプリはiPhone 1台につき3つまでです。Pinionもその方法で入れた場合は1つに数えます。LiveContainerは、中にいくつアプリを入れても1つと数えます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O iOS permite três apps de contas gratuitas em cada iPhone, e o Pinion é um deles se foi instalado assim. O LiveContainer conta como um, não importa quantos apps você coloque nele."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS разрешает три приложения от бесплатных аккаунтов на каждом iPhone, и Pinion — одно из них, если установлен так же. LiveContainer считается за одно, сколько бы приложений в нём ни было."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS 允许每部 iPhone 安装三个来自免费账户的 App；如果 Pinion 也是这样安装的，它就占其中一个。无论放入多少 App，LiveContainer 都只算一个。"
+     }
+    }
+   }
+  },
   "iOS couldn’t change the icon: %@": {
    "extractionState": "manual",
    "localizations": {
@@ -38519,6 +43713,59 @@
     }
    }
   },
+  "iOS doesn’t accept the signature. Trust your account in Settings › General › VPN & Device Management, and try again. (%@)": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يقبل iOS التوقيع. ثِق بحسابك في الإعدادات › عام › VPN وإدارة الجهاز، ثم حاول مجددًا. (%@)"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS akzeptiert die Signatur nicht. Vertraue deinem Account unter Einstellungen › Allgemein › VPN und Geräteverwaltung und versuche es noch einmal. (%@)"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS no acepta la firma. Confía en tu cuenta en Ajustes › General › VPN y gestión de dispositivos e inténtalo de nuevo. (%@)"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS n’accepte pas la signature. Faites confiance à votre compte dans Réglages › Général › VPN et gestion de l’appareil, puis réessayez. (%@)"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOSが署名を受け付けません。「設定」›「一般」›「VPNとデバイス管理」でアカウントを信頼し、もう一度試してください。(%@)"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O iOS não aceita a assinatura. Confie na sua conta em Ajustes › Geral › VPN e Gerenciamento de Dispositivo e tente de novo. (%@)"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS не принимает подпись. Подтвердите доверие аккаунту в разделе «Настройки» › «Основные» › «VPN и управление устройством» и попробуйте снова. (%@)"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS 不接受此签名。请在“设置”›“通用”›“VPN 与设备管理”中信任你的账户，然后重试。(%@)"
+     }
+    }
+   }
+  },
   "iOS doesn’t let Pinion send any at the moment.": {
    "extractionState": "manual",
    "localizations": {
@@ -38621,6 +43868,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "iOS 不允许 Pinion 写入该文件夹。如果 Pinion 的描述文件是为其他 App 制作的，就会这样。备份仍保存在 Pinion 中，你可以从这里存储。"
+     }
+    }
+   }
+  },
+  "iOS doesn’t let apps talk to the iPhone they’re on, except through a VPN. This one ends in Pinion and goes nowhere else, so the rest of your connections stay as they are. It only has to be on while something is being installed. If you already use LocalDevVPN, that works too.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يسمح iOS للتطبيقات بالاتصال بالـ iPhone الذي تعمل عليه إلا عبر VPN. ينتهي هذا الـ VPN داخل Pinion ولا يذهب إلى أي مكان آخر، فتبقى بقية اتصالاتك كما هي. يلزم تشغيله أثناء التثبيت فقط. إذا كنت تستخدم LocalDevVPN، فهو يعمل أيضًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS lässt Apps nur über ein VPN mit dem iPhone sprechen, auf dem sie laufen. Dieses endet in Pinion und führt sonst nirgendwohin, alle anderen Verbindungen bleiben also, wie sie sind. Es muss nur beim Installieren an sein. Wenn du schon LocalDevVPN nutzt, geht das auch."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS solo deja que las apps hablen con el iPhone en el que están a través de una VPN. Esta termina en Pinion y no va a ningún otro sitio, así que el resto de tus conexiones sigue igual. Solo hace falta activarla mientras se instala algo. Si ya usas LocalDevVPN, también sirve."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS ne laisse les apps parler à l’iPhone sur lequel elles se trouvent qu’à travers un VPN. Celui-ci s’arrête dans Pinion et ne va nulle part ailleurs, vos autres connexions ne changent donc pas. Il ne doit être activé que pendant une installation. Si vous utilisez déjà LocalDevVPN, il convient aussi."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOSでは、アプリは自分が動いているiPhoneとVPN経由でしか通信できません。このVPNはPinionの中で終わり、ほかへはつながらないので、ほかの通信はそのままです。オンにするのはインストール中だけで構いません。LocalDevVPNをお使いなら、それも使えます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O iOS só deixa apps falarem com o iPhone em que estão por uma VPN. Esta termina no Pinion e não vai a nenhum outro lugar, então suas outras conexões continuam iguais. Ela só precisa estar ativada durante uma instalação. Se você já usa o LocalDevVPN, ele também serve."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS позволяет приложениям связываться с iPhone, на котором они работают, только через VPN. Этот VPN заканчивается в Pinion и никуда больше не ведёт, поэтому остальные соединения не меняются. Включать его нужно только на время установки. Если вы уже пользуетесь LocalDevVPN, он тоже подойдёт."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS 只允许 App 通过 VPN 与所在的 iPhone 通信。此 VPN 止于 Pinion，不会通向别处，因此其他连接不受影响。只需在安装时打开。如果你已在使用 LocalDevVPN，也可以用它。"
+     }
+    }
+   }
+  },
+  "iOS only allows three apps from a free account. Remove one first, or send this one to LiveContainer below.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يسمح iOS بثلاثة تطبيقات فقط من حساب مجاني. أزل واحدًا أولًا، أو أرسل هذا إلى LiveContainer أدناه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS erlaubt nur drei Apps von einem kostenlosen Account. Entferne zuerst eine, oder sende diese unten an LiveContainer."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS solo permite tres apps de una cuenta gratuita. Quita una primero o envía esta a LiveContainer más abajo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS n’autorise que trois apps d’un compte gratuit. Supprimez-en une d’abord, ou envoyez celle-ci à LiveContainer ci-dessous."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOSでは無料アカウントのアプリは3つまでです。先に1つ削除するか、下からこのアプリをLiveContainerに送ってください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O iOS só permite três apps de uma conta gratuita. Remova um primeiro ou envie este ao LiveContainer abaixo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS разрешает только три приложения от бесплатного аккаунта. Сначала удалите одно или отправьте это в LiveContainer ниже."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS 只允许三个来自免费账户的 App。请先移除一个，或在下方将此 App 发送到 LiveContainer。"
      }
     }
    }

@@ -12,6 +12,10 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
         /// When the certificate it was signed with ends, and the app stops opening.
         var expires: Date
         var certificateID: UUID?
+        /// From a free account, so it had a week to begin with.
+        var isFree: Bool?
+
+        var isShort: Bool { isFree == true }
     }
 
     let id: UUID

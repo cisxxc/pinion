@@ -83,7 +83,7 @@ extension AppModel {
     func tellWidget() {
         let certificate = certificates.preferred, accent = Appearance.shared.accent
         let facts = WidgetFacts(
-            certificate: certificate?.profile.name, expires: certificate?.expires,
+            certificate: certificate?.title, expires: certificate?.expires,
             updates: updates.map(\.app.name) + (own.version == nil ? [] : ["Pinion"]), ready: library.apps.filter(\.awaitsInstall).map(\.name),
             red: accent.red, green: accent.green, blue: accent.blue
         )

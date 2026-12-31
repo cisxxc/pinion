@@ -124,8 +124,10 @@ final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
     // MARK: Certificates
 
     /// Sets the reminders for when certificates end. iOS shows them by itself, whether Pinion runs or not.
-    /// - Parameter leftovers: How many installed apps end on a day, for ones whose certificate isn't here any more.
-    func remind(about certificates: [SavedCertificate], leftovers: [Date: Int] = [:]) async {
+    /// - Parameters:
+    ///   - leftovers: How many installed apps end on a day, for ones whose certificate isn't here any more.
+    ///   - weekly: The apps from a free account that end on a day.
+    func remind(about certificates: [SavedCertificate], leftovers: [Date: Int] = [:], weekly: [Date: [String]] = [:]) async {
         let center = UNUserNotificationCenter.current()
         let old = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix("certificate-") }
         center.removePendingNotificationRequests(withIdentifiers: old)
@@ -137,6 +139,15 @@ final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
                 content.body = String(localized: "They use a certificate that isn’t in Pinion any more. Apps to sign again: \(count)")
                 let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: reminder.date)
                 _ = await send("certificate-left-\(Int(date.timeIntervalSince1970))-\(reminder.days)", content, at: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
+            }
+        }
+        for (date, names) in weekly {
+            for reminder in ExpiryReminder.all(before: date, isShort: true) {
+                let content = UNMutableNotificationContent()
+                content.title = reminder.days == 1 ? String(localized: "Sign your apps again by tomorrow") : String(localized: "Sign your apps again in the next two days")
+                content.body = String(localized: "Their week is nearly over: \(names.formatted(.list(type: .and)))")
+                let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: reminder.date)
+                _ = await send("certificate-week-\(Int(date.timeIntervalSince1970))-\(reminder.days)", content, at: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
             }
         }
         for certificate in certificates {

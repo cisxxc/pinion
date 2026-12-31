@@ -1,0 +1,36 @@
+name: Check
+
+# Builds Pinion and opens it in a simulator, without releasing anything. For when a change is too big to go straight out.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          scripts/get-core.sh iphonesimulator
+          xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath .build/app ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO build > build.log 2>&1 || { grep -E 'error:|BUILD' build.log | sort -u; exit 1; }
+          id=io.github.cisxxc.pinion
+          device=$(xcrun simctl list devices available | grep -oE 'iPhone 1[0-9][^(]*\([0-9A-F-]{36}\)' | tail -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$device" && xcrun simctl bootstatus "$device" -b > /dev/null
+          xcrun simctl install "$device" .build/app/Build/Products/Debug-iphonesimulator/Pinion.app
+          mkdir shots
+          process=$(xcrun simctl launch "$device" $id | grep -oE '[0-9]+$')
+          sleep 12; xcrun simctl io "$device" screenshot shots/library.png
+          xcrun simctl openurl "$device" pinion://account; sleep 6; xcrun simctl io "$device" screenshot shots/account.png
+          ps -p "$process" > /dev/null || { echo "error: it closed by itself"; cat ~/Library/Logs/DiagnosticReports/Pinion* | head -80; exit 1; }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: check
+          path: shots
+          retention-days: 1
+          if-no-files-found: ignore

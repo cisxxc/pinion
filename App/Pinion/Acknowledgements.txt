@@ -63,3 +63,968 @@ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
 ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+— The part that's written in Rust —
+It is built on isideload by nab138 and idevice by Jackson Coxson, and on boringtun by Cloudflare. With what those need in turn, it has:
+
+adler2 2.0.1, 0BSD OR MIT OR Apache-2.0
+aead 0.5.2, MIT OR Apache-2.0
+aead 0.6.1, MIT OR Apache-2.0
+aes 0.8.4, MIT OR Apache-2.0
+aes 0.9.4, MIT OR Apache-2.0
+aes-gcm 0.11.1, Apache-2.0 OR MIT
+aho-corasick 1.1.5, Unlicense OR MIT
+anyhow 1.0.105, MIT OR Apache-2.0
+apple-codesign-quick 0.2.1, MPL-2.0
+asn1-rs 0.7.2, MIT OR Apache-2.0
+asn1-rs-derive 0.6.0, MIT OR Apache-2.0
+asn1-rs-impl 0.2.0, MIT/Apache-2.0
+async-compression 0.4.58, MIT OR Apache-2.0
+async-stream 0.3.6, MIT
+async-stream-impl 0.3.6, MIT
+async-trait 0.1.95, MIT OR Apache-2.0
+async_zip 0.0.18, MIT
+atomic-waker 1.1.2, Apache-2.0 OR MIT
+base64 0.21.7, MIT OR Apache-2.0
+base64 0.22.1, MIT OR Apache-2.0
+base64 0.23.1, MIT OR Apache-2.0
+base64ct 1.8.3, Apache-2.0 OR MIT
+bitflags 2.13.4, MIT OR Apache-2.0
+blake2 0.10.6, MIT OR Apache-2.0
+block-buffer 0.10.4, MIT OR Apache-2.0
+block-buffer 0.12.3, MIT OR Apache-2.0
+block-padding 0.3.3, MIT OR Apache-2.0
+block-padding 0.4.2, MIT OR Apache-2.0
+boringtun 0.7.1, BSD-3-Clause
+bumpalo 3.20.4, MIT OR Apache-2.0
+byteorder 1.5.1, Unlicense OR MIT
+bytes 1.12.2, MIT
+cbc 0.1.2, MIT OR Apache-2.0
+cbc 0.2.1, MIT OR Apache-2.0
+cfg-if 1.0.5, MIT OR Apache-2.0
+chacha20 0.10.2, MIT OR Apache-2.0
+chacha20 0.9.1, Apache-2.0 OR MIT
+chacha20poly1305 0.10.1, Apache-2.0 OR MIT
+chrono 0.4.46, MIT OR Apache-2.0
+cipher 0.4.4, MIT OR Apache-2.0
+cipher 0.5.3, MIT OR Apache-2.0
+cmov 0.5.4, Apache-2.0 OR MIT
+cms 0.2.3, Apache-2.0 OR MIT
+cms 0.3.0-rc.2, Apache-2.0 OR MIT
+compression-codecs 0.4.52, MIT OR Apache-2.0
+compression-core 0.4.34, MIT OR Apache-2.0
+const-oid 0.10.3, Apache-2.0 OR MIT
+const-oid 0.9.6, Apache-2.0 OR MIT
+constant_time_eq 0.6.2, CC0-1.0 OR MIT-0 OR Apache-2.0
+core-foundation 0.10.1, MIT OR Apache-2.0
+core-foundation-sys 0.8.7, MIT OR Apache-2.0
+cpubits 0.1.1, MIT OR Apache-2.0
+cpufeatures 0.2.17, MIT OR Apache-2.0
+cpufeatures 0.3.2, MIT OR Apache-2.0
+crc32fast 1.5.6, MIT OR Apache-2.0
+crossbeam-deque 0.8.8, MIT OR Apache-2.0
+crossbeam-epoch 0.9.21, MIT OR Apache-2.0
+crossbeam-utils 0.8.23, MIT OR Apache-2.0
+crypto-bigint 0.7.12, Apache-2.0 OR MIT
+crypto-common 0.1.7, MIT OR Apache-2.0
+crypto-common 0.2.2, MIT OR Apache-2.0
+ctr 0.10.1, MIT OR Apache-2.0
+ctutils 0.4.9, Apache-2.0 OR MIT
+curve25519-dalek 4.1.4, BSD-3-Clause
+curve25519-dalek 5.1.1, BSD-3-Clause
+data-encoding 2.12.0, MIT
+der 0.7.10, Apache-2.0 OR MIT
+der 0.8.3, Apache-2.0 OR MIT
+der-parser 10.0.0, MIT OR Apache-2.0
+der_derive 0.7.3, Apache-2.0 OR MIT
+der_derive 0.8.0, Apache-2.0 OR MIT
+deranged 0.5.9, MIT OR Apache-2.0
+des 0.9.0, MIT OR Apache-2.0
+digest 0.10.7, MIT OR Apache-2.0
+digest 0.11.3, MIT OR Apache-2.0
+displaydoc 0.2.7, MIT OR Apache-2.0
+ed25519 3.0.0, Apache-2.0 OR MIT
+ed25519-dalek 3.0.0, BSD-3-Clause
+either 1.19.0, MIT OR Apache-2.0
+encoding_rs 0.8.44, (Apache-2.0 OR MIT) AND BSD-3-Clause
+equivalent 1.0.3, Apache-2.0 OR MIT
+fastrand 2.5.0, Apache-2.0 OR MIT
+flagset 0.4.7, Apache-2.0
+flate2 1.2.0, MIT OR Apache-2.0
+fnv 1.0.7, Apache-2.0 / MIT
+form_urlencoded 1.2.3, MIT OR Apache-2.0
+futures 0.3.34, MIT OR Apache-2.0
+futures-channel 0.3.34, MIT OR Apache-2.0
+futures-core 0.3.34, MIT OR Apache-2.0
+futures-executor 0.3.34, MIT OR Apache-2.0
+futures-io 0.3.34, MIT OR Apache-2.0
+futures-lite 2.7.0, Apache-2.0 OR MIT
+futures-macro 0.3.34, MIT OR Apache-2.0
+futures-sink 0.3.34, MIT OR Apache-2.0
+futures-task 0.3.34, MIT OR Apache-2.0
+futures-util 0.3.34, MIT OR Apache-2.0
+generic-array 0.14.7, MIT
+getrandom 0.2.17, MIT OR Apache-2.0
+getrandom 0.3.4, MIT OR Apache-2.0
+getrandom 0.4.4, MIT OR Apache-2.0
+ghash 0.6.0, Apache-2.0 OR MIT
+h2 0.4.21, MIT
+hashbrown 0.17.2, MIT OR Apache-2.0
+hex 0.4.3, MIT OR Apache-2.0
+hkdf 0.12.4, MIT OR Apache-2.0
+hmac 0.12.1, MIT OR Apache-2.0
+hmac 0.13.0, MIT OR Apache-2.0
+http 1.6.0, MIT OR Apache-2.0
+http-body 1.1.0, MIT
+http-body-util 0.1.5, MIT
+httparse 1.10.1, MIT OR Apache-2.0
+hybrid-array 0.4.16, MIT OR Apache-2.0
+hyper 1.13.1, MIT
+hyper-rustls 0.27.11, Apache-2.0 OR ISC OR MIT
+hyper-util 0.1.23, MIT
+icu_collections 2.4.0, Unicode-3.0
+icu_locale_core 2.4.0, Unicode-3.0
+icu_normalizer 2.4.0, Unicode-3.0
+icu_normalizer_data 2.4.0, Unicode-3.0
+icu_properties 2.4.0, Unicode-3.0
+icu_properties_data 2.4.0, Unicode-3.0
+icu_provider 2.4.0, Unicode-3.0
+idevice 0.1.69, MIT
+idevice-srp 0.6.0, MIT OR Apache-2.0
+idna 1.1.0, MIT OR Apache-2.0
+idna_adapter 1.2.2, Apache-2.0 OR MIT
+indexmap 2.15.0, Apache-2.0 OR MIT
+inout 0.1.4, MIT OR Apache-2.0
+inout 0.2.6, MIT OR Apache-2.0
+ip_network 0.4.1, BSD-2-Clause
+ip_network_table 0.2.0, BSD-2-Clause
+ip_network_table-deps-treebitmap 0.5.0, MIT
+ipnet 2.12.3, MIT OR Apache-2.0
+isideload 1.0.3, MIT
+isideload-p12-keystore 0.3.0-rc4, MIT/Apache-2.0
+isideload-vfs 0.0.1, MIT OR Apache-2.0
+itoa 1.0.19, MIT OR Apache-2.0
+jktcp 0.1.8, MIT
+keccak 0.1.6, Apache-2.0 OR MIT
+lazy_static 1.5.1, MIT OR Apache-2.0
+libc 0.2.192, MIT OR Apache-2.0
+libm 0.2.16, MIT
+litemap 0.8.3, Unicode-3.0
+lock_api 0.4.14, MIT OR Apache-2.0
+log 0.4.35, MIT OR Apache-2.0
+macho-ac 0.2.0, MPL-2.0
+md-5 0.10.6, MIT OR Apache-2.0
+memchr 2.8.4, Unlicense OR MIT
+memmap2 0.9.12, MIT OR Apache-2.0
+mime 0.3.18, MIT OR Apache-2.0
+minimal-lexical 0.2.1, MIT/Apache-2.0
+miniz_oxide 0.9.1, MIT OR Zlib OR Apache-2.0
+mio 1.2.6, MIT
+multiversion_no_op 1.0.0, Apache-2.0 OR MIT
+nix 0.31.4, MIT
+nom 7.1.3, MIT
+num-bigint 0.4.8, MIT OR Apache-2.0
+num-bigint-dig 0.8.6, MIT/Apache-2.0
+num-conv 0.2.2, MIT OR Apache-2.0
+num-integer 0.1.47, MIT OR Apache-2.0
+num-iter 0.1.46, MIT OR Apache-2.0
+num-traits 0.2.19, MIT OR Apache-2.0
+oid-registry 0.8.1, MIT OR Apache-2.0
+once_cell 1.21.4, MIT OR Apache-2.0
+opaque-debug 0.3.1, MIT OR Apache-2.0
+parking 2.2.1, Apache-2.0 OR MIT
+parking_lot 0.12.5, MIT OR Apache-2.0
+parking_lot_core 0.9.12, MIT OR Apache-2.0
+pbkdf2 0.13.0, MIT OR Apache-2.0
+pem 4.0.1, MIT
+pem-rfc7468 0.7.0, Apache-2.0 OR MIT
+pem-rfc7468 1.0.0, Apache-2.0 OR MIT
+percent-encoding 2.3.2, MIT OR Apache-2.0
+pin-project 1.2.0, Apache-2.0 OR MIT
+pin-project-internal 1.2.0, Apache-2.0 OR MIT
+pin-project-lite 0.2.19, Apache-2.0 OR MIT
+pkcs1 0.7.5, Apache-2.0 OR MIT
+pkcs12 0.2.0-rc.0, Apache-2.0 OR MIT
+pkcs5 0.8.1, Apache-2.0 OR MIT
+pkcs8 0.10.2, Apache-2.0 OR MIT
+pkcs8 0.11.0, Apache-2.0 OR MIT
+plist 1.11.1, MIT
+plist-macro 0.1.6, MIT
+poly1305 0.8.0, Apache-2.0 OR MIT
+polyval 0.7.3, Apache-2.0 OR MIT
+portable-atomic 1.15.0, Apache-2.0 OR MIT
+potential_utf 0.1.6, Unicode-3.0
+powerfmt 0.2.1, MIT OR Apache-2.0
+ppv-lite86 0.2.21, MIT OR Apache-2.0
+proc-macro2 1.0.113, MIT OR Apache-2.0
+quick-xml 0.43.0, MIT
+quote 1.0.47, MIT OR Apache-2.0
+rand 0.10.5, MIT OR Apache-2.0
+rand 0.8.8, MIT OR Apache-2.0
+rand 0.9.5, MIT OR Apache-2.0
+rand_chacha 0.3.1, MIT OR Apache-2.0
+rand_chacha 0.9.0, MIT OR Apache-2.0
+rand_core 0.10.1, MIT OR Apache-2.0
+rand_core 0.6.4, MIT OR Apache-2.0
+rand_core 0.9.5, MIT OR Apache-2.0
+rayon 1.12.0, MIT OR Apache-2.0
+rayon-core 1.13.0, MIT OR Apache-2.0
+rc2 0.9.0, MIT OR Apache-2.0
+rcgen 0.14.12, MIT OR Apache-2.0
+regex 1.13.2, MIT OR Apache-2.0
+regex-automata 0.4.19, MIT OR Apache-2.0
+regex-syntax 0.8.12, MIT OR Apache-2.0
+reqwest 0.13.6, MIT OR Apache-2.0
+reqwest-middleware 0.5.2, MIT OR Apache-2.0
+ring 0.17.14, Apache-2.0 AND ISC
+rootcause 0.13.1, MIT/Apache-2.0
+rootcause-internals 0.13.1, MIT/Apache-2.0
+rsa 0.9.10, MIT OR Apache-2.0
+rustc-hash 2.1.5, Apache-2.0 OR MIT
+rusticata-macros 4.1.0, MIT/Apache-2.0
+rustls 0.23.49, Apache-2.0 OR ISC OR MIT
+rustls-pki-types 1.16.0, MIT OR Apache-2.0
+rustls-platform-verifier 0.7.1, MIT OR Apache-2.0
+rustls-webpki 0.103.17, ISC
+salsa20 0.11.0, MIT OR Apache-2.0
+scopeguard 1.2.0, MIT OR Apache-2.0
+scrypt 0.12.0, MIT OR Apache-2.0
+security-framework 3.7.0, MIT OR Apache-2.0
+security-framework-sys 2.17.0, MIT OR Apache-2.0
+serde 1.0.230, MIT OR Apache-2.0
+serde_core 1.0.230, MIT OR Apache-2.0
+serde_derive 1.0.230, MIT OR Apache-2.0
+serde_json 1.0.158, MIT OR Apache-2.0
+sha1 0.10.7, MIT OR Apache-2.0
+sha1 0.11.0, MIT OR Apache-2.0
+sha2 0.10.9, MIT OR Apache-2.0
+sha2 0.11.3, MIT OR Apache-2.0
+sha3 0.10.9, MIT OR Apache-2.0
+signature 2.2.0, Apache-2.0 OR MIT
+signature 3.0.0, Apache-2.0 OR MIT
+simd-adler32 0.3.10, MIT
+simdutf8 0.1.5, MIT OR Apache-2.0
+siphasher 1.0.6, MIT OR Apache-2.0
+slab 0.4.12, MIT
+smallvec 1.16.8, MIT OR Apache-2.0
+socket2 0.6.7, MIT OR Apache-2.0
+spin 0.9.9, MIT
+spki 0.7.3, Apache-2.0 OR MIT
+spki 0.8.1, Apache-2.0 OR MIT
+srp 0.7.0-rc.3, MIT OR Apache-2.0
+stable_deref_trait 1.2.1, MIT OR Apache-2.0
+subtle 2.6.1, BSD-3-Clause
+syn 2.0.119, MIT OR Apache-2.0
+syn 3.0.14, MIT OR Apache-2.0
+sync_wrapper 1.0.3, Apache-2.0
+synstructure 0.13.2, MIT
+synstructure 0.14.0, MIT
+thiserror 2.0.28, MIT OR Apache-2.0
+thiserror-impl 2.0.28, MIT OR Apache-2.0
+time 0.3.55, MIT OR Apache-2.0
+time-core 0.1.9, MIT OR Apache-2.0
+time-macros 0.2.32, MIT OR Apache-2.0
+tinystr 0.8.5, Unicode-3.0
+tokio 1.55.1, MIT
+tokio-macros 2.7.2, MIT
+tokio-rustls 0.26.6, MIT OR Apache-2.0
+tokio-tungstenite 0.30.0, MIT
+tokio-util 0.7.20, MIT
+tower 0.5.3, MIT
+tower-http 0.7.1, MIT
+tower-layer 0.3.3, MIT
+tower-service 0.3.3, MIT
+tracing 0.1.45, MIT
+tracing-attributes 0.1.32, MIT
+tracing-core 0.1.37, MIT
+triomphe 0.1.17, MIT OR Apache-2.0
+try-lock 0.2.5, MIT
+tungstenite 0.30.0, MIT OR Apache-2.0
+typed-path 0.13.0, MIT OR Apache-2.0
+typenum 1.20.1, MIT OR Apache-2.0
+unicode-ident 1.0.27, (MIT OR Apache-2.0) AND Unicode-3.0
+universal-hash 0.5.1, MIT OR Apache-2.0
+universal-hash 0.6.1, MIT OR Apache-2.0
+untrusted 0.9.0, ISC
+url 2.5.9, MIT OR Apache-2.0
+urlencoding 2.1.3, MIT
+utf8_iter 1.1.0, Apache-2.0 OR MIT
+utf_types 1.0.0, Apache-2.0 OR MIT
+uuid 1.30.1, Apache-2.0 OR MIT
+want 0.3.2, MIT
+web-time 1.1.0, MIT OR Apache-2.0
+webpki-roots 0.26.11, CDLA-Permissive-2.0
+webpki-roots 1.0.12, CDLA-Permissive-2.0
+writeable 0.6.4, Unicode-3.0
+x25519-dalek 2.0.1, BSD-3-Clause
+x25519-dalek 3.0.0, BSD-3-Clause
+x509-cert 0.2.5, Apache-2.0 OR MIT
+x509-cert 0.3.2, Apache-2.0 OR MIT
+x509-parser 0.18.1, MIT OR Apache-2.0
+yasna 0.6.0, MIT OR Apache-2.0
+yoke 0.8.4, Unicode-3.0
+yoke-derive 0.8.4, Unicode-3.0
+zerocopy 0.8.66, BSD-2-Clause OR Apache-2.0 OR MIT
+zerofrom 0.1.8, Unicode-3.0
+zerofrom-derive 0.1.8, Unicode-3.0
+zeroize 1.9.2, Apache-2.0 OR MIT
+zeroize_derive 1.5.0, Apache-2.0 OR MIT
+zerotrie 0.2.5, Unicode-3.0
+zerovec 0.11.9, Unicode-3.0
+zerovec-derive 0.11.7, Unicode-3.0
+zip 9.10.1, MIT
+zlib-rs 0.6.10, Zlib
+zmij 1.0.23, MIT
+zopfli 0.8.4, Apache-2.0
+
+Their licences:
+
+· adler2, aead, aes, aes-gcm, anyhow, asn1-rs, asn1-rs-derive, async-trait, atomic-waker, base64ct, bitflags, blake2, block-buffer, block-padding, bumpalo, bytes, cbc, cfg-if, chacha20, chacha20poly1305, cipher, cmov, cms, const-oid, core-foundation, core-foundation-sys, cpubits, cpufeatures, crypto-bigint, crypto-common, ctr, ctutils, der, der-parser, der_derive, deranged, des, digest, displaydoc, ed25519, either, encoding_rs, equivalent, fastrand, flate2, fnv, form_urlencoded, futures, futures-channel, futures-core, futures-executor, futures-io, futures-lite, futures-macro, futures-sink, futures-task, futures-util, getrandom, ghash, h2, hashbrown, hex, hkdf, hmac, http, http-body, http-body-util, httparse, hybrid-array, hyper, hyper-rustls, hyper-util, idevice-srp, idna, idna_adapter, indexmap, inout, ip_network_table-deps-treebitmap, ipnet, itoa, keccak, lazy_static, libc, lock_api, log, md-5, memmap2, mime, minimal-lexical, mio, multiversion_no_op, nom, num-bigint, num-bigint-dig, num-conv, num-integer, num-iter, num-traits, oid-registry, once_cell, opaque-debug, parking, parking_lot, parking_lot_core, pbkdf2, pem-rfc7468, percent-encoding, pin-project, pin-project-internal, pin-project-lite, pkcs1, pkcs12, pkcs5, pkcs8, plist, poly1305, polyval, portable-atomic, powerfmt, ppv-lite86, proc-macro2, quote, rand, rand_chacha, rand_core, rayon, rayon-core, rc2, regex, regex-automata, regex-syntax, reqwest, rsa, rustc-hash, rusticata-macros, rustls, rustls-pki-types, salsa20, scopeguard, scrypt, serde, serde_core, serde_derive, serde_json, sha1, sha2, sha3, signature, siphasher, slab, smallvec, socket2, spki, srp, stable_deref_trait, syn, synstructure, thiserror, thiserror-impl, time, time-core, time-macros, tokio-rustls, tokio-tungstenite, tower, tower-http, tower-layer, tower-service, tracing, tracing-attributes, tracing-core, try-lock, tungstenite, typed-path, unicode-ident, universal-hash, url, urlencoding, utf8_iter, utf_types, uuid, want, x509-cert, x509-parser, yasna, zerocopy, zeroize, zeroize_derive, zmij
+Copyright (c) 2019 The RustCrypto Project Developers
+Copyright (c) 2019 MobileCoin, LLC
+Copyright (c) 2019-2026 The RustCrypto Project Developers
+Copyright (c) 2018 Artyom Pavlov
+Copyright (c) 2018-2024 The RustCrypto Project Developers
+Copyright (c) 2017 Pierre Chifflier
+Copyright (c) 2014 Steve "Sc00bz" Thomas (steve at tobtu dot com)
+Copyright (c) 2021-2025 The RustCrypto Project Developers
+Copyright (c) 2014 The Rust Project Developers
+Copyright (c) 2015-2016 The blake2-rfc Developers, Cesar Barros
+Copyright (c) 2017 Artyom Pavlov
+Copyright (c) 2018-2019 The RustCrypto Project Developers
+Copyright (c) 2018-2025 The RustCrypto Project Developers
+Copyright (c) 2019 Nick Fitzgerald
+Copyright (c) 2018 Carl Lerche
+Copyright (c) 2018-2022 RustCrypto Developers
+Copyright (c) 2014 Alex Crichton
+Copyright (c) 2019-2023 The RustCrypto Project Developers
+Copyright (c) 2016-2020 RustCrypto Developers
+Copyright (c) 2016-2025 RustCrypto Developers
+Copyright (c) 2022-2026 The RustCrypto Project Developers
+Copyright (c) 2020-2025 The RustCrypto Project Developers
+Copyright (c) 2020-2022 The RustCrypto Project Developers
+Copyright (c) 2020-2026 The RustCrypto Project Developers
+Copyright (c) 2012-2013 Mozilla Foundation
+Copyright (c) 2023-2026 The RustCrypto Project Developers
+Copyright (c) 2021-2026 The RustCrypto Project Developers
+Copyright (c) 2021 RustCrypto Developers
+Copyright (c) 2021-2026 RustCrypto Developers
+Copyright (c) 2025-2026 The RustCrypto Project Developers
+Copyright (c) 2020-2023 The RustCrypto Project Developers
+Copyright (c) 2024 Jacob Pratt et al.
+Copyright (c) 2017-2024 The RustCrypto Project Developers
+Copyright (c) 2017 Gulshan Singh, Antoni Boucher, Artyom Pavlov
+Copyright (c) 2017-2025 RustCrypto Developers
+Copyright (c) 2018-2026 RustCrypto Developers
+Copyright (c) 2015
+Copyright Mozilla Foundation
+Copyright (c) 2016--2023
+Copyright (c) 2014-2026 Alex Crichton
+Copyright (c) 2017 Contributors
+Copyright (c) 2013-2016 The rust-url developers
+Copyright (c) 2016 Alex Crichton
+Copyright (c) 2017 The Tokio Authors
+Copyright (c) 2018-2024 The rust-random Project Developers
+Copyright (c) 2018-2025 The rust-random Project Developers
+Copyright (c) 2018-2026 The rust-random Project Developers
+Copyright (c) 2017 h2 authors
+Copyright (c) 2016 Amanieu d'Antras
+Copyright (c) 2013-2014 The Rust Project Developers.
+Copyright (c) 2015-2020 The rust-hex Developers
+Copyright (c) 2015-2018 Vlad Filippov
+Copyright (c) 2018-2021 RustCrypto Developers
+Copyright (c) 2017 http-rs authors
+Copyright (c) 2019-2026 Sean McArthur & Hyper Contributors
+Copyright (c) 2015-2025 Sean McArthur
+Copyright (c) 2014-2026 Sean McArthur
+Copyright (c) 2016 Joseph Birr-Pixton <jpixton@gmail.com>
+Copyright (c) 2023-2025 Sean McArthur
+Copyright (c) 2013-2025 The rust-url developers
+Copyright (c) The rust-url developers
+Copyright (c) 2016--2017
+Copyright (c) 2022 The RustCrypto Project Developers
+Copyright (c) 2022 Artyom Pavlov
+Copyright (c) 2022-2025 The RustCrypto Project Developers
+Copyright (c) 2016 Hroi Sigurdsson
+Copyright 2017 Juniper Networks, Inc.
+Copyright (c) The Rust Project Developers
+Copyright (c) 2016 The Rust Project Developers
+Copyright (c) 2006-2009 Graydon Hoare
+Copyright (c) 2009-2013 Mozilla Foundation
+Copyright (c) 2016 Artyom Pavlov
+Copyright (c) 2020 Yevhenii Reizner
+Copyright (c) 2015 Dan Burkert
+Copyright (c) 2014 Sean McArthur
+Copyright (c) 2014 Carl Lerche and other MIO contributors
+Copyright (c) 2014-2019 Geoffroy Couprie
+Copyright (c) Jacob Pratt
+Copyright (c) 2018-2023 The RustCrypto Project Developers
+Copyright (c) 2021 The RustCrypto Project Developers
+Copyright (c) 2021-2023 The RustCrypto Project Developers
+Copyright (c) 2015 Edward Barnard
+Copyright (c) 2015-2019 RustCrypto Developers
+Copyright (c) 2023 Jacob Pratt et al.
+Copyright (c) 2019 The CryptoCorrosion Contributors
+Copyright 2018 Developers of the Rand project
+Copyright (c) 2018-2026 The Rand Project Developers
+Copyright (c) 2010 The Rust Project Developers
+Copyright (c) 2017 Damian Czaja
+Copyright (c) 2016-2026 Sean McArthur
+Copyright (c) 2023 Dirkjan Ochtman <dirkjan@ochtman.nl>
+Copyright (c) 2019 Eric McCorkle
+Copyright (c) 2016-2019 Ulrik Sverdrup "bluss" and scopeguard developers
+Copyright (c) 2016-2026 The RustCrypto Project Developers
+Copyright (c) 2014 Sébastien Martini
+Copyright (c) 2016-2023 Artyom Pavlov, Marek Kotewicz
+Copyright (c) 2018-2023 RustCrypto Developers
+Copyright (c) 2019 Carl Lerche
+Copyright (c) 2018 The Servo Project Developers
+Copyright (c) 2017 Robert Grosse
+Copyright 2016 Nika Layzell
+Copyright (c) Jacob Pratt et al.
+Copyright (c) 2017 quininer kel
+Copyright (c) 2017 Daniel Abramov
+Copyright (c) 2017 Alexey Galakhov
+Copyright (c) 2019 Tower Contributors
+Copyright (c) 2019-2021 Tower Contributors
+Copyright (c) 2019 Tokio Contributors
+Copyright (c) 2018-2023 Sean McArthur
+Copyright (c) 2016 Jason Housley
+Copyright (c) 2019-2020 RustCrypto Developers
+Copyright (c) 2019-2025 RustCrypto Developers
+© 2016 Bertram Truong
+© 2021 Kornel Lesiński
+Copyright (c) 2018 Ashley Mannix, Christopher Armstrong, Dylan DPC, Hunar Roop Kahlon
+Copyright (c) 2018-2019 Sean McArthur
+Copyright (c) 2016 Masaki Hara
+Copyright 2023 The Fuchsia Authors
+Copyright (c) 2018-2026 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+· aho-corasick, async-compression, base64, byteorder, compression-codecs, compression-core, crossbeam-deque, crossbeam-epoch, crossbeam-utils, data-encoding, generic-array, memchr, nix, pem, quick-xml, security-framework, security-framework-sys, spin, typenum, zip
+Copyright (c) 2015 Andrew Gallant
+Copyright (c) 2018 the rustasync developers
+Copyright (c) 2015 Alice Maz
+Copyright (c) 2025 Alice Maz, Marshall Pierce
+Copyright (c) 2019 The Crossbeam Project Developers
+Copyright (c) 2015 Julien Cretin
+Copyright (c) 2017 Google Inc.
+Copyright (c) 2015 Bartłomiej Kamiński
+Copyright (c) 2015 Carl Lerche + nix-rust Authors
+Copyright (c) 2016 Jonathan Creekmore
+Copyright (c) 2016 Johann Tuffe
+Copyright (c) 2015 Steven Fackler
+Copyright (c) 2014 Mathijs van de Nes
+Copyright (c) 2014 Paho Lurie-Gregg
+
+The MIT License (MIT)
+
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+· icu_collections, icu_locale_core, icu_normalizer, icu_normalizer_data, icu_properties, icu_properties_data, icu_provider, litemap, potential_utf, tinystr, writeable, yoke, yoke-derive, zerofrom, zerofrom-derive, zerotrie, zerovec, zerovec-derive
+Copyright © 2020-2024 Unicode, Inc.
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+SPDX-License-Identifier: Unicode-3.0
+
+—
+
+Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
+ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
+
+· async_zip, crc32fast, isideload, jktcp, miniz_oxide, reqwest-middleware, rootcause, rootcause-internals, rustls-platform-verifier, simd-adler32, simdutf8, tokio, tokio-macros, tokio-util, triomphe, web-time
+Copyright (c) 2021 Harry
+Copyright (c) 2023 Cognite AS
+Copyright (c) 2018 Sam Rijs, Alex Crichton and contributors
+Copyright (c) 2026 nab138
+Copyright (c) 2026 Jackson Coxson
+Copyright 2013-2014 RAD Game Tools and Valve Software
+Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC
+Copyright (c) 2017 Frommi
+Copyright (c) 2017-2024 oyvindln
+Copyright (c) 2021 TrueLayer
+Copyright (c) 2021 The Planus Project Developers
+Copyright (c) 2022 1Password
+Copyright (c) [2021] [Marvin Countryman]
+Copyright (c) Tokio Contributors
+Copyright (c) 2019 Yoshua Wuyts
+Copyright (c) 2019 Manish Goregaokar
+Copyright (c) 2023 dAxpeDDa
+
+MIT License
+
+
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+· curve25519-dalek, ed25519-dalek, subtle, x25519-dalek
+Copyright (c) 2016-2021 isis agora lovecruft. All rights reserved.
+Copyright (c) 2016-2021 Henry de Valence. All rights reserved.
+Copyright (c) 2022-2026 Tony Arcieri. All rights reserved.
+Copyright (c) 2022-2026 Michael Rosenberg. All rights reserved.
+Copyright (c) 2025-2026 The Beneficial AI Foundation. All rights reserved.
+Copyright (c) 2017-2019 isis agora lovecruft. All rights reserved.
+Copyright (c) 2016-2017 Isis Agora Lovecruft, Henry de Valence. All rights reserved.
+Copyright (c) 2016-2024 Isis Agora Lovecruft. All rights reserved.
+Copyright (c) 2017-2021 isis agora lovecruft. All rights reserved.
+Copyright (c) 2019-2021 DebugSteven. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+· async-stream, async-stream-impl
+Copyright (c) 2019 Carl Lerche
+Copyright (c) 2018 David Tolnay
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+· flagset, zopfli
+(c) You must retain, in the Source form of any Derivative Works
+Copyright 2011 Google Inc.
+
+Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+· ip_network, ip_network_table
+Copyright (c) 2017, Jakub Onderka
+Copyright (c) 2018, Jakub Onderka
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+· webpki-roots
+
+
+# Community Data License Agreement - Permissive - Version 2.0
+
+This is the Community Data License Agreement - Permissive, Version
+2.0 (the "agreement"). Data Provider(s) and Data Recipient(s) agree
+as follows:
+
+## 1. Provision of the Data
+
+1.1. A Data Recipient may use, modify, and share the Data made
+available by Data Provider(s) under this agreement if that Data
+Recipient follows the terms of this agreement.
+
+1.2. This agreement does not impose any restriction on a Data
+Recipient's use, modification, or sharing of any portions of the
+Data that are in the public domain or that may be used, modified,
+or shared under any other legal exception or limitation.
+
+## 2. Conditions for Sharing Data
+
+2.1. A Data Recipient may share Data, with or without modifications, so
+long as the Data Recipient makes available the text of this agreement
+with the shared Data.
+
+## 3. No Restrictions on Results
+
+3.1. This agreement does not impose any restriction or obligations
+with respect to the use, modification, or sharing of Results.
+
+## 4. No Warranty; Limitation of Liability
+
+4.1. All Data Recipients receive the Data subject to the following
+terms:
+
+THE DATA IS PROVIDED ON AN "AS IS" BASIS, WITHOUT REPRESENTATIONS,
+WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED
+INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OR CONDITIONS OF TITLE,
+NON-INFRINGEMENT, MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+
+NO DATA PROVIDER SHALL HAVE ANY LIABILITY FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING
+WITHOUT LIMITATION LOST PROFITS), HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE DATA OR RESULTS,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+## 5. Definitions
+
+5.1. "Data" means the material received by a Data Recipient under
+this agreement.
+
+5.2. "Data Provider" means any person who is the source of Data
+provided under this agreement and in reliance on a Data Recipient's
+agreement to its terms.
+
+5.3. "Data Recipient" means any person who receives Data directly
+or indirectly from a Data Provider and agrees to the terms of this
+agreement.
+
+5.4. "Results" means any outcome obtained by computational analysis
+of Data, including for example machine learning models and models'
+insights.
+
+· chrono
+Copyright (c) 2014, Kang Seonghoon.
+(c) You must retain, in the Source form of any Derivative Works
+
+Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+· constant_time_eq
+
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+· curve25519-dalek
+Copyright (c) 2016-2021 isis agora lovecruft. All rights reserved.
+Copyright (c) 2016-2021 Henry de Valence. All rights reserved.
+Copyright (c) 2012 The Go Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. 
+
+========================================================================
+
+Portions of curve25519-dalek were originally derived from Adam Langley's
+Go ed25519 implementation, found at <https://github.com/agl/ed25519/>,
+under the following licence:
+
+========================================================================
+
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google Inc. nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER
+OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+· libm
+(c) You must retain, in the Source form of any Derivative Works
+Copyright (c) 2018 Jorge Aparicio
+Copyright © 2005-2020 Rich Felker, et al.
+Copyright © 1993,2004 Sun Microsystems or
+Copyright © 2003-2011 David Schultz or
+Copyright © 2003-2009 Steven G. Kargl or
+Copyright © 2003-2009 Bruce D. Evans or
+Copyright © 2008 Stephen L. Moshier or
+Copyright © 2017-2018 Arm Limited
+
+Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+· rcgen
+Copyright (c) 2019-2026 est31 <MTest31@outlook.com> and contributors
+Copyright (c) 2019-2026 est31 <MTest31@outlook.com> and contributors
+(c) You must retain, in the Source form of any Derivative Works
+
+Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+· ring
+
+
+*ring* uses an "ISC" license, like BoringSSL used to use, for new code
+files. See LICENSE-other-bits for the text of that license.
+
+See LICENSE-BoringSSL for code that was sourced from BoringSSL under the
+Apache 2.0 license. Some code that was sourced from BoringSSL under the ISC
+license. In each case, the license info is at the top of the file.
+
+See src/polyfill/once_cell/LICENSE-APACHE and src/polyfill/once_cell/LICENSE-MIT
+for the license to code that was sourced from the once_cell project.
+
+· rustls-webpki
+Copyright 2015 Brian Smith.
+
+Except as otherwise noted, this project is licensed under the following
+(ISC-style) terms:
+
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHORS DISCLAIM ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+The files under third-party/chromium are licensed as described in
+third-party/chromium/LICENSE.
+
+· sync_wrapper
+(c) You must retain, in the Source form of any Derivative Works
+
+Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+· untrusted
+
+
+// Copyright 2015-2016 Brian Smith.
+//
+// Permission to use, copy, modify, and/or distribute this software for any
+// purpose with or without fee is hereby granted, provided that the above
+// copyright notice and this permission notice appear in all copies.
+//
+// THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHORS DISCLAIM ALL WARRANTIES
+// WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+// MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR
+// ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+// WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+// ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+// OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+· zlib-rs
+
+
+(C) 2024 Trifecta Tech Foundation 
+
+This software is provided 'as-is', without any express or implied
+warranty. In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not
+   claim that you wrote the original software. If you use this software
+   in a product, an acknowledgment in the product documentation would be
+   appreciated but is not required.
+
+2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+
+3. This notice may not be removed or altered from any source distribution.

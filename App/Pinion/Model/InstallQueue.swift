@@ -80,7 +80,7 @@ final class InstallQueue {
     private func outcome(of id: UUID, _ model: AppModel) async -> State {
         while true {
             switch model.installer.step(for: id) {
-            case .sent: return .sent
+            case .sent, .installed: return .sent
             case .failed(let message): return .failed(message)
             case nil: return .skipped
             default: try? await Task.sleep(for: .milliseconds(200))

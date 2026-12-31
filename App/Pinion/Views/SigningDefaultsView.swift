@@ -16,7 +16,7 @@ struct SigningDefaultsView: View {
                     if let certificate = model.certificates[id] { model.certificates.prefer(certificate) }
                 })) {
                     if model.certificates.all.isEmpty { Text("None yet").tag(UUID?.none) }
-                    ForEach(model.certificates.all) { Text($0.profile.name).tag(Optional($0.id)) }
+                    ForEach(model.certificates.all) { Text($0.title).tag(Optional($0.id)) }
                 }
                 Picker("PPQ Protection", selection: $protection) {
                     Text("Off").tag(SigningDefaults.Protection.off)

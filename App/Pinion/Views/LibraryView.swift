@@ -378,7 +378,7 @@ struct AppRow: View {
                 // Updated, but only here so far.
                 Text("Install").font(.subheadline.weight(.semibold)).foregroundStyle(Color.pinion)
             } else if let install = app.lastInstall {
-                DaysLeft(until: install.expires)
+                DaysLeft(until: install.expires, isShort: install.isShort)
             } else {
                 Text("Sign").font(.subheadline.weight(.semibold)).foregroundStyle(Color.pinion)
             }
@@ -416,6 +416,8 @@ private struct DownloadsSection: View {
 /// How long until something ends, coloured by how soon that is.
 struct DaysLeft: View {
     let until: Date
+    /// A week is all there is, so it's no cause for alarm.
+    var isShort = false
 
     var body: some View {
         let days = max(0, Int(until.timeIntervalSinceNow / 86400))
@@ -430,8 +432,8 @@ struct DaysLeft: View {
     }
 
     private func color(_ days: Int) -> Color {
-        if days < 7 { return .red }
-        return days < 30 ? .orange : .green
+        if days < (isShort ? 1 : 7) { return .red }
+        return days < (isShort ? 3 : 30) ? .orange : .green
     }
 }
 
@@ -472,7 +474,12 @@ struct SetupSection: View {
                     row("Add your certificate", "The .p12 file and its profile", "person.text.rectangle")
                 }
             }
-            if !model.localCertificate.isTrusted {
+            if model.certificates.all.isEmpty {
+                NavigationLink { Locked { AccountView() } } label: {
+                    row("Or use an Apple Account", "Free ones work too, for three apps at a time", "person.crop.circle")
+                }
+            }
+            if !model.localCertificate.isTrusted, !model.usesLink(model.certificates.preferred) {
                 NavigationLink { LocalCertificateView() } label: {
                     row("Allow local installs", "Lets iOS accept apps from Pinion", "checkmark.shield")
                 }

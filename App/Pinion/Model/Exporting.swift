@@ -6,8 +6,8 @@ import UIKit
 extension AppModel {
     /// Signs an app and packs it as an IPA, to install in some other way or on another device.
     func exportSigned(_ id: UUID) async throws -> URL {
-        let (app, certificate, icon, mods) = try prepare(id)
-        let ipa = library.ipa(for: id), options = app.options, version = app.details.version
+        let (app, options, certificate, icon, mods) = try await prepare(id)
+        let ipa = library.ipa(for: id), version = app.details.version
         let name = "\(app.name) \(options.version ?? version)".map { "/:\\?*\"<>|".contains($0) ? "-" : String($0) }.joined()
         return try await Task.detached(priority: .userInitiated) {
             let files = FileManager.default

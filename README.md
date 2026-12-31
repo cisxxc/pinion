@@ -4,14 +4,14 @@
 
 # Pinion
 
-**Sign and install apps on your iPhone, with your own certificate.**<br>
+**Sign and install apps on your iPhone, with your own certificate or a free Apple Account.**<br>
 No computer. No ads. Nothing to buy.
 
 [![Version](https://img.shields.io/github/v/release/cisxxc/pinion?color=9169CC&label=version)](https://github.com/cisxxc/pinion/releases/latest)
 ![iOS 27 or later](https://img.shields.io/badge/iOS-27%2B-9169CC)
 [![GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-9169CC)](LICENSE)
 
-[**Download**](https://github.com/cisxxc/pinion/releases/latest) · [**Get going**](#get-going) · [**What it does**](#what-it-does) · [**Apps from GitHub**](#add-an-app-from-github) · [**How fast is it?**](#how-fast-is-it) · [**Source**](#follow-pinion)
+[**Download**](https://github.com/cisxxc/pinion/releases/latest) · [**Get going**](#get-going) · [**Free accounts**](#no-certificate-use-a-free-apple-account) · [**What it does**](#what-it-does) · [**Apps from GitHub**](#add-an-app-from-github) · [**How fast is it?**](#how-fast-is-it) · [**Source**](#follow-pinion)
 
 <br>
 
@@ -26,7 +26,8 @@ No computer. No ads. Nothing to buy.
 <img src="docs/signing.gif" width="280" alt="An app in a source, then in the library, then ready to sign">
 
 **1 · Bring a certificate**<br>
-Any Apple developer certificate works: a `.p12` file and its `.mobileprovision`. Pinion doesn't come with one, and works best with one from a paid account.
+Any Apple developer certificate works: a `.p12` file and its `.mobileprovision`. Pinion doesn't come with one, and works best with one from a paid account.<br>
+Don't have one? [Use a free Apple Account](#no-certificate-use-a-free-apple-account).
 
 **2 · Sign Pinion itself, this one time**<br>
 Download [`Pinion.ipa`](https://github.com/cisxxc/pinion/releases/latest) and use whichever signer you have now. From then on, Pinion updates itself.<br>
@@ -37,6 +38,28 @@ Add your certificate, then allow local installs, so that iOS accepts apps from P
 
 **4 · Tap + and pick an app**<br>
 Any `.ipa` or `.tipa` file works. Then tap **Sign and Install**. That's all there is to it.
+
+<br>
+
+## No certificate? Use a free Apple Account
+
+**Three apps at a time, for a week each. Pinion reminds you before the week is over.**
+
+This is new and still being tested, so [say so](https://github.com/cisxxc/pinion/issues) if something doesn't work. Everything's under **Settings › Apple Account**.
+
+**1 · Pair your iPhone with Pinion**<br>
+Turn on **Developer Mode**, tap **Pair This iPhone** in Pinion, then choose Pinion at the bottom of Settings › Privacy & Security › Developer Mode. The code comes in a notification.
+
+**2 · Sign in**<br>
+Your password goes to Apple and nowhere else, and isn't kept. Apple has no official way for apps to do this, so an account that isn't your main one is the safer choice.
+
+**3 · Add Pinion to WireGuard**<br>
+The free WireGuard app lets your iPhone talk to itself, which iOS doesn't let apps do. It only has to be on while something installs, and nothing goes through it but that.
+
+**Want more than three?** Install LiveContainer as one of them, and tap **Send to LiveContainer** on the rest. It counts as one, however many are in it.
+
+<sub>iOS sets the limit of three, and Apple the one of ten new app IDs a week. Pinion shows how many of each you have left. Pinion counts as one of the three if you installed it with a free account too. Notifications sent over the internet, Siri and iCloud need a paid account.<br>
+Pinion asks a server run by the makers of iloader how a Mac introduces itself to Apple. It gets neither your address nor your password, and you can use another one.</sub>
 
 <br>
 
@@ -69,7 +92,7 @@ And if you don't like it, **go back** to the version before.
 </tr>
 </table>
 
-**Private.** No accounts and no tracking. Certificates only leave your phone in a backup you make yourself.
+**Private.** No Pinion account and no tracking. Certificates only leave Pinion in a backup you make, or when you give one to LiveContainer yourself.
 
 <details>
 <summary><b>See everything it does</b></summary>
@@ -183,6 +206,9 @@ Turn on **Compatible Installs** in Settings, and try again.
 **The app installs, but won't open**<br>
 With a development certificate, turn on **Developer Mode** under Settings › Privacy & Security.
 
+**A free account says that this iPhone can't be reached**<br>
+Turn on Pinion in the WireGuard app, go back to Pinion, and tap **Try It** under Settings › Apple Account. Restarting the iPhone helps if Developer Mode was only just turned on.
+
 **Anything else**<br>
 [Open an issue](https://github.com/cisxxc/pinion/issues) with **Settings › Install History**, or the log from **Settings › Last Install**. Neither has passwords or keys in it, but they do name your apps and certificate, so have a look before you post them.
 
@@ -200,10 +226,11 @@ The translations haven't been checked by native speakers yet. If something reads
 
 **[cisxxc](https://github.com/cisxxc)**
 
-Pinion is written in Swift and SwiftUI. [Here's how it works](docs/development.md), and how to build it.
+Pinion is written in Swift and SwiftUI, with a little Rust. [Here's how it works](docs/development.md), and how to build it.
 
 It learnt from [Feather](https://github.com/claration/Feather), [RyukSign](https://github.com/faroukbmiled/RyukSign), [Risha](https://github.com/aRamadi/risha) and [Zsign](https://github.com/zhlynn/zsign),<br>
-and uses [ElleKit](https://github.com/tealbathingsuit/ellekit), [swift-asn1](https://github.com/apple/swift-asn1) and [Zstandard](https://github.com/facebook/zstd).
+and uses [isideload](https://github.com/nab138/isideload) and [idevice](https://github.com/jkcoxson/idevice) for free accounts, [boringtun](https://github.com/cloudflare/boringtun),<br>
+[ElleKit](https://github.com/tealbathingsuit/ellekit), [swift-asn1](https://github.com/apple/swift-asn1) and [Zstandard](https://github.com/facebook/zstd).
 
 [GPL-3.0](LICENSE)
 

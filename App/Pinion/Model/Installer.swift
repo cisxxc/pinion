@@ -8,15 +8,19 @@ import UIKit
 @MainActor @Observable
 final class Installer {
     enum Step: Equatable {
+        /// Apple is asked for a profile first.
+        case preparing
         case signing
         case asking
         case sending(Double)
         case sent
+        /// iOS has said so, which it only does when it wasn't asked in the usual way.
+        case installed
         case failed(String)
 
         var isFinished: Bool {
             switch self {
-            case .sent, .failed: true
+            case .sent, .installed, .failed: true
             default: false
             }
         }
@@ -29,26 +33,39 @@ final class Installer {
     let history = InstallHistory()
     @ObservationIgnored private var record: InstallRecord?
     private var server: InstallServer?
+    @ObservationIgnored private var link: DeviceLink?
     private var folder: URL?
     /// Changes with each install, so that one that was stopped can tell.
     private var run = UUID()
 
     static let compatibleKey = "compatibleInstalls"
 
+    /// Not by asking iOS, so nobody has to tap anything.
+    var isDirect: Bool { link != nil }
     var isBusy: Bool { step.map { !$0.isFinished } ?? false }
 
     func step(for id: UUID) -> Step? { appID == id ? step : nil }
 
-    func install(_ app: LibraryApp, ipa: URL, icon: CustomIcon?, mods: [Mod], with certificate: SavedCertificate, authority: LocalAuthority, library: Library) async {
+    /// For when there's something to do before it can be signed.
+    func prepare(_ app: LibraryApp) {
         guard !isBusy else { return }
+        finish()
+        (appID, step) = (app.id, .preparing)
+    }
+
+    /// - Parameters:
+    ///   - options: The app's own, with whatever the certificate needs.
+    ///   - link: How to reach this iPhone directly, for certificates that iOS doesn't take apps from in the usual way.
+    func install(_ app: LibraryApp, options: SigningOptions, ipa: URL, icon: CustomIcon?, mods: [Mod], with certificate: SavedCertificate, authority: LocalAuthority?, link: DeviceLink?, library: Library) async {
+        guard !isBusy || step == .preparing && appID == app.id else { return }
         finish()
         let run = self.run
         // An update that arrives while this one is being signed is newer than it.
         let began = Date.now
         appID = app.id
         step = .signing
-        let bundleID = app.options.bundleID(for: app.details.bundleID)
-        record = InstallRecord(name: app.name, version: app.details.version, bundleID: bundleID, certificate: certificate.profile(for: bundleID).name)
+        let bundleID = options.bundleID(for: app.details.bundleID)
+        record = InstallRecord(name: app.name, version: app.details.version, bundleID: bundleID, certificate: certificate.files.account == nil ? certificate.profile(for: bundleID).name : certificate.title)
         log = ["\(app.name) \(app.details.version)", "Certificate: \(certificate.name), \(certificate.profile.kind.rawValue)"]
         for mod in mods { log.append("Mod: \([mod.contents.name, mod.contents.version].compactMap(\.self).joined(separator: " "))") }
         // Long enough to finish if the app is left for a moment.
@@ -58,7 +75,6 @@ final class Installer {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Signing-\(UUID().uuidString)")
         do {
             self.folder = folder
-            let options = app.options
             let signed = try await Task.detached(priority: .userInitiated) {
                 try certificate.signer().sign(
                     ipa: ipa, in: folder, options: options, icon: icon, mods: mods, hooks: Bundle.main.url(forResource: "ElleKit", withExtension: "zip")
@@ -70,7 +86,24 @@ final class Installer {
             }
             log.append("Signed as \(signed.bundleID)")
 
-            let install = LibraryApp.Install(date: began, version: app.details.version, bundleID: signed.bundleID, expires: certificate.expires(for: signed.bundleID), certificateID: certificate.id)
+            let install = LibraryApp.Install(date: began, version: app.details.version, bundleID: signed.bundleID, expires: certificate.expires(for: signed.bundleID), certificateID: certificate.id, isFree: certificate.isFree ? true : nil)
+            if let link {
+                self.link = link
+                step = .sending(0)
+                log.append("Installing it directly")
+                try await link.install(signed.app) { [weak self] fraction in
+                    if let self, run == self.run, case .sending = step { step = .sending(fraction) }
+                }
+                guard run == self.run else { throw CancellationError() }
+                step = .installed
+                log.append("Installed")
+                keep(nil)
+                library.update(app.id) { $0.lastInstall = install }
+                try? FileManager.default.removeItem(at: folder)
+                await link.check()
+                return
+            }
+            guard let authority else { throw SigningError(String(localized: "Allow Local Installs in Settings first.")) }
             let server = try await InstallServer(
                 app: signed, identity: authority.makeServerIdentity(),
                 encrypted: UserDefaults.standard.bool(forKey: Self.compatibleKey)
@@ -102,6 +135,8 @@ final class Installer {
         run = UUID()
         server?.stop()
         server = nil
+        link?.stopInstalling()
+        link = nil
         if let folder { try? FileManager.default.removeItem(at: folder) }
         folder = nil
         step = nil

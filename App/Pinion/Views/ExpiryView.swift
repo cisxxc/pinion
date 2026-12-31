@@ -17,7 +17,7 @@ struct ExpiryView: View {
                             if group.isRevoked { Text("Revoked by Apple").font(.footnote).foregroundStyle(.red) }
                         }
                         Spacer(minLength: 8)
-                        DaysLeft(until: group.date)
+                        DaysLeft(until: group.date, isShort: group.apps.contains { $0.lastInstall?.isShort == true })
                     }
                     .accessibilityElement(children: .combine)
                     ForEach(group.apps) { app in
@@ -57,7 +57,9 @@ struct EndingSection: View {
                     Button("Add a Newer Certificate", systemImage: "plus") { model.addCertificate() }
                 }
             } footer: {
-                Text("These have stopped opening or soon will, because their certificate has ended, is about to, or was revoked.")
+                ending.allSatisfy { $0.lastInstall?.isShort == true }
+                    ? Text("Apps from a free account open for a week, and theirs is nearly over.")
+                    : Text("These have stopped opening or soon will, because their certificate has ended, is about to, or was revoked.")
             }
         }
     }

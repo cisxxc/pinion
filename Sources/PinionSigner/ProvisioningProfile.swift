@@ -9,6 +9,8 @@ public struct ProvisioningProfile: Sendable {
     public let certificates: [Data]
     /// Apple may look at what's signed with it when an app opens.
     public let checksPPQ: Bool
+    /// From an Apple Account without the paid developer programme. It lasts a week, and iOS only takes three apps with one.
+    public let isFree: Bool
     public let data: Data
     private let entitlementsData: Data
 
@@ -35,6 +37,8 @@ public struct ProvisioningProfile: Sendable {
         teamID = team
         devices = plist["ProvisionsAllDevices"] as? Bool == true ? nil : plist["ProvisionedDevices"] as? [String] ?? []
         checksPPQ = plist["PPQCheck"] as? Bool ?? false
+        let lifetime = (plist["CreationDate"] as? Date).map { expires.timeIntervalSince($0) } ?? (plist["TimeToLive"] as? Double).map { $0 * 86400 } ?? .infinity
+        isFree = plist["ProvisionsAllDevices"] as? Bool != true && lifetime < 8 * 86400
         certificates = plist["DeveloperCertificates"] as? [Data] ?? []
         entitlementsData = try PropertyListSerialization.data(fromPropertyList: entitlements, format: .binary, options: 0)
     }
@@ -107,6 +111,16 @@ public struct ProvisioningProfile: Sendable {
         if let host, case let shared = "\(identifier.prefix { $0 != "." }).\(host)", shared != identifier,
            (allowed["keychain-access-groups"] as? [String] ?? []).contains(where: { $0 == shared || $0.hasSuffix("*") && shared.hasPrefix($0.dropLast()) }) {
             groups.append(shared)
+        }
+        // Ones that it shares with others from the same team, under the team that it has now.
+        let team = "\(identifier.prefix { $0 != "." })."
+        for group in requested["keychain-access-groups"] as? [String] ?? [] {
+            var name = Substring(group)
+            if let first = group.split(separator: ".").first, first.count == 10, first.allSatisfy({ $0.isASCII && ($0.isUppercase || $0.isNumber) }) { name = name.dropFirst(11) }
+            guard !name.isEmpty, !name.contains("*"), !name.contains("$"), case let new = team + name, !groups.contains(new),
+                  (allowed["keychain-access-groups"] as? [String] ?? []).contains(where: { $0 == new || $0.hasSuffix("*") && new.hasPrefix($0.dropLast()) })
+            else { continue }
+            groups.append(new)
         }
         result["keychain-access-groups"] = groups
         result["get-task-allow"] = allowed["get-task-allow"] as? Bool ?? false

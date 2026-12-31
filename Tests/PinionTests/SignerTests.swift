@@ -583,6 +583,37 @@ struct ReadSignature {
         #expect(MachO.entitlements(of: signed.app.appendingPathComponent("Demo"))["keychain-access-groups"] as? [String] == ["TEAM.com.demo"])
     }
 
+    @Test func knowsWhatABundleNeeds() throws {
+        let folder = try TemporaryFolder(), ipa = try Fixture.app(in: folder)
+        var options = SigningOptions()
+        options.ppqSuffix = "team123"
+        let all = try BundleNeeds.all(in: ipa, options: options)
+        #expect(all.map(\.id) == ["com.demo.team123", "com.demo.team123.widget"] && all.map(\.name) == ["Demo", "W"])
+        options.leavesOut = ["PlugIns/W.appex"]
+        #expect(try BundleNeeds.all(in: ipa, options: options).count == 1)
+        (options.leavesOut, options.removesExtensions) = (nil, true)
+        #expect(try BundleNeeds.all(in: ipa, options: options).count == 1)
+    }
+
+    @Test func knowsFreeProfiles() throws {
+        func profile(_ days: Double) throws -> ProvisioningProfile {
+            let created = Date(timeIntervalSince1970: 1_800_000_000)
+            let plist = try PropertyListSerialization.data(fromPropertyList: [
+                "TeamIdentifier": ["TEAM"], "CreationDate": created, "ExpirationDate": created + days * 86400, "Entitlements": [String: Any](),
+            ] as [String: Any], format: .xml, options: 0)
+            return try ProvisioningProfile(data: plist)
+        }
+        #expect(try profile(7).isFree && !profile(365).isFree)
+        let now = Date(), days = ExpiryReminder.all(before: now + 7 * 86400, isShort: true, now: now).map(\.days)
+        #expect(days == [2, 1])
+    }
+
+    @Test func keepsSharedKeychainGroups() throws {
+        let profile = try Fixture.profile(for: FakeIdentity())
+        let requested: [String: Any] = ["keychain-access-groups": ["ABCDE12345.com.shared", "com.other", "*", "$(AppIdentifierPrefix)com.no", "ABCDE12345.com.demo"]]
+        #expect(profile.entitlements(for: "com.demo", requested: requested)["keychain-access-groups"] as? [String] == ["TEAM.com.demo", "TEAM.com.shared", "TEAM.com.other"])
+    }
+
     @Test func presetsReplaceEverythingButTheAppsOwn() {
         var app = SigningOptions(bundleID: "mine", removesExtensions: true)
         (app.isGame, app.ppqSuffix, app.leavesOut) = (true, "abc123", ["a"])

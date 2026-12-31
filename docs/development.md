@@ -1,6 +1,6 @@
 # Working on Pinion
 
-You need a Mac with Xcode 27. Open `App/Pinion.xcodeproj`, choose your team under **Signing & Capabilities**, and run it on your iPhone. A free Apple account is enough for that, though iOS then only keeps the app going for 7 days.
+You need a Mac with Xcode 27. Run `scripts/get-core.sh` once, which gets the part that's written in Rust. Open `App/Pinion.xcodeproj`, choose your team under **Signing & Capabilities**, and run it on your iPhone. A free Apple account is enough for that, though iOS then only keeps the app going for 7 days.
 
 To sign on the Mac instead, without the app:
 
@@ -20,6 +20,7 @@ xcrun devicectl device install app --device "<your iPhone's name>" Signed/Payloa
 | `Sources/PinionSources` | Reads sources and GitHub releases, compares versions and finds updates |
 | `Sources/PinionBackup` | Encrypts backups with a password |
 | `Sources/pinion` | A command line tool, for testing on a Mac |
+| `Core` | Rust, for what free accounts need: signing in to Apple, pairing, and installing the way a Mac does |
 | `App` | The iPhone app, its two extensions, and the file picker fix it adds to other apps. `PinionLive` draws the widget and Live Activity, and `PinionShare` is in the share sheet |
 | `design` | The script that draws the app icons |
 
@@ -33,7 +34,7 @@ KEEP=/tmp/pinion scripts/check-signature.sh   # signs an app and has Apple's cod
 scripts/check-app.sh /tmp/pinion              # runs the app in a simulator: mods, updates, and a full backup and restore
 ```
 
-GitHub only runs the first of these, and only publishes if it passes. Run the other two on your Mac before a release.
+GitHub only runs the first of these, and only publishes if it passes. Run the other two on your Mac before a release. **Actions › Check** builds the app and opens it in a simulator, without releasing anything.
 
 ## Releasing
 
@@ -41,10 +42,15 @@ Change `MARKETING_VERSION` for all three targets, push to `main`, and run **Acti
 
 Its log also lists text in the app that has no translation, under *pieces of text*. Translations are in `App/Shared/Localizable.xcstrings`. Text with a number of days in it needs its plural forms there too, as languages have between one and six of them.
 
+When something in `Core` changes, run **Actions › Core** with the next number, and put that and the two checksums from its log into `scripts/get-core.sh`. It's built separately because that takes minutes, and publishing shouldn't.
+
 ## How some of it works
 
 - **Signing:** all in Swift. Files are hashed while they're unpacked, and never twice. The signed app is handed over straight from its folder, without packing an IPA first.
 - **Installing:** iOS fetches the app from a small server inside Pinion. It only trusts servers with a certificate, so Pinion makes one on the phone. It only works for `localhost`, and its key stays in the keychain.
+- **Apple Accounts:** `Core/src/account.rs` signs in with [isideload](https://github.com/nab138/isideload), and gets a certificate, app IDs and profiles. The signing itself stays in Swift. Bundle IDs get the team's ID at the end, as Apple only gives an account ones that nobody else has. Extensions get app IDs of their own while there are any left that week.
+- **Installing with a free account:** iOS doesn't take those apps from a server, so `Core/src/device.rs` does what a Mac does, with [idevice](https://github.com/jkcoxson/idevice). From iOS 27 an iPhone can start pairing by itself, and Pinion plays the Mac that it pairs with. It plays silence while that goes on, or iOS would stop it as soon as Settings is opened.
+- **Reaching the iPhone:** iOS turns away connections from an app to its own iPhone. `Core/src/loopback.rs` is a WireGuard peer on `127.0.0.1:51821`, which sends every packet for `10.7.0.1` straight back with its addresses swapped, so that it seems to come from elsewhere.
 - **GitHub projects:** releases don't have icons, so Pinion reads the one inside the newest IPA. It asks for the file list at the end, `Info.plist` and the icon, and nothing else. That and the project's description are kept for two weeks. Release notes are turned from Markdown into plain text in `ReleaseNotes.swift`.
 - **Share sheet:** `App/PinionShare` takes a link, leaves it in the keychain, and opens `pinion://share?text=…`. If iOS doesn't let it, Pinion finds the link the next time it's opened. Files don't need it, as iOS offers to open those in Pinion by itself.
 - **Comparing versions:** `RemoteApp` reads the list of files, `Info.plist` and the extensions of an IPA that's still on a server. It can't see permissions, which are in the executable, so those are compared after downloading.
@@ -62,5 +68,6 @@ Its log also lists text in the app that has no translation, under *pieces of tex
 
 ## Limits for now
 
+- Free accounts can't be tested on GitHub or in a simulator, as they need a real iPhone and a real account
 - RSA certificates only, which is what Apple issues for iPhone apps
 - Apps under 4 GB

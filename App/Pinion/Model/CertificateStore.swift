@@ -12,6 +12,8 @@ struct SavedCertificate: Identifiable, Sendable {
         var added: Date
         /// More profiles for the same certificate.
         var others: [Data]?
+        /// The Apple Account and team it came from, if Pinion asked for it. More profiles come from there when they're needed.
+        var account: String?
     }
 
     let id: UUID
@@ -45,6 +47,12 @@ struct SavedCertificate: Identifiable, Sendable {
     /// The one that an app with this bundle ID is signed with.
     func profile(for bundleID: String) -> ProvisioningProfile { ProvisioningProfile.best(of: profiles, for: bundleID) ?? profile }
     func expires(for bundleID: String) -> Date { min(ends, profile(for: bundleID).expires) }
+    /// What it's called in lists. Profiles from an account are named after whichever app they're for.
+    var title: String { files.account.map { String($0.prefix { $0 != "|" }) } ?? profile.name }
+    /// Without the paid developer programme.
+    var isFree: Bool { profile.isFree }
+    /// When an app would stop opening if it were signed today.
+    var reach: Date { files.account == nil ? expires : isFree ? min(ends, .now + 7 * 86400) : ends }
     func matches(_ profile: ProvisioningProfile) -> Bool { profile.certificates.contains(der) }
 }
 
@@ -111,6 +119,29 @@ final class CertificateStore {
         all.append(certificate)
         if all.count == 1 { prefer(certificate) }
         return certificate
+    }
+
+    /// Takes what Apple has just made for an account, in place of what was there from before.
+    func take(p12: Data, password: String, profiles: [Data], account: String) throws -> SavedCertificate {
+        guard let first = profiles.first else { throw SigningError(String(localized: "Apple didn’t send a profile.")) }
+        guard let old = all.first(where: { $0.files.account == account }) else {
+            let certificate = try add(p12: p12, password: password, profile: first)
+            var files = certificate.files
+            (files.others, files.account) = (profiles.count > 1 ? Array(profiles.dropFirst()) : nil, account)
+            try change(certificate.id, files)
+            return self[certificate.id] ?? certificate
+        }
+        let der = try KeychainIdentity(p12: p12, password: password).certificate.der
+        let new = try profiles.map(ProvisioningProfile.init)
+        // The ones for other apps stay until they end, unless they're for a certificate that's gone.
+        let rest = old.profiles.filter { profile in
+            profile.expires > .now && profile.certificates.contains(der) && !new.contains { $0.onlyBundleID == profile.onlyBundleID }
+        }
+        var files = old.files
+        (files.p12, files.password, files.profile, files.others) = (p12, password, first, Array(profiles.dropFirst()) + rest.map(\.data))
+        try change(old.id, files)
+        if revoked.remove(old.id) != nil { UserDefaults.standard.set(revoked.map(\.uuidString), forKey: "revokedCertificates") }
+        return self[old.id] ?? old
     }
 
     /// Adds a profile to a certificate that's here already.

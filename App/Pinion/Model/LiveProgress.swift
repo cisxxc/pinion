@@ -65,7 +65,7 @@ final class LiveProgress {
         if queue.isRunning, let index = queue.items.lastIndex(where: { $0.state == .active }) {
             let name = model.library[queue.items[index].id]?.name ?? String(localized: "an app")
             return State(
-                kind: .installing, title: String(localized: "Installing \(name)"), detail: isAway ? String(localized: "Open Pinion to carry on") : String(localized: "Tap Install when iOS asks"),
+                kind: .installing, title: String(localized: "Installing \(name)"), detail: isAway ? String(localized: "Open Pinion to carry on") : model.installer.isDirect ? String(localized: "There’s nothing to tap") : String(localized: "Tap Install when iOS asks"),
                 number: index + 1, total: queue.items.count, fraction: Double(index) / Double(queue.items.count)
             )
         }

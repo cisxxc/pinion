@@ -60,9 +60,10 @@ struct QueueView: View {
         case .failed(let message), .held(let message): message
         case .active:
             switch model.installer.step(for: item.id) {
+            case .preparing: String(localized: "Asking Apple for a profile")
             case .signing: String(localized: "Signing")
             case .asking: String(localized: "Waiting for you to tap Install")
-            case .sending: String(localized: "Sending to iOS")
+            case .sending: model.installer.isDirect ? String(localized: "Installing") : String(localized: "Sending to iOS")
             default: String(localized: "Getting ready")
             }
         }
@@ -91,7 +92,9 @@ struct ResignView: View {
     @State private var includesOwn = true
 
     private var certificate: SavedCertificate? { model.certificates[certificateID] ?? model.certificates.preferred }
-    private func usesIt(_ app: LibraryApp) -> Bool { app.lastInstall.map { $0.expires == certificate?.expires(for: $0.bundleID) } ?? false }
+    private func usesIt(_ app: LibraryApp) -> Bool { app.lastInstall.map { install in certificate.map { install.expires == $0.expires(for: install.bundleID) && !isRenewed($0) } ?? false } ?? false }
+    /// One from an account gets new profiles, so signing with it again always helps.
+    private func isRenewed(_ certificate: SavedCertificate) -> Bool { model.accounts.owns(certificate) }
     private var installed: [LibraryApp] {
         model.library.apps.filter { $0.lastInstall != nil }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
@@ -103,7 +106,7 @@ struct ResignView: View {
             Form {
                 Section {
                     Picker("Certificate", selection: Binding(get: { certificate?.id }, set: { certificateID = $0 })) {
-                        ForEach(model.certificates.all) { Text($0.profile.name).tag(Optional($0.id)) }
+                        ForEach(model.certificates.all) { Text($0.title).tag(Optional($0.id)) }
                     }
                     if let certificate { LabeledContent("Time Left") { DaysLeft(until: certificate.expires) } }
                 } header: {

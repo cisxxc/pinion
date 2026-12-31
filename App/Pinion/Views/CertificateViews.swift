@@ -22,8 +22,16 @@ struct CertificatesView: View {
                         Button("Remove", systemImage: "trash") { removing = certificate }.tint(.red)
                     }
                 }
+                if model.certificates.all.isEmpty { Button("Add Certificate", systemImage: "plus") { model.addCertificate() } }
             } footer: {
-                if model.certificates.all.count > 1 { Text("New apps are signed with the one that’s ticked.") }
+                if model.certificates.all.isEmpty { Text("Add a .p12 file and its .mobileprovision.") } else if model.certificates.all.count > 1 { Text("New apps are signed with the one that’s ticked.") }
+            }
+            Section {
+                NavigationLink(value: AppModel.SettingsRoute.account) {
+                    LabeledContent { Text(model.accounts.account == nil ? "Off" : "On") } label: { Label("Apple Account", systemImage: "person.crop.circle") }
+                }
+            } footer: {
+                Text("Gets a certificate from Apple by itself. Free accounts work too, for three apps at a time.")
             }
             if !model.certificates.all.isEmpty, model.library.apps.contains(where: { $0.lastInstall != nil }) || model.canReinstallOwn {
                 Section {
@@ -34,13 +42,8 @@ struct CertificatesView: View {
                 }
             }
         }
-        .overlay {
-            if model.certificates.all.isEmpty {
-                ContentUnavailableView("No Certificates", systemImage: "person.text.rectangle", description: Text("Add a .p12 file and its .mobileprovision."))
-            }
-        }
         .navigationTitle("Certificates")
-        .confirmationDialog("Remove \(removing?.profile.name ?? "")?", isPresented: Binding { removing != nil } set: { if !$0 { removing = nil } }, titleVisibility: .visible, presenting: removing) { certificate in
+        .confirmationDialog("Remove \(removing?.title ?? "")?", isPresented: Binding { removing != nil } set: { if !$0 { removing = nil } }, titleVisibility: .visible, presenting: removing) { certificate in
             Button("Remove", role: .destructive) { model.certificates.remove(certificate) }
         } message: { _ in
             Text("Apps signed with it keep working until it ends. To sign with it again, you need its .p12 file, profile and password.")
@@ -59,15 +62,17 @@ struct CertificateRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text(certificate.profile.name).font(.headline)
+                Text(certificate.title).font(.headline)
                 if isPreferred {
                     Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.pinion).accessibilityLabel("Used for new apps")
                 }
                 Spacer()
-                DaysLeft(until: certificate.expires)
+                if certificate.files.account == nil { DaysLeft(until: certificate.expires, isShort: certificate.isFree) }
             }
             Text(certificate.name).font(.subheadline).foregroundStyle(.secondary)
-            Text(kind).font(.footnote).foregroundStyle(.secondary)
+            if certificate.files.account == nil { Text(kind).font(.footnote).foregroundStyle(.secondary) } else {
+                (certificate.isFree ? Text("From your Apple Account, for three apps at a time") : Text("From your Apple Account")).font(.footnote).foregroundStyle(.secondary)
+            }
             if isRevoked {
                 Label("Apple has revoked it. Apps signed with it may not open.", systemImage: "xmark.octagon.fill").font(.footnote).foregroundStyle(.red)
             } else if certificate.profile.kind == .enterprise {
@@ -94,6 +99,7 @@ struct CertificateView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let id: UUID
+    @State private var isGiving = false
     @State private var isPicking = false
     @State private var problem: String?
 
@@ -113,7 +119,7 @@ struct CertificateView: View {
                                     HStack {
                                         Text(profile.name).font(.headline)
                                         Spacer()
-                                        DaysLeft(until: profile.expires)
+                                        DaysLeft(until: profile.expires, isShort: profile.isFree)
                                     }
                                     if let only = profile.onlyBundleID { Text("Only for \(only)") } else { Text("For any app") }
                                     if let devices = profile.devices { Text("Devices: \(devices.count)") }
@@ -136,10 +142,20 @@ struct CertificateView: View {
                                 Text("Each app and extension is signed with the profile that fits its bundle ID best. One made just for an app can bring back notifications and widgets.")
                             }
                         }
+                        Section {
+                            Button("Give to LiveContainer", systemImage: "shippingbox.and.arrow.backward") { isGiving = true }
+                                .confirmationDialog("Give LiveContainer this certificate?", isPresented: $isGiving, titleVisibility: .visible) {
+                                    Button("Give It") { Task { await model.giveToLiveContainer(certificate) } }
+                                } message: {
+                                    Text("It gets the private key and its password. Only do this with a LiveContainer that you installed yourself.")
+                                }
+                        } footer: {
+                            Text("LiveContainer signs the apps in it by itself, with the certificate that it was installed with.")
+                        }
                     }
                 }
             }
-            .navigationTitle(model.certificates[id]?.profile.name ?? "")
+            .navigationTitle(model.certificates[id]?.title ?? "")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { dismiss() } } }
             .filePicker(isPresented: $isPicking) { url in

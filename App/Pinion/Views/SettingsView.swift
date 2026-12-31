@@ -23,6 +23,9 @@ struct SettingsView: View {
                             Label("Certificates", systemImage: "person.text.rectangle")
                         }
                     }
+                    NavigationLink(value: AppModel.SettingsRoute.account) {
+                        LabeledContent { if let account = model.accounts.account { Text(account.isFree ? "Free" : "On") } } label: { Label("Apple Account", systemImage: "person.crop.circle") }
+                    }
                     NavigationLink { SigningDefaultsView() } label: { Label("Signing Defaults", systemImage: "slider.horizontal.3") }
                 } header: {
                     Text("Signing")
@@ -101,6 +104,7 @@ struct SettingsView: View {
                 case .about: AboutView()
                 case .notifications: NotificationsView()
                 case .certificates: Locked { CertificatesView() }
+                case .account: Locked { AccountView() }
                 }
             }
         }

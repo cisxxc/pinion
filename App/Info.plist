@@ -103,6 +103,7 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
+		<string>audio</string>
 	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
@@ -112,6 +113,10 @@
 	<key>NSFaceIDUsageDescription</key>
 	<string>Keeps your certificates and backups to yourself.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Lets you add sources that are on your own network.</string>
+	<string>Lets you add sources that are on your own network, and pair Pinion with this iPhone.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_remotepairing-pairable-host._tcp</string>
+	</array>
 </dict>
 </plist>

@@ -20,6 +20,8 @@ final class AppModel {
     let own = OwnUpdate()
     let queue = InstallQueue()
     let backups = AutomaticBackups()
+    let link = DeviceLink()
+    let accounts = AccountStore()
     @ObservationIgnored let live = LiveProgress()
 
     /// One at a time, so a file shared from another app can replace whatever is open.
@@ -57,7 +59,7 @@ final class AppModel {
 
     enum Page { case sources, library, mods, settings }
 
-    enum SettingsRoute { case appearance, export, about, notifications, certificates }
+    enum SettingsRoute { case appearance, export, about, notifications, certificates, account }
 
     enum SourceRoute: Hashable {
         case all
@@ -89,7 +91,7 @@ final class AppModel {
     var newCertificate = NewCertificate()
     var problem: String?
 
-    var needsSetup: Bool { certificates.all.isEmpty || !localCertificate.isTrusted }
+    var needsSetup: Bool { certificates.all.isEmpty || !localCertificate.isTrusted && !usesLink(certificates.preferred) }
 
     init() {
         downloads.finish = { [weak self] in try await self?.finish($0, $1) }
@@ -101,6 +103,7 @@ final class AppModel {
         downloads.onProgress = { [weak self] in if let self { live.update(self, isProgress: true) } }
         queue.onChange = { [weak self] in if let self { live.update(self) } }
         alerts.onOpen = { [weak self] identifier in
+            if identifier == "pairing" { return }
             if identifier.hasPrefix("certificate") || identifier == "test" {
                 self?.page = .settings
                 self?.settingsPath = [identifier == "test" ? .notifications : .certificates]
@@ -264,26 +267,48 @@ final class AppModel {
         let fixes = app.fixesFilePicker ?? needsFilePickerFix(app, options: options, with: certificate)
         let bundleID = options.bundleID(for: app.details.bundleID)
         return SigningCheck.run(
-            app.details, with: certificate?.profile(for: bundleID), options: options, expires: certificate?.expires(for: bundleID),
+            // An account gets the right one when it's needed, so the ones that are here don't say much.
+            app.details, with: certificate.flatMap { accounts.owns($0) ? nil : $0.profile(for: bundleID) }, options: options, expires: certificate?.expires(for: bundleID),
             osVersion: UIDevice.current.systemVersion, isPad: UIDevice.current.userInterfaceIdiom == .pad
         ).filter { $0.kind != .otherBundleID || !fixes }
     }
 
     /// Everything that signing an app takes, or why it can't be signed.
-    func prepare(_ id: UUID) throws -> (app: LibraryApp, certificate: SavedCertificate, icon: CustomIcon?, mods: [Mod]) {
+    typealias Ready = (app: LibraryApp, options: SigningOptions, certificate: SavedCertificate, icon: CustomIcon?, mods: [Mod])
+    func prepare(_ id: UUID) async throws -> Ready {
         guard let app = library[id] else { throw SigningError(String(localized: "The app was removed from the library.")) }
-        guard let certificate = certificates[app.certificateID] ?? certificates.preferred else { throw SigningError(String(localized: "Add a certificate in Settings first.")) }
+        guard var certificate = certificates[app.certificateID] ?? certificates.preferred else { throw SigningError(String(localized: "Add a certificate in Settings first.")) }
         if let problem = checks(app, options: app.options, with: certificate).first(where: \.stopsSigning) { throw SigningError(translated(problem.message)) }
         var icon: CustomIcon?
         if app.iconChosen != nil, let image = UIImage(contentsOfFile: library.chosenIcon(for: id).path) { icon = CustomIcon { image.icon($0) } }
-        return (app, certificate, icon, try modsToSign(app, with: certificate))
+        let options = used(app.options, with: certificate)
+        if accounts.owns(certificate) {
+            let ipa = library.ipa(for: id)
+            let needs = try await Task.detached(priority: .userInitiated) { try BundleNeeds.all(in: ipa, options: options) }.value
+            certificate = try await accounts.prepare(needs, link: link, certificates: certificates)
+        }
+        return (app, options, certificate, icon, try modsToSign(app, with: certificate))
     }
 
     /// Signs an app the way it's set up, and asks iOS to install it.
     func install(_ id: UUID) async throws {
-        guard localCertificate.isTrusted, let authority = localCertificate.authority else { throw SigningError(String(localized: "Allow Local Installs in Settings first.")) }
-        let (app, certificate, icon, mods) = try prepare(id)
-        await installer.install(app, ipa: library.ipa(for: id), icon: icon, mods: mods, with: certificate, authority: authority, library: library)
+        guard let wanted = library[id], !installer.isBusy else { return }
+        let chosen = certificates[wanted.certificateID] ?? certificates.preferred
+        let isDirect = usesLink(chosen)
+        if isDirect, link.pairing == nil { throw SigningError(String(localized: "Pair this iPhone in Settings › Apple Account first.")) }
+        guard isDirect || localCertificate.isTrusted && localCertificate.authority != nil else { throw SigningError(String(localized: "Allow Local Installs in Settings first.")) }
+        installer.prepare(wanted)
+        let ready: Ready
+        do { ready = try await prepare(id) } catch {
+            if installer.step(for: id) == .preparing { installer.finish() }
+            throw error
+        }
+        // Someone may have stopped it while Apple was thinking.
+        guard installer.step(for: id) == .preparing else { return }
+        await installer.install(
+            ready.app, options: ready.options, ipa: library.ipa(for: id), icon: ready.icon, mods: ready.mods, with: ready.certificate, authority: localCertificate.authority, link: isDirect ? link : nil, library: library
+        )
+        if isDirect { await remind() }
     }
 
     /// The app in the library that Pinion updates itself with, if it's done so before.
@@ -362,6 +387,8 @@ final class AppModel {
     func becameActive() async {
         takeShared()
         certificates.loadIfMissing()
+        accounts.load()
+        link.load()
         localCertificate.check()
         if let ready { showReady(ready) }
         ready = nil
@@ -463,6 +490,7 @@ final class AppModel {
     /// iOS keeps chosen files from an app if its profile names a different one.
     func needsFilePickerFix(_ app: LibraryApp, options: SigningOptions, with certificate: SavedCertificate?) -> Bool {
         let bundleID = options.bundleID(for: app.details.bundleID)
+        if let certificate, accounts.owns(certificate) { return false }
         guard let only = certificate?.profile(for: bundleID).onlyBundleID else { return false }
         return only != bundleID
     }
@@ -526,7 +554,7 @@ final class AppModel {
                 return
             case nil: break
             }
-            if url.host() == "open" { page = .library } else {
+            if url.host() == "account" { (page, settingsPath) = (.settings, [.account]) } else if url.host() == "open" { page = .library } else {
                 problem = String(localized: "Pinion doesn’t understand this link.")
             }
             return
