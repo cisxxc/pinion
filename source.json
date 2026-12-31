@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.16.1",
+          "buildVersion": "1",
+          "date": "2026-12-31T18:17:38Z",
+          "localizedDescription": "File pickers only offer files that can be used.\n\n• Each picker greys out everything it can't use: apps in the Library, mods in Mods, and certificates, profiles and backups where they belong.\n• To add a certificate or a mod, use its own screen, or share the file to Pinion.\n• If a file from a cloud storage app shows up grey although it's the right kind, share it to Pinion instead.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.16.1/Pinion.ipa",
+          "size": 8568861,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.16.0",
           "buildVersion": "1",
           "date": "2026-12-31T16:47:38Z",
