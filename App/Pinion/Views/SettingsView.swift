@@ -3,8 +3,6 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @AppStorage(Installer.compatibleKey) private var isCompatible = false
-    @AppStorage(UpdateAlerts.enabledKey) private var notifies = true
-    @Environment(\.openURL) private var openURL
     @State private var isImporting = false
 
     var body: some View {
@@ -20,7 +18,7 @@ struct SettingsView: View {
                     }
                 }
                 Section("Signing") {
-                    NavigationLink { CertificatesView() } label: {
+                    NavigationLink(value: AppModel.SettingsRoute.certificates) {
                         LabeledContent { Text(model.certificates.all.count, format: .number) } label: {
                             Label("Certificates", systemImage: "person.text.rectangle")
                         }
@@ -39,20 +37,9 @@ struct SettingsView: View {
                     Text("Compatible Installs is slower. Turn it on if iOS asks to install an app, but the app never appears.")
                 }
                 Section {
-                    Toggle(isOn: $notifies) { Label("Notify About Updates", systemImage: "bell.badge") }
-                    if notifies, !model.alerts.isAllowed, !model.sources.all.isEmpty {
-                        Button("Allow Notifications") {
-                            Task {
-                                await model.alerts.ask()
-                                // Once it's been turned down, only Settings can change it.
-                                if !model.alerts.isAllowed, let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
-                            }
-                        }
+                    NavigationLink(value: AppModel.SettingsRoute.notifications) {
+                        LabeledContent { Text(model.alerts.isAllowed ? "On" : "Off") } label: { Label("Notifications", systemImage: "bell.badge") }
                     }
-                } header: {
-                    Text("Updates")
-                } footer: {
-                    Text("Pinion checks your sources when you open it, and now and then in the background. iOS decides when, and stops altogether if you swipe Pinion away in the app switcher.")
                 }
                 Section {
                     NavigationLink(value: AppModel.SettingsRoute.export) { Label("Export", systemImage: "square.and.arrow.up") }
@@ -80,6 +67,8 @@ struct SettingsView: View {
                 case .own: OwnUpdateView()
                 case .export: ExportView()
                 case .about: AboutView()
+                case .notifications: NotificationsView()
+                case .certificates: CertificatesView()
                 }
             }
         }

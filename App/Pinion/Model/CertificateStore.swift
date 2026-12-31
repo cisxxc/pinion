@@ -41,9 +41,41 @@ final class CertificateStore {
 
     private static let preferredKey = "preferredCertificate"
 
+    /// The ones that Apple has ended.
+    private(set) var revoked = Set((UserDefaults.standard.stringArray(forKey: "revokedCertificates") ?? []).compactMap(UUID.init))
+    private var lastCheck = Date.distantPast
+
     init() {
         load()
         moveFromPhaseZero()
+    }
+
+    /// iOS can start Pinion while the device is locked, when the keychain can't be read.
+    func loadIfMissing() {
+        guard all.isEmpty else { return }
+        load()
+        moveFromPhaseZero()
+    }
+
+    /// Asks Apple about each certificate, at most twice a day.
+    /// - Returns: The ones that turned out to be revoked and weren't before.
+    func checkWithApple() async -> [SavedCertificate] {
+        guard lastCheck.timeIntervalSinceNow < -12 * 3600, !all.isEmpty else { return [] }
+        lastCheck = .now
+        let certificates = all.filter { $0.expires > .now }
+        let answers = await Task.detached {
+            certificates.map { (try? KeychainIdentity(p12: $0.files.p12, password: $0.files.password))?.revocation() ?? .unknown }
+        }.value
+        var new: [SavedCertificate] = []
+        for (certificate, answer) in zip(certificates, answers) {
+            switch answer {
+            case .valid: revoked.remove(certificate.id)
+            case .revoked: if revoked.insert(certificate.id).inserted { new.append(certificate) }
+            case .unknown: break
+            }
+        }
+        UserDefaults.standard.set(revoked.map(\.uuidString), forKey: "revokedCertificates")
+        return new
     }
 
     var preferred: SavedCertificate? { all.first { $0.id == preferredID } ?? all.first }

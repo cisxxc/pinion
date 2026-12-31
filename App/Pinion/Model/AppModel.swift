@@ -36,7 +36,7 @@ final class AppModel {
 
     enum Page { case sources, library, mods, settings }
 
-    enum SettingsRoute { case appearance, own, export, about }
+    enum SettingsRoute { case appearance, own, export, about, notifications, certificates }
 
     enum SourceRoute: Hashable {
         case all
@@ -59,7 +59,12 @@ final class AppModel {
 
     init() {
         downloads.finish = { [weak self] in try await self?.finish($0, $1) }
-        alerts.onOpen = { [weak self] in
+        alerts.onOpen = { [weak self] identifier in
+            if identifier.hasPrefix("certificate") || identifier == "test" {
+                self?.page = .settings
+                self?.settingsPath = [identifier == "test" ? .notifications : .certificates]
+                return
+            }
             self?.page = .library
             if let self, let ready { showReady(ready) }
             self?.ready = nil
@@ -151,13 +156,16 @@ final class AppModel {
     }
 
     func becameActive() async {
+        certificates.loadIfMissing()
         localCertificate.check()
         if let ready { showReady(ready) }
         ready = nil
         await alerts.check()
+        await alerts.remind(about: certificates.all)
         await sources.refreshIfOld()
         await own.checkIfOld()
         await alerts.tell(updates, own: own.version, isSeen: true)
+        await alerts.tellRevoked(await certificates.checkWithApple())
     }
 
     func refresh() async {
@@ -168,11 +176,18 @@ final class AppModel {
 
     func checkInBackground() async {
         alerts.schedule()
+        let check = alerts.begin()
         // Together, as iOS only gives about half a minute, and one slow server could use all of it.
         async let apps: Void = sources.refresh()
         async let pinion: Void = own.check()
+        async let revoked = certificates.checkWithApple()
         _ = await (apps, pinion)
-        await alerts.tell(updates, own: own.version, isSeen: UIApplication.shared.applicationState == .active)
+        let isTold = await alerts.tell(updates, own: own.version, isSeen: UIApplication.shared.applicationState == .active)
+        await alerts.tellRevoked(await revoked)
+
+        let failed = sources.all.count { $0.problem != nil }
+        let found = isTold ? "Found an update and told you" : updates.isEmpty && own.version == nil ? "Nothing new" : "Nothing you haven’t been told"
+        alerts.end(check, failed == 0 ? found : "\(found). \(failed) of \(sources.all.count) sources didn’t answer")
     }
 
     // MARK: Mods

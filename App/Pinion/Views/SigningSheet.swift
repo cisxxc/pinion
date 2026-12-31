@@ -101,6 +101,9 @@ struct SigningSheet: View {
                 }
                 if let certificate {
                     LabeledContent("Time Left") { DaysLeft(until: certificate.expires) }
+                    if model.certificates.revoked.contains(certificate.id) {
+                        Label("Apple has revoked this certificate, so the app may not open.", systemImage: "xmark.octagon.fill").font(.subheadline).foregroundStyle(.red)
+                    }
                 }
             }
         }

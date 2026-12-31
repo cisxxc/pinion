@@ -9,7 +9,7 @@ struct CertificatesView: View {
             Section {
                 ForEach(model.certificates.all) { certificate in
                     Button { model.certificates.prefer(certificate) } label: {
-                        CertificateRow(certificate: certificate, isPreferred: certificate.id == model.certificates.preferred?.id)
+                        CertificateRow(certificate: certificate, isPreferred: certificate.id == model.certificates.preferred?.id, isRevoked: model.certificates.revoked.contains(certificate.id))
                     }
                     .tint(.primary)
                     .swipeActions {
@@ -35,6 +35,7 @@ struct CertificatesView: View {
 struct CertificateRow: View {
     let certificate: SavedCertificate
     let isPreferred: Bool
+    let isRevoked: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -48,7 +49,9 @@ struct CertificateRow: View {
             }
             Text(certificate.name).font(.subheadline).foregroundStyle(.secondary)
             Text(kind).font(.footnote).foregroundStyle(.secondary)
-            if certificate.profile.kind == .enterprise {
+            if isRevoked {
+                Label("Apple has revoked it. Apps signed with it may not open.", systemImage: "xmark.octagon.fill").font(.footnote).foregroundStyle(.red)
+            } else if certificate.profile.kind == .enterprise {
                 Label("If this one is shared with others, Apple can end it at any time.", systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote).foregroundStyle(.orange)
             }
@@ -121,6 +124,8 @@ struct NewCertificateView: View {
         do {
             try model.certificates.add(p12: p12, password: certificate.password, profile: profile)
             dismiss()
+            // So that Pinion can say when it's about to end.
+            Task { await model.alerts.ask() }
         } catch {
             problem = error.localizedDescription
         }

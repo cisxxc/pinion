@@ -339,3 +339,20 @@ struct ReadSignature {
         #expect(try checks({ $0.permissions = ["aps-environment"] }, profile: Fixture.profile(for: identity, entitlements: ["aps-environment": "production"])).isEmpty)
     }
 }
+
+@Suite struct ReminderTests {
+    @Test func remindsBeforeACertificateEnds() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "Europe/London"))
+        func date(_ month: Int, _ day: Int, _ hour: Int) throws -> Date {
+            try #require(calendar.date(from: DateComponents(year: 2027, month: month, day: day, hour: hour)))
+        }
+        // The clocks change in between, and it's still ten o'clock.
+        let expiry = try date(4, 10, 6)
+        #expect(try ExpiryReminder.all(before: expiry, now: date(1, 1, 0), calendar: calendar) == [
+            .init(days: 30, date: date(3, 11, 10)), .init(days: 7, date: date(4, 3, 10)), .init(days: 1, date: date(4, 9, 10)),
+        ])
+        #expect(try ExpiryReminder.all(before: expiry, now: date(4, 3, 11), calendar: calendar).map(\.days) == [1])
+        #expect(try ExpiryReminder.all(before: expiry, now: date(5, 1, 0), calendar: calendar).isEmpty)
+    }
+}

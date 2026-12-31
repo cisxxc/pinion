@@ -85,7 +85,7 @@ Pick any accent colour, light or dark mode, and one of three icons.
 | :-: | :-: |
 | **Mods** | Add `.dylib`, `.deb` or `.zip` files, and choose the apps they go into |
 | **Checks first** | Finds encrypted apps, expired certificates and lost permissions before signing |
-| **Several certificates** | Each with the days it has left, and one for new apps |
+| **Several certificates** | Each with the days it has left, and a reminder before it ends |
 | **Backups** | Everything in one encrypted file, or just your settings to share |
 | **File picker fix** | Lets apps open your files, even with a profile made for another app |
 | **Private** | No accounts, no tracking. Certificates never leave your phone |

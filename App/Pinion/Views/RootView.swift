@@ -34,6 +34,7 @@ struct RootView: View {
             Text(model.problem ?? "")
         }
         .onOpenURL { model.open($0) }
+        .onChange(of: model.certificates.all.map(\.id)) { Task { await model.alerts.remind(about: model.certificates.all) } }
         .onChange(of: phase, initial: true) {
             switch phase {
             case .active: Task { await model.becameActive() }

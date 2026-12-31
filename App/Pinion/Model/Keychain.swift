@@ -10,11 +10,24 @@ struct Keychain: Sendable {
     static let certificates = Keychain(service: "Pinion.certificates")
 
     func read(_ account: String) -> Data? {
+        if case .found(let data) = look(for: account) { data } else { nil }
+    }
+
+    enum Finding {
+        case found(Data), missing
+        /// It may well be there, but not while the device is locked.
+        case unreadable
+    }
+
+    func look(for account: String) -> Finding {
         var result: CFTypeRef?
         var query = query(account)
         query[kSecReturnData] = true
-        guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess else { return nil }
-        return result as? Data
+        switch SecItemCopyMatching(query as CFDictionary, &result) {
+        case errSecSuccess: return (result as? Data).map(Finding.found) ?? .unreadable
+        case errSecItemNotFound: return .missing
+        default: return .unreadable
+        }
     }
 
     func accounts() -> [String] {

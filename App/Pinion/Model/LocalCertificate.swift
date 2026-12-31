@@ -12,21 +12,25 @@ final class LocalCertificate {
     private(set) var authority: LocalAuthority?
     private var server: CertificateServer?
 
-    init() {
+    init() { check() }
+
+    /// iOS can start Pinion while the device is locked, when none of this can be read. It's tried again later,
+    /// as making a new one then would undo the trust in the one that's there.
+    private func load() {
         do {
-            if let saved = Keychain.general.read("authority") {
-                authority = try LocalAuthority(saved: saved)
-            } else {
+            switch Keychain.general.look(for: "authority") {
+            case .found(let saved): authority = try LocalAuthority(saved: saved)
+            case .unreadable: return
+            case .missing:
                 let made = try LocalAuthority()
                 // Only useful if it can be kept, as trusting it takes several steps.
                 try Keychain.general.write(made.saved(), "authority")
                 authority = made
             }
+            problem = nil
         } catch {
-            authority = nil
             problem = error.localizedDescription
         }
-        check()
     }
 
     /// From a backup, so that one that's been trusted already doesn't have to be again.
@@ -37,7 +41,10 @@ final class LocalCertificate {
         check()
     }
 
-    func check() { isTrusted = (try? authority?.isTrusted()) ?? false }
+    func check() {
+        if authority == nil { load() }
+        isTrusted = (try? authority?.isTrusted()) ?? false
+    }
 
     /// Opens Safari, which is the only way to offer a certificate to iOS.
     func offer() async {
