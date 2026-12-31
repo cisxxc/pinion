@@ -307,6 +307,14 @@ struct ReadSignature {
         #expect(icon == Data("the big one".utf8))
     }
 
+    @Test func getsAnIconFromPartsOfAFile() async throws {
+        let folder = try TemporaryFolder()
+        let file = try Data(contentsOf: Fixture.app(in: folder))
+        let icon = try await AppDetails.icon(ofFileWithSize: file.count) { file.subdata(in: $0) }
+        #expect(icon == Data("the big one".utf8))
+        await #expect(throws: (any Error).self) { try await AppDetails.icon(ofFileWithSize: file.count) { _ in Data() } }
+    }
+
     @Test func appliesANameAndLeavesOutExtensions() throws {
         let identity = try FakeIdentity()
         let folder = try TemporaryFolder()

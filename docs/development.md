@@ -45,6 +45,7 @@ Its log also lists text in the app that has no translation, under *pieces of tex
 
 - **Signing:** all in Swift. Files are hashed while they're unpacked, and never twice. The signed app is handed over straight from its folder, without packing an IPA first.
 - **Installing:** iOS fetches the app from a small server inside Pinion. It only trusts servers with a certificate, so Pinion makes one on the phone. It only works for `localhost`, and its key stays in the keychain.
+- **GitHub projects:** releases don't have icons, so Pinion reads the one inside the newest IPA. It asks for the file list at the end, `Info.plist` and the icon, and nothing else. That and the project's description are kept for two weeks. Release notes are turned from Markdown into plain text in `ReleaseNotes.swift`.
 - **Source library:** the suggestions are in `App/Pinion/Model/SourceLibrary.swift`. A source belongs there if it's run by the people who make its apps, has files that can be signed (not AltStore PAL packages), and doesn't unlock what an app charges for.
 - **Mods:** everything a mod uses is pointed at the app's own `Frameworks` folder. Mods that change methods get [ElleKit](https://github.com/tealbathingsuit/ellekit), which `scripts/build-ellekit.sh` builds from its source.
 - **Widget:** the app leaves what it shows in the keychain. An extension that Pinion signs can read its app's, whatever the profile allows, unlike an app group.

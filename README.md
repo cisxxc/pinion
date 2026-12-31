@@ -11,7 +11,7 @@ No computer. No ads. Nothing to buy.
 ![iOS 27 or later](https://img.shields.io/badge/iOS-27%2B-9169CC)
 [![GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-9169CC)](LICENSE)
 
-[**Download**](https://github.com/cisxxc/pinion/releases/latest) · [**Get going**](#get-going) · [**What it does**](#what-it-does) · [**How fast is it?**](#how-fast-is-it) · [**Source**](#follow-pinion)
+[**Download**](https://github.com/cisxxc/pinion/releases/latest) · [**Get going**](#get-going) · [**What it does**](#what-it-does) · [**Apps from GitHub**](#add-an-app-from-github) · [**How fast is it?**](#how-fast-is-it) · [**Source**](#follow-pinion)
 
 <br>
 
@@ -56,54 +56,63 @@ And if you don't like it, **go back** to the version before.
 
 ## What it does
 
-### Signing
-
-| | |
-| :-: | :-: |
-| **Checks first** | Finds encrypted apps, expired certificates and lost permissions before signing |
-| **Look inside** | See an app's mods, extensions and permissions, and leave out what you don't want |
-| **Options that matter** | Liquid Glass, dark mode, Files, 120 Hz, Game Mode and more, shown only where they change something |
-| **Defaults and presets** | Choose how new apps start, and save sets of your own, for games for example |
-| **Name and icon** | Give any app a different one. They stay through updates |
-| **Two accounts?** | Duplicate an app. Both copies get its updates |
-| **PPQ protection** | New apps get a bundle ID that isn't in the App Store, if your profile lets Apple look |
-| **Export** | Save a signed IPA, to install in another way |
-
-### Certificates
-
-| | |
-| :-: | :-: |
-| **As many as you like** | Each with the days it has left, and a reminder before it ends |
-| **New certificate?** | Sign everything you've installed again, in one go |
-| **When apps expire** | See which are about to stop opening, and sign just those again |
-| **Several profiles** | Each app and extension gets the one that fits it best |
-| **Revoked?** | Pinion asks Apple, and tells you |
-| **File picker fix** | Lets apps open your files, even with a profile made for another app |
-| **Face ID** | Keeps certificates and backups to yourself |
-
-### Mods
-
-| | |
-| :-: | :-: |
-| **Any kind** | `.dylib`, `.deb` and `.zip` files, in the apps you choose |
-| **From GitHub** | Follow a mod's project, and it updates itself |
-| **Kept in place** | Added again with every update of the app |
-| **Second thoughts** | Go back to the version before, if a new one breaks something |
-
-<sub>A mod can see everything its app can, passwords included. Only add ones you trust, and only sign apps you're allowed to.</sub>
-
-### Around your iPhone
-
-| | |
-| :-: | :-: |
-| **Widget** | Days left and updates, on the Home or Lock Screen |
-| **Live Activities** | Downloads and installs in the Dynamic Island |
-| **Shortcuts** | Check for updates, or update everything |
-| **Backups** | Everything in one encrypted file, by itself every week if you like, or just your settings to share |
-| **Storage and history** | What takes up space, and what you installed when |
-| **Nine languages** | English, العربية, Deutsch, Español, Français, 日本語, Português, Русский, 简体中文 |
+<table>
+<tr>
+<td align="center" valign="top" width="33%"><br><img src="docs/features/sign.svg" width="56" alt=""><br><br><b>Sign</b><br>Pick an app, tap once. Change its name, icon and options if you like.<br><br></td>
+<td align="center" valign="top" width="33%"><br><img src="docs/features/updates.svg" width="56" alt=""><br><br><b>Update</b><br>New versions arrive by themselves and keep everything you set.<br><br></td>
+<td align="center" valign="top" width="33%"><br><img src="docs/features/mods.svg" width="56" alt=""><br><br><b>Mod</b><br>Add tweaks to any app. They stay through every update.<br><br></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><br><img src="docs/features/certificates.svg" width="56" alt=""><br><br><b>Keep track</b><br>See the days left on each certificate, and re-sign it all in one go.<br><br></td>
+<td align="center" valign="top" width="33%"><br><img src="docs/features/backups.svg" width="56" alt=""><br><br><b>Back up</b><br>Everything in one encrypted file, every week if you want.<br><br></td>
+<td align="center" valign="top" width="33%"><br><img src="docs/features/glance.svg" width="56" alt=""><br><br><b>Glance</b><br>Updates and days left on your Home Screen, installs in the Dynamic Island.<br><br></td>
+</tr>
+</table>
 
 **Private.** No accounts and no tracking. Certificates only leave your phone in a backup you make yourself.
+
+<details>
+<summary><b>See everything it does</b></summary>
+
+<br>
+
+**Signing**<br>
+Checks for problems before it starts · Shows what's inside an app, and leaves out what you don't want<br>
+Liquid Glass, dark mode, Files, 120 Hz, Game Mode and more · Defaults and presets<br>
+Duplicates for a second account · PPQ protection · Exports signed IPAs
+
+**Certificates**<br>
+As many as you like, with several profiles each · Reminders before they end · Checks with Apple whether they're revoked<br>
+Signs everything again with a new one · File picker fix · Face ID
+
+**Mods**<br>
+`.dylib`, `.deb` and `.zip` files · Updates from GitHub · Go back to the version before
+
+**Around your iPhone**<br>
+Widget and Live Activities · Shortcuts · Weekly encrypted backups · Storage and install history<br>
+English, العربية, Deutsch, Español, Français, 日本語, Português, Русский and 简体中文
+
+</details>
+
+<sub>**Make it yours:** any accent colour, light or dark mode, and three icons. [Have a look](docs/appearance.png).<br>
+A mod can see everything its app can, passwords included. Only add ones you trust, and only sign apps you're allowed to.</sub>
+
+<br>
+
+## Add an app from GitHub
+
+**Plenty of apps are only on GitHub. Pinion follows them there, with no source needed.**
+
+**1 · Open Sources and tap +**<br>
+Then choose **GitHub Project**.
+
+**2 · Search for it**<br>
+Type a name, such as `LiveContainer`. If you know the project, type `owner/project` or paste its link, and tap ✓.
+
+**3 · Tap the project**<br>
+Its app is there with its icon, what it does and what's new. Tap **Get**, and you'll hear about every new release.
+
+<sub>It works for projects that put an `.ipa` or `.tipa` file in their releases. For test versions, turn on **Include Pre-releases** before you add it.</sub>
 
 <br>
 
@@ -119,14 +128,6 @@ And if you don't like it, **go back** to the version before.
 
 <sub>Medians of 14 runs with real apps, in a release build in the iPhone simulator on GitHub's M1 Macs.<br>
 Downloading the app, and the time iOS takes to install what it's given, come on top. Your iPhone's own times are under **Settings › Last Install**.</sub>
-
-<br>
-
-## Make it yours
-
-<img src="docs/appearance.png" width="280" alt="The appearance page, with nine accent colours and three app icons">
-
-Pick any accent colour, light or dark mode, and one of three icons.
 
 <br>
 

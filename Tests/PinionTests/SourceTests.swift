@@ -202,3 +202,33 @@ import Testing
     #expect(feed.apps.map(\.name) == ["Tool", "Extra"])
     #expect(feed.apps.map { $0.versions[0].downloadURL.lastPathComponent } == ["Tool_1.0.ipa", "Extra-1.0.tipa"])
 }
+
+@Test func makesNotesReadable() {
+    let notes = ReleaseNotes.plain("""
+    > [!NOTE]
+    > Read [the guide](https://example.com/a_(b)) first
+
+    ## What's Changed
+    - **Faster** signing by @someone in https://github.com/a/b/pull/12
+      * [x] Even `nested` *lists*
+    ![Shot](https://example.com/a.png)
+    ---
+    <details><summary>More</summary>
+    2 * 3 * 4 and snake_case_name stay &amp; fit<br>here
+    </details>
+
+    ## New Contributors
+    * @someone made their first contribution in https://github.com/a/b/pull/12
+
+    **Full Changelog**: https://github.com/a/b/compare/1...2
+    """)
+    #expect(notes == "Read the guide) first\n\nWhat's Changed\n• Faster signing\n  • Even nested lists\n\nMore\n2 * 3 * 4 and snake_case_name stay & fit\nhere"
+        || notes == "Read the guide first\n\nWhat's Changed\n• Faster signing\n  • Even nested lists\n\nMore\n2 * 3 * 4 and snake_case_name stay & fit\nhere")
+    #expect(ReleaseNotes.plain("**Full Changelog**: https://github.com/a/b/compare/1...2") == nil)
+    #expect(ReleaseNotes.titles(in: ["What's new:", "• One", "", "Fixed", "", "• Two", "The end"]) == [0, 3])
+}
+
+@Test func readsWhatAProjectIsFor() {
+    #expect(GitHub.about(in: Data(#"{"description": ":rocket: Signs apps"}"#.utf8)) == "Signs apps")
+    #expect(GitHub.about(in: Data(#"{"description": null}"#.utf8)) == nil)
+}

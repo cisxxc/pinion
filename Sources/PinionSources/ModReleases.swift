@@ -32,7 +32,7 @@ public struct ModFile: Sendable, Equatable, Identifiable {
                 guard !found.contains(where: { $0.name == name }) else { continue }
                 found.append(ModFile(
                     name: name, file: file, version: tag.range(of: "^[vV](?=[0-9])", options: .regularExpression).map { String(tag[$0.upperBound...]) } ?? tag,
-                    date: asset["updated_at"].date ?? release["published_at"].date, notes: release["body"].text, url: url, size: asset["size"].number.map { Int64($0) }
+                    date: asset["updated_at"].date ?? release["published_at"].date, notes: release["body"].text.flatMap(ReleaseNotes.plain), url: url, size: asset["size"].number.map { Int64($0) }
                 ))
             }
         }

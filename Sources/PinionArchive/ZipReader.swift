@@ -13,7 +13,7 @@ public struct ZipReader: Sendable {
         let method: UInt16
         let isEncrypted: Bool
         let crc32: UInt32
-        let headerOffset: Int
+        package let headerOffset: Int
     }
 
     public let entries: [Entry]
@@ -174,6 +174,17 @@ public struct ZipReader: Sendable {
     }
 
     // MARK: Directory
+
+    /// Where the list of files starts, going by the last part of an archive. Nil for archives over 4 GB, which are written differently.
+    package static func directoryOffset(in tail: Data) -> Int? {
+        tail.withUnsafeBytes { all in
+            guard all.count >= 22 else { return nil }
+            var end = all.count - 22
+            while end >= 0, all.u32(end) != 0x0605_4B50 { end -= 1 }
+            guard end >= 0, all.u32(end + 16) != 0xFFFF_FFFF else { return nil }
+            return Int(all.u32(end + 16))
+        }
+    }
 
     private static func readDirectory(_ data: Data) throws -> [Entry] {
         try data.withUnsafeBytes { all in

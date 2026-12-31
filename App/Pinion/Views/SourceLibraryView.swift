@@ -188,11 +188,15 @@ private struct SuggestedSourceView: View {
                             RemoteIcon(url: app.iconURL, size: 44)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(app.name).font(.headline).lineLimit(1)
+                                if let subtitle = app.subtitle { Text(subtitle).font(.footnote).foregroundStyle(.secondary).lineLimit(2) }
                                 Text([app.versions[0].version, app.versions[0].date?.formatted(date: .abbreviated, time: .omitted)].compactMap(\.self).joined(separator: " • "))
                                     .font(.footnote).foregroundStyle(.secondary)
                             }
                         }
                     }
+                }
+                if feed.apps.count == 1, let notes = feed.apps[0].versions[0].notes {
+                    Section("What’s New in \(feed.apps[0].versions[0].version)") { LongText(text: notes, isNotes: true, lines: 12) }
                 }
             case .failure: Section { SuggestedSourceStatus(result: result) }
             case nil: Section { ProgressView().frame(maxWidth: .infinity) }

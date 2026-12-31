@@ -34,7 +34,7 @@ struct SourcesView: View {
                 Section {
                     ForEach(model.sources.all) { source in
                         NavigationLink(value: AppModel.SourceRoute.source(source.url)) {
-                            SourceRow(name: source.name, detail: source.feed.map { count($0.apps.count) } ?? String(localized: "Not loaded yet"), problem: source.problem) {
+                            SourceRow(name: source.name, detail: source.feed.map(detail) ?? String(localized: "Not loaded yet"), problem: source.problem) {
                                 RemoteIcon(url: source.feed?.iconURL, size: 44)
                             }
                         }
@@ -83,6 +83,9 @@ struct SourcesView: View {
         }
     }
 
+    /// Sources with a single app are about that app.
+    private func detail(_ feed: SourceFeed) -> String { feed.apps.count == 1 ? feed.apps[0].subtitle ?? count(1) : count(feed.apps.count) }
+
     private func count(_ apps: Int) -> String { apps == 1 ? String(localized: "1 app") : String(localized: "\(apps) apps") }
 }
 
@@ -100,7 +103,7 @@ private struct SourceRow<Icon: View>: View {
                 if let problem {
                     Label(problem, systemImage: "exclamationmark.triangle.fill").font(.footnote).foregroundStyle(.orange).lineLimit(2)
                 } else {
-                    Text(detail).font(.footnote).foregroundStyle(.secondary)
+                    Text(detail).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
                 }
             }
         }
@@ -352,8 +355,12 @@ struct SourceAppView: View {
             if let about = app.about ?? app.subtitle {
                 Section("About") { LongText(text: about) }
             }
+            if let notes = app.versions[0].notes {
+                Section("What’s New in \(app.versions[0].version)") { LongText(text: notes, isNotes: true, lines: 12) }
+            }
             Section("Versions") {
-                ForEach(app.versions.prefix(30), id: \.self) { VersionRow(app: app, version: $0, source: source) }
+                // The newest one's notes are already above.
+                ForEach(app.versions.prefix(30), id: \.self) { VersionRow(app: app, version: $0, source: source, showsNotes: $0 != app.versions[0]) }
             }
             Section {
                 LabeledContent("Bundle ID") { Text(app.bundleID).textSelection(.enabled) }
@@ -370,6 +377,7 @@ private struct VersionRow: View {
     let app: SourceApp
     let version: SourceVersion
     let source: URL
+    let showsNotes: Bool
 
     var body: some View {
         let runs = version.runs(on: UIDevice.current.systemVersion)
@@ -391,7 +399,7 @@ private struct VersionRow: View {
                         .accessibilityLabel("Get version \(version.version)")
                 }
             }
-            if let notes = version.notes { LongText(text: notes).font(.subheadline) }
+            if showsNotes, let notes = version.notes { LongText(text: notes, isNotes: true).font(.subheadline) }
         }
     }
 
@@ -404,16 +412,34 @@ private struct VersionRow: View {
 }
 
 /// A few lines, and the rest on tapping it.
-private struct LongText: View {
+struct LongText: View {
     let text: String
+    /// Whether to make the titles in it stand out.
+    var isNotes = false
+    var lines = 4
     @State private var isOpen = false
 
     var body: some View {
-        Text(text)
-            .lineLimit(isOpen ? nil : 4)
+        Group { if isNotes { Text(notes: text) } else { Text(text) } }
+            .lineLimit(isOpen ? nil : lines)
             .contentShape(.rect)
             .onTapGesture { withAnimation { isOpen.toggle() } }
             .accessibilityAddTraits(.isButton)
             .accessibilityHint(isOpen ? "Shows less" : "Shows everything")
+    }
+}
+
+extension Text {
+    /// Release notes, with their titles in bold.
+    init(notes: String) {
+        let lines = notes.components(separatedBy: "\n")
+        let titles = ReleaseNotes.titles(in: lines)
+        var result = AttributedString()
+        for (index, line) in lines.enumerated() {
+            var part = AttributedString(line + (index == lines.count - 1 ? "" : "\n"))
+            if titles.contains(index) { part.inlinePresentationIntent = .stronglyEmphasized }
+            result += part
+        }
+        self.init(result)
     }
 }

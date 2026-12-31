@@ -81,7 +81,7 @@ struct AboutView: View {
                     }
                 }
                 if let item = model.ownDownload, !item.isActive { DownloadStatus(item: item) }
-                if let notes = version.notes { Text(notes).font(.subheadline) }
+                if let notes = version.notes { LongText(text: notes, isNotes: true, lines: 12).font(.subheadline) }
             } else if own.isChecking {
                 Label { Text("Checking for updates") } icon: { ProgressView() }
             } else if own.problem == nil, own.listing != nil {

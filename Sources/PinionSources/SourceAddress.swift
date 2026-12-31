@@ -91,7 +91,7 @@ extension SourceFeed {
                 if versions[name.lowercased()] == nil { names.append(name) }
                 versions[name.lowercased(), default: []].append(SourceVersion(
                     version: tag.range(of: "^[vV](?=[0-9])", options: .regularExpression).map { String(tag[$0.upperBound...]) } ?? tag,
-                    build: nil, date: asset["updated_at"].date ?? release["published_at"].date, notes: release["body"].text,
+                    build: nil, date: asset["updated_at"].date ?? release["published_at"].date, notes: release["body"].text.flatMap(ReleaseNotes.plain),
                     downloadURL: url, size: asset["size"].number.map { Int64($0) }, minimumOS: nil, maximumOS: nil
                 ))
             }
@@ -123,6 +123,15 @@ public enum GitHub {
         request.setValue(accept, forHTTPHeaderField: "Accept")
         if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
         return request
+    }
+
+    /// Asks for what a project says about itself.
+    public static func about(owner: String, repository: String, token: String?) -> URLRequest { request("repos/\(owner)/\(repository)", token: token) }
+
+    /// The project's description, without `:emoji:` codes.
+    public static func about(in data: Data) -> String? {
+        let text = Json(data)?["description"].text?.replacingOccurrences(of: ":[a-z0-9_+-]+: ?", with: "", options: .regularExpression)
+        return text.flatMap { $0.isEmpty ? nil : $0 }
     }
 
     /// Where the API has a file from `raw.githubusercontent.com`.

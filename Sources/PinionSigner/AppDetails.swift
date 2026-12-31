@@ -54,10 +54,10 @@ public struct AppDetails: Sendable, Codable, Equatable {
             traits: AppTraits(info, sdk: binary.sdk),
             contents: AppContents(info, in: archive, at: app, loads: try MachO.libraries(of: temporary).map(\.path))
         )
-        return (details, try? icon(info, in: archive, app))
+        return (details, try? iconEntry(info, in: archive, app).flatMap { try archive.contents(of: $0.path) })
     }
 
-    private static func icon(_ info: [String: Any], in archive: ZipReader, _ app: String) throws -> Data? {
+    static func iconEntry(_ info: [String: Any], in archive: ZipReader, _ app: String) -> ZipReader.Entry? {
         var names: [String] = info["CFBundleIconFiles"] as? [String] ?? []
         for key in ["CFBundleIcons", "CFBundleIcons~ipad"] {
             let primary = (info[key] as? [String: Any])?["CFBundlePrimaryIcon"] as? [String: Any]
@@ -65,11 +65,10 @@ public struct AppDetails: Sendable, Codable, Equatable {
         }
         names = names.map { $0.hasSuffix(".png") ? String($0.dropLast(4)) : $0 }
         // The biggest file is the sharpest one.
-        let best = archive.entries.filter { entry in
+        return archive.entries.filter { entry in
             guard entry.path.hasPrefix("\(app)/"), entry.path.hasSuffix(".png") else { return false }
             let file = entry.path.dropFirst(app.count + 1)
             return !file.contains("/") && names.contains { file.hasPrefix($0) }
         }.max { $0.size < $1.size }
-        return try best.flatMap { try archive.contents(of: $0.path) }
     }
 }

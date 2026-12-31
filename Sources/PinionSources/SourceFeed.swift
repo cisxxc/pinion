@@ -115,7 +115,7 @@ extension SourceVersion {
         guard let number = version["version"].text, let url = version["downloadURL"].url else { return nil }
         self.init(
             version: number, build: version["buildVersion"].text, date: version["date"].date ?? version["versionDate"].date,
-            notes: version["versionDescription"].text ?? (version["developerName"].text == nil ? version["localizedDescription"].text : nil),
+            notes: (version["versionDescription"].text ?? (version["developerName"].text == nil ? version["localizedDescription"].text : nil)).flatMap(ReleaseNotes.plain),
             downloadURL: url, size: version["size"].number.map { Int64($0) }.flatMap { $0 > 0 ? $0 : nil },
             minimumOS: version["minOSVersion"].text, maximumOS: version["maxOSVersion"].text
         )

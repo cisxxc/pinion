@@ -27,7 +27,10 @@ final class SourceStore {
         loading = Task {
             await withTaskGroup { group in
                 for url in all.map(\.url) {
-                    group.addTask { (url, try? SourceAddress(url.absoluteString)?.read(Data(contentsOf: Self.file(for: url)))) }
+                    group.addTask {
+                        let feed = try? SourceAddress(url.absoluteString)?.read(Data(contentsOf: Self.file(for: url)))
+                        return (url, feed.map { ProjectDetails.known($0, at: Self.base(for: url)) })
+                    }
                 }
                 for await (url, feed) in group where feed != nil { change(url) { $0.feed = $0.feed ?? feed } }
             }
@@ -91,6 +94,7 @@ final class SourceStore {
         all.removeAll { $0.url == url }
         save()
         try? FileManager.default.removeItem(at: Self.file(for: url))
+        ProjectDetails.forget(at: Self.base(for: url))
     }
 
     func move(from: IndexSet, to: Int) {
@@ -156,11 +160,13 @@ final class SourceStore {
         let file = file(for: address.url)
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: file, options: .atomic)
-        return feed
+        return await ProjectDetails.complete(feed, from: address, at: base(for: address.url))
     }
 
-    private nonisolated static func file(for url: URL) -> URL {
+    private nonisolated static func file(for url: URL) -> URL { base(for: url).appendingPathExtension("json") }
+
+    private nonisolated static func base(for url: URL) -> URL {
         let name = SHA256.hash(data: Data(url.absoluteString.utf8)).prefix(12).map { String(format: "%02x", $0) }.joined()
-        return URL.cachesDirectory.appendingPathComponent("Sources/\(name).json")
+        return URL.cachesDirectory.appendingPathComponent("Sources/\(name)")
     }
 }
