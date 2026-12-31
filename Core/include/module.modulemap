@@ -1,0 +1,4 @@
+module PinionCore {
+    header "pinion_core.h"
+    export *
+}

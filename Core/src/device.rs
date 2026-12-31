@@ -1,0 +1,258 @@
+//! Pairing with the iPhone that Pinion is running on, and installing apps on it the way a Mac does.
+
+use std::{net::SocketAddr, path::Path, time::Duration};
+
+use base64::{Engine, prelude::BASE64_STANDARD};
+use idevice::{
+    RsdService,
+    installation_proxy::InstallationProxyClient,
+    remote_pairing::{PairableHost, PairableHostInfo, RemotePairingClient, RpPairingFile, RpPairingSocket, connect_tls_psk_tunnel_native},
+    rsd::RsdHandshake,
+    tcp::{adapter::Adapter, handle::AdapterHandle},
+};
+use isideload::sideload::install::install_app_rsd;
+use serde::{Deserialize, Serialize};
+use serde_json::json;
+use tokio::{net::{TcpListener, TcpStream}, time::timeout};
+
+use crate::{Problem, Teller, stoppable};
+
+/// The name that pairing goes by in Settings.
+const NAME: &str = "Pinion";
+
+// MARK: Pairing
+
+#[derive(Deserialize)]
+pub struct Pair {
+    id: String,
+    /// From the last time, so that pairing again replaces it.
+    pairing: Option<String>,
+    key: Option<String>,
+}
+
+#[derive(Serialize)]
+pub struct Paired {
+    pairing: String,
+    /// How the iPhone recognises Pinion on the network.
+    key: String,
+    udid: String,
+    name: String,
+    model: String,
+}
+
+/// From iOS 27, an iPhone can pair with a computer by itself. Pinion plays the computer. Swift makes it known on the network.
+pub async fn pair(request: Pair, teller: Teller) -> Result<Paired, Problem> {
+    let mut pairing = match request.pairing.and_then(|p| BASE64_STANDARD.decode(p).ok()).and_then(|p| RpPairingFile::from_bytes(&p).ok()) {
+        Some(old) => old,
+        None => RpPairingFile::generate(NAME),
+    };
+    let mut host = PairableHostInfo::generate(NAME, "Mac17,7");
+    if let Some(key) = request.key.and_then(|k| BASE64_STANDARD.decode(k).ok()).and_then(|k| <[u8; 16]>::try_from(k).ok()) {
+        host.alt_irk = key;
+    }
+    let key = BASE64_STANDARD.encode(host.alt_irk);
+    let failed = Problem::during("pairing");
+    // Both kinds of address, as some networks only have the newer one.
+    let listener = match TcpListener::bind("[::]:0").await {
+        Ok(listener) => listener,
+        Err(_) => TcpListener::bind("0.0.0.0:0").await.map_err(|e| Problem::new("pairing", e.to_string()))?,
+    };
+    let port = listener.local_addr().map_err(|e| Problem::new("pairing", e.to_string()))?.port();
+    let identifier = pairing.identifier().to_string();
+    let records: serde_json::Map<_, _> = host.mdns_txt_records(&identifier).into_iter().map(|(k, v)| (k, v.into())).collect();
+    teller.tell(json!({ "kind": "listening", "port": port, "identifier": identifier, "records": records }));
+
+    stoppable(&request.id, async {
+        loop {
+            let (stream, _) = listener.accept().await.map_err(|e| Problem::new("pairing", e.to_string()))?;
+            teller.tell(json!({ "kind": "connected" }));
+            let mut accepting = PairableHost::new(RpPairingSocket::new_device(stream), host.clone());
+            let result = accepting.accept(&mut pairing, async |pin| teller.tell(json!({ "kind": "code", "code": pin }))).await;
+            match result {
+                Ok(device) => {
+                    return Ok(Paired {
+                        pairing: BASE64_STANDARD.encode(pairing.to_bytes()), key: key.clone(),
+                        udid: device.remotepairing_udid, name: device.name, model: device.model,
+                    });
+                }
+                // A wrong code, or the screen was closed. It can simply be tried again.
+                Err(error) => teller.tell(json!({ "kind": "again", "problem": failed(error).message })),
+            }
+        }
+    })
+    .await
+}
+
+// MARK: Connecting
+
+#[derive(Deserialize)]
+pub struct Connection {
+    pairing: String,
+    /// The address that leads back to this iPhone through the loopback.
+    address: String,
+    port: u16,
+}
+
+struct Connected {
+    adapter: AdapterHandle,
+    handshake: RsdHandshake,
+}
+
+/// Local connections are quick, so one that takes long isn't going to work.
+async fn dial(address: SocketAddr) -> Result<TcpStream, Problem> {
+    match timeout(Duration::from_secs(6), TcpStream::connect(address)).await {
+        Ok(Ok(stream)) => Ok(stream),
+        Ok(Err(error)) if error.kind() == std::io::ErrorKind::ConnectionRefused => Err(Problem::new("refused", error.to_string())),
+        Ok(Err(error)) => Err(Problem::new("unreachable", error.to_string())),
+        Err(_) => Err(Problem::new("unreachable", "No answer")),
+    }
+}
+
+async fn connect(to: &Connection) -> Result<Connected, Problem> {
+    let mut pairing = BASE64_STANDARD.decode(&to.pairing).ok().and_then(|p| RpPairingFile::from_bytes(&p).ok()).ok_or_else(|| Problem::new("notPaired", "The pairing can't be read"))?;
+    let mut address: SocketAddr = format!("{}:{}", to.address, to.port).parse().map_err(|_| Problem::new("unreachable", "Bad address"))?;
+    let stream = dial(address).await?;
+    let failed = Problem::during("connection");
+
+    let mut client = RemotePairingClient::new(RpPairingSocket::new(stream), NAME);
+    // Something else can have this port, and then it never answers.
+    timeout(Duration::from_secs(10), client.attempt_pair_verify()).await.map_err(|_| Problem::new("refused", "Something else answered"))?.map_err(&failed)?;
+    // The library would pair again by itself, but that takes someone who knows that it's coming.
+    timeout(Duration::from_secs(15), client.validate_pairing(&mut pairing)).await.map_err(|_| Problem::new("connection", "No answer"))?.map_err(Problem::during("notPaired"))?;
+
+    address.set_port(client.create_tcp_listener().await.map_err(&failed)?);
+    let tunnel = timeout(Duration::from_secs(20), connect_tls_psk_tunnel_native(dial(address).await?, client.encryption_key())).await.map_err(|_| Problem::new("connection", "No answer"))?.map_err(&failed)?;
+    let parse = |text: &str| text.parse().map_err(|_| Problem::new("connection", "Bad tunnel address"));
+    let (mine, theirs) = (parse(&tunnel.info.client_address)?, parse(&tunnel.info.server_address)?);
+    let (mtu, port) = (tunnel.info.mtu as usize, tunnel.info.server_rsd_port);
+    let mut adapter = Adapter::new(Box::new(tunnel.into_inner()), mine, theirs);
+    adapter.set_mss(mtu.clamp(1280, 8192) - 60);
+    let mut adapter = adapter.to_async_handle();
+    let stream = adapter.connect(port).await.map_err(|e| Problem::new("connection", e.to_string()))?;
+    let handshake = RsdHandshake::new(stream).await.map_err(&failed)?;
+    Ok(Connected { adapter, handshake })
+}
+
+// MARK: What's there
+
+#[derive(Serialize)]
+pub struct Device {
+    udid: Option<String>,
+    version: Option<String>,
+    apps: Vec<App>,
+}
+
+#[derive(Serialize)]
+struct App {
+    id: String,
+    name: String,
+    version: String,
+    /// Who it's signed by, such as `Apple Development: Robin (ABCDE12345)`.
+    signer: Option<String>,
+}
+
+fn app(id: &str, info: &plist::Value) -> App {
+    let text = |key: &str| info.as_dictionary().and_then(|i| i.get(key)).and_then(|v| v.as_string()).map(str::to_string);
+    App { id: id.into(), name: text("CFBundleDisplayName").or(text("CFBundleName")).unwrap_or_else(|| id.into()), version: text("CFBundleShortVersionString").unwrap_or_default(), signer: text("SignerIdentity") }
+}
+
+pub async fn look(request: Connection) -> Result<Device, Problem> {
+    let Connected { mut adapter, mut handshake } = connect(&request).await?;
+    let failed = Problem::during("connection");
+    let mut client = InstallationProxyClient::connect_rsd(&mut adapter, &mut handshake).await.map_err(&failed)?;
+    let apps = client.get_apps(Some("User"), None).await.map_err(&failed)?;
+    let text = |key: &str| handshake.properties.get(key).and_then(|v| v.as_string()).map(str::to_string);
+    Ok(Device { udid: text("UniqueDeviceID"), version: text("OSVersion"), apps: apps.iter().map(|(id, info)| app(id, info)).collect() })
+}
+
+// MARK: Installing
+
+#[derive(Deserialize)]
+pub struct Install {
+    id: String,
+    #[serde(flatten)]
+    connection: Connection,
+    /// The signed `.app` folder.
+    path: String,
+}
+
+#[derive(Serialize)]
+pub struct Installed {}
+
+pub async fn install(request: Install, teller: Teller) -> Result<Installed, Problem> {
+    stoppable(&request.id, async {
+        let Connected { mut adapter, mut handshake } = connect(&request.connection).await?;
+        teller.tell(json!({ "kind": "progress", "percent": 0 }));
+        let last = std::sync::atomic::AtomicU64::new(0);
+        install_app_rsd(&mut adapter, &mut handshake, Path::new(&request.path), |percent| {
+            // It says so for every megabyte, whether anything has changed or not.
+            if last.swap(percent, std::sync::atomic::Ordering::Relaxed) != percent {
+                teller.tell(json!({ "kind": "progress", "percent": percent }));
+            }
+        })
+        .await
+        .map_err(|report| Problem { kind: "install".into(), ..reason(report) })?;
+        Ok(Installed {})
+    })
+    .await
+}
+
+/// iOS says why it won't take an app, somewhere inside the report.
+fn reason(report: rootcause::Report) -> Problem {
+    for node in report.iter_reports() {
+        if let Some(isideload::SideloadError::IdeviceError(error)) = node.downcast_current_context() {
+            return Problem::new("install", error.to_string());
+        }
+    }
+    report.into()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::ffi::{CStr, c_char, c_void};
+    use std::sync::Mutex;
+
+    /// The code that was shown, typed in by the other side.
+    static CODE: Mutex<Option<(u16, Option<String>)>> = Mutex::new(None);
+
+    extern "C" fn hear(_: *mut c_void, text: *const c_char) {
+        let event: serde_json::Value = serde_json::from_str(unsafe { CStr::from_ptr(text) }.to_str().unwrap()).unwrap();
+        let mut code = CODE.lock().unwrap();
+        match event["kind"].as_str().unwrap() {
+            "listening" => {
+                assert_eq!(event["records"]["name"], "Pinion");
+                *code = Some((event["port"].as_u64().unwrap() as u16, None));
+            }
+            "code" => code.as_mut().unwrap().1 = event["code"].as_str().map(str::to_string),
+            _ => {}
+        }
+    }
+
+    #[test]
+    fn refuses_what_is_not_there() {
+        crate::RUNTIME.block_on(async {
+            let pairing = BASE64_STANDARD.encode(RpPairingFile::generate(NAME).to_bytes());
+            let to = |pairing: &str, port| Connection { pairing: pairing.into(), address: "127.0.0.1".into(), port };
+            assert_eq!(connect(&to("nonsense", 1)).await.err().unwrap().kind, "notPaired");
+            assert_eq!(connect(&to(&pairing, 1)).await.err().unwrap().kind, "refused");
+        });
+    }
+
+    #[test]
+    fn waits_for_an_iphone_until_it_is_stopped() {
+        let teller = Teller(Some(hear), crate::Context(std::ptr::null_mut()));
+        crate::RUNTIME.block_on(async {
+            let work = tokio::spawn(pair(Pair { id: "test".into(), pairing: None, key: None }, teller));
+            while CODE.lock().unwrap().is_none() { tokio::time::sleep(Duration::from_millis(20)).await }
+            let port = CODE.lock().unwrap().as_ref().unwrap().0;
+            // Someone who has nothing to say doesn't end it.
+            drop(TcpStream::connect(("127.0.0.1", port)).await.unwrap());
+            tokio::time::sleep(Duration::from_millis(200)).await;
+            assert!(!work.is_finished());
+            let id = std::ffi::CString::new("test").unwrap();
+            unsafe { crate::pinion_cancel(id.as_ptr()) };
+            assert_eq!(work.await.unwrap().err().unwrap().kind, "cancelled");
+        });
+    }
+}

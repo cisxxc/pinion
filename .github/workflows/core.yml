@@ -1,0 +1,39 @@
+name: Core
+
+# Builds the Rust part of Pinion. Only needed when something in Core changes, so that publishing doesn't have to wait for it.
+# Afterwards, put the version and the checksum from the log into scripts/get-core.sh.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The number for this build, such as 2
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: cd Core && cargo test --locked
+
+  build:
+    needs: test
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          command -v rustup > /dev/null || curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
+          [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+          rustup target add aarch64-apple-ios
+          scripts/build-core.sh "$PWD/PinionCore.zip"
+          gh release create "core-$VERSION" PinionCore.zip --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title "Core $VERSION" --notes "A part that Pinion is built with. There's nothing to install here."
