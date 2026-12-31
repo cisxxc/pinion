@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.7",
+          "buildVersion": "1",
+          "date": "2026-12-31T01:28:22Z",
+          "localizedDescription": "- Reminders a month, a week and a day before a certificate ends\n- Tells you if Apple revokes a certificate\n- A Notifications page in Settings: send a test, and see each background check and what came of it\n- An update you couldn't be told about is tried again, instead of being forgotten\n- Fixes certificates seeming to be missing after a background check while the iPhone was locked",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.7/Pinion.ipa",
+          "size": 2201034,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.6",
           "buildVersion": "1",
           "date": "2026-12-31T00:30:27Z",
