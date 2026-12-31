@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.16.0",
+          "buildVersion": "1",
+          "date": "2026-12-31T16:47:38Z",
+          "localizedDescription": "Sign in with an Apple Account, free ones included. This is new and still being tested, so please say if something doesn't work.\n\n• No certificate file needed: Settings › Apple Account gets one from Apple by itself. Free accounts can have three apps at a time, for a week each.\n• Takes three steps once: pair the iPhone with Pinion, sign in, and add Pinion to the free WireGuard app.\n• Shows how many of the three places are taken, and how many app IDs are left this week.\n• Reminds you two days before a free app's week is over, and again on the last day.\n• Send to LiveContainer, for more than three apps, and Give to LiveContainer for your certificate.\n• Recognises free certificates that you add as a file.\n• Apps keep the keychain groups they share with others from the same team.\n\nIf you use a paid certificate, nothing changes. Pinion is about 6 MB bigger to download.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.16.0/Pinion.ipa",
+          "size": 8563946,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.15.0",
           "buildVersion": "1",
           "date": "2026-12-31T15:07:26Z",
@@ -129,7 +138,7 @@
         "entitlements": [],
         "privacy": {
           "NSFaceIDUsageDescription": "Keeps your certificates and backups to yourself.",
-          "NSLocalNetworkUsageDescription": "Lets you add sources that are on your own network."
+          "NSLocalNetworkUsageDescription": "Lets you add sources that are on your own network, and pair Pinion with this iPhone."
         }
       }
     }
