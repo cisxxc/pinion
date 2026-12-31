@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.16.2",
+          "buildVersion": "1",
+          "date": "2026-12-31T19:11:34Z",
+          "localizedDescription": "A fix for free accounts, where Pinion could close in the middle of an install.\n\n• Installs with a free account have far more room to work in. Running out of it is the likely reason that Pinion closed.\n• If Pinion does close during an install, it says so the next time you open it. Settings › Last Install then shows how far it got, and why, once iOS has passed that on.\n• Warns you before replacing a certificate if Pinion itself was signed with the same account.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.16.2/Pinion.ipa",
+          "size": 8613491,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.16.1",
           "buildVersion": "1",
           "date": "2026-12-31T18:17:38Z",
