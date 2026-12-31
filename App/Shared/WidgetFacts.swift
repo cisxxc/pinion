@@ -15,9 +15,9 @@ struct WidgetFacts: Codable, Equatable {
     var green: Double
     var blue: Double
 
-    private static let query = [
-        kSecClass: kSecClassGenericPassword, kSecAttrService: "Pinion.widget", kSecAttrAccount: "facts",
-    ] as [CFString: Any]
+    private static var query: [CFString: Any] {
+        [kSecClass: kSecClassGenericPassword, kSecAttrService: "Pinion.widget", kSecAttrAccount: "facts"]
+    }
 
     static func read() -> WidgetFacts? {
         var result: CFTypeRef?
