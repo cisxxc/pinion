@@ -2,7 +2,7 @@
 # Makes what the readme shows: recordings and pictures of Pinion with made-up apps, and timings with real ones.
 # Needs a Mac with Xcode. The recordings still have to be turned into GIFs, which scripts/readme-media.py does.
 #
-# usage: scripts/tour.sh <folder to put them in>
+# usage: scripts/tour.sh <folder to put them in>       (with ONLY=1, just the update)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p "$1"; out=$(cd "$1" && pwd)
@@ -105,6 +105,7 @@ done
 xcrun simctl launch --console-pty --terminate-running-process "$device" $id --self-check > /dev/null || true
 xcrun simctl keychain "$device" add-root-cert "$documents/authority.cer"
 
+if [ -z "${ONLY:-}" ]; then
 echo "== timings"
 mkdir -p "$documents/bench"
 for app in khcrysalis/Feather/2.10.1/Feather.ipa ${BENCH:-}; do
@@ -117,6 +118,7 @@ done
 xcrun simctl launch --console-pty --terminate-running-process "$device" $id --bench > /dev/null || true
 { sysctl -n machdep.cpu.brand_string hw.ncpu; cat "$documents/bench.txt"; echo; } | tee "$out/bench.txt"
 rm -rf "$documents/bench"
+fi
 
 record() {
     xcrun simctl io "$device" recordVideo --codec h264 --force "$out/$1.mp4" 2> "$work/recorder" &
@@ -138,9 +140,12 @@ run_test() {
 }
 echo "== recordings"
 failed=0
-record onboarding testOnboarding || failed=1
+[ -n "${ONLY:-}" ] || record onboarding testOnboarding || failed=1
 run_test testAllowNotifications || failed=1
 record update testUpdate || failed=1
+cat "$documents/update.txt" || true; echo
+ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -5
+[ -z "${ONLY:-}" ] || { grep -iE "notif|banner|available" "$work/test" | head -20; exit $failed; }
 record appearance testAppearance || failed=1
 
 echo "== pictures"

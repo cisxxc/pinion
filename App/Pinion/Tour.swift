@@ -4,6 +4,7 @@ import PinionInstall
 import PinionSigner
 import PinionSources
 import UIKit
+import UserNotifications
 
 /// Sets Pinion up with made-up apps, for the pictures in the readme. scripts/tour.sh records it.
 enum Tour {
@@ -77,11 +78,21 @@ enum Tour {
     @MainActor static func leftTheApp(_ model: AppModel) {
         guard isOn, arguments.contains("update") else { return }
         let task = UIApplication.shared.beginBackgroundTask()
+        var lines: [String] = []
+        func note(_ line: String) {
+            lines.append("\(Date.now.formatted(date: .omitted, time: .standard)) \(line)")
+            try? Data(lines.joined(separator: "\n").utf8).write(to: URL.documentsDirectory.appendingPathComponent("update.txt"))
+        }
         Task {
+            note("left, with \(UIApplication.shared.backgroundTimeRemaining) s")
             let web = URL.documentsDirectory.appendingPathComponent("web")
             try? Data(contentsOf: web.appendingPathComponent("later.json")).write(to: web.appendingPathComponent("apps.json"))
             try? await Task.sleep(for: .seconds(1.5))
+            note("checking")
             await model.checkInBackground()
+            let settings = await UNUserNotificationCenter.current().notificationSettings()
+            let shown = await UNUserNotificationCenter.current().deliveredNotifications().map(\.request.content.title)
+            note("found \(model.updates.map(\.version.version)), state \(UIApplication.shared.applicationState.rawValue), allowed \(settings.authorizationStatus.rawValue), alerts \(settings.alertSetting.rawValue) \(settings.alertStyle.rawValue), delivered \(shown)")
             UIApplication.shared.endBackgroundTask(task)
         }
     }

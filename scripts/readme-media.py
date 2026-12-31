@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turns what scripts/tour.sh recorded into the GIFs and pictures in the readme. Needs ffmpeg and Pillow.
 
-usage: scripts/readme-media.py <folder from tour.sh> <docs folder>
+usage: scripts/readme-media.py <folder from tour.sh> docs      (from the top of the repository)
 """
 import os, subprocess, sys
 from PIL import Image, ImageDraw
@@ -31,6 +31,8 @@ def screens(names, look, width=420, gap=36):
     return sheet
 
 for look in ("light", "dark"):
+    icon = Image.open(f"App/Pinion/Assets.xcassets/AppIcon.appiconset/{look}.png").resize((256, 256), Image.LANCZOS)
+    rounded(icon, 58).save(f"{target}/icon-{look}.png", optimize=True)
     screens(["library", "signing", "source", "mods"], look).quantize(255, method=Image.Quantize.FASTOCTREE).save(f"{target}/screens-{look}.png", optimize=True)
 for name in ("onboarding", "update", "appearance"):
     start, end = map(float, open(f"{source}/{name}.txt").read().split())

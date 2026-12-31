@@ -1,0 +1,56 @@
+# Working on Pinion
+
+You need a Mac with Xcode 27. Open `App/Pinion.xcodeproj`, choose your team under **Signing & Capabilities**, and run it on your iPhone. A free Apple account is enough for that.
+
+To sign on the Mac instead, without the app:
+
+```bash
+swift run -c release pinion sign --ipa App.ipa --p12 cert.p12 --profile cert.mobileprovision --out Signed.ipa
+unzip -q Signed.ipa -d Signed
+xcrun devicectl device install app --device "<your iPhone's name>" Signed/Payload/*.app
+```
+
+## How it's laid out
+
+| Folder | What it does |
+| --- | --- |
+| `Sources/PinionArchive` | Unpacks IPAs and hashes files on the way, and serves an app as an IPA without writing one |
+| `Sources/PinionSigner` | Reads binaries, certificates and profiles, and writes signatures |
+| `Sources/PinionInstall` | The local certificate and the server that hands apps to iOS |
+| `Sources/PinionSources` | Reads sources and GitHub releases, compares versions and finds updates |
+| `Sources/PinionBackup` | Encrypts backups with a password |
+| `Sources/pinion` | A command line tool, for testing on a Mac |
+| `App` | The iPhone app, and the file picker fix it adds to other apps |
+| `design` | The script that draws the app icons |
+
+It depends on Apple's [swift-asn1](https://github.com/apple/swift-asn1), and has copies of ElleKit and of the decoder from [zstd](https://github.com/facebook/zstd). On Linux, the tests also use [swift-crypto](https://github.com/apple/swift-crypto).
+
+## Checks
+
+```bash
+swift test
+KEEP=/tmp/pinion scripts/check-signature.sh   # signs an app and has Apple's codesign check it
+scripts/check-app.sh /tmp/pinion              # runs the app in a simulator: mods, updates, and a full backup and restore
+```
+
+GitHub runs all of these when code reaches `main`, and builds an unsigned `Pinion.ipa`.
+
+## Releasing
+
+Change `MARKETING_VERSION`, wait for **Check** to pass on `main`, and run **Actions › Release**. It publishes the IPA from that check and adds it to `source.json`, which is Pinion's own source.
+
+## The pictures in the readme
+
+`scripts/tour.sh` taps through Pinion in a simulator while recording it, and times it with real apps. `scripts/readme-media.py` turns that into what's in this folder. **Actions › Tour** does the first part on GitHub's Mac. The apps shown are made up.
+
+## How some of it works
+
+- **Signing:** all in Swift. Files are hashed while they're unpacked, and never twice. The signed app is handed over straight from its folder, without packing an IPA first.
+- **Installing:** iOS fetches the app from a small server inside Pinion. It only trusts servers with a certificate, so Pinion makes one on the phone. It only works for `localhost`, and its key stays in the keychain.
+- **Mods:** everything a mod uses is pointed at the app's own `Frameworks` folder. Mods that change methods get [ElleKit](https://github.com/tealbathingsuit/ellekit), which `scripts/build-ellekit.sh` builds from its source.
+- **Backups:** AES-GCM, with a key made from the password by 600,000 rounds of PBKDF2.
+
+## Limits for now
+
+- RSA certificates only, which is what Apple issues for iPhone apps
+- Apps under 4 GB
