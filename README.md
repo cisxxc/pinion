@@ -14,7 +14,7 @@ No computer. No ads. Nothing to buy.
 ![iOS 27 or later](https://img.shields.io/badge/iOS-27%2B-9169CC)
 [![GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-9169CC)](LICENSE)
 
-[**Download**](https://github.com/cisxxc/pinion/releases/latest) · [**Get going**](#get-going) · [**How fast is it?**](#how-fast-is-it) · [**Source**](#follow-pinion)
+[**Download**](https://github.com/cisxxc/pinion/releases/latest) · [**Get going**](#get-going) · [**What it does**](#what-it-does) · [**How fast is it?**](#how-fast-is-it) · [**Source**](#follow-pinion)
 
 <br>
 
@@ -32,10 +32,11 @@ No computer. No ads. Nothing to buy.
 <img src="docs/onboarding.gif" width="280" alt="Adding a certificate and its profile, then an app, which is ready to sign">
 
 **1 · Bring a certificate**<br>
-Any Apple developer certificate works: a `.p12` file and its `.mobileprovision`.
+Any Apple developer certificate works: a `.p12` file and its `.mobileprovision`. Pinion doesn't come with one.
 
 **2 · Sign Pinion itself, this one time**<br>
-Download [`Pinion.ipa`](https://github.com/cisxxc/pinion/releases/latest) and use whichever signer you have now. From then on, Pinion updates itself.
+Download [`Pinion.ipa`](https://github.com/cisxxc/pinion/releases/latest) and use whichever signer you have now. From then on, Pinion updates itself.<br>
+Once it's running, sign it again with itself under **Settings › Certificates › Sign Apps Again**, so that its widget works.
 
 **3 · Follow the two steps on its first screen**<br>
 Add your certificate, then allow local installs, so that iOS accepts apps from Pinion.
@@ -47,12 +48,66 @@ Then tap **Sign and Install**. That's all there is to it.
 
 ## Updates find you
 
-**A new version comes out. You get one notification. Tap it, then tap Update.**
+**A new version comes out. Pinion downloads it on Wi-Fi and tells you. All that's left is to tap Install.**
 
 Follow any AltStore-style source, or a **GitHub project** straight from its releases.<br>
 Each update keeps the name, icon, certificate, options and mods you chose. **Update All** installs them one after the other.
 
-<sub>iOS decides when Pinion can check in the background, and stops if you swipe it away in the app switcher.</sub>
+If an update can suddenly ask for something new, such as your camera, it waits until you've seen that.<br>
+And if you don't like it, **go back** to the version before.
+
+<sub>iOS decides when Pinion can check in the background, and stops if you swipe it away in the app switcher. It asks you about every install, and no app can change that.</sub>
+
+<br>
+
+## What it does
+
+### Signing
+
+| | |
+| :-: | :-: |
+| **Checks first** | Finds encrypted apps, expired certificates and lost permissions before signing |
+| **Look inside** | See an app's mods, extensions and permissions, and leave out what you don't want |
+| **Options that matter** | Liquid Glass, dark mode, Files, 120 Hz, Game Mode and more, shown only where they change something |
+| **Defaults and presets** | Choose how new apps start, and save sets of your own, for games for example |
+| **Name and icon** | Give any app a different one. They stay through updates |
+| **Two accounts?** | Duplicate an app. Both copies get its updates |
+| **PPQ protection** | New apps get a bundle ID that isn't in the App Store, if your profile lets Apple look |
+| **Export** | Save a signed IPA, to install in another way |
+
+### Certificates
+
+| | |
+| :-: | :-: |
+| **As many as you like** | Each with the days it has left, and a reminder before it ends |
+| **New certificate?** | Sign everything you've installed again, in one go |
+| **Several profiles** | Each app and extension gets the one that fits it best |
+| **Revoked?** | Pinion asks Apple, and tells you |
+| **File picker fix** | Lets apps open your files, even with a profile made for another app |
+| **Face ID** | Keeps certificates and backups to yourself |
+
+### Mods
+
+| | |
+| :-: | :-: |
+| **Any kind** | `.dylib`, `.deb` and `.zip` files, in the apps you choose |
+| **From GitHub** | Follow a mod's project, and it updates itself |
+| **Kept in place** | Added again with every update of the app |
+
+<sub>A mod can see everything its app can, passwords included. Only add ones you trust, and only sign apps you're allowed to.</sub>
+
+### Around your iPhone
+
+| | |
+| :-: | :-: |
+| **Widget** | Days left and updates, on the Home or Lock Screen |
+| **Live Activities** | Downloads and installs in the Dynamic Island |
+| **Shortcuts** | Check for updates, or update everything |
+| **Backups** | Everything in one encrypted file, or just your settings to share |
+| **Storage and history** | What takes up space, and what you installed when |
+| **Nine languages** | English, العربية, Deutsch, Español, Français, 日本語, Português, Русский, 简体中文 |
+
+**Private.** No accounts and no tracking. Certificates only leave your phone in a backup you make yourself.
 
 <br>
 
@@ -76,39 +131,6 @@ Downloading the app, and the time iOS takes to install what it's given, come on 
 <img src="docs/appearance.gif" width="280" alt="Changing the accent colour, then switching to dark mode">
 
 Pick any accent colour, light or dark mode, and one of three icons.
-
-<br>
-
-## And the rest
-
-| | |
-| :-: | :-: |
-| **New certificate?** | Sign everything you've installed again, in one go |
-| **Second thoughts** | Go back to the version before an update |
-| **Your own icons** | Give any app a different name and icon |
-| **Two accounts?** | Duplicate an app, and both copies get its updates |
-| **Your defaults** | Choose the options that new apps start with |
-| **More options** | Liquid Glass on or off, dark mode, Files, 120 Hz, Game Mode and more, where the app can use them |
-| **Look inside** | See an app's mods, extensions and permissions, and leave out what you don't want |
-| **What's changed** | Pinion stops an update that can ask for something new, until you've seen it |
-| **Ready and waiting** | Updates download ahead on Wi-Fi, so you only tap Install |
-| **PPQ protection** | New apps get a bundle ID Apple doesn't know, if your profile lets Apple look |
-| **Live Activities** | Downloads and installs on the Lock Screen and in the Dynamic Island |
-| **Shortcuts** | Check for updates, or update everything |
-| **Mods** | Add `.dylib`, `.deb` or `.zip` files, and choose the apps they go into. They can update themselves from GitHub |
-| **Widget** | How long your certificate lasts and what there is to update, on the Home or Lock Screen |
-| **Presets** | Your own sets of options, for games or modded apps for example |
-| **Several profiles** | Each app and extension gets the one that fits it best |
-| **Export** | Save a signed IPA to install in another way |
-| **Face ID** | Keeps certificates and backups to yourself |
-| **Nine languages** | English, العربية, Deutsch, Español, Français, 日本語, Português, Русский and 简体中文 |
-| **Checks first** | Finds encrypted apps, expired certificates and lost permissions before signing |
-| **Several certificates** | Each with the days it has left, and a reminder before it ends |
-| **Backups** | Everything in one encrypted file, or just your settings to share |
-| **File picker fix** | Lets apps open your files, even with a profile made for another app |
-| **Private** | No accounts, no tracking. Certificates never leave your phone |
-
-<sub>A mod can see everything its app can, passwords included. Only add ones you trust, and only sign apps you're allowed to.</sub>
 
 <br>
 
@@ -139,7 +161,13 @@ Put these on a website. Pinion shows what it is and where it's from before it ge
 ## If something's wrong
 
 **Pinion won't install after an update**<br>
-Open it in the library, turn on **Remove Extensions**, and try again. That leaves out Live Activities, which some profiles don't allow.
+Open it in the library, turn on **Remove Extensions**, and try again. That leaves out the widget and Live Activities, which some profiles don't allow.
+
+**The widget stays empty**<br>
+Sign Pinion again with itself: **Settings › Certificates › Sign Apps Again**.
+
+**An app crashes after you changed its options**<br>
+Open it in the library, undo what you changed under **More Options** or **Look Inside**, and install it again. Its data stays.
 
 **iOS asks to install, but the app never appears**<br>
 Turn on **Compatible Installs** in Settings, and try again.
@@ -148,7 +176,13 @@ Turn on **Compatible Installs** in Settings, and try again.
 With a development certificate, turn on **Developer Mode** under Settings › Privacy & Security.
 
 **Anything else**<br>
-[Open an issue](https://github.com/cisxxc/pinion/issues) with the log from **Settings › Last Install**. It has no passwords or keys in it.
+[Open an issue](https://github.com/cisxxc/pinion/issues) with **Settings › Install History**, or the log from **Settings › Last Install**. Neither has passwords or keys in it, but they do name your apps and certificate.
+
+<br>
+
+## Help translate
+
+The translations haven't been checked by native speakers yet. If something reads oddly, [say so](https://github.com/cisxxc/pinion/issues), or change it in [`Localizable.xcstrings`](App/Shared/Localizable.xcstrings).
 
 <br>
 

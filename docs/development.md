@@ -39,11 +39,14 @@ GitHub only runs the first of these, and only publishes if it passes. Run the ot
 
 Change `MARKETING_VERSION`, push to `main`, and run **Actions › Publish** with a few words about what's new. It runs the tests, builds an unsigned `Pinion.ipa`, releases it, and adds it to `source.json`, which is Pinion's own source.
 
+Its log also lists text in the app that has no translation, under *pieces of text*. Translations are in `App/Shared/Localizable.xcstrings`.
+
 ## How some of it works
 
 - **Signing:** all in Swift. Files are hashed while they're unpacked, and never twice. The signed app is handed over straight from its folder, without packing an IPA first.
 - **Installing:** iOS fetches the app from a small server inside Pinion. It only trusts servers with a certificate, so Pinion makes one on the phone. It only works for `localhost`, and its key stays in the keychain.
 - **Mods:** everything a mod uses is pointed at the app's own `Frameworks` folder. Mods that change methods get [ElleKit](https://github.com/tealbathingsuit/ellekit), which `scripts/build-ellekit.sh` builds from its source.
+- **Widget:** the app leaves what it shows in the keychain. An extension that Pinion signs can read its app's, whatever the profile allows, unlike an app group.
 - **Backups:** AES-GCM, with a key made from the password by 600,000 rounds of PBKDF2.
 
 ## Limits for now
