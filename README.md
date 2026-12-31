@@ -59,7 +59,7 @@ And if you don't like it, **go back** to the version before.
 <table>
 <tr>
 <td align="center" valign="top" width="33%"><br><img src="docs/features/sign.svg" width="56" alt=""><br><br><b>Sign</b><br>Pick an app, tap once. Change its name, icon and options if you like.<br><br></td>
-<td align="center" valign="top" width="33%"><br><img src="docs/features/updates.svg" width="56" alt=""><br><br><b>Update</b><br>New versions arrive by themselves and keep everything you set.<br><br></td>
+<td align="center" valign="top" width="33%"><br><img src="docs/features/updates.svg" width="56" alt=""><br><br><b>Update</b><br>See what changes first, even before downloading. Everything you set stays.<br><br></td>
 <td align="center" valign="top" width="33%"><br><img src="docs/features/mods.svg" width="56" alt=""><br><br><b>Mod</b><br>Add tweaks to any app. They stay through every update.<br><br></td>
 </tr>
 <tr>
@@ -79,17 +79,22 @@ And if you don't like it, **go back** to the version before.
 **Signing**<br>
 Checks for problems before it starts · Shows what's inside an app, and leaves out what you don't want<br>
 Liquid Glass, dark mode, Files, 120 Hz, Game Mode and more · Defaults and presets<br>
-Duplicates for a second account · PPQ protection · Exports signed IPAs
+Duplicates for a second account · PPQ protection · Removes the provisioning file if an app looks for it<br>
+Exports signed IPAs, one or many at once
 
 **Certificates**<br>
 As many as you like, with several profiles each · Reminders before they end · Checks with Apple whether they're revoked<br>
 Signs everything again with a new one · File picker fix · Face ID
 
+**Library and sources**<br>
+Sort, pin and group your apps · Sign, update, export or delete several at once<br>
+Shows new permissions and trackers before you download an update · Finds sources that broke, moved or went quiet
+
 **Mods**<br>
 `.dylib`, `.deb` and `.zip` files · Updates from GitHub · Go back to the version before
 
 **Around your iPhone**<br>
-Widget and Live Activities · Shortcuts · Weekly encrypted backups · Storage and install history<br>
+Share a link to Pinion from any app · Widget and Live Activities · Shortcuts · Weekly encrypted backups · Storage and install history<br>
 English, العربية, Deutsch, Español, Français, 日本語, Português, Русский and 简体中文
 
 </details>
@@ -112,7 +117,7 @@ Type a name, such as `LiveContainer`. If you know the project, type `owner/proje
 **3 · Tap the project**<br>
 Its app is there with its icon, what it does and what's new. Tap **Get**, and you'll hear about every new release.
 
-<sub>It works for projects that put an `.ipa` or `.tipa` file in their releases. For test versions, turn on **Include Pre-releases** before you add it.</sub>
+<sub>In Safari, you can also share a project’s page straight to Pinion. It works for projects that put an `.ipa` or `.tipa` file in their releases. For test versions, turn on **Include Pre-releases** before you add it.</sub>
 
 <br>
 

@@ -20,6 +20,9 @@ final class SourceStore {
     private var loading: Task<Void, Never>?
 
     private static let key = "sources"
+    private static let healthKey = "sourceHealth"
+    /// By address, and only for sources with something to say about them.
+    private(set) var health: [String: SourceHealth] = UserDefaults.standard.data(forKey: SourceStore.healthKey).flatMap { try? JSONDecoder().decode([String: SourceHealth].self, from: $0) } ?? [:]
 
     init() {
         all = (UserDefaults.standard.stringArray(forKey: Self.key) ?? []).compactMap(URL.init).map { SavedSource(url: $0) }
@@ -95,6 +98,27 @@ final class SourceStore {
         save()
         try? FileManager.default.removeItem(at: Self.file(for: url))
         ProjectDetails.forget(at: Self.base(for: url))
+        setHealth(nil, of: url)
+    }
+
+    func note(_ url: URL, _ change: (inout SourceHealth) -> Void) {
+        guard self[url] != nil else { return }
+        var one = health[url.absoluteString] ?? SourceHealth()
+        change(&one)
+        setHealth(one.isEmpty ? nil : one, of: url)
+    }
+
+    private func setHealth(_ one: SourceHealth?, of url: URL) {
+        guard health[url.absoluteString] != one else { return }
+        health[url.absoluteString] = one
+        UserDefaults.standard.set(try? JSONEncoder().encode(health), forKey: Self.healthKey)
+    }
+
+    /// Puts a source's new address where the old one was.
+    func replace(_ old: URL, with new: URL, _ feed: SourceFeed) {
+        guard let index = all.firstIndex(where: { $0.url == old }) else { return }
+        if self[new] == nil { all.insert(SavedSource(url: new, feed: feed), at: index) }
+        remove(old)
     }
 
     func move(from: IndexSet, to: Int) {
@@ -112,26 +136,39 @@ final class SourceStore {
         isRefreshing = true
         defer { isRefreshing = false }
         lastRefresh = .now
+        var worked: [(URL, SourceAddress?)] = [], failed: [(URL, any Error)] = []
         await withTaskGroup { group in
             for url in all.map(\.url) {
-                group.addTask { () -> (URL, Result<SourceFeed, any Error>) in
+                group.addTask { () -> (URL, Result<(SourceFeed, SourceAddress?), any Error>) in
                     do {
                         guard let address = SourceAddress(url.absoluteString) else { throw SourceError(String(localized: "This address can’t be used.")) }
-                        return (url, .success(try await Self.fetch(address)))
+                        return (url, .success(try await Self.load(address)))
                     } catch {
                         return (url, .failure(error))
                     }
                 }
             }
             for await (url, result) in group {
+                switch result {
+                case .success((_, let moved)): worked.append((url, moved))
+                case .failure(let error): failed.append((url, error))
+                }
                 change(url) {
                     switch result {
-                    case .success(let feed): ($0.feed, $0.problem) = (feed, nil)
+                    case .success((let feed, _)): ($0.feed, $0.problem) = (feed, nil)
                     // What it said last time is still worth having.
                     case .failure(let error): $0.problem = error.said
                     }
                 }
             }
+        }
+        for (url, moved) in worked { note(url) { ($0.failingSince, $0.movedTo) = (nil, moved?.url.absoluteString) } }
+        for (url, error) in failed {
+            // Without a connection nothing works, and that says nothing about a source.
+            let offline: [URLError.Code] = [.notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .internationalRoamingOff, .timedOut]
+            let isOffline = worked.isEmpty && (error as? URLError).map { offline.contains($0.code) } ?? false
+            guard !isOffline, !(error is SourceBusy), !(error is CancellationError), (error as? URLError)?.code != .cancelled else { continue }
+            note(url) { $0.failingSince = $0.failingSince ?? .now }
         }
     }
 
@@ -141,15 +178,19 @@ final class SourceStore {
 
     private func save() { UserDefaults.standard.set(all.map(\.url.absoluteString), forKey: Self.key) }
 
+    nonisolated static func fetch(_ address: SourceAddress) async throws -> SourceFeed { try await load(address).0 }
+
+    /// - Returns: Also where the source has moved to, if the server says that it has.
     @concurrent
-    nonisolated static func fetch(_ address: SourceAddress) async throws -> SourceFeed {
+    private nonisolated static func load(_ address: SourceAddress) async throws -> (SourceFeed, SourceAddress?) {
         let token = GitHubAccess.token
         var request = address.request(token: token)
         request.cachePolicy = .reloadRevalidatingCacheData
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let watcher = RedirectWatcher()
+        let (data, response) = try await URLSession.shared.data(for: request, delegate: watcher)
         if let status = (response as? HTTPURLResponse)?.statusCode, !(200..<300).contains(status) {
             if case .gitHub = address, status == 403 || status == 429 {
-                throw SourceError(token == nil ? String(localized: "GitHub only allows 60 checks an hour. Try again later, or add a token in Settings.") : String(localized: "GitHub doesn’t allow this right now. Check your token in Settings."))
+                throw SourceBusy(errorDescription: token == nil ? String(localized: "GitHub only allows 60 checks an hour. Try again later, or add a token in Settings.") : String(localized: "GitHub doesn’t allow this right now. Check your token in Settings."))
             }
             if status == 404, request.url?.host()?.hasSuffix("github.com") == true || request.url?.host() == "raw.githubusercontent.com" {
                 throw SourceError(String(localized: "There’s nothing at this address, or it’s private."))
@@ -160,7 +201,25 @@ final class SourceStore {
         let file = file(for: address.url)
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: file, options: .atomic)
-        return await ProjectDetails.complete(feed, from: address, at: base(for: address.url))
+        let moved = await newAddress(of: address, watcher.destination)
+        return (await ProjectDetails.complete(feed, from: address, at: base(for: address.url)), moved)
+    }
+
+    private nonisolated static func newAddress(of old: SourceAddress, _ destination: URL?) async -> SourceAddress? {
+        guard let destination else { return nil }
+        if case .gitHub(let owner, let repository, let early) = old {
+            // The API only gives a number for it.
+            guard
+                let (data, _) = try? await URLSession.shared.data(for: GitHub.about(owner: owner, repository: repository, token: GitHubAccess.token)),
+                let name = GitHub.name(in: data)?.split(separator: "/").map(String.init), name.count == 2,
+                name[0].lowercased() != owner.lowercased() || name[1].lowercased() != repository.lowercased()
+            else { return nil }
+            return .gitHub(owner: name[0], repository: name[1], early: early)
+        }
+        func plain(_ url: URL) -> String { url.absoluteString.hasSuffix("/") ? String(url.absoluteString.dropLast()) : url.absoluteString }
+        // Private files come through the API, and leaving encryption behind isn't a move worth making.
+        guard case .feed(let url) = old, destination.scheme == "https", destination.host() != "api.github.com", plain(destination) != plain(url) else { return nil }
+        return SourceAddress(destination.absoluteString)
     }
 
     private nonisolated static func file(for url: URL) -> URL { base(for: url).appendingPathExtension("json") }

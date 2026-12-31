@@ -1008,6 +1008,59 @@
     }
    }
   },
+  "%lld Selected": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم تحديد %lld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld ausgewählt"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld seleccionadas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld sélectionnées"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld個を選択中"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld selecionados"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выбрано: %lld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已选择 %lld 个"
+     }
+    }
+   }
+  },
   "%lld apps": {
    "extractionState": "manual",
    "localizations": {
@@ -1432,6 +1485,59 @@
     }
    }
   },
+  "%lld sources need a look": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld من المصادر تحتاج إلى مراجعة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld Quellen brauchen einen Blick"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld fuentes necesitan revisión"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld sources à vérifier"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld個のソースを確認してください"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld fontes precisam de atenção"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Требуют внимания источники: %lld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld 个软件源需要查看"
+     }
+    }
+   }
+  },
   "%lld stars": {
    "extractionState": "manual",
    "localizations": {
@@ -1640,6 +1746,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "1 个 App"
+     }
+    }
+   }
+  },
+  "1 source needs a look": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مصدر واحد يحتاج إلى مراجعة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1 Quelle braucht einen Blick"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1 fuente necesita revisión"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1 source à vérifier"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1個のソースを確認してください"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1 fonte precisa de atenção"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1 источник требует внимания"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1 个软件源需要查看"
      }
     }
    }
@@ -3976,6 +4135,59 @@
     }
    }
   },
+  "All of your sources work, and the newest apps in them can be downloaded.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل مصادرك تعمل، ويمكن تنزيل أحدث التطبيقات فيها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alle deine Quellen funktionieren, und ihre neuesten Apps lassen sich laden."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Todas tus fuentes funcionan y sus apps más recientes se pueden descargar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toutes vos sources fonctionnent, et leurs apps les plus récentes peuvent être téléchargées."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "すべてのソースが動作していて、最新のアプリをダウンロードできます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Todas as suas fontes funcionam, e os apps mais novos delas podem ser baixados."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Все источники работают, а новейшие приложения из них можно загрузить."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "所有软件源均正常，其中最新的 App 都可以下载。"
+     }
+    }
+   }
+  },
   "Allow Local Installs in Settings first.": {
    "extractionState": "manual",
    "localizations": {
@@ -5138,6 +5350,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "你签名的 App 和扩展可通过它共享数据。关闭后 App 会独立，但小组件可能失效。"
+     }
+    }
+   }
+  },
+  "Apps in your library that get their updates here: %lld": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تطبيقات في مكتبتك تحصل على تحديثاتها من هنا: %lld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps in deiner Mediathek, die hier ihre Updates bekommen: %lld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps de tu biblioteca que se actualizan desde aquí: %lld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps de votre bibliothèque mises à jour depuis cette source : %lld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ライブラリ内でここからアップデートするアプリ：%lld個"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps da sua biblioteca que recebem atualizações daqui: %lld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Приложения в медиатеке, которые обновляются отсюда: %lld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "资料库中从此处获取更新的 App：%lld 个"
      }
     }
    }
@@ -6891,6 +7156,59 @@
     }
    }
   },
+  "Change Group": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تغيير المجموعة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gruppe ändern"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cambiar grupo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Modifier le groupe"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "グループを変更"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alterar grupo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Изменить группу"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "更改分组"
+     }
+    }
+   }
+  },
   "Change Icon": {
    "extractionState": "manual",
    "localizations": {
@@ -7156,6 +7474,59 @@
     }
    }
   },
+  "Check Every Source": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التحقق من كل المصادر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alle Quellen prüfen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comprobar todas las fuentes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vérifier toutes les sources"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "すべてのソースを確認"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verificar todas as fontes"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Проверить все источники"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "检查所有软件源"
+     }
+    }
+   }
+  },
   "Check for App Updates": {
    "extractionState": "manual",
    "localizations": {
@@ -7258,6 +7629,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "检查更新"
+     }
+    }
+   }
+  },
+  "Checking": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جارٍ التحقق"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wird geprüft"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comprobando"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vérification"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "確認中"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verificando"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Проверка"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "正在检查"
      }
     }
    }
@@ -7792,6 +8216,59 @@
     }
    }
   },
+  "Compare": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مقارنة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vergleichen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comparar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comparer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "比較"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comparar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сравнение"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "比较"
+     }
+    }
+   }
+  },
   "Compatible Installs": {
    "extractionState": "manual",
    "localizations": {
@@ -8057,6 +8534,59 @@
     }
    }
   },
+  "Copy the link, and add it on the Sources tab.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "انسخ الرابط وأضفه في تبويب المصادر."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kopiere den Link und füge ihn im Tab „Quellen“ hinzu."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copia el enlace y añádelo en la pestaña Fuentes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copiez le lien et ajoutez-le dans l’onglet Sources."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "リンクをコピーして、「ソース」タブで追加してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copie o link e adicione-o na aba Fontes."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Скопируйте ссылку и добавьте её на вкладке «Источники»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "复制链接，并在“软件源”标签页中添加。"
+     }
+    }
+   }
+  },
   "Couldn't save to the keychain: %@": {
    "extractionState": "manual",
    "localizations": {
@@ -8265,6 +8795,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "无法完成"
+     }
+    }
+   }
+  },
+  "Couldn’t Open Pinion": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذّر فتح Pinion"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion konnte nicht geöffnet werden"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se pudo abrir Pinion"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Impossible d’ouvrir Pinion"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinionを開けませんでした"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não foi possível abrir o Pinion"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не удалось открыть Pinion"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "无法打开 Pinion"
      }
     }
    }
@@ -8481,6 +9064,59 @@
     }
    }
   },
+  "Days Left": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأيام المتبقية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verbleibende Tage"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Días restantes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jours restants"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "残り日数"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dias restantes"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Осталось дней"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "剩余天数"
+     }
+    }
+   }
+  },
   "Delete": {
    "extractionState": "manual",
    "localizations": {
@@ -8530,6 +9166,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "删除"
+     }
+    }
+   }
+  },
+  "Delete %lld apps?": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حذف %lld من التطبيقات؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld Apps löschen?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Eliminar %lld apps?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer %lld apps ?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld個のアプリを削除しますか？"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apagar %lld apps?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалить приложения (%lld)?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "删除 %lld 个 App？"
+     }
+    }
+   }
+  },
+  "Delete 1 app?": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حذف تطبيق واحد؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1 App löschen?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Eliminar 1 app?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer 1 app ?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1個のアプリを削除しますか？"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apagar 1 app?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалить 1 приложение?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "删除 1 个 App？"
      }
     }
    }
@@ -13039,6 +13781,112 @@
     }
    }
   },
+  "Group": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المجموعة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gruppe"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grupo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Groupe"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "グループ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grupo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Группа"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "分组"
+     }
+    }
+   }
+  },
+  "Has new trackers from %@. Open it in the library to go on.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يحتوي على أدوات تتبّع جديدة من %@. افتحه في المكتبة للمتابعة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enthält neue Tracker von %@. Öffne sie in der Mediathek, um fortzufahren."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tiene rastreadores nuevos de %@. Ábrela en la biblioteca para continuar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Contient de nouveaux traqueurs de %@. Ouvrez-la dans la bibliothèque pour continuer."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@の新しいトラッカーが含まれています。続けるにはライブラリで開いてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tem novos rastreadores de %@. Abra-o na biblioteca para continuar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Есть новые трекеры: %@. Откройте приложение в медиатеке, чтобы продолжить."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "包含来自 %@ 的新跟踪器。请在资料库中打开以继续。"
+     }
+    }
+   }
+  },
   "Health": {
    "extractionState": "manual",
    "localizations": {
@@ -13141,6 +13989,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "帮助"
+     }
+    }
+   }
+  },
+  "Hides from apps that they’ve been signed again. It’s best left off here and turned on for the apps that need it, as iOS expects the file to be there and may refuse to install or open them without it.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يخفي عن التطبيقات أنها وُقّعت من جديد. الأفضل تركه متوقفًا هنا وتشغيله للتطبيقات التي تحتاج إليه، لأن iOS يتوقع وجود الملف وقد يرفض تثبيتها أو فتحها بدونه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verbirgt vor Apps, dass sie neu signiert wurden. Lass es hier am besten aus und schalte es nur für Apps ein, die es brauchen: iOS erwartet die Datei und verweigert ohne sie vielleicht das Installieren oder Öffnen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Oculta a las apps que se han vuelto a firmar. Es mejor dejarlo desactivado aquí y activarlo en las que lo necesiten, porque iOS espera encontrar el archivo y sin él puede negarse a instalarlas o abrirlas."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cache aux apps qu’elles ont été signées à nouveau. Mieux vaut le laisser désactivé ici et l’activer pour celles qui en ont besoin : iOS s’attend à trouver le fichier et peut refuser de les installer ou de les ouvrir sans lui."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "再署名されたことをアプリから隠します。iOSはこのファイルがあることを前提にしていて、ないとインストールや起動を拒否することがあるため、ここではオフにして、必要なアプリだけオンにすることをおすすめします。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esconde dos apps que eles foram assinados de novo. É melhor deixar desativado aqui e ativar nos que precisam, pois o iOS espera encontrar o arquivo e pode se recusar a instalá-los ou abri-los sem ele."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Скрывает от приложений, что их подписали заново. Лучше оставить выключенным здесь и включать для тех, кому это нужно: iOS ожидает этот файл и без него может отказаться устанавливать или открывать приложение."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "向 App 隐藏其已被重新签名。建议在此保持关闭，仅为需要的 App 开启，因为 iOS 需要该文件，缺少时可能拒绝安装或打开。"
      }
     }
    }
@@ -13993,59 +14894,6 @@
     }
    }
   },
-  "Include the Profile": {
-   "extractionState": "manual",
-   "localizations": {
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "تضمين ملف التعريف"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Profil mitgeben"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Incluir el perfil"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Inclure le profil"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "プロファイルを含める"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Incluir o perfil"
-     }
-    },
-    "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Включать профиль"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "包含描述文件"
-     }
-    }
-   }
-  },
   "Instagram with extra features, by the maker of RyukSign.": {
    "extractionState": "manual",
    "localizations": {
@@ -14470,6 +15318,59 @@
     }
    }
   },
+  "It hasn’t worked since %@. %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يعمل منذ %@. %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Funktioniert seit %@ nicht. %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No funciona desde el %@. %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ne fonctionne plus depuis le %@. %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@から動作していません。%@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não funciona desde %@. %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не работает с %@. %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自 %@ 起无法使用。%@"
+     }
+    }
+   }
+  },
   "It should show up straight away. If it doesn’t, check that no Focus is on, and that banners are on for Pinion in Settings.": {
    "extractionState": "manual",
    "localizations": {
@@ -14678,6 +15579,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "保留自上次更改之前，占用 %@。有些 App 无法读取较新版本存储的数据。"
+     }
+    }
+   }
+  },
+  "Keep It": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الاحتفاظ به"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Behalten"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conservarla"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La garder"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "そのままにする"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Manter"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Оставить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "保留"
      }
     }
    }
@@ -15049,6 +16003,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "上次备份"
+     }
+    }
+   }
+  },
+  "Last Changed": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "آخر تغيير"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zuletzt geändert"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Último cambio"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dernier changement"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "最終変更"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Última alteração"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Последнее изменение"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "最近更改"
      }
     }
    }
@@ -15689,6 +16696,59 @@
     }
    }
   },
+  "Loads every source again, and makes sure that the newest apps in it can still be downloaded.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يحمّل كل مصدر من جديد، ويتأكد من أن أحدث التطبيقات فيه ما زالت قابلة للتنزيل."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lädt jede Quelle neu und prüft, ob sich die neuesten Apps darin noch laden lassen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vuelve a cargar cada fuente y se asegura de que sus apps más recientes aún se puedan descargar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recharge chaque source et vérifie que ses apps les plus récentes peuvent encore être téléchargées."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "すべてのソースを読み込み直し、最新のアプリがまだダウンロードできるか確認します。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recarrega cada fonte e confere se os apps mais novos ainda podem ser baixados."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Заново загружает каждый источник и проверяет, что новейшие приложения из него ещё можно загрузить."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重新载入每个软件源，并确认其中最新的 App 仍可下载。"
+     }
+    }
+   }
+  },
   "Loads the app’s mods in its widgets, share sheet and so on. Few mods need it.": {
    "extractionState": "manual",
    "localizations": {
@@ -16219,6 +17279,112 @@
     }
    }
   },
+  "Look for a New Address": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "البحث عن عنوان جديد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neue Adresse suchen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Buscar una nueva dirección"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chercher une nouvelle adresse"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新しいアドレスを探す"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Procurar novo endereço"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Найти новый адрес"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "查找新地址"
+     }
+    }
+   }
+  },
+  "Looking": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جارٍ البحث"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wird gesucht"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Buscando"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recherche"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "検索中"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Procurando"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Поиск"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "正在查找"
+     }
+    }
+   }
+  },
   "Looking at %@": {
    "extractionState": "manual",
    "localizations": {
@@ -16268,6 +17434,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "正在查看 %@"
+     }
+    }
+   }
+  },
+  "Looking inside the new version": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جارٍ النظر داخل الإصدار الجديد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die neue Version wird angesehen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mirando dentro de la nueva versión"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Examen de la nouvelle version"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新しいバージョンの中を確認中"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Olhando dentro da nova versão"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Просмотр новой версии"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "正在查看新版本内部"
      }
     }
    }
@@ -16851,6 +18070,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "扩展中也载入模组"
+     }
+    }
+   }
+  },
+  "More": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المزيد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mehr"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Más"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plus"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "その他"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mais"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ещё"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "更多"
      }
     }
    }
@@ -17544,6 +18816,59 @@
     }
    }
   },
+  "New Address": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "العنوان الجديد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neue Adresse"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nueva dirección"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nouvelle adresse"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新しいアドレス"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Novo endereço"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Новый адрес"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新地址"
+     }
+    }
+   }
+  },
   "New Apps": {
    "extractionState": "manual",
    "localizations": {
@@ -17646,6 +18971,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "新证书"
+     }
+    }
+   }
+  },
+  "New Group": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مجموعة جديدة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neue Gruppe"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nuevo grupo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nouveau groupe"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新規グループ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Novo grupo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Новая группа"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新建分组"
      }
     }
    }
@@ -17915,6 +19293,59 @@
     }
    }
   },
+  "New trackers: %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أدوات تتبّع جديدة: %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neue Tracker: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rastreadores nuevos: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nouveaux traqueurs : %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新しいトラッカー：%@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Novos rastreadores: %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Новые трекеры: %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新跟踪器：%@"
+     }
+    }
+   }
+  },
   "Newest": {
    "extractionState": "manual",
    "localizations": {
@@ -18070,6 +19501,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "没有证书"
+     }
+    }
+   }
+  },
+  "No Link Here": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يوجد رابط هنا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kein Link gefunden"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aquí no hay ningún enlace"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aucun lien ici"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "リンクがありません"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nenhum link aqui"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Здесь нет ссылки"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "没有链接"
      }
     }
    }
@@ -18604,6 +20088,59 @@
     }
    }
   },
+  "Not in a Group": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بلا مجموعة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ohne Gruppe"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sin grupo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sans groupe"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "グループなし"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sem grupo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Без группы"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "未分组"
+     }
+    }
+   }
+  },
   "Not in any app": {
    "extractionState": "manual",
    "localizations": {
@@ -18865,6 +20402,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "没有新内容"
+     }
+    }
+   }
+  },
+  "Nothing new since %@. Its apps still work, but may not get updates.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا جديد منذ %@. ما زالت تطبيقاته تعمل، لكن قد لا تحصل على تحديثات."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seit %@ nichts Neues. Die Apps funktionieren weiter, bekommen aber vielleicht keine Updates."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sin novedades desde el %@. Sus apps siguen funcionando, pero puede que no reciban actualizaciones."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rien de nouveau depuis le %@. Ses apps fonctionnent toujours, mais ne recevront peut-être plus de mises à jour."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@から更新がありません。アプリは引き続き使えますが、アップデートされないかもしれません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nada novo desde %@. Os apps ainda funcionam, mas talvez não recebam atualizações."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ничего нового с %@. Приложения работают, но могут не получать обновлений."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自 %@ 起没有更新。其中的 App 仍可使用，但可能不会再有更新。"
+     }
+    }
+   }
+  },
+  "Nothing to Fix": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا شيء لإصلاحه"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alles in Ordnung"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nada que arreglar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rien à corriger"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "問題はありません"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nada a corrigir"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Всё в порядке"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "无需修复"
      }
     }
    }
@@ -19770,6 +21413,59 @@
     }
    }
   },
+  "Open Pinion to Go On": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "افتح Pinion للمتابعة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Öffne Pinion, um fortzufahren"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abre Pinion para continuar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ouvrez Pinion pour continuer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinionを開いて続ける"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abra o Pinion para continuar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Откройте Pinion, чтобы продолжить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "打开 Pinion 以继续"
+     }
+    }
+   }
+  },
   "Open Pinion to carry on": {
    "extractionState": "manual",
    "localizations": {
@@ -20618,6 +22314,112 @@
     }
    }
   },
+  "Pin": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تثبيت في الأعلى"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anheften"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fijar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Épingler"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ピンで固定"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fixar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Закрепить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "置顶"
+     }
+    }
+   }
+  },
+  "Pinion couldn’t find a new address. The source’s own website may have one.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم يعثر Pinion على عنوان جديد. قد تجده على موقع المصدر نفسه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion hat keine neue Adresse gefunden. Vielleicht steht sie auf der Website der Quelle."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion no ha encontrado una dirección nueva. Puede que esté en la web de la fuente."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion n’a pas trouvé de nouvelle adresse. Le site de la source en indique peut-être une."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新しいアドレスは見つかりませんでした。ソースのWebサイトに載っているかもしれません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Pinion não encontrou um novo endereço. O site da própria fonte pode ter um."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion не нашёл новый адрес. Возможно, он есть на сайте источника."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion 未找到新地址。该软件源的网站上可能会有。"
+     }
+    }
+   }
+  },
   "Pinion doesn’t understand this link.": {
    "extractionState": "manual",
    "localizations": {
@@ -20830,6 +22632,59 @@
     }
    }
   },
+  "Pinion read this from a small part of the file. It checks the rest once the app is downloaded, and tells you before installing if it asks for something new.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قرأ Pinion هذا من جزء صغير من الملف. يتحقق من الباقي بعد تنزيل التطبيق، ويخبرك قبل التثبيت إن كان يطلب شيئًا جديدًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion hat das aus einem kleinen Teil der Datei gelesen. Der Rest wird nach dem Laden geprüft, und du erfährst vor der Installation, ob die App etwas Neues verlangt."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion ha leído esto de una pequeña parte del archivo. Comprueba el resto cuando la app se descarga y te avisa antes de instalarla si pide algo nuevo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion a lu ceci dans une petite partie du fichier. Il vérifie le reste une fois l’app téléchargée et vous prévient avant l’installation si elle demande quelque chose de nouveau."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ファイルのごく一部から読み取った内容です。残りはダウンロード後に確認し、新しく求めるものがあればインストール前にお知らせします。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Pinion leu isto de uma pequena parte do arquivo. Ele verifica o resto depois do download e avisa antes de instalar se o app pedir algo novo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion прочитал это из небольшой части файла. Остальное проверяется после загрузки, и до установки вы узнаете, если приложение просит что-то новое."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinion 仅从文件的一小部分读取了这些信息。其余内容会在下载后检查，如果 App 有新的请求，安装前会告诉你。"
+     }
+    }
+   }
+  },
   "Pinion signs its own update with your certificate. iOS closes it to put the new version in place, and your library stays.": {
    "extractionState": "manual",
    "localizations": {
@@ -20985,6 +22840,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "粉色"
+     }
+    }
+   }
+  },
+  "Pinned": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مثبّتة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Angeheftet"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fijadas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Épinglées"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ピン固定"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fixados"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Закреплённые"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已置顶"
      }
     }
    }
@@ -22049,6 +23957,165 @@
     }
    }
   },
+  "Remove Group": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة المجموعة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gruppe auflösen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quitar grupo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer le groupe"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "グループを解除"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remover grupo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Убрать группу"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "移除分组"
+     }
+    }
+   }
+  },
+  "Remove Provisioning File": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة ملف التعريف"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bereitstellungsdatei entfernen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quitar el archivo de aprovisionamiento"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Retirer le fichier de provisionnement"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "プロビジョニングファイルを削除"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remover arquivo de provisionamento"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалить файл профиля"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "移除描述文件"
+     }
+    }
+   }
+  },
+  "Remove Source": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة المصدر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quelle entfernen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quitar fuente"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer la source"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ソースを削除"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remover fonte"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалить источник"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "移除软件源"
+     }
+    }
+   }
+  },
   "Remove Token": {
    "extractionState": "manual",
    "localizations": {
@@ -22098,6 +24165,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "移除令牌"
+     }
+    }
+   }
+  },
+  "Remove from Group": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة من المجموعة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aus Gruppe entfernen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quitar del grupo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Retirer du groupe"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "グループから外す"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remover do grupo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Убрать из группы"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "移出分组"
      }
     }
    }
@@ -22204,6 +24324,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "在此移除 App 不会将其从主屏幕移除，但 Pinion 将无法再更新它。"
+     }
+    }
+   }
+  },
+  "Rename": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إعادة تسمية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Umbenennen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renombrar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renommer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "名称変更"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renomear"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Переименовать"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重命名"
+     }
+    }
+   }
+  },
+  "Rename Group": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إعادة تسمية المجموعة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gruppe umbenennen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renombrar grupo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renommer le groupe"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "グループ名を変更"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renomear grupo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Переименовать группу"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重命名分组"
      }
     }
    }
@@ -23215,6 +25441,271 @@
     }
    }
   },
+  "See What Changes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عرض ما سيتغيّر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Änderungen ansehen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ver qué cambia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Voir ce qui change"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "変更点を見る"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ver o que muda"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Что изменится"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "查看变化"
+     }
+    }
+   }
+  },
+  "Select": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحديد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Auswählen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seleccionar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sélectionner"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "選択"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Selecionar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выбрать"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "选择"
+     }
+    }
+   }
+  },
+  "Select All": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحديد الكل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alle auswählen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seleccionar todo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tout sélectionner"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "すべてを選択"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Selecionar tudo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выбрать все"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "全选"
+     }
+    }
+   }
+  },
+  "Select Apps": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحديد التطبيقات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps auswählen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seleccionar apps"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sélectionner des apps"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アプリを選択"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Selecionar apps"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выберите приложения"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "选择 App"
+     }
+    }
+   }
+  },
+  "Select None": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إلغاء تحديد الكل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Auswahl aufheben"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No seleccionar nada"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tout désélectionner"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "選択を解除"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limpar seleção"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Снять выделение"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "取消全选"
+     }
+    }
+   }
+  },
   "Send a Test": {
    "extractionState": "manual",
    "localizations": {
@@ -23533,6 +26024,59 @@
     }
    }
   },
+  "Share a link to an app, a source or a GitHub project.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شارك رابطًا إلى تطبيق أو مصدر أو مشروع على GitHub."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Teile einen Link zu einer App, einer Quelle oder einem GitHub-Projekt."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comparte un enlace a una app, una fuente o un proyecto de GitHub."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Partagez un lien vers une app, une source ou un projet GitHub."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アプリ、ソース、GitHubプロジェクトのリンクを共有してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compartilhe um link de um app, uma fonte ou um projeto do GitHub."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Поделитесь ссылкой на приложение, источник или проект GitHub."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "请分享 App、软件源或 GitHub 项目的链接。"
+     }
+    }
+   }
+  },
   "Shared App Groups": {
    "extractionState": "manual",
    "localizations": {
@@ -23688,6 +26232,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "快捷指令"
+     }
+    }
+   }
+  },
+  "Show Groups": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عرض المجموعات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gruppen anzeigen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar grupos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Afficher les groupes"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "グループを表示"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar grupos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Показывать группы"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "显示分组"
      }
     }
    }
@@ -25070,55 +27667,55 @@
     }
    }
   },
-  "Some apps look for this file to tell that they’ve been signed again. Without it, iOS may refuse to install or open the app.": {
+  "Some apps look for this file to tell that they’ve been signed again. iOS expects it to be there, so if the app won’t install or open, turn this off.": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "تبحث بعض التطبيقات عن هذا الملف لمعرفة إعادة توقيعها. من دونه قد يرفض iOS تثبيت التطبيق أو فتحه."
+      "value": "تبحث بعض التطبيقات عن هذا الملف لتعرف أنها وُقّعت من جديد. يتوقع iOS وجوده، فإذا لم يُثبَّت التطبيق أو لم يُفتح، فأوقف هذا."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Manche Apps suchen diese Datei, um eine Neusignierung zu erkennen. Ohne sie weigert sich iOS vielleicht, die App zu installieren oder zu öffnen."
+      "value": "Manche Apps erkennen an dieser Datei, dass sie neu signiert wurden. iOS erwartet sie, also schalte dies aus, wenn sich die App nicht installieren oder öffnen lässt."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Algunas apps buscan este archivo para saber si se han vuelto a firmar. Sin él, iOS puede negarse a instalarla o abrirla."
+      "value": "Algunas apps buscan este archivo para saber que se han vuelto a firmar. iOS espera encontrarlo, así que si la app no se instala o no se abre, desactiva esto."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Certaines apps cherchent ce fichier pour savoir si elles ont été resignées. Sans lui, iOS peut refuser de l’installer ou de l’ouvrir."
+      "value": "Certaines apps cherchent ce fichier pour savoir qu’elles ont été signées à nouveau. iOS s’attend à le trouver : si l’app ne s’installe pas ou ne s’ouvre pas, désactivez ceci."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "このファイルで再署名を見分けるAppがあります。ないと、iOSがインストールや起動を拒むことがあります。"
+      "value": "再署名されたことを調べるためにこのファイルを探すアプリがあります。iOSはこのファイルがあることを前提にしているので、アプリをインストールできない、または開けないときはオフにしてください。"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Alguns apps procuram este arquivo para saber se foram reassinados. Sem ele, o iOS pode se recusar a instalar ou abrir."
+      "value": "Alguns apps procuram este arquivo para saber que foram assinados de novo. O iOS espera encontrá-lo, então, se o app não instalar ou não abrir, desative isto."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Некоторые приложения по этому файлу узнают о повторной подписи. Без него iOS может отказаться установить или открыть приложение."
+      "value": "Некоторые приложения ищут этот файл, чтобы узнать, что их подписали заново. iOS ожидает его увидеть, поэтому, если приложение не устанавливается или не открывается, выключите это."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "有些 App 会查找此文件来判断是否被重新签名。没有它，iOS 可能拒绝安装或打开。"
+      "value": "有些 App 会查找此文件来判断自己是否被重新签名。iOS 需要该文件，因此如果 App 无法安装或打开，请关闭此选项。"
      }
     }
    }
@@ -25335,6 +27932,59 @@
     }
    }
   },
+  "Sort and Group": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الترتيب والتجميع"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sortieren und gruppieren"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ordenar y agrupar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trier et grouper"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "並べ替えとグループ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ordenar e agrupar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сортировка и группы"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "排序与分组"
+     }
+    }
+   }
+  },
   "Source": {
    "extractionState": "manual",
    "localizations": {
@@ -25384,6 +28034,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "软件源"
+     }
+    }
+   }
+  },
+  "Source Health": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حالة المصادر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zustand der Quellen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estado de las fuentes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "État des sources"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ソースの状態"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Saúde das fontes"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Состояние источников"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "软件源状态"
      }
     }
    }
@@ -25490,6 +28193,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "软件源"
+     }
+    }
+   }
+  },
+  "Sources that stop working, move or go quiet show up here.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تظهر هنا المصادر التي تتوقف عن العمل أو تنتقل أو تهدأ."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quellen, die nicht mehr funktionieren, umziehen oder verstummen, erscheinen hier."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aquí aparecen las fuentes que dejan de funcionar, se mudan o se quedan sin novedades."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les sources qui cessent de fonctionner, déménagent ou n’ont plus de nouveautés apparaissent ici."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "動かなくなったり、移動したり、更新が止まったりしたソースがここに表示されます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fontes que param de funcionar, mudam de endereço ou ficam sem novidades aparecem aqui."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Здесь появляются источники, которые перестали работать, переехали или давно не обновлялись."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "停止工作、迁移或长期未更新的软件源会显示在这里。"
      }
     }
    }
@@ -27879,6 +30635,59 @@
     }
    }
   },
+  "The link is waiting for you there.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الرابط بانتظارك هناك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Der Link wartet dort auf dich."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El enlace te espera allí."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le lien vous y attend."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "リンクはPinionに届いています。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O link espera por você lá."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ссылка ждёт вас там."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "链接已在那里等你。"
+     }
+    }
+   }
+  },
   "The lock keeps certificates, exports and your GitHub token out of sight. Signing still works without it.": {
    "extractionState": "manual",
    "localizations": {
@@ -28409,6 +31218,59 @@
     }
    }
   },
+  "The server says that it’s at a new address from now on.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يقول الخادم إنه أصبح على عنوان جديد من الآن فصاعدًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Laut Server ist sie ab jetzt unter einer neuen Adresse zu finden."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El servidor dice que a partir de ahora está en una nueva dirección."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le serveur indique qu’elle se trouve désormais à une nouvelle adresse."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "サーバによると、今後は新しいアドレスになります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O servidor diz que ela agora está em um novo endereço."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сервер сообщает, что теперь источник находится по новому адресу."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "服务器表示它已永久迁移到新地址。"
+     }
+    }
+   }
+  },
   "The signer whose design inspired Pinion.": {
    "extractionState": "manual",
    "localizations": {
@@ -28780,6 +31642,112 @@
     }
    }
   },
+  "These can’t be downloaded any more: %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم يعد بالإمكان تنزيل: %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lassen sich nicht mehr laden: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ya no se pueden descargar: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ne peuvent plus être téléchargées : %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ダウンロードできなくなったアプリ：%@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não podem mais ser baixados: %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Больше нельзя загрузить: %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "以下 App 已无法下载：%@"
+     }
+    }
+   }
+  },
+  "These companies show ads or follow what people do. Some apps have them built in where Pinion can’t see, so this may not be all.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعرض هذه الشركات إعلانات أو تتتبّع ما يفعله الناس. تدمجها بعض التطبيقات حيث لا يستطيع Pinion رؤيتها، فقد لا تكون هذه القائمة كاملة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese Firmen zeigen Werbung oder verfolgen, was Leute tun. Manche Apps haben sie so eingebaut, dass Pinion sie nicht sieht. Es können also mehr sein."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estas empresas muestran anuncios o siguen lo que hace la gente. Algunas apps las llevan integradas donde Pinion no puede verlas, así que puede haber más."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ces entreprises affichent des publicités ou suivent ce que font les gens. Certaines apps les intègrent là où Pinion ne peut pas les voir, il peut donc y en avoir d’autres."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "広告を表示したり、人々の行動を追跡したりする企業です。Pinionから見えない形で組み込まれていることもあるため、これですべてとは限りません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estas empresas mostram anúncios ou acompanham o que as pessoas fazem. Alguns apps as têm embutidas onde o Pinion não vê, então pode haver mais."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Эти компании показывают рекламу или следят за действиями людей. В некоторых приложениях они встроены так, что Pinion их не видит, поэтому список может быть неполным."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "这些公司会展示广告或跟踪用户行为。有些 App 将它们内置在 Pinion 看不到的地方，因此可能并不完整。"
+     }
+    }
+   }
+  },
   "These go away if you delete Pinion. Tap one to restore it.": {
    "extractionState": "manual",
    "localizations": {
@@ -28992,6 +31960,59 @@
     }
    }
   },
+  "They only open on devices that are in your profile. The files are deleted when you close this, so save them first.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا تفتح إلا على الأجهزة الموجودة في ملفك التعريفي. تُحذف الملفات عند إغلاق هذه الشاشة، فاحفظها أولًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie öffnen nur auf Geräten, die in deinem Profil stehen. Die Dateien werden beim Schließen gelöscht, sichere sie also vorher."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Solo se abren en los dispositivos que están en tu perfil. Los archivos se borran al cerrar esto, así que guárdalos antes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elles ne s’ouvrent que sur les appareils de votre profil. Les fichiers sont supprimés à la fermeture, enregistrez-les donc avant."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "プロファイルに含まれるデバイスでのみ開けます。この画面を閉じるとファイルは削除されるので、先に保存してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eles só abrem em dispositivos que estão no seu perfil. Os arquivos são apagados ao fechar, então salve-os antes."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Они открываются только на устройствах из вашего профиля. Файлы удаляются при закрытии, поэтому сначала сохраните их."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它们只能在你的描述文件包含的设备上打开。关闭此页面后文件会被删除，请先保存。"
+     }
+    }
+   }
+  },
   "They use a certificate that isn’t in Pinion any more. Apps to sign again: %lld": {
    "extractionState": "manual",
    "localizations": {
@@ -29094,6 +32115,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "每次签名 App 时都会重新添加，更新时也一样。"
+     }
+    }
+   }
+  },
+  "They’re removed from Pinion, with everything you set for them. Ones that are installed stay on your Home Screen.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تُزال من Pinion مع كل ما ضبطته لها. تبقى المثبّتة منها على الشاشة الرئيسية."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie werden mit allen Einstellungen aus Pinion entfernt. Installierte Apps bleiben auf deinem Home-Bildschirm."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se quitan de Pinion con todo lo que hayas ajustado. Las instaladas siguen en la pantalla de inicio."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elles sont retirées de Pinion avec tous leurs réglages. Celles qui sont installées restent sur l’écran d’accueil."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "設定した内容とともにPinionから削除されます。インストール済みのアプリはホーム画面に残ります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eles são removidos do Pinion, com tudo o que você ajustou. Os instalados continuam na Tela de Início."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Они удаляются из Pinion вместе со всеми настройками. Установленные останутся на экране «Домой»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它们会连同所有设置从 Pinion 中移除。已安装的 App 仍保留在主屏幕上。"
      }
     }
    }
@@ -30211,6 +33285,59 @@
     }
    }
   },
+  "This server doesn’t let Pinion look inside an app without downloading it. You’ll still see what’s changed once it’s downloaded, before it’s installed.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يسمح هذا الخادم لـ Pinion بالنظر داخل التطبيق دون تنزيله. ستظل ترى ما تغيّر بعد تنزيله وقبل تثبيته."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieser Server lässt Pinion nicht in eine App schauen, ohne sie zu laden. Du siehst die Änderungen trotzdem nach dem Laden und vor der Installation."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este servidor no deja que Pinion mire dentro de una app sin descargarla. Aun así verás los cambios una vez descargada, antes de instalarla."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce serveur ne permet pas à Pinion de regarder dans une app sans la télécharger. Vous verrez quand même les changements une fois l’app téléchargée, avant son installation."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このサーバでは、ダウンロードせずにアプリの中を見ることができません。変更点は、ダウンロード後、インストールする前に確認できます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este servidor não deixa o Pinion olhar dentro de um app sem baixá-lo. Você ainda verá o que mudou depois do download, antes de instalar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Этот сервер не позволяет Pinion заглянуть внутрь приложения без загрузки. Изменения всё равно будут видны после загрузки, до установки."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此服务器不允许 Pinion 在不下载的情况下查看 App 内部。下载后、安装前你仍可看到变化。"
+     }
+    }
+   }
+  },
   "This source doesn't list any apps.": {
    "extractionState": "manual",
    "localizations": {
@@ -30260,6 +33387,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "此软件源没有列出 App。"
+     }
+    }
+   }
+  },
+  "This won’t have a provisioning file, so it may not install anywhere else. Turn off Remove Provisioning File under More Options to share it.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لن يحتوي هذا على ملف تعريف، فقد لا يُثبَّت في أي مكان آخر. أوقف «إزالة ملف التعريف» ضمن «خيارات أخرى» لمشاركته."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die Datei enthält kein Bereitstellungsprofil und lässt sich anderswo vielleicht nicht installieren. Schalte unter „Weitere Optionen“ „Bereitstellungsdatei entfernen“ aus, um sie zu teilen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No llevará archivo de aprovisionamiento, así que puede que no se instale en otro sitio. Para compartirlo, desactiva Quitar el archivo de aprovisionamiento en Más opciones."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il n’aura pas de fichier de provisionnement et risque de ne pas s’installer ailleurs. Pour le partager, désactivez « Retirer le fichier de provisionnement » dans Plus d’options."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "プロビジョニングファイルが含まれないため、ほかの場所ではインストールできないことがあります。共有するには、「その他のオプション」で「プロビジョニングファイルを削除」をオフにしてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ele não terá o arquivo de provisionamento e talvez não instale em outro lugar. Para compartilhar, desative Remover arquivo de provisionamento em Mais opções."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В нём не будет файла профиля, поэтому в другом месте он может не установиться. Чтобы поделиться им, выключите «Удалить файл профиля» в разделе «Ещё параметры»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此文件不含描述文件，可能无法在其他地方安装。要分享，请在“更多选项”中关闭“移除描述文件”。"
      }
     }
    }
@@ -30419,6 +33599,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "工具"
+     }
+    }
+   }
+  },
+  "Trackers": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أدوات التتبّع"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tracker"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rastreadores"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Traqueurs"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "トラッカー"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rastreadores"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Трекеры"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "跟踪器"
      }
     }
    }
@@ -31271,6 +34504,59 @@
     }
    }
   },
+  "Unpin": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إلغاء التثبيت"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Loslösen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No fijar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Désépingler"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ピンを外す"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Desafixar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Открепить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "取消置顶"
+     }
+    }
+   }
+  },
   "Up to date": {
    "extractionState": "manual",
    "localizations": {
@@ -32009,6 +35295,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "使用 %@"
+     }
+    }
+   }
+  },
+  "Use New Address": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "استخدام العنوان الجديد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neue Adresse verwenden"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usar la nueva dirección"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Utiliser la nouvelle adresse"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新しいアドレスを使用"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usar novo endereço"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Использовать новый адрес"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "使用新地址"
      }
     }
    }

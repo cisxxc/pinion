@@ -21,6 +21,8 @@ struct Recipe: Codable, Sendable, Identifiable, Equatable {
     var icon: Data?
     /// The one it's a copy of.
     var copyOf: UUID?
+    var isPinned: Bool?
+    var group: String?
 }
 
 /// What a backup or a settings file says. Everything's optional, so that later versions can add to it.

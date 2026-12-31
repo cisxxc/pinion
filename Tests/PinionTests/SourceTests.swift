@@ -232,3 +232,26 @@ import Testing
     #expect(GitHub.about(in: Data(#"{"description": ":rocket: Signs apps"}"#.utf8)) == "Signs apps")
     #expect(GitHub.about(in: Data(#"{"description": null}"#.utf8)) == nil)
 }
+
+@Test func understandsWhatIsShared() throws {
+    let project = PinionLink.source(.gitHub(owner: "me", repository: "app"))
+    #expect(PinionLink(shared: "https://github.com/me/app/releases/tag/v1.0") == project)
+    #expect(PinionLink(shared: "Have a look at https://github.com/me/app. It’s good") == project)
+    let file = URL(string: "https://github.com/me/app/releases/download/v1/App%20One.ipa")!
+    #expect(PinionLink(shared: file.absoluteString) == .file(file))
+    #expect(PinionLink(shared: "altstore://source?url=https://a.com/s.json") == .source(.feed(URL(string: "https://a.com/s.json")!)))
+    #expect(PinionLink(shared: "nothing here") == nil && PinionLink(shared: "feather://export-certificate") == nil)
+    #expect(PinionLink(shared: "pinion://share?text=pinion%3A%2F%2Fshare") == nil)
+    // All the way through the link that the share sheet opens.
+    #expect(PinionLink(try #require(URL(string: "pinion://share?text=See%20https%3A%2F%2Fa.com%2Fs.json%3Fa%3D1%26b%3D2"))) == .source(.feed(URL(string: "https://a.com/s.json?a=1&b=2")!)))
+}
+
+@Test func followsASourceThatMoved() throws {
+    let app = SourceApp(bundleID: "github.com/old/app/app", name: "App", developer: nil, subtitle: nil, about: nil, iconURL: nil, screenshots: [], versions: [])
+    let following = Following(app, version: "1.0", from: URL(string: "https://github.com/old/app")!)
+    let moved = following.moved(to: .gitHub(owner: "New", repository: "Better"))
+    #expect(moved.bundleID == "github.com/new/better/app" && moved.name == "Better" && moved.version == "1.0" && moved.source.absoluteString == "https://github.com/New/Better")
+    #expect(try #require(SourceAddress("https://me.github.io/app/apps.json")).project?.repository == "app")
+    #expect(try #require(SourceAddress("https://raw.githubusercontent.com/me/app/main/a.json")).project?.owner == "me")
+    #expect(try #require(SourceAddress("https://example.com/me/app")).project == nil)
+}

@@ -35,6 +35,8 @@ final class AppModel {
         /// Signing installed apps again, with this certificate.
         case resign(UUID?, only: [UUID]? = nil)
         case certificate(UUID)
+        case compare(AppUpdate)
+        case export([UUID])
 
         var id: String {
             switch self {
@@ -47,6 +49,8 @@ final class AppModel {
             case .resign: "resign"
             case .certificate(let id): "certificate \(id)"
             case .newCertificate: "certificate"
+            case .compare(let update): "compare \(update.id) \(update.version.id)"
+            case .export: "export"
             }
         }
     }
@@ -59,6 +63,7 @@ final class AppModel {
         case all
         case source(URL)
         case app(URL, String)
+        case health
     }
 
 
@@ -355,6 +360,7 @@ final class AppModel {
     }
 
     func becameActive() async {
+        takeShared()
         certificates.loadIfMissing()
         localCertificate.check()
         if let ready { showReady(ready) }
@@ -371,6 +377,23 @@ final class AppModel {
         tellWidget()
         await alerts.tellRevoked(await certificates.checkWithApple())
         await backups.runIfDue(self)
+    }
+
+    /// Something from the share sheet, if iOS didn't open Pinion with it.
+    private func takeShared() {
+        guard sheet == nil, !queue.isRunning, let link = Handoff.take()?.link else { return }
+        open(link)
+    }
+
+    /// Follows a source to its new address, along with the apps that came from it.
+    func moveSource(_ old: URL, to address: SourceAddress) async {
+        do {
+            let feed = try await SourceStore.fetch(address)
+            sources.replace(old, with: address.url, feed)
+            library.follow(old, to: address, in: feed)
+        } catch {
+            problem = error.said
+        }
     }
 
     func refresh() async {
@@ -483,6 +506,7 @@ final class AppModel {
         // It would take the place of what's being installed.
         guard !queue.isRunning else { return }
         if let scheme = url.scheme?.lowercased(), PinionLink.schemes.contains(scheme) {
+            if url.host()?.lowercased() == "share" { Handoff.clear() }
             switch PinionLink(url) {
             case .certificate(let p12, let profile, let password):
                 // It's only added once someone taps Add.

@@ -41,6 +41,11 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     /// Someone has had the chance to see how it differs.
     var sawChanges: Bool?
 
+    /// Kept at the top.
+    var isPinned: Bool?
+    /// The name of the group it's in.
+    var group: String?
+
     /// How what's here differs from what's installed.
     var changes: AppChanges? {
         guard awaitsInstall, let installed, installed.version != details.version || installed.contents != details.contents else { return nil }
@@ -58,7 +63,8 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     var recipe: Recipe {
         Recipe(
             id: id, bundleID: details.bundleID, name: name, options: options, certificateID: certificateID, following: following,
-            skipped: skipped, isMuted: isMuted, mods: mods, fixesFilePicker: fixesFilePicker, copyOf: copyOf
+            skipped: skipped, isMuted: isMuted, mods: mods, fixesFilePicker: fixesFilePicker, copyOf: copyOf,
+            isPinned: isPinned, group: group
         )
     }
 
@@ -70,6 +76,7 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
         isMuted = recipe.isMuted
         mods = recipe.mods
         fixesFilePicker = recipe.fixesFilePicker
+        (isPinned, group) = (recipe.isPinned, recipe.group)
     }
 
     var name: String { options.name ?? details.name }
@@ -144,6 +151,7 @@ final class Library {
         var copy = LibraryApp(id: new, details: app.details, size: app.size, added: .now)
         copy.following = app.following
         copy.skipped = app.skipped
+        copy.group = app.group
         if let recipe {
             copy.use(recipe)
             if let icon = recipe.icon, (try? icon.write(to: chosenIcon(for: new))) != nil { copy.iconChosen = .now }
@@ -266,6 +274,7 @@ final class Library {
             app.certificateID = earlier.certificateID
             app.mods = earlier.mods
             app.fixesFilePicker = earlier.fixesFilePicker
+            app.group = earlier.group
             if earlier.iconChosen != nil, (try? FileManager.default.copyItem(at: chosenIcon(for: earlier.id), to: chosenIcon(for: id))) != nil { app.iconChosen = .now }
         } else if let recipe = waiting.first(where: { $0.bundleID == details.bundleID && $0.copyOf == nil }) {
             app.use(recipe)
@@ -338,6 +347,38 @@ final class Library {
         guard let index = apps.firstIndex(where: { $0.id == id }) else { return }
         change(&apps[index])
         save()
+    }
+
+    // MARK: Groups
+
+    var groups: [String] { Set(apps.compactMap(\.group)).sorted { $0.localizedStandardCompare($1) == .orderedAscending } }
+
+    func group(_ ids: Set<UUID>, as name: String?) {
+        for index in apps.indices where ids.contains(apps[index].id) { apps[index].group = name }
+        save()
+    }
+
+    func pin(_ ids: Set<UUID>, _ isPinned: Bool) {
+        for index in apps.indices where ids.contains(apps[index].id) { apps[index].isPinned = isPinned ? true : nil }
+        save()
+    }
+
+    /// Has apps get their updates from where their source has gone.
+    func follow(_ old: URL, to address: SourceAddress, in feed: SourceFeed) {
+        for index in apps.indices {
+            guard let following = apps[index].following, following.source == old else { continue }
+            var moved = following.moved(to: address)
+            if moved.find(in: feed) == nil {
+                // A source and a project's releases don't call an app the same.
+                let app = apps[index]
+                guard let listing = feed.apps.first(where: { $0.bundleID == app.details.bundleID }) ?? feed.apps.first(where: { $0.name.localizedCaseInsensitiveCompare(following.name) == .orderedSame }) else { continue }
+                moved = Following(listing, version: following.version, build: following.build, date: following.date, from: address.url)
+            }
+            apps[index].following = moved
+        }
+        for index in waiting.indices where waiting[index].following?.source == old { waiting[index].following = waiting[index].following?.moved(to: address) }
+        save()
+        saveWaiting()
     }
 
     func remove(_ id: UUID) {

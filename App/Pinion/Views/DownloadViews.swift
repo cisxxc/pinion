@@ -57,6 +57,9 @@ struct UpdateRow: View {
             } else if let notes = update.version.notes {
                 Text(notes).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
             }
+            if item == nil {
+                Button("See What Changes") { model.sheet = .compare(update) }.font(.footnote).buttonStyle(.borderless)
+            }
         }
     }
 }

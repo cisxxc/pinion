@@ -10,7 +10,7 @@ final class LiveProgress {
     /// The extension that draws it may have been left out when Pinion was signed.
     private static let isPossible: Bool = {
         let plugIns = Bundle.main.builtInPlugInsURL.flatMap { try? FileManager.default.contentsOfDirectory(atPath: $0.path) } ?? []
-        return plugIns.contains { $0.hasSuffix(".appex") }
+        return plugIns.contains("PinionLive.appex")
     }()
 
     /// One may still be there from before Pinion was closed.

@@ -82,7 +82,7 @@ struct MoreOptionsView: View {
         case .duo: toggle(option.title, \.fillsDuo).disabled(options.usesGlass == false)
         case .modsExtensions: toggle(option.title, \.modsExtensions)
         case .groups: Toggle(option.title, isOn: Binding(get: { options.leavesOutGroups != true }, set: { options.leavesOutGroups = $0 ? nil : true }))
-        case .profile: Toggle(option.title, isOn: Binding(get: { options.leavesOutProfile != true }, set: { options.leavesOutProfile = $0 ? nil : true }))
+        case .profile: toggle(option.title, \.leavesOutProfile)
         case .smooth: toggle(option.title, \.isSmooth)
         case .memory: toggle(option.title, \.getsMoreMemory)
         case .anyDevice: toggle(option.title, \.runsOnAnyDevice)
@@ -125,7 +125,7 @@ struct MoreOptionsView: View {
         case .duo: options.usesGlass == false ? "Doesn’t work with Liquid Glass off." : "Only for iPhone Duo. Fills the unfolded screen by saying that the app was built for iOS 27.1. That also turns on Liquid Glass, and some older apps won’t open with it."
         case .modsExtensions: "Loads the app’s mods in its widgets, share sheet and so on. Few mods need it."
         case .groups: "Apps and extensions signed by you can share data through these. Turning it off keeps this app to itself, but its widgets may stop working."
-        case .profile: "Some apps look for this file to tell that they’ve been signed again. Without it, iOS may refuse to install or open the app."
+        case .profile: "Some apps look for this file to tell that they’ve been signed again. iOS expects it to be there, so if the app won’t install or open, turn this off."
         case .smooth: "Lets the app draw as smoothly as your screen can. It’s mostly for games, and uses more battery."
         case .memory: "Your profile allows it, but the app doesn’t ask. It can stop emulators and other heavy apps from closing."
         case .anyDevice: UIDevice.current.userInterfaceIdiom == .pad ? "The app was made for iPhone. Stretched to this screen, some of it may look odd." : "The app was made for iPad, so some of it may not fit."
@@ -147,7 +147,7 @@ extension ExtraOption {
         case .duo: "Fill the iPhone Duo"
         case .modsExtensions: "Mods in Extensions Too"
         case .groups: "Shared App Groups"
-        case .profile: "Include the Profile"
+        case .profile: "Remove Provisioning File"
         case .smooth: "120 Hz"
         case .memory: "More Memory"
         case .anyDevice: UIDevice.current.userInterfaceIdiom == .pad ? "Fill the iPad’s Screen" : "Run on iPhone"

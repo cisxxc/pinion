@@ -307,12 +307,30 @@ struct ReadSignature {
         #expect(icon == Data("the big one".utf8))
     }
 
-    @Test func getsAnIconFromPartsOfAFile() async throws {
+    @Test func readsPartsOfAFileOnAServer() async throws {
         let folder = try TemporaryFolder()
-        let file = try Data(contentsOf: Fixture.app(in: folder))
-        let icon = try await AppDetails.icon(ofFileWithSize: file.count) { file.subdata(in: $0) }
-        #expect(icon == Data("the big one".utf8))
-        await #expect(throws: (any Error).self) { try await AppDetails.icon(ofFileWithSize: file.count) { _ in Data() } }
+        let ipa = try Fixture.app(in: folder)
+        let file = try Data(contentsOf: ipa)
+        let remote = try await RemoteApp(size: file.count) { file.subdata(in: $0) }
+        #expect(try await remote.icon() == Data("the big one".utf8))
+        let details = try await remote.details(), whole = try AppDetails.read(from: ipa).details
+        #expect(details.name == whole.name && details.version == whole.version && details.minimumOS == whole.minimumOS)
+        #expect(details.contents?.extensions == whole.contents?.extensions)
+        // Nothing new in it, though it can't tell everything.
+        #expect(AppChanges(from: whole, to: details).isEmpty)
+        await #expect(throws: (any Error).self) { try await RemoteApp(size: file.count) { _ in Data() } }
+    }
+
+    @Test func noticesTrackers() {
+        func app(_ libraries: [String]) -> AppDetails {
+            var details = AppDetails(name: "A", bundleID: "a", version: "1", families: [], platforms: [], isEncrypted: false, extensionCount: 0, permissions: [])
+            details.contents = AppContents(libraries: libraries.map { .init(path: "Frameworks/\($0)", size: 1, isLoaded: true, looksAdded: false) })
+            return details
+        }
+        let old = app(["AppsFlyerLib.framework"]), new = app(["AppsFlyerLib.framework", "FBSDKCoreKit.framework", "FacebookCore.framework", "Kit.framework"])
+        let changes = AppChanges(from: old, to: new)
+        #expect(new.contents?.trackers == ["AppsFlyer", "Facebook"] && changes.trackers == ["Facebook"] && changes.needsLook)
+        #expect(!AppChanges(from: new, to: old).needsLook)
     }
 
     @Test func appliesANameAndLeavesOutExtensions() throws {

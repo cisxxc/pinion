@@ -173,7 +173,9 @@ struct SigningSheet: View {
             }
         } footer: {
             if let exportProblem { Text(exportProblem).foregroundStyle(.red) } else {
-                Text("For installing it in another way. It only opens on devices that are in your profile.")
+                options.leavesOutProfile == true
+                    ? Text("This won’t have a provisioning file, so it may not install anywhere else. Turn off Remove Provisioning File under More Options to share it.")
+                    : Text("For installing it in another way. It only opens on devices that are in your profile.")
             }
         }
         .onChange(of: options) { exported = nil }

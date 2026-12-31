@@ -44,6 +44,9 @@ public enum PinionLink: Sendable, Equatable {
             } else {
                 return nil
             }
+        case "share":
+            guard let link = item("text").flatMap(PinionLink.init(shared:)) else { return nil }
+            self = link
         case "import-certificate":
             func data(_ name: String) -> Data? {
                 // Some websites encode it twice, and a plus can arrive as a space.
@@ -57,6 +60,28 @@ public enum PinionLink: Sendable, Equatable {
         default:
             return nil
         }
+    }
+
+    /// What someone shared from another app: an address, or text with one in it.
+    public init?(shared text: String) {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let pattern = "(?i)(https?|altstore|sidestore|pinion|feather)://[^\\s<>\"“”]+"
+        guard let place = text.range(of: pattern, options: .regularExpression) else { return nil }
+        var address = String(text[place])
+        // The end of a sentence isn't part of it.
+        while let last = address.last, ".,;:!?)]'".contains(last) { address.removeLast() }
+        guard let url = URL(string: address) else { return nil }
+        if let scheme = url.scheme?.lowercased(), Self.schemes.contains(scheme) {
+            // Certificates only come from a link that was tapped.
+            switch PinionLink(url) {
+            case .certificate, .wantsCertificate, nil: return nil
+            case let link?: self = link
+            }
+            return
+        }
+        guard let source = SourceAddress(address) else { return nil }
+        let isApp = ["ipa", "tipa"].contains(url.pathExtension.lowercased())
+        if case .feed = source, isApp { self = .file(url) } else { self = .source(source) }
     }
 
     /// The website it all comes from.

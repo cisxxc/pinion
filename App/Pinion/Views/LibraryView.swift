@@ -1,24 +1,60 @@
 import PinionSources
 import SwiftUI
 
+enum LibraryOrder: String, CaseIterable {
+    case name, added, size, left
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .name: "Name"
+        case .added: "Last Changed"
+        case .size: "Size"
+        case .left: "Days Left"
+        }
+    }
+
+    func sort(_ apps: [LibraryApp]) -> [LibraryApp] {
+        let named = apps.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        // Sorting keeps the order of whatever is the same.
+        switch self {
+        case .name: return named
+        case .added: return named.sorted { $0.added > $1.added }
+        case .size: return named.sorted { $0.size > $1.size }
+        case .left: return named.sorted { ($0.lastInstall?.expires ?? .distantFuture) < ($1.lastInstall?.expires ?? .distantFuture) }
+        }
+    }
+}
+
 struct LibraryView: View {
     @Environment(AppModel.self) private var model
     @State private var search = ""
     @State private var isPicking = false
+    @AppStorage("libraryOrder") private var order = LibraryOrder.name
+    @AppStorage("libraryGroups") private var showsGroups = false
+    @State private var isSelecting = false
+    @State private var chosen: Set<UUID> = []
+    @State private var isDeleting = false
+    /// The apps that a new group is being named for.
+    @State private var grouping: Set<UUID>?
+    @State private var renaming: String?
+    @State private var groupName = ""
 
     var body: some View {
         NavigationStack {
             List {
-                if model.needsSetup { SetupSection() }
-                if search.isEmpty { EndingSection() }
-                updatesSection
-                awaitingSection
-                section("Signed", apps.filter { $0.lastInstall != nil })
-                section("Imported", apps.filter { $0.lastInstall == nil })
-                downloadsSection
-                waitingSection
-                ForEach(model.library.importing, id: \.self) { name in
-                    Label { Text("Adding \(name)") } icon: { ProgressView() }
+                if !isSelecting {
+                    if model.needsSetup { SetupSection() }
+                    if search.isEmpty { EndingSection() }
+                    updatesSection
+                    awaitingSection
+                }
+                appSections
+                if !isSelecting {
+                    downloadsSection
+                    waitingSection
+                    ForEach(model.library.importing, id: \.self) { name in
+                        Label { Text("Adding \(name)") } icon: { ProgressView() }
+                    }
                 }
             }
             .overlay {
@@ -34,28 +70,165 @@ struct LibraryView: View {
                     ContentUnavailableView.search(text: search)
                 }
             }
-            .navigationTitle("Library")
+            .navigationTitle(isSelecting ? Text(chosen.isEmpty ? "Select Apps" : "\(chosen.count) Selected") : Text("Library"))
             .searchable(text: $search)
             .refreshable { await model.refresh() }
             .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button("Add App", systemImage: "plus") { isPicking = true }
-                }
+                if isSelecting { selectionToolbar } else { usualToolbar }
             }
+            .toolbar(isSelecting ? .hidden : .automatic, for: .tabBar)
             .filePicker(isPresented: $isPicking) { model.open($0) }
+            .confirmationDialog(chosen.count == 1 ? "Delete 1 app?" : "Delete \(chosen.count) apps?", isPresented: $isDeleting, titleVisibility: .visible) {
+                Button("Delete", role: .destructive) {
+                    chosen.forEach(model.library.remove)
+                    stopSelecting()
+                }
+            } message: {
+                Text("They’re removed from Pinion, with everything you set for them. Ones that are installed stay on your Home Screen.")
+            }
+            .alert("New Group", isPresented: Binding { grouping != nil } set: { if !$0 { grouping = nil } }) {
+                TextField("Name", text: $groupName)
+                Button("Save") {
+                    if let name = cleanName, let grouping {
+                        model.library.group(grouping, as: name)
+                        showsGroups = true
+                        stopSelecting()
+                    }
+                    grouping = nil
+                }
+                Button("Cancel", role: .cancel) { grouping = nil }
+            }
+            .alert("Rename Group", isPresented: Binding { renaming != nil } set: { if !$0 { renaming = nil } }) {
+                TextField("Name", text: $groupName)
+                Button("Save") {
+                    if let name = cleanName, let renaming { model.library.group(members(of: renaming), as: name) }
+                    renaming = nil
+                }
+                Button("Cancel", role: .cancel) { renaming = nil }
+            }
         }
     }
 
     private var apps: [LibraryApp] {
-        model.library.apps
-            .filter { search.isEmpty || $0.name.localizedStandardContains(search) || $0.details.bundleID.localizedStandardContains(search) }
-            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        order.sort(model.library.apps.filter {
+            search.isEmpty || $0.name.localizedStandardContains(search) || $0.details.bundleID.localizedStandardContains(search) || ($0.group ?? "").localizedStandardContains(search)
+        })
     }
 
     private var updates: [AppUpdate] {
         let shown = Set(apps.map(\.id))
         return model.updates.filter { shown.contains($0.id) }
     }
+
+    // MARK: Order
+
+    @ViewBuilder private var appSections: some View {
+        let apps = apps
+        let rest = apps.filter { $0.isPinned != true }
+        section(Text("Pinned"), apps.filter { $0.isPinned == true })
+        if showsGroups {
+            ForEach(model.library.groups, id: \.self) { name in section(Text(verbatim: name), rest.filter { $0.group == name }, group: name) }
+            section(Text("Not in a Group"), rest.filter { $0.group == nil })
+        } else {
+            section(Text("Signed"), rest.filter { $0.lastInstall != nil })
+            section(Text("Imported"), rest.filter { $0.lastInstall == nil })
+        }
+    }
+
+    @ToolbarContentBuilder private var usualToolbar: some ToolbarContent {
+        if !model.library.apps.isEmpty {
+            ToolbarItem(placement: .topBarLeading) { Button("Select") { isSelecting = true } }
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu("Sort and Group", systemImage: "arrow.up.arrow.down") {
+                    Picker("Sort", selection: $order) {
+                        ForEach(LibraryOrder.allCases, id: \.self) { Text($0.title).tag($0) }
+                    }
+                    Toggle("Show Groups", systemImage: "folder", isOn: $showsGroups)
+                }
+            }
+        }
+        ToolbarItem(placement: .primaryAction) {
+            Button("Add App", systemImage: "plus") { isPicking = true }
+        }
+    }
+
+    private var cleanName: String? {
+        let name = groupName.trimmingCharacters(in: .whitespacesAndNewlines)
+        return name.isEmpty ? nil : name
+    }
+
+    private func members(of group: String) -> Set<UUID> { Set(model.library.apps.filter { $0.group == group }.map(\.id)) }
+
+    /// Which group some apps go into.
+    private func groupMenu(_ ids: Set<UUID>) -> some View {
+        Menu("Group", systemImage: "folder") {
+            let current = Set(model.library.apps.filter { ids.contains($0.id) }.map(\.group))
+            ForEach(model.library.groups, id: \.self) { name in
+                Button {
+                    model.library.group(ids, as: name)
+                    stopSelecting()
+                } label: {
+                    if current == [name] { Label(name, systemImage: "checkmark") } else { Text(verbatim: name) }
+                }
+            }
+            Button("New Group", systemImage: "plus") {
+                groupName = ""
+                grouping = ids
+            }
+            if current != [nil] {
+                Button("Remove from Group", systemImage: "folder.badge.minus") {
+                    model.library.group(ids, as: nil)
+                    stopSelecting()
+                }
+            }
+        }
+    }
+
+    // MARK: Several at once
+
+    @ToolbarContentBuilder private var selectionToolbar: some ToolbarContent {
+        let shown = Set(apps.map(\.id))
+        ToolbarItem(placement: .topBarLeading) {
+            Button(chosen == shown ? "Select None" : "Select All") { chosen = chosen == shown ? [] : shown }
+        }
+        ToolbarItem(placement: .confirmationAction) { Button("Done", systemImage: "checkmark") { stopSelecting() } }
+        ToolbarItemGroup(placement: .bottomBar) {
+            let updates = model.updates.filter { chosen.contains($0.id) }
+            Button("Sign and Install", systemImage: "signature") {
+                let ids = apps.map(\.id).filter(chosen.contains)
+                stopSelecting()
+                model.installTogether(ids)
+            }
+            .disabled(chosen.isEmpty || model.queue.isRunning || !model.localCertificate.isTrusted || model.certificates.all.isEmpty)
+            Spacer()
+            Button("Update", systemImage: "arrow.down.circle") {
+                stopSelecting()
+                model.updateAll(updates)
+            }
+            .disabled(updates.isEmpty)
+            Spacer()
+            Button("Export", systemImage: "square.and.arrow.up") {
+                let ids = apps.map(\.id).filter(chosen.contains)
+                stopSelecting()
+                model.sheet = .export(ids)
+            }
+            .disabled(chosen.isEmpty || model.certificates.all.isEmpty)
+            Spacer()
+            Menu("More", systemImage: "ellipsis.circle") {
+                let arePinned = model.library.apps.allSatisfy { !chosen.contains($0.id) || $0.isPinned == true }
+                Button(arePinned ? "Unpin" : "Pin", systemImage: arePinned ? "pin.slash" : "pin") {
+                    model.library.pin(chosen, !arePinned)
+                    stopSelecting()
+                }
+                groupMenu(chosen)
+            }
+            .disabled(chosen.isEmpty)
+            Spacer()
+            Button("Delete", systemImage: "trash", role: .destructive) { isDeleting = true }.disabled(chosen.isEmpty)
+        }
+    }
+
+    private func stopSelecting() { (isSelecting, chosen) = (false, []) }
 
     @ViewBuilder private var updatesSection: some View {
         let updates = updates
@@ -142,29 +315,64 @@ struct LibraryView: View {
     }
 
     @ViewBuilder
-    private func section(_ title: LocalizedStringKey, _ apps: [LibraryApp]) -> some View {
+    private func section(_ title: Text, _ apps: [LibraryApp], group: String? = nil) -> some View {
         if !apps.isEmpty {
             Section {
                 ForEach(apps) { app in
-                    Button { model.sheet = .signing(app) } label: { AppRow(app: app) }
-                        .tint(.primary)
-                        .swipeActions {
-                            Button("Remove", systemImage: "trash", role: .destructive) { model.library.remove(app.id) }
-                        }
-                        .contextMenu {
-                            if app.following?.source != OwnUpdate.address.url {
-                                Button("Duplicate", systemImage: "plus.square.on.square") { model.duplicate(app.id) }
+                    if isSelecting {
+                        let isChosen = chosen.contains(app.id)
+                        Button { if isChosen { chosen.remove(app.id) } else { chosen.insert(app.id) } } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: isChosen ? "checkmark.circle.fill" : "circle")
+                                    .font(.title3).foregroundStyle(isChosen ? AnyShapeStyle(Color.pinion) : AnyShapeStyle(.tertiary))
+                                AppRow(app: app)
                             }
-                            Button("Remove", systemImage: "trash", role: .destructive) { model.library.remove(app.id) }
                         }
+                        .tint(.primary)
+                        .accessibilityAddTraits(isChosen ? .isSelected : [])
+                    } else {
+                        row(app)
+                    }
                 }
             } header: {
                 HStack {
-                    Text(title)
+                    title
                     Text(apps.count, format: .number).foregroundStyle(.secondary)
+                    if let group, !isSelecting {
+                        Spacer()
+                        Menu("Change Group", systemImage: "ellipsis") {
+                            Button("Rename", systemImage: "pencil") {
+                                groupName = group
+                                renaming = group
+                            }
+                            Button("Remove Group", systemImage: "folder.badge.minus") { model.library.group(members(of: group), as: nil) }
+                        }
+                        .labelStyle(.iconOnly)
+                    }
                 }
             }
         }
+    }
+
+    private func row(_ app: LibraryApp) -> some View {
+        let isPinned = app.isPinned == true
+        return Button { model.sheet = .signing(app) } label: { AppRow(app: app) }
+            .tint(.primary)
+            .swipeActions {
+                Button("Remove", systemImage: "trash", role: .destructive) { model.library.remove(app.id) }
+            }
+            .swipeActions(edge: .leading) {
+                Button(isPinned ? "Unpin" : "Pin", systemImage: isPinned ? "pin.slash" : "pin") { model.library.pin([app.id], !isPinned) }.tint(Color.pinion)
+            }
+            .contextMenu {
+                Button(isPinned ? "Unpin" : "Pin", systemImage: isPinned ? "pin.slash" : "pin") { model.library.pin([app.id], !isPinned) }
+                groupMenu([app.id])
+                Button("Select", systemImage: "checkmark.circle") { (isSelecting, chosen) = (true, [app.id]) }
+                if app.following?.source != OwnUpdate.address.url {
+                    Button("Duplicate", systemImage: "plus.square.on.square") { model.duplicate(app.id) }
+                }
+                Button("Remove", systemImage: "trash", role: .destructive) { model.library.remove(app.id) }
+            }
     }
 }
 

@@ -97,6 +97,24 @@ public struct AppContents: Sendable, Codable, Equatable {
     }
 }
 
+extension AppContents {
+    private static let trackerNames = [
+        "Facebook": ["FBSDKCoreKit", "FacebookCore", "FBAudienceNetwork"], "Google Analytics": ["FirebaseAnalytics", "GoogleAppMeasurement", "GoogleAnalytics"],
+        "Google Ads": ["GoogleMobileAds"], "AppsFlyer": ["AppsFlyerLib"], "Adjust": ["Adjust", "AdjustSdk"], "Amplitude": ["Amplitude", "AmplitudeSwift"],
+        "Mixpanel": ["Mixpanel"], "Branch": ["Branch", "BranchSDK"], "Segment": ["Segment"], "AppLovin": ["AppLovinSDK"], "Unity Ads": ["UnityAds"],
+        "ironSource": ["IronSource"], "Kochava": ["KochavaCore", "KochavaTracker"], "Singular": ["Singular"], "Flurry": ["Flurry_iOS_SDK", "Flurry"],
+        "Braze": ["BrazeKit", "Appboy_iOS_SDK"], "CleverTap": ["CleverTapSDK"], "TikTok": ["TikTokBusinessSDK"], "MoEngage": ["MoEngageSDK", "MoEngageCore"],
+        "Vungle": ["VungleAdsSDK", "VungleSDK"], "InMobi": ["InMobiSDK"], "Chartboost": ["ChartboostSDK"], "comScore": ["ComScore"],
+    ]
+
+    /// Companies whose code for ads or for following people is in the app, going by the names of its libraries. It can also be
+    /// built into the app itself, where it can't be seen, so none here doesn't mean that there are none.
+    public var trackers: [String] {
+        let names = Set(libraries.map { ($0.name as NSString).deletingPathExtension })
+        return Self.trackerNames.filter { !names.isDisjoint(with: $0.value) }.map(\.key).sorted()
+    }
+}
+
 /// How one version of an app differs from another.
 public struct AppChanges: Sendable, Equatable {
     /// What it can ask for that it couldn't before.
@@ -107,9 +125,11 @@ public struct AppChanges: Sendable, Equatable {
     public var addedExtensions: [String] = []
     public var removedExtensions: [String] = []
     public var minimumOS: String?
+    /// Companies that follow people, or show them ads.
+    public var trackers: [String] = []
 
-    /// Worth stopping for: it wants something from the person that it didn't before.
-    public var needsLook: Bool { !privacy.isEmpty }
+    /// Worth stopping for: it wants something from the person, or tells others about them, and didn't before.
+    public var needsLook: Bool { !privacy.isEmpty || !trackers.isEmpty }
     public var isEmpty: Bool { self == AppChanges() }
 
     public init() {}
@@ -118,6 +138,7 @@ public struct AppChanges: Sendable, Equatable {
         permissions = SigningCheck.noticeable.filter { new.permissions.contains($0.0) && !old.permissions.contains($0.0) }.map(\.1)
         if new.minimumOS != old.minimumOS { minimumOS = new.minimumOS }
         guard let before = old.contents, let after = new.contents else { return }
+        trackers = Set(after.trackers).subtracting(before.trackers).sorted()
         let had = Set(before.privacy.keys.map(AppContents.name(ofPrivacy:)))
         privacy = Set(after.privacy.keys.map(AppContents.name(ofPrivacy:))).subtracting(had).sorted()
         func added<T: Identifiable>(_ list: [T], since other: [T], _ name: (T) -> String) -> [String] where T.ID == String {

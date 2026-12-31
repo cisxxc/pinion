@@ -51,6 +51,18 @@ public enum SourceAddress: Sendable, Equatable {
         }
     }
 
+    /// The project on GitHub that this belongs to, if it can be told from the address.
+    public var project: (owner: String, repository: String)? {
+        switch self {
+        case .gitHub(let owner, let repository, _): return (owner, repository)
+        case .feed(let url):
+            let host = url.host()?.lowercased() ?? "", path = url.path().split(separator: "/").map(String.init)
+            if host == "raw.githubusercontent.com" || host == "github.com", path.count >= 2 { return (path[0], path[1]) }
+            guard host.hasSuffix(".github.io"), path.count >= 2 else { return nil }
+            return (String(host.dropLast(".github.io".count)), path[0])
+        }
+    }
+
     /// What to fetch.
     /// - Parameter token: Lets GitHub know who's asking, for private projects and a higher limit.
     public func request(token: String? = nil) -> URLRequest {
@@ -133,6 +145,9 @@ public enum GitHub {
         let text = Json(data)?["description"].text?.replacingOccurrences(of: ":[a-z0-9_+-]+: ?", with: "", options: .regularExpression)
         return text.flatMap { $0.isEmpty ? nil : $0 }
     }
+
+    /// What a project is called now, such as `owner/project`. GitHub answers for its old name too.
+    public static func name(in data: Data) -> String? { Json(data)?["full_name"].text }
 
     /// Where the API has a file from `raw.githubusercontent.com`.
     static func contents(of url: URL) -> String? {

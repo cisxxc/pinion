@@ -31,6 +31,16 @@ struct SourcesView: View {
                     }
                     .tint(.primary)
                 }
+                let issues = model.sources.issues.count
+                if issues > 0 {
+                    NavigationLink(value: AppModel.SourceRoute.health) {
+                        Label {
+                            Text(issues == 1 ? "1 source needs a look" : "\(issues) sources need a look")
+                        } icon: {
+                            Image(systemName: "stethoscope").foregroundStyle(.orange)
+                        }
+                    }
+                }
                 Section {
                     ForEach(model.sources.all) { source in
                         NavigationLink(value: AppModel.SourceRoute.source(source.url)) {
@@ -62,12 +72,18 @@ struct SourcesView: View {
             .navigationTitle("Sources")
             .refreshable { await model.refresh() }
             .toolbar {
+                if !model.sources.all.isEmpty {
+                    ToolbarItem(placement: .topBarLeading) {
+                        NavigationLink(value: AppModel.SourceRoute.health) { Label("Source Health", systemImage: "stethoscope") }
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Add Source", systemImage: "plus") { model.sheet = .newSource }
                 }
             }
             .navigationDestination(for: AppModel.SourceRoute.self) { route in
                 switch route {
+                case .health: SourceHealthView()
                 case .all: SourceAppsView(title: String(localized: "All Apps"), sources: model.sources.all)
                 case .source(let url):
                     let source = model.sources[url]

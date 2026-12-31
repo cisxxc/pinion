@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		A10000000000000000000001 /* PinionKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000002 /* PinionKit */; };
 		A10000000000000000000030 /* PinionLive.appex in Embed Extensions */ = {isa = PBXBuildFile; fileRef = A10000000000000000000031 /* PinionLive.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A10000000000000000000050 /* PinionShare.appex in Embed Extensions */ = {isa = PBXBuildFile; fileRef = A10000000000000000000051 /* PinionShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -18,6 +19,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = A10000000000000000000035;
 			remoteInfo = PinionLive;
+		};
+		A10000000000000000000052 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1000000000000000000000C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000055;
+			remoteInfo = PinionShare;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -29,6 +37,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				A10000000000000000000030 /* PinionLive.appex in Embed Extensions */,
+				A10000000000000000000050 /* PinionShare.appex in Embed Extensions */,
 			);
 			name = "Embed Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -38,11 +47,13 @@
 /* Begin PBXFileReference section */
 		A10000000000000000000003 /* Pinion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pinion.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000031 /* PinionLive.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PinionLive.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000051 /* PinionShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PinionShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A10000000000000000000004 /* Pinion */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Pinion; sourceTree = "<group>"; };
 		A10000000000000000000036 /* PinionLive */ = {isa = PBXFileSystemSynchronizedRootGroup; path = PinionLive; sourceTree = "<group>"; };
+		A10000000000000000000056 /* PinionShare */ = {isa = PBXFileSystemSynchronizedRootGroup; path = PinionShare; sourceTree = "<group>"; };
 		A10000000000000000000037 /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
@@ -62,6 +73,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A10000000000000000000060 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -70,6 +88,7 @@
 			children = (
 				A10000000000000000000004 /* Pinion */,
 				A10000000000000000000036 /* PinionLive */,
+				A10000000000000000000056 /* PinionShare */,
 				A10000000000000000000037 /* Shared */,
 				A10000000000000000000007 /* Products */,
 			);
@@ -80,6 +99,7 @@
 			children = (
 				A10000000000000000000003 /* Pinion.app */,
 				A10000000000000000000031 /* PinionLive.appex */,
+				A10000000000000000000051 /* PinionShare.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -101,6 +121,7 @@
 			);
 			dependencies = (
 				A10000000000000000000034 /* PBXTargetDependency */,
+				A10000000000000000000054 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A10000000000000000000004 /* Pinion */,
@@ -133,6 +154,27 @@
 			name = PinionLive;
 			productName = PinionLive;
 			productReference = A10000000000000000000031 /* PinionLive.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A10000000000000000000055 /* PinionShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000058 /* Build configuration list for PBXNativeTarget "PinionShare" */;
+			buildPhases = (
+				A10000000000000000000059 /* Sources */,
+				A10000000000000000000060 /* Frameworks */,
+				A10000000000000000000061 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000056 /* PinionShare */,
+				A10000000000000000000037 /* Shared */,
+			);
+			name = PinionShare;
+			productName = PinionShare;
+			productReference = A10000000000000000000051 /* PinionShare.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -170,6 +212,7 @@
 			targets = (
 				A10000000000000000000008 /* Pinion */,
 				A10000000000000000000035 /* PinionLive */,
+				A10000000000000000000055 /* PinionShare */,
 			);
 		};
 /* End PBXProject section */
@@ -183,6 +226,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A10000000000000000000041 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000061 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -226,6 +276,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A10000000000000000000059 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -233,6 +290,11 @@
 			isa = PBXTargetDependency;
 			target = A10000000000000000000035 /* PinionLive */;
 			targetProxy = A10000000000000000000032 /* PBXContainerItemProxy */;
+		};
+		A10000000000000000000054 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000055 /* PinionShare */;
+			targetProxy = A10000000000000000000052 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -278,7 +340,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.13.0;
+				MARKETING_VERSION = 0.14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.cisxxc.pinion;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -310,7 +372,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.13.0;
+				MARKETING_VERSION = 0.14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.cisxxc.pinion;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -336,8 +398,36 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 0.13.0;
+				MARKETING_VERSION = 0.14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.cisxxc.pinion.live;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A10000000000000000000062 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				APPLICATION_EXTENSION_API_ONLY = NO;
+				INFOPLIST_FILE = "PinionShare-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Pinion;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.cisxxc.pinion.share;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -363,8 +453,36 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 0.13.0;
+				MARKETING_VERSION = 0.14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.cisxxc.pinion.live;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A10000000000000000000063 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				APPLICATION_EXTENSION_API_ONLY = NO;
+				INFOPLIST_FILE = "PinionShare-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Pinion;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.cisxxc.pinion.share;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -401,6 +519,15 @@
 			buildConfigurations = (
 				A10000000000000000000042 /* Debug */,
 				A10000000000000000000043 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000058 /* Build configuration list for PBXNativeTarget "PinionShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000062 /* Debug */,
+				A10000000000000000000063 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

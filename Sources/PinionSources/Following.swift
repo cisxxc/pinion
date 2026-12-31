@@ -32,6 +32,18 @@ public struct Following: Codable, Sendable, Equatable {
         version = ""
     }
 
+    /// The same app, after its source has moved to another address.
+    public func moved(to address: SourceAddress) -> Following {
+        var result = self
+        // Projects on GitHub don't give their apps identifiers, so those are made from the address.
+        if case .gitHub(let owner, let repository, _) = address, bundleID.hasPrefix("github.com/"), case let parts = bundleID.split(separator: "/"), parts.count == 4 {
+            result.bundleID = "github.com/\(owner)/\(repository)/\(parts[3])".lowercased()
+            if name.lowercased() == parts[2] { result.name = repository }
+        }
+        result.source = address.url
+        return result
+    }
+
     /// The same as the version's own `id`.
     public var versionID: String { SourceVersion.id(version, build, date) }
 

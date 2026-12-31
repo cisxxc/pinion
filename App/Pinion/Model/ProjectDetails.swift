@@ -1,5 +1,4 @@
 import Foundation
-import PinionSigner
 import PinionSources
 
 /// What a GitHub project's releases don't say: what it's for, and what its apps look like.
@@ -28,7 +27,8 @@ struct ProjectDetails: Codable, Sendable {
         }
         // Some projects have a dozen variants of the same app. The rest get the first one's icon.
         for (index, app) in feed.apps.prefix(6).enumerated() {
-            guard let icon = try? await icon(of: app.versions[0]) else {
+            // The one inside the app is the one that will be on the Home Screen.
+            guard let icon = try? await RemoteFile.icon(of: app.versions[0]) else {
                 isComplete = false
                 continue
             }
@@ -65,18 +65,5 @@ struct ProjectDetails: Codable, Sendable {
         }
         feed.iconURL = url(first) ?? feed.iconURL
         return feed
-    }
-
-    /// From inside the IPA, without downloading all of it. It's the one that will be on the Home Screen.
-    private static func icon(of version: SourceVersion) async throws -> Data? {
-        guard let size = version.size.map(Int.init), size > 0 else { return nil }
-        let url = await GitHubAccess.direct(version.downloadURL)
-        return try await AppDetails.icon(ofFileWithSize: size) { range in
-            var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
-            request.setValue("bytes=\(range.lowerBound)-\(range.upperBound - 1)", forHTTPHeaderField: "Range")
-            let (data, response) = try await URLSession.shared.data(for: request)
-            guard (response as? HTTPURLResponse)?.statusCode == 206 else { throw URLError(.badServerResponse) }
-            return data
-        }
     }
 }

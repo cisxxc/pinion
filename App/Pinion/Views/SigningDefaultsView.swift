@@ -131,6 +131,12 @@ private struct OptionSections: View {
                 } footer: {
                     Text("Extensions are widgets, share sheets and the like. Remove them if your profile is made for one app and iOS often refuses to install.")
                 }
+
+                Section {
+                    toggle(.profile, \.leavesOutProfile)
+                } footer: {
+                    Text("Hides from apps that they’ve been signed again. It’s best left off here and turned on for the apps that need it, as iOS expects the file to be there and may refuse to install or open them without it.")
+                }
         }
     }
 

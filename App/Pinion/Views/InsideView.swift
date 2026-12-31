@@ -45,6 +45,15 @@ struct InsideView: View {
                         Text(options.removesExtensions ? "Remove Extensions is on, so all of these are left out." : "Leaving out the ones you don’t use can help if iOS won’t install the app.")
                     }
                 }
+                if !contents.trackers.isEmpty {
+                    Section {
+                        ForEach(contents.trackers, id: \.self) { Text($0) }
+                    } header: {
+                        Text("Trackers")
+                    } footer: {
+                        Text("These companies show ads or follow what people do. Some apps have them built in where Pinion can’t see, so this may not be all.")
+                    }
+                }
                 if !contents.privacy.isEmpty {
                     Section("Can Ask For") {
                         ForEach(contents.privacy.sorted { AppContents.name(ofPrivacy: $0.key) < AppContents.name(ofPrivacy: $1.key) }, id: \.key) { key, reason in
@@ -141,6 +150,13 @@ struct ChangesSection: View {
                     Text("Can now ask for: \(changes.privacy.map(translated).formatted(.list(type: .and)))")
                 } icon: {
                     Image(systemName: "hand.raised.fill").foregroundStyle(.orange)
+                }
+            }
+            if !changes.trackers.isEmpty {
+                Label {
+                    Text("New trackers: \(changes.trackers.formatted(.list(type: .and)))")
+                } icon: {
+                    Image(systemName: "eye.fill").foregroundStyle(.orange)
                 }
             }
             row("New permissions", changes.permissions.map(translated), "key")
