@@ -58,7 +58,7 @@ Each update keeps the name, certificate, options and mods you chose.
 
 ## How fast is it?
 
-**A 56 MB app is signed in under half a second, and handed to iOS in about another third.**
+**A 56 MB app is signed and handed to iOS in 0.8 seconds.**
 
 | App | IPA | Unpack and sign | Hand to iOS | Together |
 | :-: | :-: | :-: | :-: | :-: |
