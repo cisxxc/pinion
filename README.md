@@ -21,19 +21,19 @@ No ads. No tracking. Nothing to buy, ever.
 
 ## Why Pinion?
 
-**Other apps make you pick a side. Pinion doesn't.**
+**Most signing apps make you pick a side. Pinion doesn't.**
 
-Some are for people with a certificate. Others are for people with a free Apple Account. Pinion does both in one app, so if you start with a free account and get a certificate later, your library, sources and mods are already there.
+Most are built around either a certificate or a free Apple Account. Pinion is built for both, so if you start with a free account and get a certificate later, your library, sources and mods are already there.
 
 It also looks after your apps once they're installed. It tells you about updates, keeps your mods in place, renews what's about to run out, and takes your data along when you change certificates.
 
 | | Pinion | Others |
 | :-- | :-: | :-: |
-| Certificates **and** free Apple Accounts, both built in | ✅ | – |
 | Updates your mods from GitHub | ✅ | – |
 | Brings data along to a new certificate | ✅ | – |
 | Can back itself up every week, encrypted | ✅ | – |
 | Adds mods to apps | ✅ | Most |
+| Works with certificates and free Apple Accounts | ✅ | Some |
 | Follows GitHub projects for updates | ✅ | Some |
 | Tells you about updates while it's closed | ✅ | Some |
 | Renews free apps by itself | ✅ | Some |
