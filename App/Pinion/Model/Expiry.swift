@@ -57,7 +57,7 @@ extension AppModel {
             weekly[day ?? date, default: []].append(name)
         }
         for app in library.apps { if let install = app.lastInstall, install.isShort { add(app.name, install.expires) } }
-        if let own = OwnSignature.profile, own.isFree, !library.apps.contains(where: { isOwn($0) && $0.lastInstall?.isShort == true }) { add("Pinion", own.expires) }
+        if let ownExpires, !library.apps.contains(where: { isOwn($0) && $0.lastInstall?.isShort == true }) { add("Pinion", ownExpires) }
         await alerts.remind(about: certificates.all.filter { !$0.isFree }, leftovers: counts, weekly: weekly)
     }
 }

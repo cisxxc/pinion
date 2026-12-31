@@ -26,7 +26,7 @@ struct AccountView: View {
             accountSection
             if isFree { vpnSection }
             if let certificate {
-                if certificate.isFree { FreeAppsSection(certificate: certificate) }
+                if certificate.isFree { FreeAppsSection(apps: model.freeApps(of: certificate)) }
                 certificateSection(certificate)
             }
             if account == nil {
@@ -187,7 +187,7 @@ struct AccountView: View {
             NavigationLink { ExpiryView() } label: { Label("When Apps Expire", systemImage: "calendar") }
             Button("Get a New Certificate", systemImage: "arrow.trianglehead.2.clockwise.rotate.90") { isReplacing = true }.disabled(isMaking)
         } footer: {
-            if certificate.isFree { Text("Apps from a free account open for a week. Pinion reminds you two days before that and again on the last day, and signing them again takes a tap.") }
+            if certificate.isFree { Text("Apps from a free account open for a week. Pinion reminds you two days before that and again on the last day, if they haven’t been renewed by then.") }
         }
     }
 
@@ -199,16 +199,18 @@ struct AccountView: View {
 /// The apps that take up the three places, each of which can be given up for another one.
 struct FreeAppsSection: View {
     @Environment(AppModel.self) private var model
-    let certificate: SavedCertificate
+    let apps: [AppModel.FreeApp]
     @State private var removing: AppModel.FreeApp?
     @State private var busy: String?
+    @State private var partial: (free: AppModel.FreeApp, count: Int)?
+    @AppStorage(Renewals.key) private var renews = true
     @State private var problem: String?
 
     var body: some View {
-        let apps = model.freeApps(of: certificate)
         Section {
             LabeledContent("Apps") { Text("\(apps.count) of \(AppModel.freeLimit)").foregroundStyle(apps.count >= AppModel.freeLimit ? .orange : .secondary) }
             ForEach(apps) { row($0) }
+            if let copied = model.link.copying { Label { Text("Copying its data: \(copied.formatted(.byteCount(style: .file)))") } icon: { ProgressView() } }
             if let problem { Text(problem).font(.subheadline).foregroundStyle(.red) }
         } header: {
             Text("In Use")
@@ -216,11 +218,27 @@ struct FreeAppsSection: View {
             Text("iOS allows three apps from free accounts on each iPhone, and Pinion is one of them if it was installed that way. LiveContainer counts as one, however many apps you put in it.")
         }
         .confirmationDialog("Remove \(removing?.name ?? "")?", isPresented: Binding { removing != nil } set: { if !$0 { removing = nil } }, titleVisibility: .visible, presenting: removing) { free in
-            Button("Remove from iPhone", role: .destructive) { remove(free) }
+            if free.app != nil { Button("Remove and Keep Its Data") { remove(free, keeps: true) } }
+            Button("Remove with Its Data", role: .destructive) { remove(free, keeps: false) }
         } message: { free in
             free.app == nil
                 ? Text("It’s deleted from this iPhone, with everything it has saved. It isn’t in Pinion’s library, so you’d need its file to install it again.")
-                : Text("It’s deleted from this iPhone, with everything it has saved. It stays in Pinion’s library, so you can install it again.")
+                : Text("It stays in Pinion’s library. If you keep its data, its files and settings are put back when you install it again, though you may have to sign in again.")
+        }
+        .confirmationDialog("Some of its data couldn’t be copied", isPresented: Binding { partial != nil } set: { if !$0 { partial = nil } }, titleVisibility: .visible, presenting: partial) { partial in
+            Button("Remove Anyway", role: .destructive) { remove(partial.free, keeps: false, forgets: false) }
+        } message: { partial in
+            Text("Files that would be lost: \(partial.count). The rest is safe in Pinion. The app is still on this iPhone.")
+        }
+        if model.canRenewAny {
+            Section {
+                RenewButton()
+                Toggle(isOn: $renews) { Label("Renew by Itself", systemImage: "clock.arrow.2.circlepath") }
+            } footer: {
+                if let last = model.renewals.last { Text("Last time: \(last.date.formatted(date: .abbreviated, time: .shortened)). \(last.problem ?? last.renewed.formatted(.list(type: .and)))") } else {
+                    Text("When Pinion can reach this iPhone, apps with less than four days left get another week. They aren’t installed again, so it only takes seconds, and nothing in them changes.")
+                }
+            }
         }
     }
 
@@ -243,11 +261,62 @@ struct FreeAppsSection: View {
         }
     }
 
-    private func remove(_ free: AppModel.FreeApp) {
+    /// - Parameter forgets: Whether to throw away what was kept, for when it was meant to go with the app.
+    private func remove(_ free: AppModel.FreeApp, keeps: Bool, forgets: Bool = true) {
         (busy, problem) = (free.id, nil)
         Task {
-            do { try await model.remove(free) } catch { problem = error.said }
+            do {
+                if keeps {
+                    let missing = try await model.saveData(of: free)
+                    guard missing == 0 else {
+                        (partial, busy) = ((free, missing), nil)
+                        return
+                    }
+                } else if forgets, let id = free.app?.id { model.saved.remove(id) }
+                try await model.remove(free)
+            } catch { problem = error.said }
             busy = nil
+        }
+    }
+}
+
+/// What was kept from an app that was removed to make room.
+struct KeptDataSection: View {
+    @Environment(AppModel.self) private var model
+    let app: LibraryApp
+    let kept: SavedDataStore.Saved
+    @State private var isDeleting = false
+    @State private var isPuttingBack = false
+    @State private var problem: String?
+
+    var body: some View {
+        Section {
+            LabeledContent("From \(kept.date.formatted(date: .abbreviated, time: .shortened))") { Text(kept.size, format: .byteCount(style: .file)) }
+            // Something went wrong the first time, or it was installed in some other way.
+            if app.lastInstall?.isShort == true {
+                if isPuttingBack { Label { Text("Putting it back") } icon: { ProgressView() } } else {
+                    Button("Put It Back Now", systemImage: "arrow.uturn.backward") {
+                        (isPuttingBack, problem) = (true, nil)
+                        Task {
+                            do { _ = try await model.putBack(app.id) } catch { problem = error.said }
+                            isPuttingBack = false
+                        }
+                    }
+                }
+            }
+            Button("Delete It", systemImage: "trash", role: .destructive) { isDeleting = true }
+                .confirmationDialog("Delete the data of \(app.name)?", isPresented: $isDeleting, titleVisibility: .visible) {
+                    Button("Delete It", role: .destructive) { model.saved.remove(app.id) }
+                } message: {
+                    Text("The app starts from nothing the next time you install it.")
+                }
+            if let problem { Text(problem).font(.subheadline).foregroundStyle(.red) }
+        } header: {
+            Text("Kept Data")
+        } footer: {
+            app.lastInstall?.isShort == true
+                ? Text("Putting it back replaces files with the same name in the app. Close the app first.")
+                : Text("It’s put back by itself when you install the app again.")
         }
     }
 }
@@ -275,6 +344,15 @@ struct AutomaticVPNView: View {
                 Text("When You Leave It")
             } footer: {
                 Text("This part is up to you. Leaving the VPN on does no harm, as only Pinion uses it. If you do turn it off this way, stay in Pinion until an install is done.")
+            }
+            Section {
+                step(1, "Make an automation for a **Time of Day**, when your iPhone is usually unlocked.")
+                step(2, "Add **Set VPN** and choose **Connect**, as above.")
+                step(3, "Then add **Renew Apps** from Pinion.")
+            } header: {
+                Text("Every Day, without Opening Pinion")
+            } footer: {
+                Text("Apps with less than five days left get another week. It can’t work while your iPhone is locked, so the reminders stay on.")
             }
             Section {
                 switch model.link.status {

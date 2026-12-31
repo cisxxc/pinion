@@ -6,6 +6,7 @@ public struct Certificate: Sendable, Equatable {
     public let der: Data
     public let commonName: String
     public let teamID: String?
+    public let starts: Date
     public let expires: Date
     package let serial: [UInt8]
     package let issuer: [UInt8]
@@ -27,7 +28,8 @@ public struct Certificate: Sendable, Equatable {
             commonName = Self.attribute([2, 5, 4, 3], in: fields[4]) ?? "Unnamed certificate"
             teamID = Self.attribute([2, 5, 4, 11], in: fields[4])
             let dates = try Self.children(fields[3])
-            guard dates.count == 2, let end = Self.date(dates[1]) else { throw Self.unreadable }
+            guard dates.count == 2, let start = Self.date(dates[0]), let end = Self.date(dates[1]) else { throw Self.unreadable }
+            starts = start
             expires = end
         } catch {
             throw Self.unreadable

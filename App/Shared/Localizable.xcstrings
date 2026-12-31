@@ -3340,6 +3340,59 @@
     }
    }
   },
+  "Add **Set VPN** and choose **Connect**, as above.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أضف إجراء الـ VPN واختر الاتصال كما سبق."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Füge wie oben die VPN-Aktion hinzu und wähle **Verbinden**."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Añade la acción de VPN y elige **Conectar**, como antes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajoutez l’action VPN et choisissez **Se connecter**, comme plus haut."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上と同じように、VPNのアクションを追加して**接続**を選びます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adicione a ação de VPN e escolha **Conectar**, como acima."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Добавьте действие VPN и выберите подключение, как выше."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "如上所述，添加 VPN 操作并选择**“连接”**。"
+     }
+    }
+   }
+  },
   "Add App": {
    "extractionState": "manual",
    "localizations": {
@@ -6414,55 +6467,55 @@
     }
    }
   },
-  "Apps from a free account open for a week. Pinion reminds you two days before that and again on the last day, and signing them again takes a tap.": {
+  "Apps from a free account open for a week. Pinion reminds you two days before that and again on the last day, if they haven’t been renewed by then.": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "تعمل تطبيقات الحساب المجاني لمدة أسبوع. يذكّرك Pinion قبل انتهائه بيومين ثم في اليوم الأخير، وتوقيعها من جديد يتم بضغطة واحدة."
+      "value": "تعمل تطبيقات الحساب المجاني لمدة أسبوع. يذكّرك Pinion قبل انتهائه بيومين ثم في اليوم الأخير إذا لم تُجدَّد حتى ذلك الحين."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Apps von einem kostenlosen Account öffnen sich eine Woche lang. Pinion erinnert dich zwei Tage vorher und am letzten Tag, und neu signieren ist nur ein Tippen."
+      "value": "Apps von einem kostenlosen Account öffnen sich eine Woche lang. Pinion erinnert dich zwei Tage vorher und am letzten Tag, falls sie bis dahin nicht verlängert wurden."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Las apps de una cuenta gratuita se abren durante una semana. Pinion te avisa dos días antes y otra vez el último día, y volver a firmarlas es un toque."
+      "value": "Las apps de una cuenta gratuita se abren durante una semana. Pinion te avisa dos días antes y otra vez el último día, si no se han renovado."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Les apps d’un compte gratuit s’ouvrent pendant une semaine. Pinion vous prévient deux jours avant puis le dernier jour, et il suffit d’un geste pour les signer à nouveau."
+      "value": "Les apps d’un compte gratuit s’ouvrent pendant une semaine. Pinion vous prévient deux jours avant puis le dernier jour, si elles n’ont pas été renouvelées d’ici là."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "無料アカウントのアプリは1週間使えます。Pinionが2日前と最終日にお知らせし、タップするだけで署名し直せます。"
+      "value": "無料アカウントのアプリは1週間使えます。それまでに延長されていなければ、Pinionが2日前と最終日にお知らせします。"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Apps de uma conta gratuita abrem por uma semana. O Pinion avisa dois dias antes e de novo no último dia, e basta um toque para assiná-los outra vez."
+      "value": "Apps de uma conta gratuita abrem por uma semana. O Pinion avisa dois dias antes e de novo no último dia, se ainda não tiverem sido renovados."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Приложения от бесплатного аккаунта открываются неделю. Pinion напомнит за два дня и ещё раз в последний день, а подписать их заново можно одним нажатием."
+      "value": "Приложения от бесплатного аккаунта открываются неделю. Pinion напомнит за два дня и ещё раз в последний день, если к тому времени их не продлили."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "来自免费账户的 App 可使用一周。Pinion 会在到期前两天和最后一天提醒你，轻点一下即可重新签名。"
+      "value": "来自免费账户的 App 可使用一周。如果届时尚未续期，Pinion 会在到期前两天和最后一天提醒你。"
      }
     }
    }
@@ -6781,6 +6834,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "需重新签名的 App：%lld"
+     }
+    }
+   }
+  },
+  "Apps with less than five days left get another week. It can’t work while your iPhone is locked, so the reminders stay on.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحصل التطبيقات التي بقي لها أقل من خمسة أيام على أسبوع آخر. لا يعمل ذلك والـ iPhone مقفل، لذا تبقى التذكيرات مفعّلة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps mit weniger als fünf Tagen bekommen eine weitere Woche. Bei gesperrtem iPhone geht das nicht, daher bleiben die Erinnerungen an."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Las apps a las que les quedan menos de cinco días reciben otra semana. No funciona con el iPhone bloqueado, así que los avisos siguen activos."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les apps à qui il reste moins de cinq jours gagnent une semaine. Cela ne marche pas quand l’iPhone est verrouillé, les rappels restent donc actifs."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "残り5日未満のアプリをもう1週間延長します。iPhoneがロック中は動かないため、お知らせはオンのままです。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps com menos de cinco dias restantes ganham mais uma semana. Não funciona com o iPhone bloqueado, então os lembretes continuam ativados."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Приложения, которым осталось меньше пяти дней, получают ещё неделю. Пока iPhone заблокирован, это не работает, поэтому напоминания остаются."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "剩余不到五天的 App 会再延长一周。iPhone 锁定时无法进行，因此提醒会保持开启。"
      }
     }
    }
@@ -10283,6 +10389,59 @@
     }
    }
   },
+  "Copying its data: %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جارٍ نسخ بياناته: %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kopiert die Daten: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copiando sus datos: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copie de ses données : %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "データをコピー中: %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copiando os dados: %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Копирование данных: %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "正在拷贝数据：%@"
+     }
+    }
+   }
+  },
   "Couldn’t Add It": {
    "extractionState": "manual",
    "localizations": {
@@ -11025,6 +11184,59 @@
     }
    }
   },
+  "Delete It": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حذفها"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Löschen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eliminarlos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les supprimer"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "削除"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apagar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "删除"
+     }
+    }
+   }
+  },
   "Delete Temporary Files": {
    "extractionState": "manual",
    "localizations": {
@@ -11127,6 +11339,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "删除该版本"
+     }
+    }
+   }
+  },
+  "Delete the data of %@?": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حذف بيانات %@؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die Daten von %@ löschen?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Eliminar los datos de %@?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer les données de %@ ?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@のデータを削除しますか？"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apagar os dados de %@?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалить данные %@?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "要删除 %@ 的数据吗？"
      }
     }
    }
@@ -12721,6 +12986,112 @@
     }
    }
   },
+  "Every Day, without Opening Pinion": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل يوم، دون فتح Pinion"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jeden Tag, ohne Pinion zu öffnen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada día, sin abrir Pinion"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chaque jour, sans ouvrir Pinion"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎日、Pinionを開かずに"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Todo Dia, sem Abrir o Pinion"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Каждый день, не открывая Pinion"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每天自动进行，无需打开 Pinion"
+     }
+    }
+   }
+  },
+  "Every app has at least five days left.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بقي لكل تطبيق خمسة أيام على الأقل."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jede App hat noch mindestens fünf Tage."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A todas las apps les quedan al menos cinco días."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il reste au moins cinq jours à chaque app."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "どのアプリも残り5日以上あります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Todos os apps têm pelo menos cinco dias restantes."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "У каждого приложения осталось не меньше пяти дней."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每个 App 都至少还剩五天。"
+     }
+    }
+   }
+  },
   "Every app you install from now on shows up here.": {
    "extractionState": "manual",
    "localizations": {
@@ -13406,6 +13777,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "文件"
+     }
+    }
+   }
+  },
+  "Files that would be lost: %lld. The rest is safe in Pinion. The app is still on this iPhone.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الملفات التي ستُفقد: %lld. الباقي محفوظ في Pinion. ما زال التطبيق على هذا الـ iPhone."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dateien, die verloren gingen: %lld. Der Rest ist sicher in Pinion. Die App ist noch auf diesem iPhone."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Archivos que se perderían: %lld. El resto está a salvo en Pinion. La app sigue en este iPhone."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fichiers qui seraient perdus : %lld. Le reste est en sécurité dans Pinion. L’app est toujours sur cet iPhone."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "失われるファイル: %lld。残りはPinionに保存されています。アプリはまだこのiPhoneにあります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Arquivos que seriam perdidos: %lld. O resto está seguro no Pinion. O app ainda está neste iPhone."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Файлов будет потеряно: %lld. Остальное сохранено в Pinion. Приложение всё ещё на этом iPhone."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "将会丢失的文件：%lld。其余已安全保存在 Pinion 中。App 仍在此 iPhone 上。"
      }
     }
    }
@@ -15901,6 +16325,59 @@
     }
    }
   },
+  "Gives apps from a free account another week if they have less than five days left. The VPN has to be on, and the iPhone unlocked.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يمنح تطبيقات الحساب المجاني أسبوعًا آخر إذا بقي لها أقل من خمسة أيام. يجب تشغيل الـ VPN وفتح قفل الـ iPhone."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gibt Apps von einem kostenlosen Account eine weitere Woche, wenn sie weniger als fünf Tage übrig haben. Das VPN muss an und das iPhone entsperrt sein."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Da otra semana a las apps de una cuenta gratuita si les quedan menos de cinco días. La VPN tiene que estar activada y el iPhone, desbloqueado."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Donne une semaine de plus aux apps d’un compte gratuit s’il leur reste moins de cinq jours. Le VPN doit être actif et l’iPhone déverrouillé."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "無料アカウントのアプリの残りが5日未満なら、もう1週間延長します。VPNをオンにし、iPhoneのロックを解除しておく必要があります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dá mais uma semana a apps de uma conta gratuita com menos de cinco dias restantes. A VPN precisa estar ativada e o iPhone, desbloqueado."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Даёт приложениям от бесплатного аккаунта ещё неделю, если осталось меньше пяти дней. VPN должен быть включён, а iPhone разблокирован."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "若来自免费账户的 App 剩余不到五天，则再延长一周。需要打开 VPN 并解锁 iPhone。"
+     }
+    }
+   }
+  },
   "Gives standard buttons and bars the newer look. The app wasn’t made for it, so some screens may look wrong.": {
    "extractionState": "manual",
    "localizations": {
@@ -18127,6 +18604,59 @@
     }
    }
   },
+  "It has to be installed again this time, as Apple’s new profile doesn’t fit it.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يجب تثبيته من جديد هذه المرة، لأن ملف التعريف الجديد من Apple لا يناسبه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diesmal muss sie neu installiert werden, da Apples neues Profil nicht zu ihr passt."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta vez hay que volver a instalarla, porque el perfil nuevo de Apple no le sirve."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il faut la réinstaller cette fois, car le nouveau profil d’Apple ne lui convient pas."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appleの新しいプロファイルが合わないため、今回は入れ直す必要があります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Desta vez é preciso instalá-lo de novo, pois o novo perfil da Apple não serve para ele."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "На этот раз его нужно установить заново: новый профиль Apple ему не подходит."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple 的新描述文件与它不符，这次需要重新安装。"
+     }
+    }
+   }
+  },
   "It hasn’t worked since %@. %@": {
    "extractionState": "manual",
    "localizations": {
@@ -18229,6 +18759,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "通知应立即出现。如果没有，请检查是否开启了专注模式，以及设置中 Pinion 的横幅是否打开。"
+     }
+    }
+   }
+  },
+  "It stays in Pinion’s library. If you keep its data, its files and settings are put back when you install it again, though you may have to sign in again.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يبقى في مكتبة Pinion. إذا احتفظت ببياناته، تُعاد ملفاته وإعداداته عند تثبيته من جديد، وقد تحتاج إلى تسجيل الدخول مرة أخرى."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie bleibt in Pinions Mediathek. Wenn du ihre Daten behältst, kommen Dateien und Einstellungen beim nächsten Installieren zurück. Vielleicht musst du dich aber neu anmelden."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sigue en la biblioteca de Pinion. Si conservas sus datos, sus archivos y ajustes vuelven al instalarla de nuevo, aunque quizá tengas que iniciar sesión otra vez."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elle reste dans la bibliothèque de Pinion. Si vous gardez ses données, ses fichiers et réglages reviennent à la réinstallation, mais il faudra peut-être vous reconnecter."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinionのライブラリには残ります。データを残すと、入れ直したときにファイルと設定が戻ります。ただし、サインインし直す必要があるかもしれません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ele continua na biblioteca do Pinion. Se mantiver os dados, os arquivos e ajustes voltam quando você o instalar de novo, mas talvez precise iniciar sessão outra vez."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Оно остаётся в библиотеке Pinion. Если сохранить данные, файлы и настройки вернутся при повторной установке, но, возможно, придётся снова войти."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它仍在 Pinion 的资料库中。如果保留数据，重新安装时会放回文件和设置，但你可能需要重新登录。"
      }
     }
    }
@@ -18445,59 +19028,6 @@
     }
    }
   },
-  "It’s deleted from this iPhone, with everything it has saved. It stays in Pinion’s library, so you can install it again.": {
-   "extractionState": "manual",
-   "localizations": {
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "يُحذف من هذا الـ iPhone مع كل ما حفظه. يبقى في مكتبة Pinion، فيمكنك تثبيته من جديد."
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Sie wird mit allem, was sie gespeichert hat, von diesem iPhone gelöscht. Sie bleibt in Pinions Mediathek, du kannst sie also wieder installieren."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Se borra de este iPhone, con todo lo que haya guardado. Sigue en la biblioteca de Pinion, así que puedes volver a instalarla."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Elle est supprimée de cet iPhone, avec tout ce qu’elle a enregistré. Elle reste dans la bibliothèque de Pinion, vous pouvez donc la réinstaller."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "保存した内容とともにこのiPhoneから削除されます。Pinionのライブラリには残るので、入れ直せます。"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Ele é apagado deste iPhone, com tudo o que salvou. Continua na biblioteca do Pinion, então você pode instalá-lo de novo."
-     }
-    },
-    "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Приложение удаляется с этого iPhone вместе со всеми данными. Оно остаётся в библиотеке Pinion, и его можно установить снова."
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "它会连同保存的所有内容从此 iPhone 中删除。它仍在 Pinion 的资料库中，你可以重新安装。"
-     }
-    }
-   }
-  },
   "It’s kept from before the last change, and takes up %@. Some apps can’t read data that a newer version has saved.": {
    "extractionState": "manual",
    "localizations": {
@@ -18604,6 +19134,59 @@
     }
    }
   },
+  "It’s put back by itself when you install the app again.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تُعاد تلقائيًا عند تثبيت التطبيق من جديد."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie kommen von selbst zurück, wenn du die App wieder installierst."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vuelven por sí solos cuando instales la app de nuevo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elles reviennent d’elles-mêmes quand vous réinstallez l’app."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アプリを入れ直すと自動で戻ります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eles voltam sozinhos quando você instala o app de novo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Они вернутся сами, когда вы снова установите приложение."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重新安装 App 时会自动放回。"
+     }
+    }
+   }
+  },
   "It’s removed from Pinion, with everything you set for it. If it’s installed, it stays on your Home Screen.": {
    "extractionState": "manual",
    "localizations": {
@@ -18653,6 +19236,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "它会连同所有设置从 Pinion 中移除。如果已安装，仍会保留在主屏幕上。"
+     }
+    }
+   }
+  },
+  "It’s removed from Pinion, with everything you set for it. That includes the data that was kept when you removed it from this iPhone, which can’t be brought back.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يُزال من Pinion مع كل ما ضبطته له. يشمل ذلك البيانات التي احتُفظ بها عند إزالته من هذا الـ iPhone، ولا يمكن استعادتها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie wird mit allen Einstellungen aus Pinion entfernt. Dazu gehören die Daten, die beim Entfernen von diesem iPhone behalten wurden. Sie lassen sich nicht zurückholen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se quita de Pinion con todo lo que hayas ajustado. Eso incluye los datos que se conservaron al quitarla de este iPhone, que no se pueden recuperar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elle est retirée de Pinion avec tous ses réglages. Cela comprend les données gardées quand vous l’avez supprimée de cet iPhone, qui ne pourront pas être récupérées."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "設定した内容とともにPinionから削除されます。iPhoneから削除したときに残したデータも含まれ、元には戻せません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ele é removido do Pinion, com tudo o que você ajustou. Isso inclui os dados mantidos quando você o removeu deste iPhone, que não podem ser recuperados."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Приложение удаляется из Pinion вместе со всеми настройками. Это касается и данных, сохранённых при удалении с этого iPhone: вернуть их нельзя."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它会连同所有设置从 Pinion 中移除，包括从此 iPhone 移除时保留的数据，且无法恢复。"
      }
     }
    }
@@ -18812,6 +19448,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "不让 App 进入分屏和窗口。较新的 App 可能会忽略。"
+     }
+    }
+   }
+  },
+  "Kept App Data": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بيانات التطبيقات المحتفظ بها"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Behaltene App-Daten"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Datos de apps conservados"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Données d’apps gardées"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "残したアプリのデータ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dados de Apps Mantidos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сохранённые данные приложений"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "保留的 App 数据"
+     }
+    }
+   }
+  },
+  "Kept Data": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "البيانات المحتفظ بها"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Behaltene Daten"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Datos conservados"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Données gardées"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "残したデータ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dados Mantidos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сохранённые данные"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "保留的数据"
      }
     }
    }
@@ -19183,6 +19925,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "上次安装"
+     }
+    }
+   }
+  },
+  "Last time: %@. %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "آخر مرة: %@. %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zuletzt: %@. %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Última vez: %@. %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dernière fois : %@. %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "前回: %@。%@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Última vez: %@. %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В последний раз: %@. %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上次：%@。%@"
      }
     }
    }
@@ -20985,6 +21780,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "腾出名额"
+     }
+    }
+   }
+  },
+  "Make an automation for a **Time of Day**, when your iPhone is usually unlocked.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أنشئ أتمتة لوقت من اليوم يكون فيه الـ iPhone غير مقفل عادةً."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Erstelle eine Automation für eine **Tageszeit**, zu der dein iPhone meist entsperrt ist."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Crea una automatización para una **hora del día** en la que tu iPhone suela estar desbloqueado."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Créez une automatisation à une **heure de la journée** où votre iPhone est d’ordinaire déverrouillé."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iPhoneのロックが解除されていることの多い**時刻**のオートメーションを作ります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Crie uma automação para uma **hora do dia** em que o iPhone costuma estar desbloqueado."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Создайте автоматизацию на **время суток**, когда iPhone обычно разблокирован."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "为 iPhone 通常处于解锁状态的**特定时间**创建自动化。"
      }
     }
    }
@@ -23264,6 +24112,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "此仓库的发布中没有 IPA。"
+     }
+    }
+   }
+  },
+  "None of your apps can be renewed.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يمكن تجديد أي من تطبيقاتك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Keine deiner Apps kann verlängert werden."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ninguna de tus apps se puede renovar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aucune de vos apps ne peut être renouvelée."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "延長できるアプリがありません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nenhum dos seus apps pode ser renovado."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ни одно из приложений нельзя продлить."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "没有可续期的 App。"
      }
     }
    }
@@ -27614,6 +28515,165 @@
     }
    }
   },
+  "Put It Back Now": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إعادتها الآن"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jetzt zurücklegen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Devolverlos ahora"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remettre maintenant"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今すぐ戻す"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Devolver Agora"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вернуть сейчас"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "立即放回"
+     }
+    }
+   }
+  },
+  "Putting it back": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جارٍ إعادتها"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wird zurückgelegt"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Devolviéndolos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remise en place"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "戻しています"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Devolvendo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Возвращение данных"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "正在放回"
+     }
+    }
+   }
+  },
+  "Putting it back replaces files with the same name in the app. Close the app first.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تستبدل الإعادة الملفات ذات الاسم نفسه في التطبيق. أغلق التطبيق أولًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dabei werden gleichnamige Dateien in der App ersetzt. Schließ die App vorher."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al devolverlos se sustituyen los archivos con el mismo nombre en la app. Cierra la app antes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cela remplace les fichiers du même nom dans l’app. Fermez d’abord l’app."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "戻すと、アプリ内の同じ名前のファイルが置き換わります。先にアプリを終了してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Isso substitui arquivos com o mesmo nome no app. Feche o app primeiro."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "При этом файлы с такими же именами в приложении заменяются. Сначала закройте приложение."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "放回会替换 App 中的同名文件。请先关闭该 App。"
+     }
+    }
+   }
+  },
   "Reader": {
    "extractionState": "manual",
    "localizations": {
@@ -28144,6 +29204,59 @@
     }
    }
   },
+  "Remove Anyway": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة على أي حال"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trotzdem entfernen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quitar igualmente"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer quand même"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "それでも削除"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remover Mesmo Assim"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Всё равно удалить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "仍要移除"
+     }
+    }
+   }
+  },
   "Remove Extensions": {
    "extractionState": "manual",
    "localizations": {
@@ -28462,6 +29575,59 @@
     }
    }
   },
+  "Remove and Keep Its Data": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة مع الاحتفاظ ببياناته"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entfernen und Daten behalten"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quitar y conservar sus datos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer et garder ses données"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "削除してデータを残す"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remover e Manter os Dados"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалить, сохранив данные"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "移除并保留数据"
+     }
+    }
+   }
+  },
   "Remove from Group": {
    "extractionState": "manual",
    "localizations": {
@@ -28515,55 +29681,55 @@
     }
    }
   },
-  "Remove from iPhone": {
+  "Remove with Its Data": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "إزالة من الـ iPhone"
+      "value": "إزالة مع بياناته"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vom iPhone entfernen"
+      "value": "Mit Daten entfernen"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Quitar del iPhone"
+      "value": "Quitar con sus datos"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Supprimer de l’iPhone"
+      "value": "Supprimer avec ses données"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "iPhoneから削除"
+      "value": "データごと削除"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Remover do iPhone"
+      "value": "Remover com os Dados"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Удалить с iPhone"
+      "value": "Удалить вместе с данными"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "从 iPhone 移除"
+      "value": "连同数据一起移除"
      }
     }
    }
@@ -28776,6 +29942,271 @@
      "stringUnit": {
       "state": "translated",
       "value": "重命名分组"
+     }
+    }
+   }
+  },
+  "Renew Apps": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تجديد التطبيقات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps verlängern"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renovar apps"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renouveler les apps"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アプリを更新延長"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renovar Apps"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Продлить приложения"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "续期 App"
+     }
+    }
+   }
+  },
+  "Renew by Itself": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التجديد تلقائيًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Automatisch verlängern"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renovar automáticamente"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renouveler automatiquement"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自動で延長"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renovar Automaticamente"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Продлевать автоматически"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自动续期"
+     }
+    }
+   }
+  },
+  "Renew for Another Week": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تجديد لأسبوع آخر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Um eine Woche verlängern"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renovar otra semana"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renouveler pour une semaine"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "もう1週間延長"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renovar por Mais uma Semana"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Продлить ещё на неделю"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "再续期一周"
+     }
+    }
+   }
+  },
+  "Renewed %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم تجديد %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verlängert: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renovadas: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renouvelées : %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "延長しました: %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renovados: %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Продлено: %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已续期：%@"
+     }
+    }
+   }
+  },
+  "Renewing": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جارٍ التجديد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wird verlängert"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renovando"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renouvellement"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "延長中"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renovando"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Продление"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "正在续期"
      }
     }
    }
@@ -33305,6 +34736,112 @@
     }
    }
   },
+  "Some of its data couldn’t be copied": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذّر نسخ بعض بياناته"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Einige Daten konnten nicht kopiert werden"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Algunos datos no se pudieron copiar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Certaines données n’ont pas pu être copiées"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一部のデータをコピーできませんでした"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alguns dados não puderam ser copiados"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Часть данных не удалось скопировать"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "部分数据无法拷贝"
+     }
+    }
+   }
+  },
+  "Some of its data couldn’t be put back. It’s still in Pinion.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذّرت إعادة بعض بياناته. ما زالت محفوظة في Pinion."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Einige Daten konnten nicht zurückgelegt werden. Sie sind noch in Pinion."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Algunos datos no se pudieron devolver. Siguen en Pinion."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Certaines données n’ont pas pu être remises. Elles sont toujours dans Pinion."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一部のデータを戻せませんでした。データはまだPinionにあります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alguns dados não puderam ser devolvidos. Eles ainda estão no Pinion."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Часть данных не удалось вернуть. Они всё ещё в Pinion."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "部分数据无法放回，仍保存在 Pinion 中。"
+     }
+    }
+   }
+  },
   "Some sources didn’t answer": {
    "extractionState": "manual",
    "localizations": {
@@ -35584,6 +37121,59 @@
     }
    }
   },
+  "The app starts from nothing the next time you install it.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيبدأ التطبيق من الصفر عند تثبيته في المرة القادمة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die App fängt beim nächsten Installieren bei null an."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La app empezará de cero la próxima vez que la instales."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’app repartira de zéro à la prochaine installation."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "次にインストールしたとき、アプリは最初の状態から始まります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O app começa do zero na próxima vez que você o instalar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "При следующей установке приложение начнёт с нуля."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "下次安装时，App 将从头开始。"
+     }
+    }
+   }
+  },
   "The app was made for a later iOS. It may open, but will close when it needs something that isn’t here.": {
    "extractionState": "manual",
    "localizations": {
@@ -35951,6 +37541,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "证书到期后，App 明天将无法打开。"
+     }
+    }
+   }
+  },
+  "The app’s data couldn’t be copied. (%@)": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعذّر نسخ بيانات التطبيق. (%@)"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die Daten der App konnten nicht kopiert werden. (%@)"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se pudieron copiar los datos de la app. (%@)"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les données de l’app n’ont pas pu être copiées. (%@)"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アプリのデータをコピーできませんでした。(%@)"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não foi possível copiar os dados do app. (%@)"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не удалось скопировать данные приложения. (%@)"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "无法拷贝 App 的数据。(%@)"
      }
     }
    }
@@ -37117,6 +38760,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "它们的一周有效期即将结束：%@"
+     }
+    }
+   }
+  },
+  "Then add **Renew Apps** from Pinion.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ثم أضف **تجديد التطبيقات** من Pinion."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Füge dann **Apps verlängern** von Pinion hinzu."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Después añade **Renovar apps** de Pinion."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajoutez ensuite **Renouveler les apps** de Pinion."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "続けて、Pinionの**アプリを更新延長**を追加します。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Depois adicione **Renovar Apps** do Pinion."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Затем добавьте **«Продлить приложения»** из Pinion."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "然后添加 Pinion 的**“续期 App”**。"
      }
     }
    }
@@ -43269,6 +44965,59 @@
     }
    }
   },
+  "When Pinion can reach this iPhone, apps with less than four days left get another week. They aren’t installed again, so it only takes seconds, and nothing in them changes.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عندما يستطيع Pinion الوصول إلى هذا الـ iPhone، تحصل التطبيقات التي بقي لها أقل من أربعة أيام على أسبوع آخر. لا يُعاد تثبيتها، فيستغرق الأمر ثوانٍ فقط ولا يتغير فيها شيء."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wenn Pinion dieses iPhone erreicht, bekommen Apps mit weniger als vier Tagen eine weitere Woche. Sie werden nicht neu installiert, daher dauert es nur Sekunden, und in ihnen ändert sich nichts."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuando Pinion puede llegar a este iPhone, las apps a las que les quedan menos de cuatro días reciben otra semana. No se vuelven a instalar, así que tarda segundos y nada cambia en ellas."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quand Pinion peut joindre cet iPhone, les apps à qui il reste moins de quatre jours gagnent une semaine. Elles ne sont pas réinstallées, cela ne prend donc que quelques secondes et rien n’y change."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "PinionがこのiPhoneに接続できるとき、残り4日未満のアプリをもう1週間延長します。入れ直さないので数秒で終わり、アプリの中身は変わりません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando o Pinion consegue alcançar este iPhone, apps com menos de quatro dias restantes ganham mais uma semana. Eles não são instalados de novo, então leva só alguns segundos e nada muda neles."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Когда Pinion может связаться с этим iPhone, приложения, которым осталось меньше четырёх дней, получают ещё неделю. Они не устанавливаются заново, поэтому это занимает секунды, и в них ничего не меняется."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "当 Pinion 能连接此 iPhone 时，剩余不到四天的 App 会再延长一周。无需重新安装，只需几秒，App 内的内容不会改变。"
+     }
+    }
+   }
+  },
   "When You Leave It": {
    "extractionState": "manual",
    "localizations": {
@@ -43530,6 +45279,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "版本"
+     }
+    }
+   }
+  },
+  "With kept data: %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مع بيانات محتفظ بها: %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mit behaltenen Daten: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con datos conservados: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avec données gardées : %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "残したデータあり: %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Com dados mantidos: %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "С сохранёнными данными: %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "含保留的数据：%@"
      }
     }
    }
@@ -44822,6 +46624,112 @@
      "stringUnit": {
       "state": "translated",
       "value": "iOS 没有打开安装链接。"
+     }
+    }
+   }
+  },
+  "iOS didn’t remove the app. (%@)": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم يُزل iOS التطبيق. (%@)"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS hat die App nicht entfernt. (%@)"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS no quitó la app. (%@)"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS n’a pas supprimé l’app. (%@)"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOSがアプリを削除しませんでした。(%@)"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O iOS não removeu o app. (%@)"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS не удалил приложение. (%@)"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS 未移除此 App。(%@)"
+     }
+    }
+   }
+  },
+  "iOS didn’t take the new profile. Install the app again instead.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم يقبل iOS ملف التعريف الجديد. ثبّت التطبيق من جديد بدلًا من ذلك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS hat das neue Profil nicht angenommen. Installiere die App stattdessen neu."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS no aceptó el perfil nuevo. Vuelve a instalar la app."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS n’a pas accepté le nouveau profil. Réinstallez plutôt l’app."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOSが新しいプロファイルを受け付けませんでした。代わりにアプリを入れ直してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O iOS não aceitou o novo perfil. Instale o app de novo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS не принял новый профиль. Установите приложение заново."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS 未接受新的描述文件。请改为重新安装 App。"
      }
     }
    }

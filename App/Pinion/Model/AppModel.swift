@@ -22,6 +22,8 @@ final class AppModel {
     let backups = AutomaticBackups()
     let link = DeviceLink()
     let crashes = CrashReports()
+    let renewals = Renewals()
+    let saved = SavedDataStore()
     let accounts = AccountStore()
     @ObservationIgnored let live = LiveProgress()
 
@@ -60,7 +62,12 @@ final class AppModel {
 
     enum Page { case sources, library, mods, settings }
 
-    enum SettingsRoute { case appearance, export, about, notifications, certificates, account, vpn }
+    enum SettingsRoute {
+        case appearance, export, about, notifications, certificates, account, vpn
+        #if DEBUG
+        case places
+        #endif
+    }
 
     enum SourceRoute: Hashable {
         case all
@@ -298,6 +305,9 @@ final class AppModel {
         let isDirect = usesLink(chosen)
         if isDirect, link.pairing == nil { throw SigningError(String(localized: "Pair this iPhone in Settings › Apple Account first.")) }
         guard isDirect || localCertificate.isTrusted && localCertificate.authority != nil else { throw SigningError(String(localized: "Allow Local Installs in Settings first.")) }
+        // Both would ask Apple for things at once.
+        while renewals.isBusy { try? await Task.sleep(for: .milliseconds(200)) }
+        guard !installer.isBusy else { return }
         installer.prepare(wanted)
         let ready: Ready
         do { ready = try await prepare(id) } catch {
@@ -307,7 +317,9 @@ final class AppModel {
         // Someone may have stopped it while Apple was thinking.
         guard installer.step(for: id) == .preparing else { return }
         await installer.install(
-            ready.app, options: ready.options, ipa: library.ipa(for: id), icon: ready.icon, mods: ready.mods, with: ready.certificate, authority: localCertificate.authority, link: isDirect ? link : nil, library: library
+            ready.app, options: ready.options, ipa: library.ipa(for: id), icon: ready.icon, mods: ready.mods, with: ready.certificate, authority: localCertificate.authority, link: isDirect ? link : nil, library: library,
+            // Before anyone can open it, or it would start from nothing. Not into one that was there all along, which has newer data.
+            afterwards: isDirect && wanted.lastInstall == nil && saved.all[id] != nil ? { [weak self] in try await self?.putBack(id) ?? "" } : nil
         )
         if isDirect { await remind() }
     }
@@ -393,7 +405,12 @@ final class AppModel {
         localCertificate.check()
         tellInterrupted()
         // In time for the VPN, if it's turned on together with Pinion. It doesn't matter here if it isn't.
-        if needsLink, !installer.isBusy { Task { await link.check() } }
+        if needsLink, !installer.isBusy {
+            Task {
+                await link.check()
+                await renewIfDue()
+            }
+        }
         if let ready { showReady(ready) }
         ready = nil
         startWanted()
@@ -459,6 +476,8 @@ final class AppModel {
         async let revoked = certificates.checkWithApple()
         _ = await (apps, pinion)
         tellWidget()
+        // Only if the VPN has been left on. Before the rest, as it matters more if time runs out.
+        await renewIfDue(within: 3)
         let coming = await downloadAhead()
         let isTold = await alerts.tell(updates.filter { !coming.contains($0.id) }, own: own.version, isSeen: UIApplication.shared.applicationState == .active)
         await alerts.tellRevoked(await revoked)

@@ -15,6 +15,8 @@ struct StorageView: View {
                 LabeledContent("Apps", value: size(model.library.apps.reduce(0) { $0 + own($1) }))
                 LabeledContent("Previous Versions", value: size(previous))
                 LabeledContent("Mods", value: size(mods))
+                let kept = model.saved.all.values.reduce(0) { $0 + $1.size }
+                if kept > 0 { LabeledContent("Kept App Data", value: size(kept)) }
                 LabeledContent("Temporary Files", value: size(temporary))
             } footer: {
                 Text("This is what Pinion itself takes up. The apps on your Home Screen come on top.")
@@ -38,6 +40,7 @@ struct StorageView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(app.name).font(.headline).oneLine()
                                 if model.library.isCopy(app) { Text("Shares its file with the original").font(.footnote).foregroundStyle(.secondary) }
+                                if let kept = model.saved.all[app.id] { Text("With kept data: \(size(kept.size))").font(.footnote).foregroundStyle(.secondary) }
                                 if let previous = app.previous { Text("With version \(previous.details.version): \(size(Int64(previous.size)))").font(.footnote).foregroundStyle(.secondary) }
                             }
                             Spacer(minLength: 8)
@@ -45,7 +48,7 @@ struct StorageView: View {
                         }
                         .accessibilityElement(children: .combine)
                         .swipeActions {
-                            Button("Remove", systemImage: "trash", role: .destructive) { model.library.remove(app.id) }
+                            Button("Remove", systemImage: "trash", role: .destructive) { model.forget(app.id) }
                             if app.previous != nil { Button("Previous Version", systemImage: "clock.arrow.circlepath") { model.library.forgetPrevious(app.id) } }
                         }
                     }

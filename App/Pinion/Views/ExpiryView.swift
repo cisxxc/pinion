@@ -40,6 +40,27 @@ struct ExpiryView: View {
     }
 }
 
+/// Another week for apps from a free account.
+struct RenewButton: View {
+    @Environment(AppModel.self) private var model
+    /// Or all of them.
+    var only: Set<UUID>?
+    @State private var result: Renewals.Result?
+
+    var body: some View {
+        Button { Task { result = await model.renew(only: only) } } label: {
+            if model.renewals.isBusy { Label { Text("Renewing") } icon: { ProgressView() } } else {
+                Label("Renew for Another Week", systemImage: "arrow.trianglehead.2.clockwise.rotate.90")
+            }
+        }
+        .disabled(model.renewals.isBusy || model.installer.isBusy)
+        if let result, !model.renewals.isBusy {
+            if !result.renewed.isEmpty { Label("Renewed \(result.renewed.formatted(.list(type: .and)))", systemImage: "checkmark.circle.fill").font(.subheadline).foregroundStyle(.green) }
+            if let problem = result.problem { Text(problem).font(.subheadline).foregroundStyle(.red) }
+        }
+    }
+}
+
 /// Shown in the library when something is about to stop opening.
 struct EndingSection: View {
     @Environment(AppModel.self) private var model
@@ -51,7 +72,9 @@ struct EndingSection: View {
                 NavigationLink { ExpiryView() } label: {
                     Label { Text("Apps to sign again: \(ending.count)") } icon: { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange) }
                 }
-                if let better = model.betterCertificate(than: first) {
+                let free = Set(ending.filter(model.canRenew).map(\.id))
+                if !free.isEmpty { RenewButton(only: free) }
+                if free.count == ending.count {} else if let better = model.betterCertificate(than: first) {
                     Button("Sign These Again", systemImage: "arrow.trianglehead.2.clockwise.rotate.90") { model.sheet = .resign(better.id, only: ending.map(\.id)) }
                 } else {
                     Button("Add a Newer Certificate", systemImage: "plus") { model.addCertificate() }

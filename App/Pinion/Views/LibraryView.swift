@@ -81,16 +81,18 @@ struct LibraryView: View {
             .filePicker(isPresented: $isPicking, for: .apps) { model.open($0) }
             .confirmationDialog(chosen.count == 1 ? "Delete 1 app?" : "Delete \(chosen.count) apps?", isPresented: $isDeleting, titleVisibility: .visible) {
                 Button("Delete", role: .destructive) {
-                    chosen.forEach(model.library.remove)
+                    chosen.forEach(model.forget)
                     stopSelecting()
                 }
             } message: {
                 Text("They’re removed from Pinion, with everything you set for them. Ones that are installed stay on your Home Screen.")
             }
             .confirmationDialog("Remove \(removing?.name ?? "")?", isPresented: Binding { removing != nil } set: { if !$0 { removing = nil } }, titleVisibility: .visible, presenting: removing) { app in
-                Button("Remove", role: .destructive) { model.library.remove(app.id) }
-            } message: { _ in
-                Text("It’s removed from Pinion, with everything you set for it. If it’s installed, it stays on your Home Screen.")
+                Button("Remove", role: .destructive) { model.forget(app.id) }
+            } message: { app in
+                model.saved.all[app.id] == nil
+                    ? Text("It’s removed from Pinion, with everything you set for it. If it’s installed, it stays on your Home Screen.")
+                    : Text("It’s removed from Pinion, with everything you set for it. That includes the data that was kept when you removed it from this iPhone, which can’t be brought back.")
             }
             .alert("New Group", isPresented: Binding { grouping != nil } set: { if !$0 { grouping = nil } }) {
                 TextField("Name", text: $groupName)

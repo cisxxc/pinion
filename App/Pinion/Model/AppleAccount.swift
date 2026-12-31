@@ -263,7 +263,7 @@ extension AppModel {
     /// The apps that count towards the three. Only right about ones from elsewhere once Pinion has looked.
     func freeApps(of certificate: SavedCertificate) -> [FreeApp] {
         let own = Bundle.main.bundleIdentifier ?? ""
-        let ownExpires = OwnSignature.profile.flatMap { $0.isFree ? $0.expires : nil }
+        let ownExpires = ownExpires
         func known(_ id: String) -> LibraryApp? { library.apps.first { $0.lastInstall?.bundleID == id } }
         var result: [FreeApp]
         if let seen = link.seen {

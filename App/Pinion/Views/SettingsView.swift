@@ -106,6 +106,17 @@ struct SettingsView: View {
                 case .certificates: Locked { CertificatesView() }
                 case .account: Locked { AccountView() }
                 case .vpn: AutomaticVPNView()
+                #if DEBUG
+                case .places:
+                    List {
+                        FreeAppsSection(apps: [
+                            .init(id: "a", name: "LiveContainer", app: nil, expires: .now + 5.2 * 86400, isPinion: false),
+                            .init(id: "b", name: "Pinion", app: nil, expires: .now + 2.2 * 86400, isPinion: true),
+                            .init(id: "c", name: "YouTube", app: nil, expires: .now + 0.5 * 86400, isPinion: false),
+                        ])
+                        Section { RenewButton() }
+                    }
+                #endif
                 }
             }
         }

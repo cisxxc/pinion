@@ -85,7 +85,7 @@ final class Installer {
     /// - Parameters:
     ///   - options: The app's own, with whatever the certificate needs.
     ///   - link: How to reach this iPhone directly, for certificates that iOS doesn't take apps from in the usual way.
-    func install(_ app: LibraryApp, options: SigningOptions, ipa: URL, icon: CustomIcon?, mods: [Mod], with certificate: SavedCertificate, authority: LocalAuthority?, link: DeviceLink?, library: Library) async {
+    func install(_ app: LibraryApp, options: SigningOptions, ipa: URL, icon: CustomIcon?, mods: [Mod], with certificate: SavedCertificate, authority: LocalAuthority?, link: DeviceLink?, library: Library, afterwards: (() async throws -> String)? = nil) async {
         guard !isBusy || step == .preparing && appID == app.id else { return }
         finish()
         let run = self.run
@@ -118,7 +118,7 @@ final class Installer {
             }
             log.append("Signed as \(signed.bundleID)")
 
-            let install = LibraryApp.Install(date: began, version: app.details.version, bundleID: signed.bundleID, expires: certificate.expires(for: signed.bundleID), certificateID: certificate.id, isFree: certificate.isFree ? true : nil)
+            let install = LibraryApp.Install(date: began, version: app.details.version, bundleID: signed.bundleID, expires: certificate.expires(for: signed.bundleID), certificateID: certificate.id, isFree: certificate.isFree ? true : nil, signer: certificate.fingerprint)
             if let link {
                 self.link = link
                 step = .sending(0)
@@ -130,10 +130,11 @@ final class Installer {
                     if let self, run == self.run, case .sending = step { step = .sending(fraction) }
                 }
                 guard run == self.run else { throw CancellationError() }
-                step = .installed
                 log.append("Installed")
-                keep(nil)
                 library.update(app.id) { $0.lastInstall = install }
+                if let afterwards { log.append(try await afterwards()) }
+                step = .installed
+                keep(nil)
                 try? FileManager.default.removeItem(at: folder)
                 await link.check()
                 return

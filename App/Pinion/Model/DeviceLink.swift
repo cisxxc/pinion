@@ -43,6 +43,8 @@ final class DeviceLink {
     private(set) var seen: [SeenApp]?
     /// The VPN has been talking to Pinion. Another app's VPN can do as well, which Pinion can't tell until it tries.
     private(set) var isVPNOn = false
+    /// How much of an app's data has been copied, while that's going on.
+    private(set) var copying: Int64?
     /// What WireGuard needs, once it's been made.
     private(set) var file: URL?
 
@@ -78,6 +80,7 @@ final class DeviceLink {
         var code: String?
         var percent: Double?
         var name: String?
+        var bytes: Int64?
     }
 
     /// Waits for someone to choose Pinion in the iPhone's settings, and shows them the code.
@@ -220,17 +223,17 @@ final class DeviceLink {
     }
 
     /// Tries it, and sees what's installed while it's at it.
-    func check() async {
+    func check(tries: Int = 3) async {
         guard let pairing, status != .checking else { return }
         status = .checking
         await startLoopback()
         do {
             // The VPN only notices that Pinion is there once it tries again, which is every few seconds.
             var device: Device?
-            for attempt in 1...3 where device == nil {
+            for attempt in 1...tries where device == nil {
                 do {
                     device = try await Core.run(Connection(pairing: pairing.pairing)) { request, _ in pinion_device(request) }
-                } catch let problem as Core.Problem where problem.kind == "unreachable" && attempt < 3 {}
+                } catch let problem as Core.Problem where problem.kind == "unreachable" && attempt < tries {}
             }
             guard let device else { return }
             seen = device.apps
@@ -280,6 +283,50 @@ final class DeviceLink {
         let _: Nothing = try await Core.run(RemoveRequest(pairing: pairing.pairing, app: bundleID)) { request, _ in pinion_remove(request) }
         seen?.removeAll { $0.id == bundleID }
         status = .ready
+    }
+
+    private struct RenewRequest: Encodable {
+        var pairing: String
+        var address = "10.7.0.1"
+        var profiles: [Data]
+    }
+
+    /// Gives the iPhone new profiles for apps that it has already.
+    func renew(_ profiles: [Data]) async throws {
+        guard let pairing else { throw Core.Problem(kind: "notPaired", message: "") }
+        await startLoopback()
+        struct Nothing: Decodable, Sendable {}
+        let _: Nothing = try await Core.run(RenewRequest(pairing: pairing.pairing, profiles: profiles)) { request, _ in pinion_renew(request) }
+    }
+
+    private struct CopyRequest: Encodable {
+        var pairing: String
+        var address = "10.7.0.1"
+        var app: String
+        var folder: String
+    }
+
+    struct Copied: Decodable, Sendable {
+        var files: Int
+        var bytes: Int64
+        /// Files that couldn't be read or written.
+        var missing: [String]
+    }
+
+    /// Copies what an app has saved out of it.
+    func copyOut(_ app: String, to folder: URL) async throws -> Copied { try await copy(app, folder) { pinion_save($0, Core.tell, $1) } }
+    func copyIn(_ app: String, from folder: URL) async throws -> Copied { try await copy(app, folder) { pinion_put_back($0, Core.tell, $1) } }
+
+    private func copy(_ app: String, _ folder: URL, _ call: @escaping Core.Call) async throws -> Copied {
+        guard let pairing else { throw Core.Problem(kind: "notPaired", message: "") }
+        await startLoopback()
+        copying = 0
+        defer { copying = nil }
+        return try await Core.run(CopyRequest(pairing: pairing.pairing, app: app, folder: folder.path), hear: { [weak self] data in
+            guard let bytes = (try? JSONDecoder().decode(Event.self, from: data))?.bytes else { return nil }
+            Task { @MainActor in if self?.copying != nil { self?.copying = bytes } }
+            return nil
+        }, call)
     }
 
     func stopInstalling() {

@@ -67,6 +67,7 @@ struct SigningSheet: View {
                 updatesSection
                 previousSection
                 copiesSection
+                if let kept = model.saved.all[app.id] { KeptDataSection(app: current, kept: kept) }
                 if certificate?.isFree == true { LiveContainerSection(app: current) }
                 exportSection
             }
@@ -239,12 +240,13 @@ struct SigningSheet: View {
                     } else {
                         LabeledContent("Time Left") { DaysLeft(until: certificate.expires(for: bundleID), isShort: certificate.isFree) }
                     }
+                    if model.canRenew(current) { RenewButton(only: [app.id]) }
                     if certificate.isFree {
                         let count = model.freeApps(of: certificate).count
                         LabeledContent("Apps") { Text("\(count) of \(AppModel.freeLimit)") }
                         if model.isFull(for: current, with: certificate) {
                             Label("iOS only allows three apps from a free account. Remove one first, or send this one to LiveContainer below.", systemImage: "exclamationmark.triangle.fill").font(.subheadline).foregroundStyle(.orange)
-                            NavigationLink { List { FreeAppsSection(certificate: certificate) }.navigationTitle("Make Room").navigationBarTitleDisplayMode(.inline) } label: { Label("Make Room", systemImage: "square.stack.3d.up.slash") }
+                            NavigationLink { List { FreeAppsSection(apps: model.freeApps(of: certificate)) }.navigationTitle("Make Room").navigationBarTitleDisplayMode(.inline) } label: { Label("Make Room", systemImage: "square.stack.3d.up.slash") }
                         }
                     }
                     if !model.accounts.owns(certificate), certificate.profiles.count > 1, let profile { LabeledContent("Profile", value: profile.name) }

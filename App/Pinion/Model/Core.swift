@@ -24,6 +24,9 @@ enum Core {
             case "install" where message.contains("ApplicationVerificationFailed"): String(localized: "iOS doesn’t accept the signature. Trust your account in Settings › General › VPN & Device Management, and try again. (\(message))")
             case "auth" where [-20101, -20970, -22406].contains(code): String(localized: "The email address or password isn’t right.")
             case "auth" where code == -20209 || code == -20751: String(localized: "This account is locked. Unlock it at iforgot.apple.com first.")
+            case "renew": String(localized: "iOS didn’t take the new profile. Install the app again instead.")
+            case "data": String(localized: "The app’s data couldn’t be copied. (\(message))")
+            case "remove": String(localized: "iOS didn’t remove the app. (\(message))")
             case "auth", "developer": String(localized: "Apple says: \(message)")
             default: message
             }

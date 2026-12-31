@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import Observation
 import PinionSigner
@@ -26,7 +27,10 @@ struct SavedCertificate: Identifiable, Sendable {
     /// Whichever ends first, the certificate or the profile.
     let expires: Date
     private let ends: Date
-    private let der: Data
+    let starts: Date
+    let der: Data
+    /// Tells it apart from others for the same account.
+    var fingerprint: String { SHA256.hash(data: der).prefix(8).map { String(format: "%02x", $0) }.joined() }
 
     init(id: UUID, files: Files) throws {
         let identity = try KeychainIdentity(p12: files.p12, password: files.password)
@@ -34,6 +38,7 @@ struct SavedCertificate: Identifiable, Sendable {
         profile = profiles.first { $0.expires > .now } ?? profiles[0]
         name = identity.certificate.commonName
         ends = identity.certificate.expires
+        starts = identity.certificate.starts
         der = identity.certificate.der
         expires = min(profile.expires, identity.certificate.expires)
         self.id = id
@@ -133,9 +138,10 @@ final class CertificateStore {
         }
         let der = try KeychainIdentity(p12: p12, password: password).certificate.der
         let new = try profiles.map(ProvisioningProfile.init)
-        // The ones for other apps stay until they end, unless they're for a certificate that's gone.
+        // The ones for other apps stay, and for a month after they end, as they say what to ask for when an app is renewed. Ones for a
+        // certificate that's gone don't.
         let rest = old.profiles.filter { profile in
-            profile.expires > .now && profile.certificates.contains(der) && !new.contains { $0.onlyBundleID == profile.onlyBundleID }
+            profile.expires.timeIntervalSinceNow > -30 * 86400 && profile.certificates.contains(der) && !new.contains { $0.onlyBundleID == profile.onlyBundleID }
         }
         var files = old.files
         (files.p12, files.password, files.profile, files.others) = (p12, password, first, Array(profiles.dropFirst()) + rest.map(\.data))

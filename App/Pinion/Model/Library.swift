@@ -14,6 +14,8 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
         var certificateID: UUID?
         /// From a free account, so it had a week to begin with.
         var isFree: Bool?
+        /// Which certificate it was signed with, as an account can have another one by now.
+        var signer: String?
 
         var isShort: Bool { isFree == true }
     }

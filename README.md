@@ -43,7 +43,7 @@ Any `.ipa` or `.tipa` file works. Then tap **Sign and Install**. That's all ther
 
 ## No certificate? Use a free Apple Account
 
-**Three apps at a time, for a week each. Pinion reminds you before the week is over.**
+**Three apps at a time. Each lasts a week, and Pinion can renew them by itself.**
 
 This is new and still being tested, so [say so](https://github.com/cisxxc/pinion/issues) if something doesn't work. Everything's under **Settings › Apple Account**.
 
@@ -56,11 +56,13 @@ Your password goes to Apple and nowhere else, and isn't kept. Apple has no offic
 **3 · Add Pinion to WireGuard**<br>
 The free WireGuard app lets your iPhone talk to itself, which iOS doesn't let apps do. It only has to be on while something installs, and nothing goes through it but that. **Turn It On by Itself** shows how to have your iPhone do it whenever you open Pinion.
 
-**All three taken?** Under **In Use**, see which apps have them and how long they last, and remove one to make room. What the app had saved goes with it.
+**All three taken?** Under **In Use**, see which apps have them and how long they last, and remove one to make room. Pinion can **keep its data**, and puts it back when you install the app again.
+
+**Every week?** Whenever Pinion is open and can reach your iPhone, apps with less than four days left get another week in a few seconds, without being installed again. The **Renew Apps** action in Shortcuts does it without opening Pinion.
 
 **Want more than three?** Install LiveContainer as one of them, and tap **Send to LiveContainer** on the rest. It counts as one, however many are in it.
 
-<sub>iOS sets the limit of three, and Apple the one of ten new app IDs a week. Pinion shows how many of each you have left. Pinion counts as one of the three if you installed it with a free account too. Notifications sent over the internet, Siri and iCloud need a paid account.<br>
+<sub>iOS sets the limit of three, and Apple the one of ten new app IDs a week. Pinion shows how many of each you have left. Pinion counts as one of the three if you installed it with a free account too. Notifications sent over the internet, Siri and iCloud need a paid account. Kept data is what's in the app's own folder: sign-ins and what it shares with its widgets aren't in there.<br>
 Pinion asks a server run by the makers of iloader how a Mac introduces itself to Apple. It gets neither your address nor your password, and you can use another one.</sub>
 
 <br>
