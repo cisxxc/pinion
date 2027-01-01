@@ -113,6 +113,9 @@ struct AboutView: View {
                 } message: {
                     Text("They have new things first, and more goes wrong in them. Export a backup before you update.")
                 }
+            if own.channel == .beta {
+                link("What to Test", "checklist", Self.project.appendingPathComponent("blob/main/docs/testing.md"))
+            }
             if let older = own.older {
                 if let item = model.ownDownload, item.isActive { DownloadProgress(item: item) } else {
                     Button("Go Back to \(older.shown)", systemImage: "arrow.uturn.backward") { isGoingBack = true }

@@ -21360,6 +21360,59 @@
     }
    }
   },
+  "Keeping data is still being tested, so don’t rely on it for anything you can’t lose.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما زال الاحتفاظ بالبيانات قيد الاختبار، فلا تعتمد عليه لأي شيء لا يمكنك خسارته."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das Behalten von Daten wird noch getestet, verlass dich also bei nichts darauf, was du nicht verlieren darfst."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conservar los datos aún está en pruebas, así que no dependas de ello para nada que no puedas perder."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La conservation des données est encore en test, ne comptez donc pas dessus pour ce que vous ne pouvez pas perdre."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "データの保持はまだテスト中です。失っては困るものには使わないでください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Manter os dados ainda está em teste, então não conte com isso para nada que não possa perder."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сохранение данных ещё тестируется, поэтому не полагайтесь на него, если не можете их потерять."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "保留数据功能仍在测试中，请勿用于不能丢失的内容。"
+     }
+    }
+   }
+  },
   "Keeps the app out of split view and windows. Newer apps may ignore it.": {
    "extractionState": "manual",
    "localizations": {
@@ -49837,6 +49890,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "安装过程中发生的事会显示在这里。"
+     }
+    }
+   }
+  },
+  "What to Test": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما الذي يُختبر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was es zu testen gibt"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Qué probar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Que tester"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "テストする内容"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O que testar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Что проверить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "测试内容"
      }
     }
    }

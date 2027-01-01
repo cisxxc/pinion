@@ -134,7 +134,7 @@ struct ProblemReportView: View {
                     Button("Copy and Open GitHub", systemImage: "doc.on.doc") {
                         UIPasteboard.general.string = report
                         isCopied = true
-                        openURL(AboutView.project.appendingPathComponent("issues/new"))
+                        openURL(AboutView.project.appendingPathComponent("issues/new").appending(queryItems: [URLQueryItem(name: "template", value: "problem.yml")]))
                     }
                     if isCopied { Label("Copied. Paste it into the issue, and say what you were doing.", systemImage: "checkmark").font(.subheadline).foregroundStyle(.green) }
                 } else {

@@ -332,7 +332,7 @@ struct FreeAppsSection: View {
         } message: { free in
             free.app == nil
                 ? Text("It’s deleted from this iPhone, with everything it has saved. It isn’t in Pinion’s library, so you’d need its file to install it again.")
-                : Text("It stays in Pinion’s library. If you keep its data, its files and settings are put back when you install it again, though you may have to sign in again.")
+                : Text("\(Text("It stays in Pinion’s library. If you keep its data, its files and settings are put back when you install it again, though you may have to sign in again.")) \(StillTested.text)")
         }
         .confirmationDialog("Some of its data couldn’t be copied", isPresented: Binding { partial != nil } set: { if !$0 { partial = nil } }, titleVisibility: .visible, presenting: partial) { partial in
             Button("Remove Anyway", role: .destructive) { remove(partial.free, keeps: false, forgets: false) }
@@ -388,6 +388,13 @@ struct FreeAppsSection: View {
             busy = nil
         }
     }
+}
+
+/// Until enough people have tried it on real iPhones, as what goes wrong here can't be undone.
+struct StillTested: View {
+    static let text = Text("Keeping data is still being tested, so don’t rely on it for anything you can’t lose.")
+
+    var body: some View { Self.text.foregroundStyle(.orange) }
 }
 
 /// What was kept from an app that was removed to make room.
