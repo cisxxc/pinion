@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Good results help as much as bad ones. [The checklist](https://github.com/cisxxc/pinion/blob/main/docs/testing.md) has the numbers.
+        Good results help as much as bad ones. [The checklist](https://github.com/cisxxc/pinion/blob/stable/docs/testing.md) has the numbers.
         Please don't post certificates, passwords, or your Apple Account's email address. Everyone can read this.
   - type: input
     id: version

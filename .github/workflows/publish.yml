@@ -1,7 +1,7 @@
 name: Publish
 
 # Builds Pinion while the tests run, and releases it if both go well. The version is MARKETING_VERSION in the project.
-# From main it's a stable version, and from beta a beta, which only people who chose them get.
+# From stable it's a stable version, and from beta a beta, which only people who chose them get.
 on:
   workflow_dispatch:
     inputs:
@@ -16,7 +16,7 @@ concurrency: publish
 
 jobs:
   test:
-    if: contains(fromJSON('["main", "beta"]'), github.ref_name)
+    if: contains(fromJSON('["stable", "beta"]'), github.ref_name)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -31,7 +31,7 @@ jobs:
       - run: swift --version && swift test
 
   build:
-    if: contains(fromJSON('["main", "beta"]'), github.ref_name)
+    if: contains(fromJSON('["stable", "beta"]'), github.ref_name)
     runs-on: xcode-27
     timeout-minutes: 15
     steps:
@@ -71,7 +71,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          ref: stable
       - uses: actions/download-artifact@v8
         with:
           name: Pinion.ipa
@@ -82,4 +82,6 @@ jobs:
           gh release create "$tag" Pinion.ipa $kind --target "$GITHUB_SHA" --title "Pinion $name" --notes "$NOTES"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source.json beta.json && git commit -qm "Add $name to the sources" && git push -q origin HEAD:main
+          git add source.json beta.json && git commit -qm "Add $name to the sources" 
+          # Versions up to 0.19.1 look for updates on main, and GitHub doesn't redirect those addresses. So it stays the same as stable.
+          git push -q --atomic origin HEAD:stable HEAD:main

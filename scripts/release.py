@@ -7,7 +7,7 @@ usage: scripts/release.py <Pinion.ipa> <notes>      prints the tag
 import datetime, json, os, plistlib, re, sys, zipfile
 
 repository = "cisxxc/pinion"
-raw = f"https://raw.githubusercontent.com/{repository}/main"
+raw = f"https://raw.githubusercontent.com/{repository}/stable"
 folder = os.path.join(os.path.dirname(__file__), "..")
 ipa, notes = sys.argv[1:3]
 
