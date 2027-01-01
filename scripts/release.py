@@ -43,7 +43,7 @@ def add(name, title, identifier, subtitle, most):
         "name": title,
         "identifier": info["CFBundleIdentifier"] + identifier,
         "subtitle": subtitle,
-        "website": f"https://github.com/{repository}",
+        "website": "https://cisxxc.github.io/pinion/",
         "iconURL": icon,
         "tintColor": "B496DC",
         "apps": [{

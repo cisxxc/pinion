@@ -2,7 +2,7 @@
   "name": "Pinion",
   "identifier": "io.github.cisxxc.pinion.source",
   "subtitle": "Signs and installs apps on your iPhone",
-  "website": "https://github.com/cisxxc/pinion",
+  "website": "https://cisxxc.github.io/pinion/",
   "iconURL": "https://raw.githubusercontent.com/cisxxc/pinion/stable/App/Pinion/Assets.xcassets/AppIcon.appiconset/light.png",
   "tintColor": "B496DC",
   "apps": [

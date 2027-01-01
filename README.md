@@ -9,12 +9,13 @@ No ads. No tracking. Nothing to buy, ever.
 
 <p align="center">
 <a href="https://github.com/cisxxc/pinion/releases/latest"><img src="https://img.shields.io/github/v/release/cisxxc/pinion?style=for-the-badge&color=9169CC&labelColor=1C1922&label=Download" alt="Download the latest version"></a>
+<a href="https://cisxxc.github.io/pinion/"><img src="https://img.shields.io/badge/Website-Guides-9169CC?style=for-the-badge&labelColor=1C1922" alt="Website, with guides"></a>
 <img src="https://img.shields.io/badge/iOS-27%2B-9169CC?style=for-the-badge&labelColor=1C1922" alt="For iOS 27 or later">
 <a href="LICENSE"><img src="https://img.shields.io/badge/Open_source-GPL--3.0-9169CC?style=for-the-badge&labelColor=1C1922" alt="Open source, GPL-3.0"></a>
 </p>
 
 <p align="center">
-<a href="#why-pinion">Why Pinion</a> · <a href="#get-started">Get started</a> · <a href="#free-apple-accounts">Free accounts</a> · <a href="#everything-it-does">Everything it does</a> · <a href="#help">Help</a>
+<a href="#why-pinion">Why Pinion</a> · <a href="#get-started">Get started</a> · <a href="https://cisxxc.github.io/pinion/guides/">Guides</a> · <a href="#free-apple-accounts">Free accounts</a> · <a href="#everything-it-does">Everything it does</a> · <a href="#help">Help</a>
 </p>
 
 <br>
@@ -100,6 +101,8 @@ Choose an `.ipa` or `.tipa` file, or get one from a source.
 **4. Tap Sign and Install**<br>
 That's all there is to it.
 
+**Want to see each step?** [The guides on the website](https://cisxxc.github.io/pinion/guides/) have pictures of where to tap.
+
 <sub>Did you use another signer? Sign Pinion again with itself under <b>Settings › Certificates › Sign Apps Again</b>, so that its widget works.</sub>
 
 ### Add an app from GitHub
@@ -114,7 +117,7 @@ In **Sources**, tap **+** and choose **GitHub Project**. Search for a name such 
 
 **Three apps at a time, for a week each. Pinion can renew them by itself.**
 
-Open **Settings › Apple Account › Set It Up Step by Step**, and Pinion leads you through it:
+Open **Settings › Apple Account › Set It Up Step by Step**, and Pinion leads you through it. [The guide](https://cisxxc.github.io/pinion/guides/free-account.html) shows every step:
 
 1. **Pair your iPhone with Pinion.** No computer or pairing file needed.
 2. **Sign in.** Apple has no official way for apps to do this, so an account that isn't your main one is the safer choice.
@@ -198,6 +201,8 @@ Open **Settings › Apple Account › Set It Up Step by Step**, and Pinion leads
 <br>
 
 ## Help
+
+The website has [guides for everything](https://cisxxc.github.io/pinion/guides/), and [what to do when something isn't working](https://cisxxc.github.io/pinion/help.html).
 
 <details>
 <summary><b>Something isn't working</b></summary>
