@@ -242,7 +242,7 @@ Go to **Settings › Pinion** and choose **Beta** under **Versions to Get**. New
 To follow the betas in another app, use this address:
 
 ```
-https://raw.githubusercontent.com/cisxxc/pinion/main/beta.json
+https://raw.githubusercontent.com/cisxxc/pinion/stable/beta.json
 ```
 
 </details>
@@ -255,7 +255,7 @@ https://raw.githubusercontent.com/cisxxc/pinion/main/beta.json
 Pinion checks for its own updates. Other apps that read AltStore sources can follow it with this address:
 
 ```
-https://raw.githubusercontent.com/cisxxc/pinion/main/source.json
+https://raw.githubusercontent.com/cisxxc/pinion/stable/source.json
 ```
 
 </details>

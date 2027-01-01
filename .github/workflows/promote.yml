@@ -1,6 +1,6 @@
 name: Promote
 
-# Brings everything from beta into main, to be published as a stable version from there. Both are the same afterwards.
+# Brings everything from beta into stable, to be published as a stable version from there. Both are the same afterwards, and so is main, which older versions of Pinion look at.
 on:
   workflow_dispatch:
 
@@ -16,10 +16,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          ref: stable
           fetch-depth: 0
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git merge --no-edit -m "Bring in the beta" origin/beta
-          git push -q --atomic origin HEAD:main HEAD:beta
+          git push -q --atomic origin HEAD:stable HEAD:main HEAD:beta

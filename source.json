@@ -3,7 +3,7 @@
   "identifier": "io.github.cisxxc.pinion.source",
   "subtitle": "Signs and installs apps on your iPhone",
   "website": "https://github.com/cisxxc/pinion",
-  "iconURL": "https://raw.githubusercontent.com/cisxxc/pinion/main/App/Pinion/Assets.xcassets/AppIcon.appiconset/light.png",
+  "iconURL": "https://raw.githubusercontent.com/cisxxc/pinion/stable/App/Pinion/Assets.xcassets/AppIcon.appiconset/light.png",
   "tintColor": "B496DC",
   "apps": [
     {
@@ -12,7 +12,7 @@
       "developerName": "cisxxc",
       "subtitle": "Signs and installs apps on your iPhone",
       "localizedDescription": "Signs apps and installs them on your iPhone, with your own certificate or a free Apple Account. Follows sources and GitHub projects for updates, and adds mods. For iOS 27 and later.",
-      "iconURL": "https://raw.githubusercontent.com/cisxxc/pinion/main/App/Pinion/Assets.xcassets/AppIcon.appiconset/light.png",
+      "iconURL": "https://raw.githubusercontent.com/cisxxc/pinion/stable/App/Pinion/Assets.xcassets/AppIcon.appiconset/light.png",
       "tintColor": "B496DC",
       "category": "utilities",
       "versions": [

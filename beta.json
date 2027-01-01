@@ -3,7 +3,7 @@
   "identifier": "io.github.cisxxc.pinion.source.beta",
   "subtitle": "New versions of Pinion, before everyone gets them",
   "website": "https://github.com/cisxxc/pinion",
-  "iconURL": "https://raw.githubusercontent.com/cisxxc/pinion/main/App/Pinion/Assets.xcassets/AppIcon.appiconset/light.png",
+  "iconURL": "https://raw.githubusercontent.com/cisxxc/pinion/stable/App/Pinion/Assets.xcassets/AppIcon.appiconset/light.png",
   "tintColor": "B496DC",
   "apps": [
     {
@@ -12,10 +12,20 @@
       "developerName": "cisxxc",
       "subtitle": "Signs and installs apps on your iPhone",
       "localizedDescription": "Signs apps and installs them on your iPhone, with your own certificate or a free Apple Account. Follows sources and GitHub projects for updates, and adds mods. For iOS 27 and later.",
-      "iconURL": "https://raw.githubusercontent.com/cisxxc/pinion/main/App/Pinion/Assets.xcassets/AppIcon.appiconset/light.png",
+      "iconURL": "https://raw.githubusercontent.com/cisxxc/pinion/stable/App/Pinion/Assets.xcassets/AppIcon.appiconset/light.png",
       "tintColor": "B496DC",
       "category": "utilities",
       "versions": [
+        {
+          "version": "0.20.0",
+          "buildVersion": "30",
+          "date": "2027-01-01T04:07:25Z",
+          "localizedDescription": "**The first beta**\n\nThis one is mostly to check that betas themselves work: getting one, updating to the next, and going back to the stable version. Export a backup before you update.\n\n- **What to Test**, under Versions to Get, opens a checklist of what needs trying on real iPhones.\n- **Report a Problem** now opens a form on GitHub that asks the right questions.\n- Keeping and moving an app's data says that it's still being tested. Don't rely on it for anything you can't lose.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.20.0-beta.1/Pinion.ipa",
+          "size": 9344250,
+          "minOSVersion": "27.0",
+          "marketingVersion": "0.20.0 beta 1"
+        },
         {
           "version": "0.19.1",
           "buildVersion": "29",
@@ -185,15 +195,6 @@
           "localizedDescription": "- Reminders a month, a week and a day before a certificate ends\n- Tells you if Apple revokes a certificate\n- A Notifications page in Settings: send a test, and see each background check and what came of it\n- An update you couldn't be told about is tried again, instead of being forgotten\n- Fixes certificates seeming to be missing after a background check while the iPhone was locked",
           "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.7/Pinion.ipa",
           "size": 2201034,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "0.6",
-          "buildVersion": "1",
-          "date": "2026-12-31T00:30:27Z",
-          "localizedDescription": "- An About screen, with links to the project and its creator\n- Background checks look at all your sources at once, so a slow one can't hold up a notification\n- The certificate form no longer empties itself as it closes",
-          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.6/Pinion.ipa",
-          "size": 2154562,
           "minOSVersion": "27.0"
         }
       ],

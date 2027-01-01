@@ -38,16 +38,18 @@ GitHub only runs the first of these, and only publishes if it passes. Run the ot
 
 ## Releasing
 
-Change `MARKETING_VERSION` for all three targets, push to `main`, and run **Actions › Publish** with a few words about what's new. It runs the tests, builds an unsigned `Pinion.ipa`, releases it, and adds it to `source.json`, which is Pinion's own source.
+Change `MARKETING_VERSION` for all three targets, push, and run **Actions › Publish** with a few words about what's new. It runs the tests, builds an unsigned `Pinion.ipa`, releases it, and adds it to `source.json`, which is Pinion's own source.
 
 There are two branches, and where **Publish** is run from decides who gets the result:
 
 | Branch | Becomes | Source |
 | :-- | :-- | :-- |
 | `beta` | A pre-release, such as 0.20.0 beta 1 | `beta.json` |
-| `main` | A stable version | `source.json` and `beta.json` |
+| `stable` | A stable version | `source.json` and `beta.json` |
 
-New work goes to `beta`, with the next version in `MARKETING_VERSION`. Every run there makes the next beta of it. When it's good, **Actions › Promote** brings `beta` into `main`, and **Publish** from `main` releases it to everyone. A fix that can't wait goes to `main` with a version in between, and then into `beta` as well. Both sources are only ever changed on `main`, so leave them alone on `beta`.
+New work goes to `beta`, with the next version in `MARKETING_VERSION`. Every run there makes the next beta of it. When it's good, **Actions › Promote** brings `beta` into `stable`, and **Publish** from `stable` releases it to everyone. A fix that can't wait goes to `stable` with a version in between, and then into `beta` as well. Both sources are only ever changed on `stable`, so leave them alone on `beta`.
+
+`main` is a copy of `stable`, and both workflows keep it that way. Versions up to 0.19.1 look for updates there, and GitHub doesn't redirect raw addresses when a branch is renamed, so **don't delete it** or push to it.
 
 All betas of a version have the same number in the app as the final one, as iOS only takes numbers there. The build number tells them apart, and is the number of the **Publish** run.
 
