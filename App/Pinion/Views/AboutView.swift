@@ -54,7 +54,7 @@ struct AboutView: View {
             }
             Section {
                 NavigationLink { AcknowledgementsView() } label: { Label("Acknowledgements", systemImage: "heart") }
-                link("Licence: GPL-3.0", "doc.text", Self.project.appendingPathComponent("blob/main/LICENSE"))
+                link("Licence: GPL-3.0", "doc.text", Self.project.appendingPathComponent("blob/stable/LICENSE"))
             } footer: {
                 Text("Free and open source. No ads, no accounts, and nothing to buy.")
             }

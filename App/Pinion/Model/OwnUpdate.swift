@@ -10,7 +10,11 @@ final class OwnUpdate {
     enum Channel: String, CaseIterable {
         case stable, beta
 
-        var address: SourceAddress { SourceAddress("https://raw.githubusercontent.com/cisxxc/pinion/main/\(self == .beta ? "beta" : "source").json")! }
+        var address: SourceAddress { address(on: "stable") }
+        /// Versions up to 0.19.1, and the first beta, used the branch that was there before.
+        var oldAddress: SourceAddress { address(on: "main") }
+
+        private func address(on branch: String) -> SourceAddress { SourceAddress("https://raw.githubusercontent.com/cisxxc/pinion/\(branch)/\(self == .beta ? "beta" : "source").json")! }
     }
 
     nonisolated private static let key = "channel"
@@ -18,7 +22,7 @@ final class OwnUpdate {
     nonisolated static var chosen: Channel { UserDefaults.standard.string(forKey: key).flatMap(Channel.init) ?? (currentBeta == nil ? .stable : .beta) }
     nonisolated static var address: SourceAddress { chosen.address }
     /// Whether something comes from Pinion's own source, also from the one that was chosen before.
-    nonisolated static func isOwn(_ url: URL?) -> Bool { url.map { url in Channel.allCases.contains { $0.address.url == url } } ?? false }
+    nonisolated static func isOwn(_ url: URL?) -> Bool { url.map { url in Channel.allCases.contains { $0.address.url == url || $0.oldAddress.url == url } } ?? false }
 
     nonisolated static let currentVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
     nonisolated static let currentBuild = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"
