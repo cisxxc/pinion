@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       pictures:
-        description: Take the pictures for the website as well
+        description: Only take the pictures for the website
         type: boolean
         default: false
 
@@ -14,8 +14,9 @@ permissions:
 
 jobs:
   check:
+    if: ${{ !inputs.pictures }}
     runs-on: xcode-27
-    timeout-minutes: 40
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - run: |
@@ -42,14 +43,20 @@ jobs:
           done
           # Small enough to be read from the log.
           for name in iPhone about settings; do sips -Z 1100 -s format jpeg -s formatOptions 45 shots/$name.png --out shots/$name.jpg > /dev/null; base64 < shots/$name.jpg | fold -w 3000 | sed "s/^/picture $name /"; done
-      - if: inputs.pictures
-        run: |
+
+  pictures:
+    if: inputs.pictures
+    runs-on: xcode-27
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
           export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
-          scripts/pictures.sh pictures
-          for file in pictures/*.png; do name=$(basename $file .png); sips -Z 1500 -s format jpeg -s formatOptions 72 $file --out $name.jpg > /dev/null; base64 < $name.jpg | fold -w 3000 | sed "s/^/website $name /"; done
+          mkdir -p .build; IN_LOG=1 perl -e 'alarm 1700; exec @ARGV' scripts/pictures.sh pictures
 
   # Whether Apple still answers the way that Core expects, which can change at any time.
   apple:
+    if: ${{ !inputs.pictures }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

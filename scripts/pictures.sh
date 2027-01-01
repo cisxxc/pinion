@@ -10,6 +10,8 @@ id=io.github.cisxxc.pinion
 work=$(mktemp -d); device=; server=
 trap '[ -z "$server" ] || kill $server 2>/dev/null; [ -z "$device" ] || { xcrun simctl shutdown "$device"; xcrun simctl delete "$device"; } 2>/dev/null; rm -rf "$work"' EXIT
 openssl=/usr/bin/openssl
+# Simulators sometimes never answer, and one picture less is better than none.
+limit() { perl -e 'alarm shift; exec @ARGV or exit 1' "$@"; }
 
 certificate() { # name, common name
     printf '[req]\ndistinguished_name = n\nprompt = no\n[n]\nCN = %s\nOU = TESTTEAM01\n[authority]\nbasicConstraints = critical,CA:TRUE\nkeyUsage = critical,keyCertSign\n[leaf]\nkeyUsage = critical,digitalSignature\nextendedKeyUsage = critical,codeSigning\n' "$2" > "$work/ids.cnf"
@@ -75,12 +77,12 @@ devices = json.load(sys.stdin)["devices"]
 runtime, kind = max((r, d["deviceTypeIdentifier"]) for r, l in devices.items() if "iOS-27" in r for d in l if re.fullmatch(r"iPhone \d+ Pro", d["name"]))
 print(kind, runtime)')"
 device=$(xcrun simctl create "Pinion Pictures" "$kind" "$runtime")
-xcrun simctl boot "$device"; xcrun simctl bootstatus "$device" -b > /dev/null
+xcrun simctl boot "$device"; limit 300 xcrun simctl bootstatus "$device" -b > /dev/null; echo "booted after $SECONDS s"
 built=.build/app/Build/Products/Debug-iphonesimulator/Pinion.app
 [ -d $built ] || { scripts/get-core.sh iphonesimulator; xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/app ARCHS=arm64 build > .build/app.log 2>&1 || { grep error: .build/app.log | sort -u; exit 1; }; }
 xcrun simctl install "$device" $built
 documents=$(xcrun simctl get_app_container "$device" $id data)/Documents
-mkdir -p "$documents"; cp "$work"/{*.ipa,*.zip,*.p12,*.mobileprovision} "$documents"
+echo "installed after $SECONDS s"; mkdir -p "$documents"; cp "$work"/{*.ipa,*.zip,*.p12,*.mobileprovision} "$documents"
 python3 -m http.server 8177 --bind 127.0.0.1 --directory "$work/web" > /dev/null 2>&1 &
 server=$!
 xcrun simctl ui "$device" appearance dark
@@ -88,13 +90,15 @@ xcrun simctl status_bar "$device" override --time 9:41 --batteryState charged --
 
 picture() { # file, screen, scroll, guide step, seconds
     SIMCTL_CHILD_PINION_PICTURE=$2 SIMCTL_CHILD_PINION_SCROLL=${3:-} SIMCTL_CHILD_PINION_STEP=${4:-} SIMCTL_CHILD_PINION_ACCOUNT=${account:-} \
-        xcrun simctl launch --terminate-running-process "$device" $id > /dev/null || return 0
+        limit 40 xcrun simctl launch --terminate-running-process "$device" $id > /dev/null || { echo "didn't open for $1, $SECONDS s"; return 0; }
     sleep "${5:-6}"
-    xcrun simctl io "$device" screenshot "$out/$1.png" 2> /dev/null || echo "no $1"
+    limit 30 xcrun simctl io "$device" screenshot "$out/$1.png" 2> /dev/null || { echo "no $1, $SECONDS s"; return 0; }
+    # On GitHub, the log is the only way out that needs no account.
+    [ -z "${IN_LOG:-}" ] || { sips -Z 1500 -s format jpeg -s formatOptions 72 "$out/$1.png" --out "$work/$1.jpg" > /dev/null; base64 < "$work/$1.jpg" | fold -w 3000 | sed "s/^/website $1 /"; echo "took $1, $SECONDS s"; }
 }
 picture empty library
 picture prepare prepare "" "" 25
-xcrun simctl keychain "$device" add-root-cert "$documents/authority.cer" || echo "error: there's no local certificate to trust"
+limit 60 xcrun simctl keychain "$device" add-root-cert "$documents/authority.cer" || echo "error: there's no local certificate to trust"
 for screen in library sources source source-app source-library new-source sign sign-new compare resign mods mod certificates certificate new-certificate \
     settings about installing local updates storage appearance notifications shortcuts automatic-vpn connection backup export automatic-backups help defaults expiry privacy history wifi; do picture $screen $screen; done
 picture github github "" "" 12
