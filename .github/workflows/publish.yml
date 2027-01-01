@@ -72,6 +72,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: stable
+          # All of it, or git can't tell that main is only behind.
+          fetch-depth: 0
       - uses: actions/download-artifact@v8
         with:
           name: Pinion.ipa
