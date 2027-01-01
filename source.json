@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.19.0",
+          "buildVersion": "1",
+          "date": "2027-01-01T02:56:27Z",
+          "localizedDescription": "**Settings that are easier to find your way around**\n\n- Settings has fewer rows, in clear groups. Everything is still there.\n- **VPN Connection** has its own page, so you can set up WireGuard again at any time. The step-by-step guide for Apple Accounts stays available too.\n- **Shortcuts** has its own page. It shows what Pinion adds to the Shortcuts app, and has a ready-made shortcut that connects the VPN whenever you open Pinion. Choose your VPN when it asks, and turn its automation on.\n- The steps for making that shortcut yourself now match iOS 27.\n- If iOS stops receiving an app, you can try again with Compatible Installs right there.\n- New link for your own shortcuts: `pinion://renew` opens Pinion and renews apps from a free account.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.19.0/Pinion.ipa",
+          "size": 9301151,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.18.2",
           "buildVersion": "1",
           "date": "2027-01-01T00:17:19Z",
