@@ -198,7 +198,7 @@ struct SigningSheet: View {
     // MARK: Copies
 
     @ViewBuilder private var copiesSection: some View {
-        if current.following?.source != OwnUpdate.address.url {
+        if !OwnUpdate.isOwn(current.following?.source) {
             let count = model.library.copies(of: app.id).count
             Section {
                 Button("Duplicate", systemImage: "plus.square.on.square") { model.duplicate(app.id) }

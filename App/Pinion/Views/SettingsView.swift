@@ -89,9 +89,9 @@ private struct PinionCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Pinion").font(.title3.bold())
                 if let version = model.own.version {
-                    Text("\(version.version) is available").font(.subheadline.weight(.semibold)).foregroundStyle(Color.pinion)
+                    Text("\(version.shown) is available").font(.subheadline.weight(.semibold)).foregroundStyle(Color.pinion)
                 } else {
-                    Text("Version \(OwnUpdate.currentVersion)").font(.subheadline).foregroundStyle(.secondary)
+                    Text("Version \(OwnUpdate.currentName)").font(.subheadline).foregroundStyle(.secondary)
                 }
                 Text("Updates and about").font(.footnote).foregroundStyle(.secondary)
             }

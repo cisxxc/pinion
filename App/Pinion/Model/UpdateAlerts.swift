@@ -91,7 +91,7 @@ final class UpdateAlerts: NSObject, UNUserNotificationCenterDelegate {
 
         let content = UNMutableNotificationContent()
         if items.count == 1 {
-            content.title = String(localized: "\(first.name) \(first.version.version) is available")
+            content.title = String(localized: "\(first.name) \(first.version.shown) is available")
             content.body = first.version.notes.map { String($0.prefix(300)) } ?? String(localized: "Tap to update.")
         } else {
             content.title = String(localized: "\(items.count) updates are available")

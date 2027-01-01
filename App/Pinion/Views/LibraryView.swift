@@ -356,7 +356,7 @@ struct LibraryView: View {
                 Button(isPinned ? "Unpin" : "Pin", systemImage: isPinned ? "pin.slash" : "pin") { model.library.pin([app.id], !isPinned) }
                 groupMenu([app.id])
                 Button("Select", systemImage: "checkmark.circle") { (isSelecting, chosen) = (true, [app.id]) }
-                if app.following?.source != OwnUpdate.address.url {
+                if !OwnUpdate.isOwn(app.following?.source) {
                     Button("Duplicate", systemImage: "plus.square.on.square") { model.duplicate(app.id) }
                 }
                 Button("Remove", systemImage: "trash", role: .destructive) { removing = app }

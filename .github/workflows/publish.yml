@@ -1,6 +1,7 @@
 name: Publish
 
 # Builds Pinion while the tests run, and releases it if both go well. The version is MARKETING_VERSION in the project.
+# From main it's a stable version, and from beta a beta, which only people who chose them get.
 on:
   workflow_dispatch:
     inputs:
@@ -15,23 +16,40 @@ concurrency: publish
 
 jobs:
   test:
+    if: contains(fromJSON('["main", "beta"]'), github.ref_name)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+      - name: Is the version new?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(grep -m1 -oE 'MARKETING_VERSION = [0-9.]+' App/Pinion.xcodeproj/project.pbxproj | cut -d' ' -f3)
+          ! gh release view "v$version" > /dev/null 2>&1 || { echo "::error::$version is out already. Change MARKETING_VERSION first."; exit 1; }
       - run: sudo apt-get install -qqy zlib1g-dev libbz2-dev > /dev/null
       - run: swift --version && swift test
 
   build:
+    if: contains(fromJSON('["main", "beta"]'), github.ref_name)
     runs-on: xcode-27
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - run: |
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          beta=
+          if [ "$GITHUB_REF_NAME" = beta ]; then
+            version=$(grep -m1 -oE 'MARKETING_VERSION = [0-9.]+' App/Pinion.xcodeproj/project.pbxproj | cut -d' ' -f3)
+            last=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v$version-beta." --jq '.[].ref' | sed 's/.*beta\.//' | sort -n | tail -1)
+            beta=$((${last:-0} + 1))
+          fi
           export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
           scripts/get-core.sh
           xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Release -destination 'generic/platform=iOS' \
-            -derivedDataPath .build/app CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO DEBUG_INFORMATION_FORMAT=dwarf build > build.log 2>&1 ||
+            -derivedDataPath .build/app CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO DEBUG_INFORMATION_FORMAT=dwarf \
+            CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER PINION_BETA=$beta build > build.log 2>&1 ||
             { grep -E 'error:|BUILD' build.log | sort -u; exit 1; }
           scripts/check-strings.py .build/app
           mkdir Payload && cp -R .build/app/Build/Products/Release-iphoneos/Pinion.app Payload && zip -qry Pinion.ipa Payload
@@ -58,8 +76,10 @@ jobs:
         with:
           name: Pinion.ipa
       - run: |
-          version=$(scripts/release.py Pinion.ipa "$NOTES")
-          gh release create "v$version" Pinion.ipa --target "$GITHUB_SHA" --title "Pinion $version" --notes "$NOTES"
+          tag=$(scripts/release.py Pinion.ipa "$NOTES")
+          name=$(echo "${tag#v}" | sed 's/-beta\./ beta /')
+          case "$tag" in *beta*) kind=--prerelease;; *) kind=--latest;; esac
+          gh release create "$tag" Pinion.ipa $kind --target "$GITHUB_SHA" --title "Pinion $name" --notes "$NOTES"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source.json && git commit -qm "Add $version to the source" && git push -q origin HEAD:main
+          git add source.json beta.json && git commit -qm "Add $name to the sources" && git push -q origin HEAD:main

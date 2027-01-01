@@ -246,6 +246,21 @@ import Testing
     #expect(PinionLink(try #require(URL(string: "pinion://share?text=See%20https%3A%2F%2Fa.com%2Fs.json%3Fa%3D1%26b%3D2"))) == .source(.feed(URL(string: "https://a.com/s.json?a=1&b=2")!)))
 }
 
+/// All betas of a version have the same number, and so does the final one.
+@Test func tellsBetasApartByBuild() throws {
+    func entry(_ version: String, _ build: Int, _ name: String?) -> String {
+        #"{"version": "\#(version)", "buildVersion": "\#(build)", "downloadURL": "https://example.com/\#(build).ipa"\#(name.map { #", "marketingVersion": "\#($0)""# } ?? "")}"#
+    }
+    let list = [entry("1.1", 12, nil), entry("1.1", 11, "1.1 beta 2"), entry("1.1", 9, "1.1 beta 1"), entry("1.0.1", 10, nil)].joined(separator: ",")
+    let json = #"{"name": "S", "apps": [{"name": "A", "bundleIdentifier": "a", "versions": [\#(list)]}]}"#
+    let versions = try SourceFeed(altStore: Data(json.utf8), from: URL(string: "https://example.com")!).apps[0].versions
+    #expect(versions.map(\.shown) == ["1.1", "1.1 beta 2", "1.1 beta 1", "1.0.1"])
+    #expect(versions[0].isNewer(than: "1.1", build: "11"))
+    #expect(versions[1].isNewer(than: "1.1", build: "9") && !versions[1].isNewer(than: "1.1", build: "11"))
+    #expect(!versions[3].isNewer(than: "1.1", build: "9") && versions[3].isOlder(than: "1.1", build: "9"))
+    #expect(!versions[1].isOlder(than: "1.1", build: "11"))
+}
+
 @Test func followsASourceThatMoved() throws {
     let app = SourceApp(bundleID: "github.com/old/app/app", name: "App", developer: nil, subtitle: nil, about: nil, iconURL: nil, screenshots: [], versions: [])
     let following = Following(app, version: "1.0", from: URL(string: "https://github.com/old/app")!)

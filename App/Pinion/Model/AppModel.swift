@@ -281,12 +281,12 @@ final class AppModel {
     }
 
     /// Pinion can sign itself again from its own source, if it isn't in the library already.
-    var canReinstallOwn: Bool { ownApp == nil && own.listing != nil }
+    var canReinstallOwn: Bool { ownApp == nil && own.replacement != nil }
 
     func resign(_ ids: [UUID], with certificate: SavedCertificate, own includesOwn: Bool) {
         certificates.prefer(certificate)
         for id in ids { library.update(id) { $0.certificateID = certificate.id } }
-        if includesOwn, let listing = own.listing, let version = listing.latest(for: UIDevice.current.systemVersion) {
+        if includesOwn, let listing = own.listing, let version = own.replacement {
             wantsOwn = true
             download(listing, version, from: OwnUpdate.address.url)
         }
@@ -363,11 +363,12 @@ final class AppModel {
     }
 
     /// The app in the library that Pinion updates itself with, if it's done so before.
-    private var ownApp: LibraryApp? { library.apps.first { $0.following?.source == OwnUpdate.address.url && !library.isCopy($0) } }
+    private var ownApp: LibraryApp? { library.apps.first { OwnUpdate.isOwn($0.following?.source) && !library.isCopy($0) } }
     var ownDownload: Downloads.Item? { own.listing.flatMap { downloads.item(for: $0, from: OwnUpdate.address.url) } }
 
+    /// Also back to an older one, after trying betas.
     func updateOwn() {
-        guard let listing = own.listing, let version = own.version, ownDownload?.isActive != true else { return }
+        guard let listing = own.listing, let version = own.version ?? own.older, ownDownload?.isActive != true else { return }
         download(listing, version, from: OwnUpdate.address.url, replacing: ownApp?.id)
     }
 
@@ -383,7 +384,7 @@ final class AppModel {
         } else {
             let had = library.waiting.count
             let new = try await library.add(file, isDownload: true).id
-            if request.following.source != OwnUpdate.address.url, library.waiting.count == had { setUp(new) }
+            if !OwnUpdate.isOwn(request.following.source), library.waiting.count == had { setUp(new) }
             id = new
         }
         guard let id, let app = library[id] else { return }
@@ -394,7 +395,7 @@ final class AppModel {
             }
             return
         }
-        let isOwn = request.following.source == OwnUpdate.address.url
+        let isOwn = OwnUpdate.isOwn(request.following.source)
         library.update(id) {
             $0.following = request.following
             $0.skipped = request.skips
@@ -593,7 +594,7 @@ final class AppModel {
     }
 
     /// Pinion has to keep the bundle ID it has, or it couldn't update itself.
-    func isOwn(_ app: LibraryApp) -> Bool { app.following?.source == OwnUpdate.address.url || app.details.bundleID == "io.github.cisxxc.pinion" }
+    func isOwn(_ app: LibraryApp) -> Bool { OwnUpdate.isOwn(app.following?.source) || app.details.bundleID == "io.github.cisxxc.pinion" }
 
     /// Everything to put into an app when it's signed.
     func modsToSign(_ app: LibraryApp, with certificate: SavedCertificate) throws -> [Mod] {

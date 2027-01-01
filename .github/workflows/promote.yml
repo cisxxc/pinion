@@ -1,0 +1,25 @@
+name: Promote
+
+# Brings everything from beta into main, to be published as a stable version from there. Both are the same afterwards.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: publish
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-edit -m "Bring in the beta" origin/beta
+          git push -q --atomic origin HEAD:main HEAD:beta

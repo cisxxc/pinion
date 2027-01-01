@@ -14,7 +14,7 @@ enum SelfCheck {
         // Opens a page to look at, as links ask first in a simulator.
         if let page = ProcessInfo.processInfo.environment["PINION_PAGE"] {
             let paths: [String: [AppModel.SettingsRoute]] = [
-                "settings": [], "vpn": [.account, .vpn], "connection": [.connection], "shortcuts": [.shortcuts], "installing": [.installing], "updates": [.updates], "help": [.help],
+                "settings": [], "about": [.about], "vpn": [.account, .vpn], "connection": [.connection], "shortcuts": [.shortcuts], "installing": [.installing], "updates": [.updates], "help": [.help],
                 "appearance": [.appearance], "places": [.places], "guide": [.guide], "container": [.container], "report": [.report],
             ]
             (model.page, model.settingsPath) = (.settings, paths[page] ?? [.account])

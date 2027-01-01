@@ -96,7 +96,7 @@ final class Installer {
         let bundleID = options.bundleID(for: app.details.bundleID)
         record = InstallRecord(name: app.name, version: app.details.version, bundleID: bundleID, certificate: certificate.files.account == nil ? certificate.profile(for: bundleID).name : certificate.title)
         log = ["\(app.name) \(app.details.version)", "Certificate: \(certificate.name), \(certificate.profile.kind.rawValue)"]
-        log.append("Pinion \(OwnUpdate.currentVersion), iOS \(UIDevice.current.systemVersion), \(app.size.formatted(.byteCount(style: .file)))")
+        log.append("Pinion \(OwnUpdate.currentName), iOS \(UIDevice.current.systemVersion), \(app.size.formatted(.byteCount(style: .file)))")
         if link != nil { log.append("Pinion itself: \(Self.ownSignature(beside: certificate))") }
         if let record { remember(.init(appID: app.id, record: record)) }
         for mod in mods { log.append("Mod: \([mod.contents.name, mod.contents.version].compactMap(\.self).joined(separator: " "))") }

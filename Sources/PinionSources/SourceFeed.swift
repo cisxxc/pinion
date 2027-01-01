@@ -42,6 +42,18 @@ public struct SourceVersion: Codable, Sendable, Hashable, Identifiable {
     public var size: Int64?
     public var minimumOS: String?
     public var maximumOS: String?
+    /// How the developer writes it, if that isn't the same, such as `1.0 beta 2`.
+    public var marketing: String?
+
+    public var shown: String { marketing ?? version }
+
+    /// Several builds can have the same version, as betas do.
+    private func order(_ version: String, _ build: String) -> ComparisonResult {
+        let order = VersionOrder.compare(self.version, version)
+        return order == .orderedSame ? self.build.map { VersionOrder.compare($0, build) } ?? .orderedSame : order
+    }
+    public func isNewer(than version: String, build: String) -> Bool { order(version, build) == .orderedDescending }
+    public func isOlder(than version: String, build: String) -> Bool { order(version, build) == .orderedAscending }
 
     public var id: String { Self.id(version, build, date) }
 
@@ -117,7 +129,7 @@ extension SourceVersion {
             version: number, build: version["buildVersion"].text, date: version["date"].date ?? version["versionDate"].date,
             notes: (version["versionDescription"].text ?? (version["developerName"].text == nil ? version["localizedDescription"].text : nil)).flatMap(ReleaseNotes.plain),
             downloadURL: url, size: version["size"].number.map { Int64($0) }.flatMap { $0 > 0 ? $0 : nil },
-            minimumOS: version["minOSVersion"].text, maximumOS: version["maxOSVersion"].text
+            minimumOS: version["minOSVersion"].text, maximumOS: version["maxOSVersion"].text, marketing: version["marketingVersion"].text
         )
     }
 }

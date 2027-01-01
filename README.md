@@ -230,6 +230,21 @@ With a development certificate, turn on **Developer Mode** under Settings › Pr
 </details>
 
 <details>
+<summary><b>Get betas</b></summary>
+
+<br>
+
+Go to **Settings › Pinion** and choose **Beta** under **Versions to Get**. New things come there first, and more goes wrong in them, so export a backup before you update. You can go back to **Stable** in the same place.
+
+To follow the betas in another app, use this address:
+
+```
+https://raw.githubusercontent.com/cisxxc/pinion/main/beta.json
+```
+
+</details>
+
+<details>
 <summary><b>Follow Pinion in another app</b></summary>
 
 <br>

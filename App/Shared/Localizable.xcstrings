@@ -8269,6 +8269,112 @@
     }
    }
   },
+  "Beta": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تجريبية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beta"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bêta"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ベータ版"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beta"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Бета"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "测试版"
+     }
+    }
+   }
+  },
+  "Betas are for trying new things before everyone gets them.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الإصدارات التجريبية لتجربة الجديد قبل وصوله إلى الجميع."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Betas sind dafür da, Neues auszuprobieren, bevor es alle bekommen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Las betas sirven para probar novedades antes que nadie."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les bêtas servent à essayer les nouveautés avant tout le monde."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ベータ版では、新機能を一般公開の前に試せます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "As betas servem para testar novidades antes de todo mundo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Бета-версии позволяют попробовать новое раньше всех."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "测试版可让你在正式发布前试用新功能。"
+     }
+    }
+   }
+  },
   "Blocks things in Safari": {
    "extractionState": "manual",
    "localizations": {
@@ -16166,6 +16272,59 @@
     }
    }
   },
+  "Get Betas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحصول على الإصدارات التجريبية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Betas erhalten"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recibir betas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recevoir les bêtas"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ベータ版を受け取る"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Receber betas"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Получать бета-версии"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "接收测试版"
+     }
+    }
+   }
+  },
   "Get From": {
    "extractionState": "manual",
    "localizations": {
@@ -16533,6 +16692,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "获取新证书"
+     }
+    }
+   }
+  },
+  "Get betas?": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هل تريد الإصدارات التجريبية؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Betas erhalten?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Recibir betas?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recevoir les bêtas ?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ベータ版を受け取りますか？"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Receber betas?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Получать бета-версии?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "要接收测试版吗？"
      }
     }
    }
@@ -17650,6 +17862,59 @@
     }
    }
   },
+  "Go Back": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "رجوع"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zurückgehen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Volver"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revenir"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "戻す"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Voltar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вернуться"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "退回"
+     }
+    }
+   }
+  },
   "Go Back to %@": {
    "extractionState": "manual",
    "localizations": {
@@ -17752,6 +18017,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "恢复到 %@ 的版本"
+     }
+    }
+   }
+  },
+  "Go back to %@?": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هل تريد الرجوع إلى %@؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zurück zu %@?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Volver a %@?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revenir à %@ ?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@に戻しますか？"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Voltar para %@?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вернуться к %@?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "要退回 %@ 吗？"
      }
     }
    }
@@ -20084,6 +20402,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "自 %@ 起无法使用。%@"
+     }
+    }
+   }
+  },
+  "It may not understand everything that the beta has saved. Export a backup first.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قد لا يفهم كل ما حفظه الإصدار التجريبي. صدّر نسخة احتياطية أولًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie versteht vielleicht nicht alles, was die Beta gespeichert hat. Exportiere zuerst ein Backup."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Puede que no entienda todo lo que ha guardado la beta. Exporta antes una copia de seguridad."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elle peut ne pas comprendre tout ce que la bêta a enregistré. Exportez d’abord une sauvegarde."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ベータ版で保存した内容の一部を読み込めないことがあります。先にバックアップを書き出してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ela pode não entender tudo o que a beta salvou. Exporte um backup primeiro."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Она может понять не всё, что сохранила бета-версия. Сначала экспортируйте резервную копию."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它可能无法识别测试版保存的全部内容。请先导出备份。"
      }
     }
    }
@@ -38552,6 +38923,59 @@
     }
    }
   },
+  "Stable": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مستقرة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stabil"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estables"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stables"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "安定版"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estáveis"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Стабильные"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "稳定版"
+     }
+    }
+   }
+  },
   "Start": {
    "extractionState": "manual",
    "localizations": {
@@ -39661,6 +40085,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "发短信至 %@"
+     }
+    }
+   }
+  },
+  "Thanks for testing. If something goes wrong, use Report a Problem under Help.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شكرًا على الاختبار. إذا حدث خطأ ما، فاستخدم «الإبلاغ عن مشكلة» ضمن المساعدة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Danke fürs Testen. Wenn etwas schiefgeht, nutze „Problem melden“ unter „Hilfe“."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gracias por probar. Si algo falla, usa la opción de informar de un problema en Ayuda."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Merci de tester. Si quelque chose ne va pas, signalez le problème dans Aide."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "テストにご協力ありがとうございます。問題があれば、「ヘルプ」から報告してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obrigado por testar. Se algo der errado, relate o problema em Ajuda."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Спасибо за тестирование. Если что-то пойдёт не так, сообщите о проблеме в разделе «Помощь»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "感谢参与测试。如果出现问题，请在“帮助”中报告。"
      }
     }
    }
@@ -43053,6 +43530,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "它们保存在此设备的钥匙串中，绝不会发送到任何地方。"
+     }
+    }
+   }
+  },
+  "They have new things first, and more goes wrong in them. Export a backup before you update.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تصلها الميزات الجديدة أولًا، لكن تكثر فيها المشكلات. صدّر نسخة احتياطية قبل التحديث."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie haben Neues zuerst, aber es geht auch mehr schief. Exportiere ein Backup, bevor du aktualisierst."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Traen antes las novedades, pero también fallan más. Exporta una copia de seguridad antes de actualizar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elles ont les nouveautés en premier, mais aussi plus de problèmes. Exportez une sauvegarde avant la mise à jour."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新機能をいち早く試せますが、不具合も多くなります。アップデートの前にバックアップを書き出してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elas trazem as novidades primeiro, mas também mais problemas. Exporte um backup antes de atualizar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В них раньше появляется новое, но и ошибок больше. Перед обновлением экспортируйте резервную копию."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它们最先提供新功能，但也更容易出问题。更新前请先导出备份。"
      }
     }
    }
@@ -48834,6 +49364,59 @@
     }
    }
   },
+  "Versions to Get": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الإصدارات المطلوبة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Versionen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Versiones que recibir"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Versions à recevoir"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "受け取るバージョン"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Versões a receber"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Какие версии получать"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "接收的版本"
+     }
+    }
+   }
+  },
   "Waiting": {
    "extractionState": "manual",
    "localizations": {
@@ -50155,6 +50738,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "黄色"
+     }
+    }
+   }
+  },
+  "You have a beta that’s newer than the stable version. You can go back now, or keep it until the next stable version comes out.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لديك إصدار تجريبي أحدث من الإصدار المستقر. يمكنك الرجوع الآن أو الاحتفاظ به حتى يصدر الإصدار المستقر التالي."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du hast eine Beta, die neuer ist als die stabile Version. Du kannst jetzt zurückgehen oder sie behalten, bis die nächste stabile Version erscheint."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tienes una beta más reciente que la versión estable. Puedes volver ahora o conservarla hasta que salga la próxima versión estable."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vous avez une bêta plus récente que la version stable. Vous pouvez revenir maintenant, ou la garder jusqu’à la prochaine version stable."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "安定版より新しいベータ版を使っています。今すぐ戻すことも、次の安定版が出るまで使い続けることもできます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você tem uma beta mais nova que a versão estável. Pode voltar agora ou mantê-la até sair a próxima versão estável."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "У вас бета-версия новее стабильной. Можно вернуться сейчас или оставить её до выхода следующей стабильной версии."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的测试版比稳定版更新。你可以现在退回，也可以保留到下一个稳定版发布。"
      }
     }
    }
