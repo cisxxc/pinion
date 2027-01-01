@@ -27,6 +27,15 @@
           "marketingVersion": "0.20.0 beta 1"
         },
         {
+          "version": "0.19.2",
+          "buildVersion": "31",
+          "date": "2027-01-01T05:07:02Z",
+          "localizedDescription": "**Pinion looks for updates in a new place**\n\nPinion's own updates move to a new address, and later ones may only be there. So please install this version, or you could stop hearing about new ones.\n\nNothing else changes. If you follow Pinion in another app, use the new address from the readme.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.19.2/Pinion.ipa",
+          "size": 9336249,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.19.1",
           "buildVersion": "29",
           "date": "2027-01-01T04:04:16Z",
@@ -186,15 +195,6 @@
           "localizedDescription": "**Sign everything again.** With a new certificate, one button moves all the apps you've installed over to it, one after the other. Find it under Settings, Certificates.\n\n**Update All installs too.** It downloads everything, then goes through the installs by itself. You only tap Install when iOS asks.\n\n**Your own icons.** Tap an app's icon when signing it to use a photo or file instead. It stays through updates.\n\n**Go back.** Pinion keeps the version before an update, so you can return to it. Turn it off in Settings to save space.\n\n**One place for Pinion.** Its updates and About are together at the top of Settings.",
           "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.8/Pinion.ipa",
           "size": 2352634,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "0.7",
-          "buildVersion": "1",
-          "date": "2026-12-31T01:28:22Z",
-          "localizedDescription": "- Reminders a month, a week and a day before a certificate ends\n- Tells you if Apple revokes a certificate\n- A Notifications page in Settings: send a test, and see each background check and what came of it\n- An update you couldn't be told about is tried again, instead of being forgotten\n- Fixes certificates seeming to be missing after a background check while the iPhone was locked",
-          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.7/Pinion.ipa",
-          "size": 2201034,
           "minOSVersion": "27.0"
         }
       ],

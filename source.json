@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.19.2",
+          "buildVersion": "31",
+          "date": "2027-01-01T05:07:02Z",
+          "localizedDescription": "**Pinion looks for updates in a new place**\n\nPinion's own updates move to a new address, and later ones may only be there. So please install this version, or you could stop hearing about new ones.\n\nNothing else changes. If you follow Pinion in another app, use the new address from the readme.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.19.2/Pinion.ipa",
+          "size": 9336249,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.19.1",
           "buildVersion": "29",
           "date": "2027-01-01T04:04:16Z",
