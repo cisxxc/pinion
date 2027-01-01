@@ -56,10 +56,10 @@ public struct ZipReader: Sendable {
         }
 
         // Links go last, so that nothing can be written through one.
+        var links: [String: String] = [:]
+        for entry in entries where entry.isLink { links[entry.path] = String(decoding: try contentsOfSmall(entry), as: UTF8.self) }
         for entry in entries where entry.isLink {
-            let target = String(decoding: try contentsOfSmall(entry), as: UTF8.self)
-            let base = (entry.path as NSString).deletingLastPathComponent
-            guard !target.hasPrefix("/"), Self.isInside((base as NSString).appendingPathComponent(target)) else {
+            guard let target = links[entry.path], !target.isEmpty, !target.contains("\0"), Self.staysInside(entry.path, links: links) else {
                 throw ArchiveError("\(entry.path) links to somewhere outside the archive.")
             }
             try files.createSymbolicLink(
@@ -271,6 +271,30 @@ public struct ZipReader: Sendable {
     private static func checked(_ value: UInt64) throws -> Int {
         guard value < 1 << 48 else { throw ArchiveError("The archive is damaged.") }
         return Int(value)
+    }
+
+    /// Whether a path stays inside the folder it starts from, going through any links on the way like the system does.
+    /// Each of two links can look fine and still lead out together.
+    /// - Parameter links: Where each link leads, by its path in the folder.
+    package static func staysInside(_ path: String, links: [String: String]) -> Bool {
+        var waiting = Array(path.split(separator: "/").reversed())
+        var place: [Substring] = []
+        var followed = 0
+        while let part = waiting.popLast() {
+            if part == "." { continue }
+            if part == ".." {
+                guard place.popLast() != nil else { return false }
+                continue
+            }
+            place.append(part)
+            guard let target = links[place.joined(separator: "/")] else { continue }
+            followed += 1
+            // The system gives up on ones that go around in circles as well.
+            guard followed <= 32, !target.hasPrefix("/") else { return false }
+            place.removeLast()
+            waiting += target.split(separator: "/").reversed()
+        }
+        return true
     }
 
     /// Whether a path stays inside the folder it starts from.

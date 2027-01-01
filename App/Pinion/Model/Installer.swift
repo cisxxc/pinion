@@ -107,8 +107,9 @@ final class Installer {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Signing-\(UUID().uuidString)")
         do {
             self.folder = folder
+            let own = app.keptFrom
             let signed = try await Task.detached(priority: .userInitiated) {
-                try certificate.signer().sign(
+                try certificate.signer(keeping: own).sign(
                     ipa: ipa, in: folder, options: options, icon: icon, mods: mods, hooks: Bundle.main.url(forResource: "ElleKit", withExtension: "zip")
                 )
             }.value

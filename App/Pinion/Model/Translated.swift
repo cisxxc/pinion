@@ -30,6 +30,7 @@ private func lookUp(_ text: String) -> String {
 private let templates = [
     "%@ doesn't have a readable Info.plist.",
     "%@ is still encrypted by the App Store, so it can't be signed.",
+    "%@ has a name in it that isn't safe to use.",
     "%@ has no room to load a mod.",
     "%@ isn't made for iPhone or iPad.",
     "%@ isn't a mod. Choose a .dylib, .deb or .zip file.",

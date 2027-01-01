@@ -50,6 +50,11 @@ extension AppModel {
 
     /// It signs what's in it by itself, and needs the certificate that it was signed with for that.
     func giveToLiveContainer(_ certificate: SavedCertificate) async throws {
+        if PinionLock.shared.isOn { guard await PinionLock.shared.unlock() else { return } }
+        // iOS doesn't say which app a link goes to if several want it.
+        if let other = library.apps.first(where: { app in
+            app.lastInstall != nil && app.details.bundleID != Self.containerID && app.details.contents?.schemes.contains { $0.lowercased() == "livecontainer" } == true
+        }) { throw SigningError(String(localized: "\(other.name) opens LiveContainer’s links too, so your certificate could go there instead. Delete it from this iPhone and from Pinion first.")) }
         try await openLiveContainer(address("certificate", ["cert": certificate.files.p12.base64EncodedString(), "password": certificate.files.password]))
         UserDefaults.standard.set(certificate.fingerprint, forKey: Self.givenKey)
     }

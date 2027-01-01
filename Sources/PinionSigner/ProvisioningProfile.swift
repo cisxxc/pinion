@@ -78,8 +78,10 @@ public struct ProvisioningProfile: Sendable {
     }
 
     /// What an app is signed with: its identity, and the permissions it asks for that the profile allows.
-    /// - Parameter host: The bundle ID of the app that an extension is in, whose keychain it can use as well.
-    func entitlements(for bundleID: String, requested: [String: Any], host: String? = nil) -> [String: Any] {
+    /// - Parameters:
+    ///   - host: The bundle ID of the app that an extension is in, whose keychain it can use as well.
+    ///   - own: The bundle ID of whoever is signing, whose keychain nothing else gets.
+    func entitlements(for bundleID: String, requested: [String: Any], host: String? = nil, keeping own: String? = nil) -> [String: Any] {
         let allowed = entitlements
         var result: [String: Any] = [:]
         for key in requested.keys {
@@ -117,7 +119,7 @@ public struct ProvisioningProfile: Sendable {
         for group in requested["keychain-access-groups"] as? [String] ?? [] {
             var name = Substring(group)
             if let first = group.split(separator: ".").first, first.count == 10, first.allSatisfy({ $0.isASCII && ($0.isUppercase || $0.isNumber) }) { name = name.dropFirst(11) }
-            guard !name.isEmpty, !name.contains("*"), !name.contains("$"), case let new = team + name, !groups.contains(new),
+            guard !name.isEmpty, !name.contains("*"), !name.contains("$"), !AppSigner.isSame(String(name), own), case let new = team + name, !groups.contains(new),
                   (allowed["keychain-access-groups"] as? [String] ?? []).contains(where: { $0 == new || $0.hasSuffix("*") && new.hasPrefix($0.dropLast()) })
             else { continue }
             groups.append(new)

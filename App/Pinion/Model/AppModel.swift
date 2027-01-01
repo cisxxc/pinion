@@ -282,14 +282,16 @@ final class AppModel {
     }
 
     /// Pinion can sign itself again from its own source, if it isn't in the library already.
-    var canReinstallOwn: Bool { ownApp == nil && own.replacement != nil }
+    var canReinstallOwn: Bool { ownApp?.isPinion != true && own.replacement != nil }
 
     func resign(_ ids: [UUID], with certificate: SavedCertificate, own includesOwn: Bool) {
+        // One that isn't known to be from Pinion's source is downloaded again.
+        let old = ownApp?.id, ids = includesOwn ? ids.filter { $0 != old } : ids
         certificates.prefer(certificate)
         for id in ids { library.update(id) { $0.certificateID = certificate.id } }
         if includesOwn, let listing = own.listing, let version = own.replacement {
             wantsOwn = true
-            download(listing, version, from: OwnUpdate.address.url)
+            download(listing, version, from: OwnUpdate.address.url, replacing: old)
         }
         installTogether(ids)
     }
@@ -313,6 +315,8 @@ final class AppModel {
         var icon: CustomIcon?
         if app.iconChosen != nil, let image = UIImage(contentsOfFile: library.chosenIcon(for: id).path) { icon = CustomIcon { image.icon($0) } }
         let options = used(app.options, with: certificate)
+        // The signer looks at this as well, but by then Apple would have been asked for a profile.
+        try AppSigner.check(options.bundleID(for: app.details.bundleID), keeping: app.keptFrom)
         if accounts.owns(certificate) {
             let ipa = library.ipa(for: id)
             var needs = try await Task.detached(priority: .userInitiated) { try BundleNeeds.all(in: ipa, options: options) }.value
@@ -380,6 +384,7 @@ final class AppModel {
 
     private func finish(_ request: DownloadRequest, _ file: URL) async throws {
         var id = request.replaces
+        let wasPinion = id.flatMap { library[$0] }?.isPinion == true
         if let id, library[id] != nil {
             try await library.replace(id, with: file)
         } else {
@@ -402,6 +407,9 @@ final class AppModel {
             $0.skipped = request.skips
             // It has to take this app's place, whatever this one was signed as.
             if isOwn {
+                // Mods can only have come from someone who chose them for Pinion, and not for something that said it was.
+                if !wasPinion { $0.mods = nil }
+                $0.isPinion = true
                 ($0.options.ppqSuffix, $0.options.bundleID) = (nil, Bundle.main.bundleIdentifier)
                 $0.certificateID = ownCertificate(or: $0.certificateID)
             }

@@ -55,6 +55,32 @@ import Testing
         #expect(throws: ArchiveError.self) { try ZipReader(data: data) }
     }
 
+    /// Packs a folder with these links in it, and unpacks that again.
+    private func unpack(_ links: [String: String]) throws {
+        let source = try TemporaryFolder(), output = try TemporaryFolder(), files = FileManager.default
+        try source.write("Payload/a/b/file", Data("x".utf8))
+        for (path, target) in links {
+            let place = source.url.appendingPathComponent(path)
+            try files.createDirectory(at: place.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try files.createSymbolicLink(atPath: place.path, withDestinationPath: target)
+        }
+        let file = output.url.appendingPathComponent("a.ipa")
+        try StoredPackage(folder: source.url).write(to: file)
+        try ZipReader(url: file).extract(to: output.url.appendingPathComponent("out"))
+    }
+
+    @Test func followsLinksThatStayInside() throws {
+        try unpack(["Kit/Versions/Current": "A", "Kit/Kit": "Versions/Current/Kit", "Payload/up": "a/b/../../a/b/file"])
+    }
+
+    @Test func refusesLinksThatLeadOutTogether() throws {
+        // Each of these looks fine by itself.
+        #expect(throws: ArchiveError.self) { try unpack(["Payload/a/b/c": "../../..", "Payload/out": "a/b/c/../secret"]) }
+        #expect(throws: ArchiveError.self) { try unpack(["Payload/out": "../../secret"]) }
+        #expect(throws: ArchiveError.self) { try unpack(["Payload/out": "/etc"]) }
+        #expect(throws: ArchiveError.self) { try unpack(["Payload/one": "two", "Payload/two": "one"]) }
+    }
+
     @Test func noticesDamage() throws {
         let source = try TemporaryFolder()
         try source.write("file", Data("some contents".utf8))

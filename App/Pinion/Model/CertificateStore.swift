@@ -45,8 +45,9 @@ struct SavedCertificate: Identifiable, Sendable {
         self.files = files
     }
 
-    func signer() throws -> AppSigner {
-        try AppSigner(identity: KeychainIdentity(p12: files.p12, password: files.password), profile: profile, others: profiles.filter { $0.data != profile.data })
+    /// - Parameter own: Pinion's own bundle ID, unless it's Pinion that's being signed.
+    func signer(keeping own: String? = nil) throws -> AppSigner {
+        try AppSigner(identity: KeychainIdentity(p12: files.p12, password: files.password), profile: profile, others: profiles.filter { $0.data != profile.data }, keeping: own)
     }
 
     /// The one that an app with this bundle ID is signed with.

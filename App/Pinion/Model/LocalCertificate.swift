@@ -33,9 +33,10 @@ final class LocalCertificate {
         }
     }
 
-    /// From a backup, so that one that's been trusted already doesn't have to be again.
+    /// From a backup, so that one that's been trusted already doesn't have to be again. Any other is left out: whoever made
+    /// the backup has its key, and it may not be limited to this iPhone like the ones from Pinion are.
     func restore(_ saved: Data) {
-        guard !isTrusted, let restored = try? LocalAuthority(saved: saved) else { return }
+        guard !isTrusted, let restored = try? LocalAuthority(saved: saved), (try? restored.isTrusted()) == true else { return }
         try? Keychain.general.write(saved, "authority")
         authority = restored
         check()

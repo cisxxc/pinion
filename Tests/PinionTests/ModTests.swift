@@ -97,6 +97,30 @@ import Testing
         #expect(try MachO.libraries(of: signed.app.appendingPathComponent("Demo")).map(\.path) == ["@executable_path/Frameworks/Tweak.dylib", "/usr/lib/Tweak.dylib"])
     }
 
+    @Test(arguments: ["../../kept", "..", ".", "", "a/b"])
+    func refusesNamesThatLeadElsewhere(name: String) throws {
+        let folder = try TemporaryFolder(), identity = try FakeIdentity()
+        try folder.write("kept", Data("x".utf8))
+        try folder.write("mod/a/b", Data("x".utf8))
+        let mod = Mod(files: folder.url.appendingPathComponent("mod"), contents: .init(name: "Mod", items: [.init(name: name, kind: .support)]))
+        #expect(throws: SigningError.self) {
+            try AppSigner(identity: identity, profile: Fixture.profile(for: identity)).sign(ipa: Fixture.app(in: folder), in: folder.url.appendingPathComponent("out"), mods: [mod])
+        }
+        #expect(FileManager.default.fileExists(atPath: folder.url.appendingPathComponent("kept").path))
+    }
+
+    @Test func refusesLinksOutOfAMod() throws {
+        let folder = try TemporaryFolder(), files = FileManager.default
+        try folder.write("Kit.framework/Versions/A/Kit", Data("x".utf8))
+        let kit = folder.url.appendingPathComponent("Kit.framework"), item = Mod.Item(name: "Kit.framework", kind: .framework)
+        // The way that frameworks for a Mac are.
+        try files.createSymbolicLink(atPath: kit.appendingPathComponent("Versions/Current").path, withDestinationPath: "A")
+        try files.createSymbolicLink(atPath: kit.appendingPathComponent("Kit").path, withDestinationPath: "Versions/Current/Kit")
+        try item.check(in: folder.url)
+        try files.createSymbolicLink(atPath: kit.appendingPathComponent("out").path, withDestinationPath: "../other")
+        #expect(throws: SigningError.self) { try item.check(in: folder.url) }
+    }
+
     @Test func refusesWhatIsNotAMod() throws {
         let folder = try TemporaryFolder()
         func add(_ name: String, _ data: Data) throws {

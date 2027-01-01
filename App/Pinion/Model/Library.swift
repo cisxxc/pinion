@@ -54,6 +54,11 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     var isPinned: Bool?
     /// The name of the group it's in.
     var group: String?
+    /// Pinion downloaded it from its own source just now. `following` can't tell, as backups and settings files have that as well.
+    var isPinion: Bool?
+
+    /// What `AppSigner` has to keep this app away from.
+    var keptFrom: String? { isPinion == true ? nil : Bundle.main.bundleIdentifier }
 
     /// How what's here differs from what's installed.
     var changes: AppChanges? {
@@ -67,6 +72,7 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
         var details: AppDetails
         var size: Int
         var following: Following?
+        var isPinion: Bool?
     }
 
     var recipe: Recipe {
@@ -80,10 +86,11 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     mutating func use(_ recipe: Recipe) {
         options = recipe.options
         certificateID = recipe.certificateID
-        following = recipe.following ?? following
+        if isPinion != true { following = recipe.following ?? following }
         skipped = recipe.skipped
         isMuted = recipe.isMuted
-        mods = recipe.mods
+        // Whatever goes into Pinion can read all that it keeps.
+        if isPinion != true { mods = recipe.mods }
         fixesFilePicker = recipe.fixesFilePicker
         // Backups from before 0.14 don't say.
         (isPinned, group) = (recipe.isPinned ?? isPinned, recipe.group ?? group)
@@ -205,7 +212,7 @@ final class Library {
         try? FileManager.default.copyItem(at: folder.appendingPathComponent("\(app.id).png"), to: icon(for: app.id))
         var app = app
         // Backups don't have these. The icon comes with the recipe.
-        (app.previous, app.iconChosen) = (nil, nil)
+        (app.previous, app.iconChosen, app.isPinion) = (nil, nil, nil)
         apps.append(app)
         save()
     }
@@ -249,7 +256,8 @@ final class Library {
             // It was here before, so there's nothing new about it.
             $0.sawChanges = true
             if app.lastInstall?.version == app.details.version { ($0.installed, $0.installedSize) = (app.details, app.size) }
-            $0.previous = .init(details: app.details, size: app.size, following: app.following)
+            $0.previous = .init(details: app.details, size: app.size, following: app.following, isPinion: app.isPinion)
+            $0.isPinion = previous.isPinion
             $0.details = previous.details
             $0.size = previous.size
             $0.following = previous.following ?? app.following
@@ -323,7 +331,9 @@ final class Library {
         try? FileManager.default.removeItem(at: icon(for: id))
         try? FileManager.default.moveItem(at: icon(for: new), to: icon(for: id))
         update(id) {
-            if !keepsEarlier { $0.previous = keeps ? .init(details: old.details, size: old.size, following: old.following) : nil }
+            if !keepsEarlier { $0.previous = keeps ? .init(details: old.details, size: old.size, following: old.following, isPinion: old.isPinion) : nil }
+            // Whoever knows where the new one is from says so afterwards.
+            $0.isPinion = nil
             // Unless this one was never installed, and the one before it still is.
             if let install = old.lastInstall, install.version == old.details.version || old.installed == nil { ($0.installed, $0.installedSize) = (old.details, old.size) }
             $0.sawChanges = nil

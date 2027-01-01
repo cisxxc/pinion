@@ -60,6 +60,19 @@ public struct Mod: Sendable {
             self.name = name
             self.kind = kind
         }
+
+        /// Throws if it's somewhere else than in `folder`, or has links that lead out of it. What a backup says could be anything.
+        public func check(in folder: URL) throws {
+            let problem = SigningError("\(name) has a name in it that isn't safe to use.")
+            guard !name.isEmpty, name != ".", name != "..", !name.contains("/"), !name.contains("\0") else { throw problem }
+            let files = FileManager.default, place = folder.appendingPathComponent(name)
+            guard (try? files.destinationOfSymbolicLink(atPath: place.path)) == nil else { throw problem }
+            var links: [String: String] = [:]
+            for path in (try? files.subpathsOfDirectory(atPath: place.path)) ?? [] {
+                if let target = try? files.destinationOfSymbolicLink(atPath: place.appendingPathComponent(path).path) { links[path] = target }
+            }
+            guard links.keys.allSatisfy({ ZipReader.staysInside($0, links: links) }) else { throw problem }
+        }
     }
 
     static let hooksPath = "CydiaSubstrate.framework/CydiaSubstrate"
