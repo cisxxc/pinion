@@ -17,14 +17,21 @@ enum Pictures {
     private static let team = "TESTTEAM01"
 
     @MainActor static func runIfWanted(_ model: AppModel) async {
-        guard let screen else { return }
+        // The way it is the first time.
+        guard let screen, screen != "start" else { return }
         do {
+            // Or the update would be there before there's a picture of it.
+            UserDefaults.standard.set(DownloadsAhead.off.rawValue, forKey: DownloadsAhead.key)
             if environment["PINION_ACCOUNT"] == "1" { try fillAccount(model) }
-            if screen == "prepare" || model.library.apps.isEmpty { try await fill(model) }
+            if model.library.apps.isEmpty { try await fill(model) }
+            // Sources are read from disk again each time.
+            for _ in 0..<40 where model.sources[address]?.feed == nil || model.updates.isEmpty { try await Task.sleep(for: .milliseconds(200)) }
             await show(screen, model)
             if let y = environment["PINION_SCROLL"].flatMap(Double.init) {
-                try await Task.sleep(for: .seconds(2.5))
-                scroll(to: y)
+                for _ in 0..<3 {
+                    try await Task.sleep(for: .seconds(1.2))
+                    scroll(to: y)
+                }
             }
         } catch {
             model.problem = "No picture: \(error)"

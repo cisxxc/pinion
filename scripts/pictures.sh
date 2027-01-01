@@ -71,6 +71,8 @@ for file, name, icon, names in ("apps", "Example Apps", "Sketchpad", list(apps))
 with zipfile.ZipFile(work + "/Night Reader.zip", "w") as archive: archive.write(work + "/NightReader.dylib", "NightReader.dylib")
 END
 
+built=.build/app/Build/Products/Debug-iphonesimulator/Pinion.app
+[ -d $built ] || { scripts/get-core.sh iphonesimulator; xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/app ARCHS=arm64 build > .build/app.log 2>&1 || { grep error: .build/app.log | sort -u; exit 1; }; }
 read -r kind runtime <<< "$(xcrun simctl list devices available -j | python3 -c '
 import json, re, sys
 devices = json.load(sys.stdin)["devices"]
@@ -78,32 +80,35 @@ runtime, kind = max((r, d["deviceTypeIdentifier"]) for r, l in devices.items() i
 print(kind, runtime)')"
 device=$(xcrun simctl create "Pinion Pictures" "$kind" "$runtime")
 xcrun simctl boot "$device"; limit 300 xcrun simctl bootstatus "$device" -b > /dev/null; echo "booted after $SECONDS s"
-built=.build/app/Build/Products/Debug-iphonesimulator/Pinion.app
-[ -d $built ] || { scripts/get-core.sh iphonesimulator; xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/app ARCHS=arm64 build > .build/app.log 2>&1 || { grep error: .build/app.log | sort -u; exit 1; }; }
 xcrun simctl install "$device" $built
 documents=$(xcrun simctl get_app_container "$device" $id data)/Documents
 echo "installed after $SECONDS s"; mkdir -p "$documents"; cp "$work"/{*.ipa,*.zip,*.p12,*.mobileprovision} "$documents"
 python3 -m http.server 8177 --bind 127.0.0.1 --directory "$work/web" > /dev/null 2>&1 &
 server=$!
 xcrun simctl ui "$device" appearance dark
+# Skips what the keyboard says the first time.
+for key in DidShowContinuousPathIntroduction DidShowGestureKeyboardIntroduction; do
+    for domain in com.apple.keyboard.preferences com.apple.Preferences; do limit 20 xcrun simctl spawn "$device" defaults write $domain $key -bool true || true; done
+done
 xcrun simctl status_bar "$device" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
 
 picture() { # file, screen, scroll, guide step, seconds
     SIMCTL_CHILD_PINION_PICTURE=$2 SIMCTL_CHILD_PINION_SCROLL=${3:-} SIMCTL_CHILD_PINION_STEP=${4:-} SIMCTL_CHILD_PINION_ACCOUNT=${account:-} \
         limit 40 xcrun simctl launch --terminate-running-process "$device" $id > /dev/null || { echo "didn't open for $1, $SECONDS s"; return 0; }
-    sleep "${5:-6}"
+    sleep "${5:-7}"
     limit 30 xcrun simctl io "$device" screenshot "$out/$1.png" 2> /dev/null || { echo "no $1, $SECONDS s"; return 0; }
     # On GitHub, the log is the only way out that needs no account.
     [ -z "${IN_LOG:-}" ] || { sips -Z 1500 -s format jpeg -s formatOptions 72 "$out/$1.png" --out "$work/$1.jpg" > /dev/null; base64 < "$work/$1.jpg" | fold -w 3000 | sed "s/^/website $1 /"; echo "took $1, $SECONDS s"; }
 }
-picture empty library
-picture prepare prepare "" "" 25
+picture start start "" "" 12
+picture prepare library "" "" 25
+picture local-before local
 limit 60 xcrun simctl keychain "$device" add-root-cert "$documents/authority.cer" || echo "error: there's no local certificate to trust"
 for screen in library sources source source-app source-library new-source sign sign-new compare resign mods mod certificates certificate new-certificate \
     settings about installing local updates storage appearance notifications shortcuts automatic-vpn connection backup export automatic-backups help defaults expiry privacy history wifi; do picture $screen $screen; done
 picture github github "" "" 12
 picture sign-2 sign 420; picture sign-3 sign 900
-picture settings-2 settings 600; picture about-2 about 420; picture export-2 export 400; picture defaults-2 defaults 500; picture automatic-vpn-2 automatic-vpn 500
+picture settings-2 settings 600; picture export-2 export 400; picture defaults-2 defaults 500; picture automatic-vpn-2 automatic-vpn 500
 picture sign-go sign-go "" "" 9
 for step in 0 1 3 4; do picture guide-$step guide "" $step; done
 picture guide-code code "" 1
