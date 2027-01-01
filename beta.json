@@ -17,6 +17,16 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.21.0",
+          "buildVersion": "36",
+          "date": "2027-01-01T23:45:00Z",
+          "localizedDescription": "**Safer signing**\n\nExport a backup and keep it outside Pinion before you update.\n\n- Pinion checks apps, mods and backups more strictly, and refuses ones that use its own ID or reach outside their own folder.\n- To update Pinion, use its page in Settings. It can't be added as a file and signed any more.\n- Giving LiveContainer your certificate asks for Face ID, if you've turned the lock on.\n- Some damaged apps could close Pinion. They show an error now.\n\nPlease try: signing an app, one with a mod and one with a widget, signing Pinion again, and restoring a backup. If something that worked before is refused, please say so.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.21.0-beta.1/Pinion.ipa",
+          "size": 9361128,
+          "minOSVersion": "27.0",
+          "marketingVersion": "0.21.0 beta 1"
+        },
+        {
           "version": "0.20.0",
           "buildVersion": "34",
           "date": "2027-01-01T12:39:14Z",
@@ -188,15 +198,6 @@
           "localizedDescription": "**Mods that update themselves.** Add a mod from a GitHub project, or let one you have follow its project. Apps that use it then wait to be installed again with one button.\n\n**Widget.** See how long your certificate lasts and what there is to update, on the Home or Lock Screen. It needs Pinion to have been signed by Pinion 0.11, so if it stays empty, sign Pinion again once.\n\n**Signing defaults and presets.** Choose the options new apps start with, and save sets of your own, for games or modded apps for example.\n\n**Several profiles for one certificate.** Each app and extension gets the one that fits it best, which can bring back notifications and widgets.\n\n**Export a signed IPA,** to install it in another way.\n\n**Storage, history and a lock.** See what takes up space, look back at what you installed, and keep certificates and backups behind Face ID.\n\n**Eight more languages:** Arabic, Chinese, French, German, Japanese, Portuguese, Russian and Spanish. If something reads oddly, please report it on GitHub.",
           "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.11.0/Pinion.ipa",
           "size": 3474270,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "0.10.1",
-          "buildVersion": "1",
-          "date": "2026-12-31T03:09:07Z",
-          "localizedDescription": "**Fixed:** feather:// links now open in Pinion. In 0.10.0 they didn't.\n\nNew in 0.10:\n\n**Updates download ahead.** On Wi-Fi, in the background, so you only have to tap Install. Change it or turn it off in Settings.\n\n**See what's changed.** Before an update is installed, Pinion lists new permissions, added and removed parts, and big changes in size. If an app can suddenly ask for something new, such as the camera, it waits until you've seen that.\n\n**Look inside.** See an app's mods, extensions and permissions, and leave out the ones you don't want. For example, keep the share sheet and drop the widgets.\n\n**PPQ protection.** If your profile lets Apple look at the apps you sign, new apps get a bundle ID that isn't in the App Store. Apps you already have stay as they are. It lowers the chance that Apple notices, but can't rule it out.\n\n**More signing options,** from Feather and RyukSign: version, Game Mode, links, app groups, full screen, iPhone Duo, mods in extensions, everything your profile allows, and leaving out the profile. Liquid Glass can now be turned off for apps built for iOS 27 too. Options that don't apply say why.\n\n**Feather links.** feather:// links for sources, apps and certificates open in Pinion. Requests for your certificate are always refused.",
-          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.10.1/Pinion.ipa",
-          "size": 2720508,
           "minOSVersion": "27.0"
         }
       ],
