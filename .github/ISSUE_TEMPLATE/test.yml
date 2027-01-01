@@ -1,0 +1,42 @@
+name: Results from testing a beta
+description: Tell what worked and what didn't, from the checklist
+title: "Tested: "
+labels: [testing]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Good results help as much as bad ones. [The checklist](https://github.com/cisxxc/pinion/blob/main/docs/testing.md) has the numbers.
+        Please don't post certificates, passwords, or your Apple Account's email address. Everyone can read this.
+  - type: input
+    id: version
+    attributes:
+      label: Which version?
+      placeholder: 0.20.0 beta 1
+    validations:
+      required: true
+  - type: input
+    id: iphone
+    attributes:
+      label: Which iPhone and iOS?
+      placeholder: iPhone 17, iOS 27.2
+    validations:
+      required: true
+  - type: dropdown
+    id: signing
+    attributes:
+      label: What do you sign with?
+      multiple: true
+      options: [A free Apple Account, A paid Apple Account, A certificate file]
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: What worked, and what didn't?
+      value: |
+        Worked:
+        Didn't work:
+        Didn't try:
+    validations:
+      required: true

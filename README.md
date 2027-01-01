@@ -137,6 +137,7 @@ Open **Settings › Apple Account › Set It Up Step by Step**, and Pinion leads
 - Pinion counts as one of the three if you installed it with a free account too.
 - Apps are renewed when Pinion is open and can reach your iPhone, or with the **Renew Apps** action in Shortcuts.
 - Notifications sent over the internet, Siri and iCloud need a paid account.
+- Keeping and moving data is still being tested too, so don't rely on it for anything you can't lose.
 - Kept data is what's in the app's own folder. Sign-ins, and what it shares with its widgets, aren't in there.
 - Pinion asks a server run by the makers of iloader how a Mac introduces itself to Apple. It gets neither your email address nor your password, and you can use another one.
 
@@ -235,6 +236,8 @@ With a development certificate, turn on **Developer Mode** under Settings › Pr
 <br>
 
 Go to **Settings › Pinion** and choose **Beta** under **Versions to Get**. New things come there first, and more goes wrong in them, so export a backup before you update. You can go back to **Stable** in the same place.
+
+[Here's what to try](docs/testing.md), and how to tell how it went.
 
 To follow the betas in another app, use this address:
 
