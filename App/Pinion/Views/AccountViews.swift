@@ -439,16 +439,20 @@ struct AutomaticVPNView: View {
         List {
             Section {
                 Text("Pinion isn’t allowed to turn on a VPN, but the Shortcuts app is. Set this up once, and the VPN is on whenever Pinion is open.")
-                Link(destination: URL(string: "shortcuts://create-automation")!) { Label("Open Shortcuts", systemImage: "arrow.up.forward.app") }
+                AddShortcutLink()
+                step(1, "Tap the button above, then **Add Shortcut**.")
+                step(2, "When it asks for the VPN, choose **Pinion**.")
+                step(3, "Open the shortcut, check that it’s for **Pinion**, and turn its automation on.")
             }
-            Section("When Pinion Opens") {
-                step(1, "In Shortcuts, open **Automation** and tap **+**.")
-                step(2, "Choose **App**, pick **Pinion**, and tick **Is Opened**.")
-                step(3, "Choose **Run Immediately**, then **Next**.")
-                step(4, "Search for **VPN** and add **Set VPN**. Choose **Connect**, and **Pinion** as the VPN.")
+            Section("Or Make It Yourself") {
+                Link(destination: URL(string: "shortcuts://create-shortcut")!) { Label("Open Shortcuts", systemImage: "arrow.up.forward.app") }
+                step(1, "In a new shortcut, choose **Automation**, then **App**.")
+                step(2, "Pick **Pinion**, and choose **Opened**.")
+                step(3, "Search for **VPN** and add **Set VPN**. Choose **Connect**, and **Pinion** as the VPN.")
+                step(4, "Make sure that it runs without asking.")
             }
             Section {
-                step(1, "Do the same again, but tick **Is Closed**.")
+                step(1, "Do the same again, but choose **Closed**.")
                 step(2, "Choose **Disconnect** this time.")
             } header: {
                 Text("When You Leave It")
@@ -477,6 +481,15 @@ struct AutomaticVPNView: View {
     }
 
     private func step(_ number: Int, _ text: LocalizedStringKey) -> some View { NumberedStep(number, text) }
+}
+
+/// A ready-made shortcut that connects the VPN when Pinion opens. It comes with its trigger, which iOS leaves off until someone turns it on.
+struct AddShortcutLink: View {
+    private static let address = URL(string: "https://www.icloud.com/shortcuts/a2ccf3fc62894cb893df9da9a793f63f")!
+
+    var body: some View {
+        Link(destination: Self.address) { Label("Add “Open Pinion” to Shortcuts", systemImage: "plus.square.on.square").font(.headline) }
+    }
 }
 
 /// Asks for the address and password, and then for the code that Apple sends.

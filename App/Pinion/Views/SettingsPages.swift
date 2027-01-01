@@ -136,7 +136,12 @@ struct ShortcutsView: View {
                 row("Renew Apps", "calendar.badge.clock", "Gives apps from a free account another week if they have less than five days left. The VPN has to be on, and the iPhone unlocked.")
             }
             Section {
-                NavigationLink { AutomaticVPNView() } label: { Label("Turn the VPN On by Itself", systemImage: "bolt.badge.automatic") }
+                AddShortcutLink()
+                NavigationLink { AutomaticVPNView() } label: { Label("Show Me How", systemImage: "list.number") }
+            } header: {
+                Text("Turn the VPN On by Itself")
+            } footer: {
+                Text("Connects the VPN whenever you open Pinion. You choose the VPN once, and turn the automation on.")
             }
         }
         .navigationTitle("Shortcuts")

@@ -4506,6 +4506,59 @@
     }
    }
   },
+  "Add “Open Pinion” to Shortcuts": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة “Open Pinion” إلى الاختصارات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "„Open Pinion“ zu Kurzbefehlen hinzufügen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Añadir “Open Pinion” a Atajos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajouter « Open Pinion » à Raccourcis"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「Open Pinion」をショートカットに追加"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adicionar “Open Pinion” aos Atalhos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Добавить «Open Pinion» в «Быстрые команды»"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "将“Open Pinion”添加到快捷指令"
+     }
+    }
+   }
+  },
   "Added": {
    "extractionState": "manual",
    "localizations": {
@@ -9859,59 +9912,6 @@
     }
    }
   },
-  "Choose **App**, pick **Pinion**, and tick **Is Opened**.": {
-   "extractionState": "manual",
-   "localizations": {
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "اختر **التطبيق**، وحدد **Pinion**، ثم خيار الفتح."
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Wähle **App**, dann **Pinion**, und hake **Wird geöffnet** an."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Elige **App**, selecciona **Pinion** y marca que se abra."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Choisissez **App**, puis **Pinion**, et cochez l’ouverture."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "**「アプリ」**を選んで**Pinion**を指定し、開いたときにチェックを付けます。"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Escolha **App**, selecione **Pinion** e marque a opção de quando é aberto."
-     }
-    },
-    "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Выберите **«Приложение»**, затем **Pinion**, и отметьте открытие."
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "选择 **App**，选取 **Pinion**，并勾选**“已打开”**。"
-     }
-    }
-   }
-  },
   "Choose **Disconnect** this time.": {
    "extractionState": "manual",
    "localizations": {
@@ -9961,59 +9961,6 @@
      "stringUnit": {
       "state": "translated",
       "value": "这次选择**“断开连接”**。"
-     }
-    }
-   }
-  },
-  "Choose **Run Immediately**, then **Next**.": {
-   "extractionState": "manual",
-   "localizations": {
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "اختر التشغيل فورًا، ثم **التالي**."
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Wähle **Sofort ausführen**, dann **Weiter**."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Elige que se ejecute de inmediato y toca **Siguiente**."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Choisissez l’exécution immédiate, puis **Suivant**."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "**「すぐに実行」**を選び、**「次へ」**をタップします。"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Escolha executar imediatamente e toque em **Seguinte**."
-     }
-    },
-    "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Выберите немедленный запуск, затем **«Далее»**."
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "选择**“立即运行”**，然后轻点**“下一步”**。"
      }
     }
    }
@@ -10862,6 +10809,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "请连接 Wi-Fi 后重试。使用移动数据时，即使已打开 VPN，Pinion 也无法连接到这台 iPhone。"
+     }
+    }
+   }
+  },
+  "Connects the VPN whenever you open Pinion. You choose the VPN once, and turn the automation on.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يتصل بالـ VPN كلما فتحت Pinion. تختار الـ VPN مرة واحدة وتشغّل الأتمتة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verbindet das VPN, wann immer du Pinion öffnest. Du wählst das VPN einmal aus und schaltest die Automation ein."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conecta la VPN cada vez que abres Pinion. Eliges la VPN una vez y activas la automatización."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Connecte le VPN chaque fois que vous ouvrez Pinion. Vous choisissez le VPN une fois et activez l’automatisation."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinionを開くたびにVPNに接続します。VPNを一度選び、オートメーションをオンにするだけです。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conecta a VPN sempre que você abre o Pinion. Você escolhe a VPN uma vez e ativa a automação."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подключает VPN при каждом открытии Pinion. Один раз выберите VPN и включите автоматизацию."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每次打开 Pinion 时连接 VPN。你只需选择一次 VPN 并打开自动化。"
      }
     }
    }
@@ -12562,55 +12562,55 @@
     }
    }
   },
-  "Do the same again, but tick **Is Closed**.": {
+  "Do the same again, but choose **Closed**.": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "كرّر ذلك، لكن حدد خيار الإغلاق."
+      "value": "كرّر ذلك، لكن اختر الإغلاق."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mach dasselbe noch einmal, aber hake **Wird geschlossen** an."
+      "value": "Mach dasselbe noch einmal, aber wähle, dass es geschlossen wird."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Haz lo mismo otra vez, pero marca que se cierre."
+      "value": "Haz lo mismo otra vez, pero elige que se cierre."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Recommencez, mais cochez la fermeture."
+      "value": "Recommencez, mais choisissez la fermeture."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "同じ手順を繰り返し、今度は閉じたときにチェックを付けます。"
+      "value": "同じ手順を繰り返し、今度は閉じたときを選びます。"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Faça o mesmo de novo, mas marque a opção de quando é fechado."
+      "value": "Faça o mesmo de novo, mas escolha quando é fechado."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Сделайте то же самое ещё раз, но отметьте закрытие."
+      "value": "Сделайте то же самое ещё раз, но выберите закрытие."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "再做一次，但勾选**“已关闭”**。"
+      "value": "再做一次，但选择关闭时。"
      }
     }
    }
@@ -19028,59 +19028,6 @@
     }
    }
   },
-  "In Shortcuts, open **Automation** and tap **+**.": {
-   "extractionState": "manual",
-   "localizations": {
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "في الاختصارات، افتح **الأتمتة** واضغط على **+**."
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Öffne in Kurzbefehle **Automation** und tippe auf **+**."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "En Atajos, abre **Automatización** y toca **+**."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Dans Raccourcis, ouvrez **Automatisation** et touchez **+**."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "「ショートカット」で**「オートメーション」**を開き、**+**をタップします。"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Em Atalhos, abra **Automação** e toque em **+**."
-     }
-    },
-    "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "В «Быстрых командах» откройте **«Автоматизация»** и нажмите **+**."
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "在“快捷指令”中打开**“自动化”**，轻点 **+**。"
-     }
-    }
-   }
-  },
   "In Use": {
    "extractionState": "manual",
    "localizations": {
@@ -19130,6 +19077,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "使用中"
+     }
+    }
+   }
+  },
+  "In a new shortcut, choose **Automation**, then **App**.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "في اختصار جديد، اختر **الأتمتة**، ثم **التطبيق**."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wähle in einem neuen Kurzbefehl **Automation**, dann **App**."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En un atajo nuevo, elige **Automatización** y luego **App**."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dans un nouveau raccourci, choisissez **Automatisation**, puis **App**."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新しいショートカットで**「オートメーション」**、**「アプリ」**の順に選びます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Em um atalho novo, escolha **Automação** e depois **App**."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В новой команде выберите **«Автоматизация»**, затем **«Приложение»**."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在新快捷指令中选择**“自动化”**，然后选择 **App**。"
      }
     }
    }
@@ -23635,6 +23635,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "为 iPhone 通常处于解锁状态的**特定时间**创建自动化。"
+     }
+    }
+   }
+  },
+  "Make sure that it runs without asking.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تأكد من أنه يعمل دون سؤال."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Achte darauf, dass er ohne Nachfrage ausgeführt wird."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Asegúrate de que se ejecute sin preguntar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assurez-vous qu’il s’exécute sans demander."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "確認なしで実行されるようにします。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Confira se ele é executado sem perguntar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Убедитесь, что она запускается без запроса."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "确保它无需询问即可运行。"
      }
     }
    }
@@ -28197,6 +28250,59 @@
     }
    }
   },
+  "Open the shortcut, check that it’s for **Pinion**, and turn its automation on.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "افتح الاختصار، وتأكد من أنه لـ **Pinion**، ثم شغّل الأتمتة الخاصة به."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Öffne den Kurzbefehl, prüfe, ob er für **Pinion** ist, und schalte seine Automation ein."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abre el atajo, comprueba que sea para **Pinion** y activa su automatización."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ouvrez le raccourci, vérifiez qu’il concerne **Pinion**, et activez son automatisation."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ショートカットを開き、**Pinion**用になっていることを確認して、オートメーションをオンにします。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abra o atalho, confira se é para o **Pinion** e ative a automação."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Откройте команду, проверьте, что она для **Pinion**, и включите её автоматизацию."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "打开该快捷指令，确认对象是 **Pinion**，然后打开其自动化。"
+     }
+    }
+   }
+  },
   "Opens Links That Start With": {
    "extractionState": "manual",
    "localizations": {
@@ -28352,6 +28458,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "选项"
+     }
+    }
+   }
+  },
+  "Or Make It Yourself": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أو أنشئه بنفسك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Oder selbst erstellen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O créalo tú"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ou créez-le vous-même"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自分で作る場合"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ou crie você mesmo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Или создайте сами"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "或自行创建"
      }
     }
    }
@@ -29359,6 +29518,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "照片"
+     }
+    }
+   }
+  },
+  "Pick **Pinion**, and choose **Opened**.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حدد **Pinion**، ثم خيار الفتح."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nimm **Pinion** und wähle, dass es geöffnet wird."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Selecciona **Pinion** y elige que se abra."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sélectionnez **Pinion**, et choisissez l’ouverture."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "**Pinion**を指定し、開いたときを選びます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Selecione **Pinion** e escolha quando é aberto."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Укажите **Pinion** и выберите открытие."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "选取 **Pinion**，并选择打开时。"
      }
     }
    }
@@ -38866,6 +39078,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "iOS 询问时轻点“安装”"
+     }
+    }
+   }
+  },
+  "Tap the button above, then **Add Shortcut**.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اضغط على الزر أعلاه، ثم أضف الاختصار."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tippe oben auf die Taste und dann auf **Kurzbefehl hinzufügen**."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toca el botón de arriba y añade el atajo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Touchez le bouton ci-dessus, puis ajoutez le raccourci."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上のボタンをタップし、ショートカットを追加します。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toque no botão acima e adicione o atalho."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Нажмите кнопку выше и добавьте быструю команду."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "轻点上方按钮，然后添加快捷指令。"
      }
     }
    }
@@ -49258,59 +49523,6 @@
     }
    }
   },
-  "When Pinion Opens": {
-   "extractionState": "manual",
-   "localizations": {
-    "ar": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "عند فتح Pinion"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Wenn Pinion geöffnet wird"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Al abrir Pinion"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "À l’ouverture de Pinion"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Pinionを開いたとき"
-     }
-    },
-    "pt-BR": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Ao Abrir o Pinion"
-     }
-    },
-    "ru": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "При открытии Pinion"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "打开 Pinion 时"
-     }
-    }
-   }
-  },
   "When Pinion can reach this iPhone, apps with less than four days left get another week. They aren’t installed again, so it only takes seconds, and nothing in them changes.": {
    "extractionState": "manual",
    "localizations": {
@@ -49466,6 +49678,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "更新 App 时会保留之前的版本，方便你恢复。"
+     }
+    }
+   }
+  },
+  "When it asks for the VPN, choose **Pinion**.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عندما يسأل عن الـ VPN، اختر **Pinion**."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wenn nach dem VPN gefragt wird, wähle **Pinion**."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuando pregunte por la VPN, elige **Pinion**."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quand il demande le VPN, choisissez **Pinion**."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "VPNを聞かれたら、**Pinion**を選びます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando perguntar pela VPN, escolha **Pinion**."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Когда появится вопрос о VPN, выберите **Pinion**."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "询问 VPN 时，选择 **Pinion**。"
      }
     }
    }
