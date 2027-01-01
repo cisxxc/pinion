@@ -15636,55 +15636,55 @@
     }
    }
   },
-  "Free and open source. No ads, no accounts, and nothing to buy.": {
+  "Free and open source. No ads, no tracking, and nothing to buy.": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "حر ومفتوح المصدر. بلا إعلانات ولا حسابات ولا مشتريات."
+      "value": "مجاني ومفتوح المصدر. بلا إعلانات ولا تتبّع ولا مشتريات."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Frei und quelloffen. Keine Werbung, keine Accounts, nichts zu kaufen."
+      "value": "Kostenlos und Open Source. Keine Werbung, kein Tracking und nichts zu kaufen."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Libre y de código abierto. Sin anuncios, sin cuentas y sin nada que comprar."
+      "value": "Gratis y de código abierto. Sin anuncios, sin rastreo y sin nada que comprar."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Libre et open source. Sans pub, sans compte et rien à acheter."
+      "value": "Gratuit et open source. Pas de publicité, pas de suivi et rien à acheter."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "無料のオープンソース。広告もアカウントも購入もありません。"
+      "value": "無料でオープンソース。広告も、トラッキングも、購入するものもありません。"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Livre e de código aberto. Sem anúncios, sem contas e nada para comprar."
+      "value": "Gratuito e de código aberto. Sem anúncios, sem rastreamento e nada para comprar."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Свободный и открытый код. Без рекламы, аккаунтов и покупок."
+      "value": "Бесплатно, с открытым кодом. Без рекламы, слежки и покупок."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "自由开源。无广告、无账户、无需付费。"
+      "value": "免费开源。没有广告，没有跟踪，也没有任何付费内容。"
      }
     }
    }
@@ -37790,55 +37790,55 @@
     }
    }
   },
-  "Signs and installs apps on your iPhone, with your own certificate.": {
+  "Signs and installs apps on your iPhone, with your own certificate or a free Apple Account.": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "يوقّع التطبيقات ويثبّتها على iPhone بشهادتك الخاصة."
+      "value": "يوقّع التطبيقات ويثبّتها على الـ iPhone بشهادتك الخاصة أو بحساب Apple مجاني."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Signiert und installiert Apps auf deinem iPhone, mit deinem eigenen Zertifikat."
+      "value": "Signiert und installiert Apps auf deinem iPhone, mit deinem eigenen Zertifikat oder einem kostenlosen Apple Account."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Firma e instala apps en tu iPhone con tu propio certificado."
+      "value": "Firma e instala apps en tu iPhone, con tu propio certificado o una cuenta de Apple gratuita."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Signe et installe des apps sur votre iPhone, avec votre propre certificat."
+      "value": "Signe et installe des apps sur votre iPhone, avec votre propre certificat ou un compte Apple gratuit."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "自分の証明書で、iPhone上でAppに署名してインストールします。"
+      "value": "自分の証明書、または無料のApple Accountで、アプリに署名してiPhoneにインストールします。"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Assina e instala apps no seu iPhone com seu próprio certificado."
+      "value": "Assina e instala apps no iPhone, com o seu próprio certificado ou uma Conta Apple gratuita."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Подписывает и устанавливает приложения на iPhone вашим собственным сертификатом."
+      "value": "Подписывает и устанавливает приложения на iPhone с вашим сертификатом или бесплатным Аккаунтом Apple."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "用你自己的证书，在 iPhone 上签名并安装 App。"
+      "value": "使用你自己的证书或免费的 Apple 账户，在 iPhone 上签名并安装 App。"
      }
     }
    }

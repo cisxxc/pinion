@@ -22,7 +22,7 @@ struct AboutView: View {
                         .accessibilityHidden(true)
                     Text("Pinion").font(.title.bold())
                     Text("Version \(OwnUpdate.currentName)").foregroundStyle(.secondary)
-                    Text("Signs and installs apps on your iPhone, with your own certificate.")
+                    Text("Signs and installs apps on your iPhone, with your own certificate or a free Apple Account.")
                         .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
@@ -58,7 +58,7 @@ struct AboutView: View {
                 NavigationLink { AcknowledgementsView() } label: { Label("Acknowledgements", systemImage: "heart") }
                 link("Licence: GPL-3.0", "doc.text", Self.project.appendingPathComponent("blob/stable/LICENSE"))
             } footer: {
-                Text("Free and open source. No ads, no accounts, and nothing to buy.")
+                Text("Free and open source. No ads, no tracking, and nothing to buy.")
             }
         }
         .navigationTitle("Pinion")
