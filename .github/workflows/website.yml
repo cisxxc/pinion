@@ -1,0 +1,31 @@
+name: Website
+
+# Builds the website and puts it on GitHub Pages. In the repository's settings, Pages has to be set to GitHub Actions.
+on:
+  workflow_dispatch:
+  push:
+    branches: [stable]
+    paths: [website/**]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: website
+
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 website/build.py site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v4

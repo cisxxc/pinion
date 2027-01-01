@@ -1,0 +1,30 @@
+title: Get started – Pinion
+about: Install Pinion, choose how to sign, and put your first app on your iPhone.
+path: start.html
+guide: yes
+---
+<div class="head"><div class="wrap"><h1>Get started</h1><p>Install Pinion, choose how to sign, and put your first app on your iPhone.</p></div></div>
+<style>.start{padding-top:56px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:40px 90px}.start .moving{position:sticky;top:92px;align-self:start}.start .moving figcaption{margin-top:16px;color:var(--soft);font-size:1rem}.start figure{margin:0}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 4px}.pick a{display:block;padding:20px 22px;border:2px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}.pick a:hover{border-color:var(--link)}.pick b{display:block;font:700 1.25rem Gabarito,sans-serif;color:var(--link);text-decoration:underline;text-underline-offset:4px;margin-bottom:6px}
+@media(max-width:900px){.start{grid-template-columns:minmax(0,1fr)}.start .moving{position:static;order:-1;width:min(240px,66vw);margin-inline:auto}}@media(max-width:560px){.pick{grid-template-columns:1fr}}</style>
+<div class="wrap start"><div class="doc">
+<ol class="steps">
+<li><div><h3>Install Pinion, this one time</h3>
+<p>Download <a href="https://github.com/cisxxc/pinion/releases/latest">Pinion.ipa</a>. Then install it in one of these ways:</p>
+<ul><li><strong>With a signing app you have already</strong>, on your iPhone</li><li><strong>From a computer</strong>, with a tool such as <a href="https://github.com/nab138/iloader">iloader</a> and an Apple Account</li></ul>
+<p>After this, Pinion updates itself.</p></div></li>
+<li><div><h3>Let your iPhone open it</h3>
+<p>If iOS says that the developer isn't trusted, open the iPhone's Settings app, go to <strong>General › VPN &amp; Device Management</strong>, tap the account and trust it.</p>
+<p>If it asks for Developer Mode, turn that on under <strong>Privacy &amp; Security</strong>. Your iPhone restarts once.</p></div></li>
+<li><div><h3>Choose how to sign</h3><div class="pick">
+<a href="guides/free-account.html"><b>A free Apple Account</b>Three apps at a time, renewed each week</a>
+<a href="guides/certificate.html"><b>Your own certificate</b>As many apps as you like, for as long as it lasts</a></div></div></li>
+<li><div><h3>Get an app</h3><p>Tap the plus in the Library and choose an <code>.ipa</code> or <code>.tipa</code> file, or <a href="guides/add-apps.html">get one from a source</a>.</p></div></li>
+<li><div><h3>Tap Sign and Install</h3><p>Pinion does the rest. <a href="guides/sign.html">All the options</a> are there if you need them.</p></div></li>
+</ol>
+<div class="note"><p><strong>Did you install Pinion with another signing app?</strong> Sign it again with itself, under <strong>Settings › Certificates › Sign Apps Again</strong>. Its widget needs that.</p></div>
+<div class="note careful"><p><strong>Only sign apps you're allowed to</strong>, and get them from people you trust. Apple doesn't check them.</p></div>
+<div class="next"><b>Next</b><a href="guides/index.html">All guides</a><a href="help.html">Something isn't working</a></div>
+</div>
+<figure class="moving"><div class="phone"><picture><source media="(prefers-reduced-motion: reduce)" srcset="pictures/moving-install-still.webp"><img src="pictures/moving-install.webp" width="690" height="1500" alt="Getting an app from a source, tapping Sign and Install, and waiting for iOS to ask."></picture></div><figcaption>Getting a new version of an app from a source. The yellow circle shows where to tap.</figcaption></figure>
+</div>

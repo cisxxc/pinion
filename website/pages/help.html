@@ -1,0 +1,30 @@
+title: Help – Pinion
+about: What to do when something in Pinion isn't working.
+path: help.html
+guide: yes
+---
+<div class="head"><div class="wrap"><h1>Something isn't working?</h1><p>Find what you see, and here's what to do.</p></div></div>
+<div class="wrap" style="padding-top:52px;max-width:860px"><div class="doc">
+<h2>Installing</h2>
+<details id="never-appears"><summary>iOS asks to install, but the app never appears</summary><p>Turn on <strong>Compatible Installs</strong> under <strong>Settings › Installing</strong>, and try again. It's slower, but works in more cases.</p></details>
+<details id="wont-open"><summary>The app installs, but won't open</summary><p>With a development certificate or a free account, turn on <strong>Developer Mode</strong> in the iPhone's settings, under <strong>Privacy &amp; Security</strong>.</p><p>With a free account, you also have to trust it once, under <strong>General › VPN &amp; Device Management</strong>.</p><p>If it did open before, its week may be over, or the certificate may have been revoked. Pinion shows both.</p></details>
+<details id="options"><summary>An app crashes after I changed its options</summary><p>Open it in the Library, undo what you changed under <strong>More Options</strong> or <strong>Look Inside</strong>, and install it again. Its data stays.</p></details>
+<details id="mod"><summary>An app crashes since a mod was updated</summary><p>Open the mod, tap <strong>Go Back</strong>, and install the app again.</p></details>
+<h2>Free Apple Accounts</h2>
+<details id="reach"><summary>Pinion says that this iPhone can't be reached</summary><ol class="flat"><li>Connect to Wi-Fi. Mobile data doesn't work, even with the VPN on.</li><li>Turn on <strong>Pinion</strong> in the WireGuard app.</li><li>Go back to Pinion, and tap <strong>Try It</strong> under <strong>Settings › VPN Connection</strong>.</li></ol><p>The steps for setting up WireGuard again are on the same page. Restarting the iPhone helps if Developer Mode was only just turned on.</p></details>
+<details id="pair"><summary>Pinion isn't in the list when I pair</summary><p>In the iPhone's settings, go to <strong>Privacy &amp; Security › Local Network</strong> and turn on Pinion. Stay on Wi-Fi, and try again.</p></details>
+<details id="three"><summary>It says that I already have three apps</summary><p>That's a limit in iOS, and apps from other signing tools count too. <a href="guides/renew.html#make-room-for-another-app">Make room for another app</a>, or <a href="guides/livecontainer.html">put some in LiveContainer</a>.</p></details>
+<details id="ids"><summary>I've run out of app IDs</summary><p>Apple lets a free account make ten in a week. Each one comes back a week after it was made. Apps that have one already can still be installed and renewed.</p></details>
+<details id="widgets"><summary>An app's widget or share button doesn't work</summary><p>Under <strong>Settings › Apple Account</strong>, turn off <strong>One App ID for Each App</strong>, and install the app again. It then uses more of your ten app IDs.</p></details>
+<h2>Pinion itself</h2>
+<details id="pinion-update"><summary>Pinion won't install after an update</summary><p>Open it in the Library, turn on <strong>Remove Extensions</strong>, and try again. That leaves out the widget, Live Activities and sharing links to Pinion, which some profiles don't allow.</p></details>
+<details id="empty"><summary>The widget stays empty</summary><p>Sign Pinion again with itself, under <strong>Settings › Certificates › Sign Apps Again</strong>.</p></details>
+<details id="reset"><summary>My account, pairing or VPN is gone after an update</summary><p>This could happen in versions before 0.18.1. Update Pinion, set them up once more, and they stay. Always update it with the certificate it was installed with.</p></details>
+<details id="stopped"><summary>Pinion stopped opening</summary><p>Its certificate has ended or was revoked. Install it again the way you did the first time, with the same account if you can. Then import your backup if anything is missing.</p></details>
+<h2>Sources</h2>
+<details id="source"><summary>A source stopped working</summary><p>Tap the stethoscope at the top left of <strong>Sources</strong>. Pinion says what's wrong, and can look for a new address.</p></details>
+<h2>Still stuck?</h2>
+<p>In Pinion, go to <strong>Settings › Help › Report a Problem</strong> and tap <strong>Copy and Open GitHub</strong>. Email addresses, names, passwords, keys and device numbers are left out. It does name your apps, so have a look before you post it.</p>
+<p><a href="https://github.com/cisxxc/pinion/issues">See what others have reported</a></p>
+</div></div>
+<script>{ const open = () => { const part = location.hash && document.getElementById(location.hash.slice(1)); if (part?.tagName === 'DETAILS') part.open = true; }; open(); addEventListener('hashchange', open); }</script>
