@@ -8,6 +8,7 @@ struct AboutView: View {
     @State private var isGoingBack = false
 
     static let project = URL(string: "https://github.com/cisxxc/pinion")!
+    static let website = URL(string: "https://cisxxc.github.io/pinion/")!
     private static let creator = URL(string: "https://github.com/cisxxc")!
 
     var body: some View {
@@ -43,11 +44,12 @@ struct AboutView: View {
                             Text("github.com/cisxxc").font(.footnote).foregroundStyle(.secondary)
                         }
                         Spacer()
-                        leaves
+                        LeavesPinion()
                     }
                 }
             }
             Section("Project") {
+                link("Website", "globe", Self.website)
                 link("Pinion on GitHub", "chevron.left.forwardslash.chevron.right", Self.project)
                 link("Report a Problem", "ladybug", Self.project.appendingPathComponent("issues"))
                 link("All Versions", "clock.arrow.circlepath", Self.project.appendingPathComponent("releases"))
@@ -132,17 +134,29 @@ struct AboutView: View {
     }
 
     private func link(_ title: LocalizedStringKey, _ image: String, _ url: URL) -> some View {
+        WebLink(title: title, image: image, url: url)
+    }
+}
+
+/// A row that opens a page outside Pinion, and shows that it does.
+struct WebLink: View {
+    let title: LocalizedStringKey
+    let image: String
+    let url: URL
+
+    var body: some View {
         Link(destination: url) {
             HStack {
                 Label { Text(title).foregroundStyle(Color.primary) } icon: { Image(systemName: image) }
                 Spacer()
-                leaves
+                LeavesPinion()
             }
         }
     }
+}
 
-    /// Shows that it opens outside Pinion.
-    private var leaves: some View {
+private struct LeavesPinion: View {
+    var body: some View {
         Image(systemName: "arrow.up.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
     }
 }

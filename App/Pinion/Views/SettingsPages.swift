@@ -108,6 +108,12 @@ struct HelpView: View {
     var body: some View {
         Form {
             Section {
+                WebLink(title: "Guides with Pictures", image: "book", url: AboutView.website.appending(path: "guides/"))
+                WebLink(title: "Something Isn’t Working", image: "questionmark.bubble", url: AboutView.website.appending(path: "help.html"))
+            } footer: {
+                Text("These are on Pinion’s website, in English.")
+            }
+            Section {
                 NavigationLink { LogView() } label: { Label("Last Install", systemImage: "text.alignleft") }
                 NavigationLink { HistoryView() } label: { Label("Install History", systemImage: "clock") }
             }
