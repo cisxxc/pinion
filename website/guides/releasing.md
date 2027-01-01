@@ -1,7 +1,7 @@
 title: Build and release Pinion
 about: How a change gets from the code to everyone's iPhone.
 group: For developers
-words: github actions workflow publish promote check core branch beta stable main build contribute
+words: github actions workflow publish promote check core branch beta stable build contribute
 ---
 You need a Mac with Xcode 27. Run `scripts/get-core.sh` once, open `App/Pinion.xcodeproj`, choose your team, and run it on your iPhone.
 
@@ -9,7 +9,6 @@ You need a Mac with Xcode 27. Run `scripts/get-core.sh` once, open `App/Pinion.x
 | Branch | What it's for | Who gets it |
 | `beta` | New work | People who chose betas |
 | `stable` | Finished versions | Everyone |
-| `main` | A copy of `stable` for older versions of Pinion | Don't push to it or delete it |
 
 ## From a change to a release
 All of these are on GitHub, under **Actions**.
