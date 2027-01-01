@@ -63,7 +63,12 @@ struct AccountGuideView: View {
             .padding(.horizontal, 20).padding(.bottom, 8)
         }
         // It stays where it was, even when something later turns out to be done.
-        .onAppear { if step == nil { step = startsOver ? .mode : first } }
+        .onAppear {
+            #if DEBUG
+            if let wanted = Pictures.guideStep { step = Step(rawValue: wanted) }
+            #endif
+            if step == nil { step = startsOver ? .mode : first }
+        }
     }
 
     private func title(_ step: Step) -> LocalizedStringKey {
@@ -134,7 +139,7 @@ struct ProblemReportView: View {
                     Button("Copy and Open GitHub", systemImage: "doc.on.doc") {
                         UIPasteboard.general.string = report
                         isCopied = true
-                        openURL(AboutView.project.appendingPathComponent("issues/new"))
+                        openURL(AboutView.project.appendingPathComponent("issues/new").appending(queryItems: [URLQueryItem(name: "template", value: "problem.yml")]))
                     }
                     if isCopied { Label("Copied. Paste it into the issue, and say what you were doing.", systemImage: "checkmark").font(.subheadline).foregroundStyle(.green) }
                 } else {

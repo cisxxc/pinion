@@ -15636,55 +15636,55 @@
     }
    }
   },
-  "Free and open source. No ads, no accounts, and nothing to buy.": {
+  "Free and open source. No ads, no tracking, and nothing to buy.": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "حر ومفتوح المصدر. بلا إعلانات ولا حسابات ولا مشتريات."
+      "value": "مجاني ومفتوح المصدر. بلا إعلانات ولا تتبّع ولا مشتريات."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Frei und quelloffen. Keine Werbung, keine Accounts, nichts zu kaufen."
+      "value": "Kostenlos und Open Source. Keine Werbung, kein Tracking und nichts zu kaufen."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Libre y de código abierto. Sin anuncios, sin cuentas y sin nada que comprar."
+      "value": "Gratis y de código abierto. Sin anuncios, sin rastreo y sin nada que comprar."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Libre et open source. Sans pub, sans compte et rien à acheter."
+      "value": "Gratuit et open source. Pas de publicité, pas de suivi et rien à acheter."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "無料のオープンソース。広告もアカウントも購入もありません。"
+      "value": "無料でオープンソース。広告も、トラッキングも、購入するものもありません。"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Livre e de código aberto. Sem anúncios, sem contas e nada para comprar."
+      "value": "Gratuito e de código aberto. Sem anúncios, sem rastreamento e nada para comprar."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Свободный и открытый код. Без рекламы, аккаунтов и покупок."
+      "value": "Бесплатно, с открытым кодом. Без рекламы, слежки и покупок."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "自由开源。无广告、无账户、无需付费。"
+      "value": "免费开源。没有广告，没有跟踪，也没有任何付费内容。"
      }
     }
    }
@@ -18335,6 +18335,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "分组"
+     }
+    }
+   }
+  },
+  "Guides with Pictures": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أدلة مصوّرة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anleitungen mit Bildern"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guías con imágenes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guides illustrés"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "画像付きガイド"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guias com Imagens"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Руководства с картинками"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "图文指南"
      }
     }
    }
@@ -21356,6 +21409,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "保留旧版本"
+     }
+    }
+   }
+  },
+  "Keeping data is still being tested, so don’t rely on it for anything you can’t lose.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما زال الاحتفاظ بالبيانات قيد الاختبار، فلا تعتمد عليه لأي شيء لا يمكنك خسارته."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das Behalten von Daten wird noch getestet, verlass dich also bei nichts darauf, was du nicht verlieren darfst."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conservar los datos aún está en pruebas, así que no dependas de ello para nada que no puedas perder."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La conservation des données est encore en test, ne comptez donc pas dessus pour ce que vous ne pouvez pas perdre."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "データの保持はまだテスト中です。失っては困るものには使わないでください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Manter os dados ainda está em teste, então não conte com isso para nada que não possa perder."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сохранение данных ещё тестируется, поэтому не полагайтесь на него, если не можете их потерять."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "保留数据功能仍在测试中，请勿用于不能丢失的内容。"
      }
     }
    }
@@ -37684,55 +37790,55 @@
     }
    }
   },
-  "Signs and installs apps on your iPhone, with your own certificate.": {
+  "Signs and installs apps on your iPhone, with your own certificate or a free Apple Account.": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "يوقّع التطبيقات ويثبّتها على iPhone بشهادتك الخاصة."
+      "value": "يوقّع التطبيقات ويثبّتها على الـ iPhone بشهادتك الخاصة أو بحساب Apple مجاني."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Signiert und installiert Apps auf deinem iPhone, mit deinem eigenen Zertifikat."
+      "value": "Signiert und installiert Apps auf deinem iPhone, mit deinem eigenen Zertifikat oder einem kostenlosen Apple Account."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Firma e instala apps en tu iPhone con tu propio certificado."
+      "value": "Firma e instala apps en tu iPhone, con tu propio certificado o una cuenta de Apple gratuita."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Signe et installe des apps sur votre iPhone, avec votre propre certificat."
+      "value": "Signe et installe des apps sur votre iPhone, avec votre propre certificat ou un compte Apple gratuit."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "自分の証明書で、iPhone上でAppに署名してインストールします。"
+      "value": "自分の証明書、または無料のApple Accountで、アプリに署名してiPhoneにインストールします。"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "Assina e instala apps no seu iPhone com seu próprio certificado."
+      "value": "Assina e instala apps no iPhone, com o seu próprio certificado ou uma Conta Apple gratuita."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Подписывает и устанавливает приложения на iPhone вашим собственным сертификатом."
+      "value": "Подписывает и устанавливает приложения на iPhone с вашим сертификатом или бесплатным Аккаунтом Apple."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "用你自己的证书，在 iPhone 上签名并安装 App。"
+      "value": "使用你自己的证书或免费的 Apple 账户，在 iPhone 上签名并安装 App。"
      }
     }
    }
@@ -38495,6 +38601,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "部分软件源没有响应"
+     }
+    }
+   }
+  },
+  "Something Isn’t Working": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هناك شيء لا يعمل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Etwas funktioniert nicht"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Algo no funciona"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quelque chose ne marche pas"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "うまく動かないとき"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Algo Não Está Funcionando"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Что-то не работает"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "遇到问题"
      }
     }
    }
@@ -43159,6 +43318,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "它们已在“快捷指令”App 中，无需导入。你也可以通过 Siri、在主屏幕上以及在自动化中使用它们。"
+     }
+    }
+   }
+  },
+  "These are on Pinion’s website, in English.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذه على موقع Pinion باللغة الإنجليزية."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese sind auf der Website von Pinion, auf Englisch."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Están en el sitio web de Pinion, en inglés."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ils sont sur le site web de Pinion, en anglais."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "PinionのWebサイトにあります（英語）。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estão no site do Pinion, em inglês."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Они на сайте Pinion, на английском."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "这些内容在 Pinion 的网站上，为英文。"
      }
     }
    }
@@ -49735,6 +49947,59 @@
     }
    }
   },
+  "Website": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الموقع"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Website"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sitio web"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Site web"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Webサイト"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Site"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сайт"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "网站"
+     }
+    }
+   }
+  },
   "What Apps Can Do": {
    "extractionState": "manual",
    "localizations": {
@@ -49837,6 +50102,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "安装过程中发生的事会显示在这里。"
+     }
+    }
+   }
+  },
+  "What to Test": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما الذي يُختبر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was es zu testen gibt"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Qué probar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Que tester"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "テストする内容"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O que testar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Что проверить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "测试内容"
      }
     }
    }

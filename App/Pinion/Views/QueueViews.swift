@@ -140,6 +140,7 @@ struct ResignView: View {
                     Section {
                         Toggle(isOn: $brings) { Label("Bring Their Data Along", systemImage: "arrow.right.arrow.left") }.disabled(!model.canMoveData)
                     } footer: {
+                        if model.canMoveData { StillTested() }
                         model.canMoveData
                             ? Text("To iOS, these become new apps: \(moving.map(\.name).formatted(.list(type: .and))). Pinion copies their files and settings over, and removes the old ones. You may have to sign in to them again.")
                             : Text("To iOS, these become new apps, and start with none of their data: \(moving.map(\.name).formatted(.list(type: .and))). Pair this iPhone in Settings › Apple Account, and Pinion can bring it along.")

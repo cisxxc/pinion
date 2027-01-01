@@ -14,7 +14,7 @@ struct PinionApp: App {
             RootView()
                 .environment(model)
                 #if DEBUG
-                .task { await SelfCheck.runIfWanted(model) }
+                .task { await SelfCheck.runIfWanted(model); await Pictures.runIfWanted(model) }
                 #endif
         }
         .backgroundTask(.appRefresh(UpdateAlerts.taskID)) { await model.checkInBackground() }

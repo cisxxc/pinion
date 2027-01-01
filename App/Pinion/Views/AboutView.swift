@@ -8,6 +8,7 @@ struct AboutView: View {
     @State private var isGoingBack = false
 
     static let project = URL(string: "https://github.com/cisxxc/pinion")!
+    static let website = URL(string: "https://cisxxc.github.io/pinion/")!
     private static let creator = URL(string: "https://github.com/cisxxc")!
 
     var body: some View {
@@ -21,7 +22,7 @@ struct AboutView: View {
                         .accessibilityHidden(true)
                     Text("Pinion").font(.title.bold())
                     Text("Version \(OwnUpdate.currentName)").foregroundStyle(.secondary)
-                    Text("Signs and installs apps on your iPhone, with your own certificate.")
+                    Text("Signs and installs apps on your iPhone, with your own certificate or a free Apple Account.")
                         .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
@@ -43,11 +44,12 @@ struct AboutView: View {
                             Text("github.com/cisxxc").font(.footnote).foregroundStyle(.secondary)
                         }
                         Spacer()
-                        leaves
+                        LeavesPinion()
                     }
                 }
             }
             Section("Project") {
+                link("Website", "globe", Self.website)
                 link("Pinion on GitHub", "chevron.left.forwardslash.chevron.right", Self.project)
                 link("Report a Problem", "ladybug", Self.project.appendingPathComponent("issues"))
                 link("All Versions", "clock.arrow.circlepath", Self.project.appendingPathComponent("releases"))
@@ -56,7 +58,7 @@ struct AboutView: View {
                 NavigationLink { AcknowledgementsView() } label: { Label("Acknowledgements", systemImage: "heart") }
                 link("Licence: GPL-3.0", "doc.text", Self.project.appendingPathComponent("blob/stable/LICENSE"))
             } footer: {
-                Text("Free and open source. No ads, no accounts, and nothing to buy.")
+                Text("Free and open source. No ads, no tracking, and nothing to buy.")
             }
         }
         .navigationTitle("Pinion")
@@ -113,6 +115,9 @@ struct AboutView: View {
                 } message: {
                     Text("They have new things first, and more goes wrong in them. Export a backup before you update.")
                 }
+            if own.channel == .beta {
+                link("What to Test", "checklist", Self.project.appendingPathComponent("blob/stable/docs/testing.md"))
+            }
             if let older = own.older {
                 if let item = model.ownDownload, item.isActive { DownloadProgress(item: item) } else {
                     Button("Go Back to \(older.shown)", systemImage: "arrow.uturn.backward") { isGoingBack = true }
@@ -129,17 +134,29 @@ struct AboutView: View {
     }
 
     private func link(_ title: LocalizedStringKey, _ image: String, _ url: URL) -> some View {
+        WebLink(title: title, image: image, url: url)
+    }
+}
+
+/// A row that opens a page outside Pinion, and shows that it does.
+struct WebLink: View {
+    let title: LocalizedStringKey
+    let image: String
+    let url: URL
+
+    var body: some View {
         Link(destination: url) {
             HStack {
                 Label { Text(title).foregroundStyle(Color.primary) } icon: { Image(systemName: image) }
                 Spacer()
-                leaves
+                LeavesPinion()
             }
         }
     }
+}
 
-    /// Shows that it opens outside Pinion.
-    private var leaves: some View {
+private struct LeavesPinion: View {
+    var body: some View {
         Image(systemName: "arrow.up.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
     }
 }

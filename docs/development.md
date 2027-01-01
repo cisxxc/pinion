@@ -47,7 +47,7 @@ There are two branches, and where **Publish** is run from decides who gets the r
 | `beta` | A pre-release, such as 0.20.0 beta 1 | `beta.json` |
 | `stable` | A stable version | `source.json` and `beta.json` |
 
-New work goes to `beta`, with the next version in `MARKETING_VERSION`. Every run there makes the next beta of it. When it's good, **Actions › Promote** brings `beta` into `stable`, and **Publish** from `stable` releases it to everyone. A fix that can't wait goes to `stable` with a version in between, and then into `beta` as well. Both sources are only ever changed on `stable`, so leave them alone on `beta`.
+New work goes to `beta`, with the next version in `MARKETING_VERSION`. Every run there makes the next beta of it. When it's good, **Actions › Promote** brings `beta` into `stable`, and **Publish** from `stable` releases it to everyone. A fix that can't wait goes to `stable` with a version in between, and then into `beta` as well, where `MARKETING_VERSION` stays the higher one. Both sources are only ever changed on `stable`, so leave them alone on `beta`.
 
 `main` is a copy of `stable`, and both workflows keep it that way. Versions up to 0.19.1 look for updates there, and GitHub doesn't redirect raw addresses when a branch is renamed, so **don't delete it** or push to it.
 

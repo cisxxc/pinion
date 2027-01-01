@@ -283,6 +283,7 @@ struct SigningSheet: View {
                     Toggle("Remove the Old One Afterwards", isOn: Binding(get: { move?.removesOld ?? true }, set: { model.moves.wanted[app.id]?.removesOld = $0 }))
                 }
             } footer: {
+                if move != nil { StillTested() }
                 if !model.canMoveData { Text("To iOS, this is a new app that knows nothing of the old one. Pinion can bring its data along if you pair this iPhone in Settings › Apple Account first.") } else if old == bundleID {
                     Text("iOS doesn’t replace an app from one team with one from another, so the old one is removed first. Its data is copied into Pinion before that, and put back afterwards. You may have to sign in again.")
                 } else {
