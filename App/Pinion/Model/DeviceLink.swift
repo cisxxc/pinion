@@ -185,6 +185,15 @@ final class DeviceLink {
     }
 
     /// Starts the other end of the VPN, with the same keys each time.
+    #if DEBUG
+    private var isPretending = false
+    /// For pictures, as a simulator has nothing to pair with.
+    func pretend(pairing: Pairing?, status: Status, seen: [SeenApp]?, step: PairingStep? = nil) {
+        isPretending = true
+        (self.pairing, self.status, self.seen, pairingStep) = (pairing, status, seen, step)
+    }
+    #endif
+
     func startLoopback() async {
         do {
             var keys = Keychain.general.read("loopback").flatMap { try? JSONDecoder().decode(Keys.self, from: $0) }
@@ -227,6 +236,9 @@ final class DeviceLink {
     /// Tries it, and sees what's installed while it's at it.
     func check(tries: Int = 3) async {
         guard let pairing, status != .checking else { return }
+        #if DEBUG
+        if isPretending { return }
+        #endif
         status = .checking
         await startLoopback()
         do {

@@ -167,7 +167,12 @@ struct NewSourceView: View {
                     }
                 }
             }
-            .onAppear { isFocused = true }
+            .onAppear {
+                isFocused = true
+                #if DEBUG
+                if let words = Pictures.search { (kind, search, isFocused) = (.project, words, false) }
+                #endif
+            }
             .onChange(of: kind) { problems = [] }
         }
         .presentationDetents([.medium, .large])

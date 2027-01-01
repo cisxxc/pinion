@@ -59,6 +59,7 @@ struct SettingsView: View {
                 case .guide: AccountGuideView()
                 case .container: LiveContainerView()
                 case .report: ProblemReportView()
+                case .picture(let name): Pictures.page(name)
                 case .places:
                     List {
                         FreeAppsSection(apps: [

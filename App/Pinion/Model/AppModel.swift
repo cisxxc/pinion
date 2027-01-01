@@ -68,6 +68,7 @@ final class AppModel {
         case appearance, export, about, notifications, certificates, account, vpn, connection, installing, updates, shortcuts, help
         #if DEBUG
         case places, guide, container, report
+        case picture(String)
         #endif
     }
 
