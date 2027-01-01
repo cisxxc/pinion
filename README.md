@@ -204,7 +204,7 @@ Open **Settings › Apple Account › Set It Up Step by Step**, and Pinion leads
 <br>
 
 **A free account says that this iPhone can't be reached**<br>
-Connect to Wi-Fi, turn on Pinion in the WireGuard app, go back to Pinion, and tap **Try It** under Settings › Apple Account. Restarting the iPhone helps if Developer Mode was only just turned on.
+Connect to Wi-Fi, turn on Pinion in the WireGuard app, go back to Pinion, and tap **Try It** under Settings › VPN Connection. The steps to set WireGuard up again are there too. Restarting the iPhone helps if Developer Mode was only just turned on.
 
 **Pinion won't install after an update**<br>
 Open it in the library, turn on **Remove Extensions**, and try again. That leaves out the widget, Live Activities and sharing links to Pinion, which some profiles don't allow.
@@ -222,7 +222,7 @@ Open the mod, tap **Go Back**, and install the app again.
 Open it in the library, undo what you changed under **More Options** or **Look Inside**, and install it again. Its data stays.
 
 **iOS asks to install, but the app never appears**<br>
-Turn on **Compatible Installs** in Settings, and try again.
+Turn on **Compatible Installs** under Settings › Installing, and try again.
 
 **The app installs, but won't open**<br>
 With a development certificate, turn on **Developer Mode** under Settings › Privacy & Security.
@@ -259,7 +259,7 @@ Put these on a website. Pinion shows what it is and where it's from before it ge
 
 </details>
 
-**Still stuck?** Go to **Settings › Report a Problem** and tap **Copy and Open GitHub**. Email addresses, names, passwords, keys and device numbers are left out. It does name your apps, so have a look before you post it.
+**Still stuck?** Go to **Settings › Help › Report a Problem** and tap **Copy and Open GitHub**. Email addresses, names, passwords, keys and device numbers are left out. It does name your apps, so have a look before you post it.
 
 **Speak another language?** The translations haven't been checked by native speakers yet. If something reads oddly, [say so](https://github.com/cisxxc/pinion/issues), or change it in [`Localizable.xcstrings`](App/Shared/Localizable.xcstrings).
 

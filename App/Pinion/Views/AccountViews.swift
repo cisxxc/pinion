@@ -14,7 +14,9 @@ struct AccountView: View {
         List {
             Section {
                 Text("Sign apps without a certificate file. Pinion asks Apple for one, the way that Xcode does on a Mac. It works with a free account, for up to three apps at a time.")
-                if !model.isAccountReady {
+                if model.isAccountReady {
+                    NavigationLink { AccountGuideView(startsOver: true) } label: { Label("Set It Up Again", systemImage: "list.number") }
+                } else {
                     NavigationLink { AccountGuideView() } label: { Label("Set It Up Step by Step", systemImage: "list.number").font(.headline).foregroundStyle(Color.pinion) }
                 }
             } footer: {
@@ -221,6 +223,9 @@ struct AccountSection: View {
 
 struct VPNSection: View {
     @Environment(AppModel.self) private var model
+    /// Even if it works already.
+    var showsSteps = false
+    var header: LocalizedStringKey? = "3. Reaching This iPhone"
 
     var body: some View {
         Section {
@@ -230,7 +235,7 @@ struct VPNSection: View {
             case .failed(let message): Text(message).font(.subheadline).foregroundStyle(.red)
             case .unknown: EmptyView()
             }
-            if model.link.status != .ready {
+            if showsSteps || model.link.status != .ready {
                 Link(destination: URL(string: "https://apps.apple.com/app/wireguard/id1441195209")!) { Label("Get WireGuard", systemImage: "arrow.down.app") }
                 if let file = model.link.file {
                     ShareLink(item: file) { Label("Add Pinion to WireGuard", systemImage: "square.and.arrow.up") }
@@ -238,12 +243,15 @@ struct VPNSection: View {
                 NumberedStep(1, "Get the free WireGuard app from the App Store.")
                 NumberedStep(2, "Share the file above, and choose **WireGuard**.")
                 NumberedStep(3, "Turn on **Pinion** in WireGuard, then come back.")
+                Text("If Pinion is already in WireGuard, delete it there first.").font(.footnote).foregroundStyle(.secondary)
+            } else {
+                NavigationLink { VPNView() } label: { Label("Set Up WireGuard Again", systemImage: "network") }
             }
             NavigationLink { AutomaticVPNView() } label: { Label("Turn It On by Itself", systemImage: "bolt.badge.automatic") }
             Button("Try It", systemImage: "arrow.trianglehead.2.clockwise.rotate.90") { Task { await model.link.check() } }
                 .disabled(model.link.pairing == nil || model.link.status == .checking)
         } header: {
-            Text("3. Reaching This iPhone")
+            if let header { Text(header) }
         } footer: {
             Text("iOS doesn’t let apps talk to the iPhone they’re on, except through a VPN. This one ends in Pinion and goes nowhere else, so the rest of your connections stay as they are. It only has to be on while something is being installed. If you already use LocalDevVPN, that works too.")
         }

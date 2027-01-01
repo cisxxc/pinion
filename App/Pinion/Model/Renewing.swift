@@ -130,6 +130,21 @@ extension AppModel {
         return new.map(\.expires).min() ?? .now
     }
 
+    /// For a shortcut that turns on the VPN first and then opens `pinion://renew`. A link works whatever Pinion was signed as,
+    /// unlike its action in Shortcuts, which belongs to one bundle ID.
+    func renewFromLink() {
+        (page, settingsPath) = (.settings, [.account])
+        Task {
+            guard canRenewAny else { return problem = String(localized: "None of your apps can be renewed.") }
+            guard await WiFi.confirm() else { return }
+            // The VPN takes a moment, and Pinion looks for it by itself when it's opened.
+            try? await Task.sleep(for: .seconds(1))
+            while link.status == .checking || renewals.isBusy { try? await Task.sleep(for: .milliseconds(200)) }
+            if link.status != .ready { await link.check() }
+            if let said = await renew(within: 5).problem { problem = said }
+        }
+    }
+
     /// Whenever Pinion can reach the iPhone, so that nobody has to think of it.
     func renewIfDue(within days: Double = 4) async {
         guard Renewals.isOn, needsLink, !WiFi.isMissing, renewals.tried.timeIntervalSinceNow < -1800 else { return }

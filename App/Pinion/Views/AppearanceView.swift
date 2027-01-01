@@ -47,8 +47,11 @@ struct AppearanceView: View {
                     Text("Each icon has light, dark and tinted versions. To have them change with dark mode, hold your Home Screen, tap Edit, then Customise, and choose Auto.")
                 }
             }
+            Section {
+                Button { if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) } } label: { Label("Language", systemImage: "character.bubble") }.tint(.primary)
+            }
         }
-        .navigationTitle("Appearance")
+        .navigationTitle("Appearance and Language")
         .navigationBarTitleDisplayMode(.inline)
     }
 

@@ -6,6 +6,8 @@ struct AccountGuideView: View {
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    /// From the first step, whatever has been done.
+    var startsOver = false
     @State private var step: Step?
     @State private var sawMode = false
 
@@ -61,7 +63,7 @@ struct AccountGuideView: View {
             .padding(.horizontal, 20).padding(.bottom, 8)
         }
         // It stays where it was, even when something later turns out to be done.
-        .onAppear { if step == nil { step = first } }
+        .onAppear { if step == nil { step = startsOver ? .mode : first } }
     }
 
     private func title(_ step: Step) -> LocalizedStringKey {
@@ -99,7 +101,7 @@ struct AccountGuideView: View {
         case .account:
             if model.link.pairing == nil { Label("Pair this iPhone first, as Apple wants to know which one the certificate is for.", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange) }
             AccountSection()
-        case .vpn: VPNSection()
+        case .vpn: VPNSection(showsSteps: true)
         case .automatic:
             Section { NavigationLink { AutomaticVPNView() } label: { Label("Show Me How", systemImage: "bolt.badge.automatic") } }
         case .done:

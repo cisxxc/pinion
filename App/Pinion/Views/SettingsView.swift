@@ -2,10 +2,6 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
-    @AppStorage(Installer.compatibleKey) private var isCompatible = false
-    @AppStorage(Library.keepsPreviousKey) private var keepsPrevious = true
-    @AppStorage(DownloadsAhead.key) private var ahead = DownloadsAhead.wiFi
-    @State private var isImporting = false
 
     var body: some View {
         @Bindable var model = model
@@ -14,10 +10,7 @@ struct SettingsView: View {
                 Section {
                     NavigationLink(value: AppModel.SettingsRoute.about) { PinionCard() }
                 }
-                Section {
-                    NavigationLink(value: AppModel.SettingsRoute.appearance) { Label("Appearance", systemImage: "paintpalette") }
-                }
-                Section {
+                Section("Signing") {
                     NavigationLink(value: AppModel.SettingsRoute.certificates) {
                         LabeledContent { Text(model.certificates.all.count, format: .number) } label: {
                             Label("Certificates", systemImage: "person.text.rectangle")
@@ -26,79 +19,28 @@ struct SettingsView: View {
                     NavigationLink(value: AppModel.SettingsRoute.account) {
                         LabeledContent { if let account = model.accounts.account { Text(account.isFree ? "Free" : "On") } } label: { Label("Apple Account", systemImage: "person.crop.circle") }
                     }
-                    NavigationLink { LiveContainerView() } label: { Label("LiveContainer", systemImage: "square.stack.3d.up") }
+                    NavigationLink(value: AppModel.SettingsRoute.connection) { Label("VPN Connection", systemImage: "network") }
                     NavigationLink { SigningDefaultsView() } label: { Label("Signing Defaults", systemImage: "slider.horizontal.3") }
-                } header: {
-                    Text("Signing")
-                } footer: {
-                    Text("Signing Defaults are the options that new apps start with, PPQ Protection included.")
+                    NavigationLink { LiveContainerView() } label: { Label("LiveContainer", systemImage: "square.stack.3d.up") }
                 }
-                Section {
-                    Picker(selection: $ahead) {
-                        Text("Off").tag(DownloadsAhead.off)
-                        Text("On Wi-Fi").tag(DownloadsAhead.wiFi)
-                        Text("Always").tag(DownloadsAhead.always)
-                    } label: {
-                        Label("Download Updates Ahead", systemImage: "arrow.down.circle.dotted")
-                    }
-                } footer: {
-                    Text("Updates for apps you’ve installed download in the background, so all that’s left is to tap Install. iOS decides when.")
+                Section("Apps") {
+                    NavigationLink(value: AppModel.SettingsRoute.installing) { Label("Installing", systemImage: "square.and.arrow.down.on.square") }
+                    NavigationLink(value: AppModel.SettingsRoute.updates) { Label("Updates and Storage", systemImage: "arrow.down.circle.dotted") }
                 }
-                Section {
-                    NavigationLink { LocalCertificateView() } label: {
-                        LabeledContent { Text(model.localCertificate.isTrusted ? "Allowed" : "Not set up") } label: {
-                            Label("Local Installs", systemImage: "checkmark.shield")
-                        }
-                    }
-                    Toggle(isOn: $isCompatible) { Label("Compatible Installs", systemImage: "tortoise") }
-                } header: {
-                    Text("Installing")
-                } footer: {
-                    Text("Compatible Installs is slower. Turn it on if iOS asks to install an app, but the app never appears.")
-                }
-                Section {
-                    Toggle(isOn: $keepsPrevious) { Label("Keep Previous Versions", systemImage: "clock.arrow.circlepath") }
-                        .onChange(of: keepsPrevious) {
-                            if !keepsPrevious { model.library.apps.filter { $0.previous != nil }.forEach { model.library.forgetPrevious($0.id) } }
-                        }
-                    NavigationLink { StorageView() } label: { Label("Storage", systemImage: "internaldrive") }
-                } footer: {
-                    Text("When an app is updated, the version before stays, so you can go back to it.")
-                }
-                Section {
+                Section("On This iPhone") {
+                    NavigationLink(value: AppModel.SettingsRoute.appearance) { Label("Appearance and Language", systemImage: "paintpalette") }
                     NavigationLink(value: AppModel.SettingsRoute.notifications) {
                         LabeledContent { Text(model.alerts.isAllowed ? "On" : "Off") } label: { Label("Notifications", systemImage: "bell.badge") }
                     }
+                    NavigationLink(value: AppModel.SettingsRoute.shortcuts) { Label("Shortcuts", systemImage: "square.2.layers.3d") }
+                    NavigationLink { PrivacyView() } label: { Label("Privacy and Access", systemImage: "lock") }
                 }
                 Section {
-                    NavigationLink(value: AppModel.SettingsRoute.export) { Label("Export", systemImage: "square.and.arrow.up") }
-                    NavigationLink { Locked { AutomaticBackupsView() } } label: {
-                        LabeledContent { Text(model.backups.isOn ? "On" : "Off") } label: { Label("Automatic Backups", systemImage: "clock.arrow.2.circlepath") }
-                    }
-                    Button { isImporting = true } label: { Label("Import", systemImage: "square.and.arrow.down") }.tint(.primary)
-                } header: {
-                    Text("Backup")
-                } footer: {
-                    Text("Moves everything to another device, or brings it back after reinstalling Pinion.")
-                }
-                Section {
-                    let lock = PinionLock.shared
-                    Toggle(isOn: Binding(get: { lock.isOn }, set: { isOn in Task { await lock.turn(on: isOn) } })) { Label("Lock With \(lock.name)", systemImage: "lock") }
-                    Button { if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) } } label: { Label("Language", systemImage: "character.bubble") }.tint(.primary)
-                } footer: {
-                    Text("The lock keeps certificates, exports and your GitHub token out of sight. Signing still works without it.")
-                }
-                Section("GitHub") {
-                    NavigationLink { Locked { GitHubAccessView() } } label: { Label("GitHub Access", systemImage: "key") }
-                }
-                Section("Help") {
-                    NavigationLink { LogView() } label: { Label("Last Install", systemImage: "text.alignleft") }
-                    NavigationLink { HistoryView() } label: { Label("Install History", systemImage: "clock") }
-                    NavigationLink { ProblemReportView() } label: { Label("Report a Problem", systemImage: "ladybug") }
+                    NavigationLink { BackupSettingsView() } label: { Label("Backup", systemImage: "clock.arrow.2.circlepath") }
+                    NavigationLink(value: AppModel.SettingsRoute.help) { Label("Help", systemImage: "questionmark.circle") }
                 }
             }
             .navigationTitle("Settings")
-            .filePicker(isPresented: $isImporting, for: .backup) { model.open($0) }
             .navigationDestination(for: AppModel.SettingsRoute.self) { route in
                 switch route {
                 case .appearance: AppearanceView()
@@ -108,6 +50,11 @@ struct SettingsView: View {
                 case .certificates: Locked { CertificatesView() }
                 case .account: Locked { AccountView() }
                 case .vpn: AutomaticVPNView()
+                case .connection: VPNView()
+                case .installing: InstallingView()
+                case .updates: UpdatesAndStorageView()
+                case .shortcuts: ShortcutsView()
+                case .help: HelpView()
                 #if DEBUG
                 case .guide: AccountGuideView()
                 case .container: LiveContainerView()

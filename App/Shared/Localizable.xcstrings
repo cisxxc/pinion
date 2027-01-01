@@ -5990,6 +5990,59 @@
     }
    }
   },
+  "Appearance and Language": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المظهر واللغة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Erscheinungsbild und Sprache"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apariencia e idioma"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apparence et langue"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "外観と言語"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aparência e idioma"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Оформление и язык"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "外观与语言"
+     }
+    }
+   }
+  },
   "Appearance and Settings": {
    "extractionState": "manual",
    "localizations": {
@@ -18339,6 +18392,59 @@
     }
    }
   },
+  "If Pinion is already in WireGuard, delete it there first.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إذا كان Pinion موجودًا في WireGuard، فاحذفه من هناك أولًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wenn Pinion schon in WireGuard ist, lösche es dort zuerst."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si Pinion ya está en WireGuard, elimínalo allí primero."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si Pinion est déjà dans WireGuard, supprimez-le d’abord là-bas."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "PinionがすでにWireGuardにある場合は、先にそちらで削除してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se o Pinion já estiver no WireGuard, apague-o lá primeiro."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Если Pinion уже есть в WireGuard, сначала удалите его там."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "如果 WireGuard 中已有 Pinion，请先在那里将其删除。"
+     }
+    }
+   }
+  },
   "If a colour would be hard to read, Pinion uses a slightly darker or lighter shade of it.": {
    "extractionState": "manual",
    "localizations": {
@@ -26978,6 +27084,59 @@
     }
    }
   },
+  "On This iPhone": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "على هذا الـ iPhone"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Auf diesem iPhone"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En este iPhone"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sur cet iPhone"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このiPhone"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neste iPhone"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "На этом iPhone"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在这台 iPhone 上"
+     }
+    }
+   }
+  },
   "On Wi-Fi": {
    "extractionState": "manual",
    "localizations": {
@@ -27398,6 +27557,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "仅适用于 iPhone Duo。通过声明 App 为 iOS 27.1 构建来填满展开的屏幕。这也会打开 Liquid Glass，部分旧 App 会因此无法打开。"
+     }
+    }
+   }
+  },
+  "Only needed for a free Apple Account. You can set it up again here at any time, such as after deleting it from WireGuard.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يلزم فقط لحساب Apple مجاني. يمكنك إعداده هنا من جديد في أي وقت، مثلًا بعد حذفه من WireGuard."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nur für einen kostenlosen Apple Account nötig. Du kannst es hier jederzeit neu einrichten, zum Beispiel nachdem du es in WireGuard gelöscht hast."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Solo hace falta con una cuenta de Apple gratuita. Puedes volver a configurarla aquí cuando quieras, por ejemplo, si la has eliminado de WireGuard."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nécessaire uniquement avec un compte Apple gratuit. Vous pouvez la configurer à nouveau ici à tout moment, par exemple après l’avoir supprimée de WireGuard."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "無料のApple Accountでのみ必要です。WireGuardから削除した後など、いつでもここで設定し直せます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Só é necessária com uma Conta Apple gratuita. Você pode configurá-la de novo aqui quando quiser, por exemplo, depois de apagá-la do WireGuard."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Нужно только для бесплатного аккаунта Apple. Здесь его можно в любое время настроить заново, например после удаления из WireGuard."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "仅免费 Apple 账户需要。你随时可以在此重新设置，例如从 WireGuard 中删除之后。"
      }
     }
    }
@@ -29310,55 +29522,55 @@
     }
    }
   },
-  "Pinion closed before %@ was installed. Settings › Last Install says how far it got, and why, once iOS has told Pinion.": {
+  "Pinion closed before %@ was installed. Settings › Help › Last Install says how far it got, and why, once iOS has told Pinion.": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "أُغلق Pinion قبل تثبيت %@. تجد في الإعدادات › آخر تثبيت إلى أين وصل، والسبب عندما يخبر iOS Pinion به."
+      "value": "أُغلق Pinion قبل تثبيت %@. تجد في الإعدادات › المساعدة › آخر تثبيت إلى أين وصل، والسبب عندما يخبر iOS Pinion به."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pinion wurde beendet, bevor %@ installiert war. Unter Einstellungen › Letzte Installation steht, wie weit es kam, und der Grund, sobald iOS ihn Pinion mitgeteilt hat."
+      "value": "Pinion wurde beendet, bevor %@ installiert war. Unter Einstellungen › Hilfe › Letzte Installation steht, wie weit es kam, und der Grund, sobald iOS ihn Pinion mitgeteilt hat."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pinion se cerró antes de instalar %@. En Ajustes › Última instalación verás hasta dónde llegó y el motivo, cuando iOS se lo haya comunicado a Pinion."
+      "value": "Pinion se cerró antes de instalar %@. En Ajustes › Ayuda › Última instalación verás hasta dónde llegó y el motivo, cuando iOS se lo haya comunicado a Pinion."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pinion s’est fermé avant l’installation de %@. Réglages › Dernière installation indique jusqu’où il est allé, et pourquoi, une fois qu’iOS l’a signalé à Pinion."
+      "value": "Pinion s’est fermé avant l’installation de %@. Réglages › Aide › Dernière installation indique jusqu’où il est allé, et pourquoi, une fois qu’iOS l’a signalé à Pinion."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "%@のインストールが終わる前にPinionが終了しました。「設定」›「前回のインストール」で、どこまで進んだかと、iOSから通知され次第その理由を確認できます。"
+      "value": "%@のインストールが終わる前にPinionが終了しました。「設定」›「ヘルプ」›「前回のインストール」で、どこまで進んだかと、iOSから通知され次第その理由を確認できます。"
      }
     },
     "pt-BR": {
      "stringUnit": {
       "state": "translated",
-      "value": "O Pinion fechou antes de instalar %@. Em Ajustes › Última Instalação você vê até onde chegou e o motivo, assim que o iOS o informar ao Pinion."
+      "value": "O Pinion fechou antes de instalar %@. Em Ajustes › Ajuda › Última Instalação você vê até onde chegou e o motivo, assim que o iOS o informar ao Pinion."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pinion закрылся до того, как приложение %@ было установлено. В разделе «Настройки» › «Последняя установка» видно, на чём он остановился, а также причина, когда iOS сообщит её Pinion."
+      "value": "Pinion закрылся до того, как приложение %@ было установлено. В разделе «Настройки» › «Помощь» › «Последняя установка» видно, на чём он остановился, а также причина, когда iOS сообщит её Pinion."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pinion 在安装 %@ 之前关闭了。“设置”›“上次安装”会显示进行到哪一步，并在 iOS 告知 Pinion 后显示原因。"
+      "value": "Pinion 在安装 %@ 之前关闭了。“设置”›“帮助”›“上次安装”会显示进行到哪一步，并在 iOS 告知 Pinion 后显示原因。"
      }
     }
    }
@@ -30313,6 +30525,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "旧版本"
+     }
+    }
+   }
+  },
+  "Privacy and Access": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الخصوصية والوصول"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Datenschutz und Zugriff"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Privacidad y acceso"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Confidentialité et accès"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "プライバシーとアクセス"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Privacidade e acesso"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Конфиденциальность и доступ"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "隐私与访问"
      }
     }
    }
@@ -34398,6 +34663,59 @@
     }
    }
   },
+  "Set It Up Again": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الإعداد من جديد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neu einrichten"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Volver a configurar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Configurer à nouveau"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "もう一度設定"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Configurar de novo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Настроить заново"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重新设置"
+     }
+    }
+   }
+  },
   "Set It Up Step by Step": {
    "extractionState": "manual",
    "localizations": {
@@ -34500,6 +34818,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "设置 LiveContainer"
+     }
+    }
+   }
+  },
+  "Set Up WireGuard Again": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إعداد WireGuard من جديد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "WireGuard neu einrichten"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Volver a configurar WireGuard"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Configurer à nouveau WireGuard"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "WireGuardをもう一度設定"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Configurar o WireGuard de novo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Настроить WireGuard заново"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重新设置 WireGuard"
      }
     }
    }
@@ -41997,6 +42368,59 @@
     }
    }
   },
+  "These are in the Shortcuts app already, so there’s nothing to import. You can also use them with Siri, on the Home Screen and in automations.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذه موجودة في تطبيق الاختصارات بالفعل، فلا حاجة إلى استيراد شيء. يمكنك أيضًا استخدامها مع Siri وعلى الشاشة الرئيسية وفي الأتمتة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie sind schon in der App Kurzbefehle, du musst also nichts importieren. Du kannst sie auch mit Siri, auf dem Home-Bildschirm und in Automationen verwenden."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ya están en la app Atajos, así que no hay nada que importar. También puedes usarlos con Siri, en la pantalla de inicio y en automatizaciones."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ils sont déjà dans l’app Raccourcis, il n’y a donc rien à importer. Vous pouvez aussi les utiliser avec Siri, sur l’écran d’accueil et dans des automatisations."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "すでに「ショートカット」Appに入っているので、読み込みは不要です。Siri、ホーム画面、オートメーションでも使えます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eles já estão no app Atalhos, então não há nada para importar. Você também pode usá-los com a Siri, na Tela de Início e em automações."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Они уже есть в приложении «Быстрые команды», импортировать ничего не нужно. Их можно использовать и с Siri, на экране «Домой» и в автоматизациях."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "它们已在“快捷指令”App 中，无需导入。你也可以通过 Siri、在主屏幕上以及在自动化中使用它们。"
+     }
+    }
+   }
+  },
   "These are where new apps start, and you can still change each one. PPQ Protection gives an app a bundle ID that isn’t in the App Store. It makes it less likely that Apple notices what you sign, but can’t rule it out.": {
    "extractionState": "manual",
    "localizations": {
@@ -45124,6 +45548,59 @@
     }
    }
   },
+  "Try with Compatible Installs": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المحاولة بالتثبيت المتوافق"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mit Kompatiblen Installationen versuchen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Probar con Instalaciones compatibles"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Essayer avec Installations compatibles"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "互換インストールで試す"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tentar com Instalações compatíveis"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Попробовать «Совместимую установку»"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "使用兼容安装重试"
+     }
+    }
+   }
+  },
   "Trying it": {
    "extractionState": "manual",
    "localizations": {
@@ -46979,6 +47456,59 @@
     }
    }
   },
+  "Updates and Storage": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التحديثات والتخزين"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Updates und Speicher"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Actualizaciones y almacenamiento"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mises à jour et stockage"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アップデートとストレージ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Atualizações e armazenamento"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Обновления и хранилище"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "更新与储存空间"
+     }
+    }
+   }
+  },
   "Updates and about": {
    "extractionState": "manual",
    "localizations": {
@@ -47664,6 +48194,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "已在使用"
+     }
+    }
+   }
+  },
+  "VPN Connection": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اتصال VPN"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "VPN-Verbindung"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conexión VPN"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Connexion VPN"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "VPN接続"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conexão VPN"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "VPN-подключение"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "VPN 连接"
      }
     }
    }

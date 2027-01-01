@@ -65,7 +65,7 @@ final class AppModel {
     enum Page { case sources, library, mods, settings }
 
     enum SettingsRoute {
-        case appearance, export, about, notifications, certificates, account, vpn
+        case appearance, export, about, notifications, certificates, account, vpn, connection, installing, updates, shortcuts, help
         #if DEBUG
         case places, guide, container, report
         #endif
@@ -480,7 +480,7 @@ final class AppModel {
         }
         record.problem = String(localized: "Pinion closed before it was finished.")
         installer.history.add(record)
-        problem = String(localized: "Pinion closed before \(record.name) was installed. Settings › Last Install says how far it got, and why, once iOS has told Pinion.")
+        problem = String(localized: "Pinion closed before \(record.name) was installed. Settings › Help › Last Install says how far it got, and why, once iOS has told Pinion.")
     }
 
     /// Something from the share sheet, if iOS didn't open Pinion with it.
@@ -633,7 +633,7 @@ final class AppModel {
                 return
             case nil: break
             }
-            if url.host() == "account" { (page, settingsPath) = (.settings, [.account]) } else if url.host() == "open" { page = .library } else {
+            if url.host() == "renew" { renewFromLink() } else if url.host() == "account" { (page, settingsPath) = (.settings, [.account]) } else if url.host() == "open" { page = .library } else {
                 problem = String(localized: "Pinion doesn’t understand this link.")
             }
             return

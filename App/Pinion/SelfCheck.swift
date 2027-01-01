@@ -12,7 +12,13 @@ enum SelfCheck {
     static func runIfWanted(_ model: AppModel) async {
         if ProcessInfo.processInfo.environment["PINION_PAGE"] != nil { checkPickers() }
         // Opens a page to look at, as links ask first in a simulator.
-        if let page = ProcessInfo.processInfo.environment["PINION_PAGE"] { (model.page, model.settingsPath) = (.settings, page == "vpn" ? [.account, .vpn] : page == "places" ? [.places] : page == "guide" ? [.guide] : page == "container" ? [.container] : page == "report" ? [.report] : [.account]) }
+        if let page = ProcessInfo.processInfo.environment["PINION_PAGE"] {
+            let paths: [String: [AppModel.SettingsRoute]] = [
+                "settings": [], "vpn": [.account, .vpn], "connection": [.connection], "shortcuts": [.shortcuts], "installing": [.installing], "updates": [.updates], "help": [.help],
+                "appearance": [.appearance], "places": [.places], "guide": [.guide], "container": [.container], "report": [.report],
+            ]
+            (model.page, model.settingsPath) = (.settings, paths[page] ?? [.account])
+        }
         // On top of a sheet, which is where most installs start.
         if ProcessInfo.processInfo.environment["PINION_PAGE"] == "wifi" {
             model.sheet = .newSource

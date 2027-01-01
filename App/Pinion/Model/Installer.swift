@@ -169,9 +169,13 @@ final class Installer {
         }
     }
 
+    /// It failed in a way that Compatible Installs may well get around.
+    private(set) var couldBeCompatible = false
+
     /// Stops the server and clears up. iOS doesn't say when it has finished, or if someone tapped Cancel.
     func finish() {
         run = UUID()
+        couldBeCompatible = false
         remember(nil)
         server?.stop()
         server = nil
@@ -216,6 +220,7 @@ final class Installer {
             log.append("Sending stopped: \(message)")
             if step != .sent {
                 let said = String(localized: "iOS stopped receiving the app. Try again, or turn on Compatible Installs in Settings.")
+                couldBeCompatible = !UserDefaults.standard.bool(forKey: Self.compatibleKey)
                 step = .failed(said)
                 keep(said)
             }

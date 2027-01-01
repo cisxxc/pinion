@@ -427,6 +427,13 @@ struct SigningSheet: View {
                 if isDirect { Text("If it doesn’t open, trust your account in Settings › General › VPN & Device Management.").foregroundStyle(.secondary).multilineTextAlignment(.center) }
             case .failed(let message):
                 Label(message, systemImage: "xmark.octagon.fill").foregroundStyle(.red)
+                if model.installer.couldBeCompatible {
+                    Button("Try with Compatible Installs", systemImage: "tortoise") {
+                        UserDefaults.standard.set(true, forKey: Installer.compatibleKey)
+                        install()
+                    }
+                    .buttonStyle(.glass)
+                }
             case nil:
                 if let missing { Text(missing).foregroundStyle(.secondary).multilineTextAlignment(.center) }
             }
