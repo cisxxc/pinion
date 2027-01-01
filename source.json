@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.18.2",
+          "buildVersion": "1",
+          "date": "2027-01-01T00:17:19Z",
+          "localizedDescription": "**A warning when there's no Wi-Fi**\n\n- With a free Apple Account, Pinion can only reach your iPhone on Wi-Fi, even with WireGuard on. It now says so before you pair, install, renew or remove an app, and before anything is signed.\n- If you think that it would work anyway, you can still try.\n- Renewing by itself waits until there's Wi-Fi.\n- Error messages say when missing Wi-Fi is the likely reason.\n\nInstalling with your own certificate works as before.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.18.2/Pinion.ipa",
+          "size": 9249517,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.18.1",
           "buildVersion": "1",
           "date": "2026-12-31T22:32:40Z",
