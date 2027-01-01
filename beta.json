@@ -18,6 +18,16 @@
       "versions": [
         {
           "version": "0.20.0",
+          "buildVersion": "33",
+          "date": "2027-01-01T12:35:35Z",
+          "localizedDescription": "**Guides with pictures**\n\nPinion has a website now: https://cisxxc.github.io/pinion/\n\n- It shows each step with pictures, from a free Apple Account to mods and backups. Open it under **Settings › Help**.\n- **Something Isn’t Working** is there too, with what to do about common problems.\n- Where Pinion keeps or moves an app's data, it now says that this is still being tested.\n- **Settings › Pinion** mentions free Apple Accounts as well as certificates.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.20.0-beta.3/Pinion.ipa",
+          "size": 9347789,
+          "minOSVersion": "27.0",
+          "marketingVersion": "0.20.0 beta 3"
+        },
+        {
+          "version": "0.20.0",
           "buildVersion": "32",
           "date": "2027-01-01T05:10:28Z",
           "localizedDescription": "**Pinion looks for updates in a new place**\n\n- Pinion's own updates move to a new address, and later ones may only be there. So please install this beta, or you could stop hearing about new ones.\n- It has everything that's in 0.19.2, and everything from beta 1.\n\nThis is also the first time that one beta updates to the next. If Pinion doesn't offer it to you by itself, or something's gone afterwards, please say so.",
@@ -187,15 +197,6 @@
           "localizedDescription": "**Updates download ahead.** On Wi-Fi, in the background, so you only have to tap Install. Change it or turn it off in Settings.\n\n**See what's changed.** Before an update is installed, Pinion lists new permissions, added and removed parts, and big changes in size. If an app can suddenly ask for something new, such as the camera, it waits until you've seen that.\n\n**Look inside.** See an app's mods, extensions and permissions, and leave out the ones you don't want. For example, keep the share sheet and drop the widgets.\n\n**PPQ protection.** If your profile lets Apple look at the apps you sign, new apps get a bundle ID that isn't in the App Store. Apps you already have stay as they are. It lowers the chance that Apple notices, but can't rule it out.\n\n**More signing options,** from Feather and RyukSign: version, Game Mode, links, app groups, full screen, iPhone Duo, mods in extensions, everything your profile allows, and leaving out the profile. Liquid Glass can now be turned off for apps built for iOS 27 too. Options that don't apply say why.\n\n**Feather links.** feather:// links for sources, apps and certificates open in Pinion. Requests for your certificate are always refused.",
           "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.10.0/Pinion.ipa",
           "size": 2720504,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "0.9",
-          "buildVersion": "1",
-          "date": "2026-12-31T02:44:46Z",
-          "localizedDescription": "**Duplicate an app.** Hold an app in the library, or open it, and tap Duplicate. The copy gets its own name, numbered icon and data, takes up no more space in Pinion, and is updated together with the original.\n\n**More Options when signing.** Turn Liquid Glass on or off, keep an app light or dark, show it in Files, allow 120 Hz or more memory. You only see the ones that change something for that app.\n\n**Live Activities.** Follow downloads and installs on the Lock Screen and in the Dynamic Island.\n\n**Links and Shortcuts.** Websites can link to an app or source, and Pinion shows what it is and where it's from first. Shortcuts can check for updates or update everything.\n\n**If this update won't install,** open Pinion in the library, turn on Remove Extensions and try again. That leaves out Live Activities, which some profiles don't allow.",
-          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.9/Pinion.ipa",
-          "size": 2556487,
           "minOSVersion": "27.0"
         }
       ],
