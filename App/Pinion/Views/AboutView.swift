@@ -54,7 +54,7 @@ struct AboutView: View {
             }
             Section {
                 NavigationLink { AcknowledgementsView() } label: { Label("Acknowledgements", systemImage: "heart") }
-                link("Licence: GPL-3.0", "doc.text", Self.project.appendingPathComponent("blob/main/LICENSE"))
+                link("Licence: GPL-3.0", "doc.text", Self.project.appendingPathComponent("blob/stable/LICENSE"))
             } footer: {
                 Text("Free and open source. No ads, no accounts, and nothing to buy.")
             }
@@ -114,7 +114,7 @@ struct AboutView: View {
                     Text("They have new things first, and more goes wrong in them. Export a backup before you update.")
                 }
             if own.channel == .beta {
-                link("What to Test", "checklist", Self.project.appendingPathComponent("blob/main/docs/testing.md"))
+                link("What to Test", "checklist", Self.project.appendingPathComponent("blob/stable/docs/testing.md"))
             }
             if let older = own.older {
                 if let item = model.ownDownload, item.isActive { DownloadProgress(item: item) } else {
