@@ -18,6 +18,16 @@
       "versions": [
         {
           "version": "0.20.0",
+          "buildVersion": "32",
+          "date": "2027-01-01T05:10:28Z",
+          "localizedDescription": "**Pinion looks for updates in a new place**\n\n- Pinion's own updates move to a new address, and later ones may only be there. So please install this beta, or you could stop hearing about new ones.\n- It has everything that's in 0.19.2, and everything from beta 1.\n\nThis is also the first time that one beta updates to the next. If Pinion doesn't offer it to you by itself, or something's gone afterwards, please say so.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.20.0-beta.2/Pinion.ipa",
+          "size": 9343433,
+          "minOSVersion": "27.0",
+          "marketingVersion": "0.20.0 beta 2"
+        },
+        {
+          "version": "0.20.0",
           "buildVersion": "30",
           "date": "2027-01-01T04:07:25Z",
           "localizedDescription": "**The first beta**\n\nThis one is mostly to check that betas themselves work: getting one, updating to the next, and going back to the stable version. Export a backup before you update.\n\n- **What to Test**, under Versions to Get, opens a checklist of what needs trying on real iPhones.\n- **Report a Problem** now opens a form on GitHub that asks the right questions.\n- Keeping and moving an app's data says that it's still being tested. Don't rely on it for anything you can't lose.",
@@ -186,15 +196,6 @@
           "localizedDescription": "**Duplicate an app.** Hold an app in the library, or open it, and tap Duplicate. The copy gets its own name, numbered icon and data, takes up no more space in Pinion, and is updated together with the original.\n\n**More Options when signing.** Turn Liquid Glass on or off, keep an app light or dark, show it in Files, allow 120 Hz or more memory. You only see the ones that change something for that app.\n\n**Live Activities.** Follow downloads and installs on the Lock Screen and in the Dynamic Island.\n\n**Links and Shortcuts.** Websites can link to an app or source, and Pinion shows what it is and where it's from first. Shortcuts can check for updates or update everything.\n\n**If this update won't install,** open Pinion in the library, turn on Remove Extensions and try again. That leaves out Live Activities, which some profiles don't allow.",
           "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.9/Pinion.ipa",
           "size": 2556487,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "0.8",
-          "buildVersion": "1",
-          "date": "2026-12-31T02:08:38Z",
-          "localizedDescription": "**Sign everything again.** With a new certificate, one button moves all the apps you've installed over to it, one after the other. Find it under Settings, Certificates.\n\n**Update All installs too.** It downloads everything, then goes through the installs by itself. You only tap Install when iOS asks.\n\n**Your own icons.** Tap an app's icon when signing it to use a photo or file instead. It stays through updates.\n\n**Go back.** Pinion keeps the version before an update, so you can return to it. Turn it off in Settings to save space.\n\n**One place for Pinion.** Its updates and About are together at the top of Settings.",
-          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.8/Pinion.ipa",
-          "size": 2352634,
           "minOSVersion": "27.0"
         }
       ],
