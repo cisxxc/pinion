@@ -64,7 +64,7 @@ final class AppModel {
 
     enum Page { case sources, library, mods, settings }
 
-    enum SettingsRoute {
+    enum SettingsRoute: Hashable {
         case appearance, export, about, notifications, certificates, account, vpn, connection, installing, updates, shortcuts, help
         #if DEBUG
         case places, guide, container, report

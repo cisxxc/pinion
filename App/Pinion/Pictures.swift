@@ -77,7 +77,7 @@ enum Pictures {
         }
         func seen(_ id: String, _ name: String) -> DeviceLink.SeenApp { .init(id: id, name: name, version: "1.0", container: "/", signer: certificate.name) }
         model.link.pretend(
-            pairing: .init(pairing: "", key: "", udid: "", name: "Robin’s iPhone", model: Backup.machine), status: .ready,
+            pairing: .init(pairing: "", key: "", udid: "", name: "Robin’s iPhone", model: AppModel.machine), status: .ready,
             seen: [seen("com.example.reader", "Reader"), seen("com.example.podcasts", "Podcasts"), seen("com.kdt.livecontainer", "LiveContainer")]
         )
     }

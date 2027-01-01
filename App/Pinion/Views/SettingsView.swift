@@ -60,21 +60,30 @@ struct SettingsView: View {
                 case .container: LiveContainerView()
                 case .report: ProblemReportView()
                 case .picture(let name): Pictures.page(name)
-                case .places:
-                    List {
-                        FreeAppsSection(apps: [
-                            .init(id: "a", name: "LiveContainer", app: nil, expires: .now + 5.2 * 86400, isPinion: false),
-                            .init(id: "b", name: "Pinion", app: nil, expires: .now + 2.2 * 86400, isPinion: true),
-                            .init(id: "c", name: "YouTube", app: nil, expires: .now + 0.5 * 86400, isPinion: false),
-                        ])
-                        Section { RenewButton() }
-                    }
+                case .places: SamplePlaces()
                 #endif
                 }
             }
         }
     }
 }
+
+#if DEBUG
+private struct SamplePlaces: View {
+    private let apps: [AppModel.FreeApp] = [
+        .init(id: "a", name: "LiveContainer", app: nil, expires: .now.addingTimeInterval(450_000), isPinion: false),
+        .init(id: "b", name: "Pinion", app: nil, expires: .now.addingTimeInterval(190_000), isPinion: true),
+        .init(id: "c", name: "YouTube", app: nil, expires: .now.addingTimeInterval(43_000), isPinion: false),
+    ]
+
+    var body: some View {
+        List {
+            FreeAppsSection(apps: apps)
+            Section { RenewButton() }
+        }
+    }
+}
+#endif
 
 /// Leads to everything about Pinion itself, and says so when there's a new version.
 private struct PinionCard: View {
