@@ -2,7 +2,7 @@
   "name": "Pinion Beta",
   "identifier": "io.github.cisxxc.pinion.source.beta",
   "subtitle": "New versions of Pinion, before everyone gets them",
-  "website": "https://github.com/cisxxc/pinion",
+  "website": "https://cisxxc.github.io/pinion/",
   "iconURL": "https://raw.githubusercontent.com/cisxxc/pinion/stable/App/Pinion/Assets.xcassets/AppIcon.appiconset/light.png",
   "tintColor": "B496DC",
   "apps": [
