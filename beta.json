@@ -18,6 +18,16 @@
       "versions": [
         {
           "version": "0.21.0",
+          "buildVersion": "37",
+          "date": "2027-01-02T09:24:44Z",
+          "localizedDescription": "**Safer mod updates**\n\n- If a project changes a mod's file without giving it a new version, Pinion asks you to look first instead of using it by itself.\n- Versions of Pinion that can't be downloaded any more are gone from the list.\n\nPlease update from beta 1 inside Pinion, and check that your apps, account, pairing and VPN are still there. Export a backup first.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.21.0-beta.2/Pinion.ipa",
+          "size": 9365594,
+          "minOSVersion": "27.0",
+          "marketingVersion": "0.21.0 beta 2"
+        },
+        {
+          "version": "0.21.0",
           "buildVersion": "36",
           "date": "2027-01-01T23:45:00Z",
           "localizedDescription": "**Safer signing**\n\nExport a backup and keep it outside Pinion before you update.\n\n- Pinion checks apps, mods and backups more strictly, and refuses ones that use its own ID or reach outside their own folder.\n- To update Pinion, use its page in Settings. It can't be added as a file and signed any more.\n- Giving LiveContainer your certificate asks for Face ID, if you've turned the lock on.\n- Some damaged apps could close Pinion. They show an error now.\n\nPlease try: signing an app, one with a mod and one with a widget, signing Pinion again, and restoring a backup. If something that worked before is refused, please say so.",
