@@ -17,6 +17,16 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.22.0",
+          "buildVersion": "39",
+          "date": "2027-01-02T10:07:53Z",
+          "localizedDescription": "**Safer imports and logins**\n\nExport a backup and keep it outside Pinion before you update.\n\n- Importing a settings file or backup shows the address of every new source, and asks before it changes where your apps get updates.\n- Apps can't get at the saved logins of your other apps any more. If two apps share logins on purpose, turn on Shared Logins for both under More Options.\n- Pinion tells you when an app asks for another app's logins.\n\nAn app that shares logins with another one may ask you to sign in again after you install it next time.\n\nPlease try: importing a settings file and a backup, updating an app you're signed in to, and two apps from the same developer.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.22.0-beta.1/Pinion.ipa",
+          "size": 9408715,
+          "minOSVersion": "27.0",
+          "marketingVersion": "0.22.0 beta 1"
+        },
+        {
           "version": "0.21.0",
           "buildVersion": "37",
           "date": "2027-01-02T09:24:44Z",
