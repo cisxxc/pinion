@@ -13,8 +13,8 @@ device=
 trap '[ -z "$device" ] || { xcrun simctl shutdown "$device"; xcrun simctl delete "$device"; } 2>/dev/null; git worktree remove --force "$work/stable" 2>/dev/null; rm -rf "$work"' EXIT
 git worktree add -q --detach "$work/stable" origin/stable
 if ! grep -q -- --saved-read "$work/stable/App/Pinion/SelfCheck.swift"; then
-    echo "::warning::The stable version is from before this check, so going back to it has to be tried by hand."
-    exit 0
+    echo "::warning::The stable version is from before this check, so going back to it has to be tried by hand. This version is checked against itself."
+    git -C "$work/stable" checkout -q --detach "$(git rev-parse HEAD)"
 fi
 build "$work/stable" "$work/old"
 build "$PWD" "$work/new"

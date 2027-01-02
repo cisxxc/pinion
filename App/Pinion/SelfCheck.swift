@@ -247,6 +247,7 @@ enum SelfCheck {
     // MARK: Going from one version to another
 
     /// What scripts/check-switching.sh compares.
+    @MainActor
     private static func saved(_ model: AppModel) -> String {
         let isFine = (model.library.outcomes + [model.mods.outcome]).allSatisfy { $0 == .fine }
         let apps = model.library.apps.map { "\($0.options.name ?? "?") from \($0.following?.name ?? "?") with \($0.mods?.count ?? 0)" }
@@ -254,6 +255,7 @@ enum SelfCheck {
     }
 
     /// Saves one of everything. Whatever a version adds to these has to be set here as well, or nothing shows that older ones can do without it.
+    @MainActor
     private static func writeSaved(_ model: AppModel) async {
         do {
             let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
