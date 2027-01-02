@@ -62,8 +62,17 @@ jobs:
           archive: false
           retention-days: 3
 
+  # A stable version has been through this as a beta. An urgent fix can't wait for it.
+  check:
+    if: github.ref_name == 'beta'
+    uses: ./.github/workflows/check.yml
+    with:
+      isRelease: true
+
   publish:
-    needs: [test, build]
+    needs: [test, build, check]
+    # Skipping the check is fine on stable, and failing it isn't anywhere.
+    if: ${{ !cancelled() && needs.test.result == 'success' && needs.build.result == 'success' && (needs.check.result == 'success' || github.ref_name == 'stable' && needs.check.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

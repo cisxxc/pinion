@@ -1,7 +1,16 @@
 name: Check
 
-# Builds Pinion and opens it in a simulator, without releasing anything. For when a change is too big to go straight out.
+# Builds Pinion and opens it in a simulator, without releasing anything. Publish does this before every beta.
 on:
+  workflow_call:
+    inputs:
+      pictures:
+        type: boolean
+        default: false
+      isRelease:
+        description: Leaves out what depends on Apple, which shouldn't hold up a beta
+        type: boolean
+        default: false
   workflow_dispatch:
     inputs:
       pictures:
@@ -69,7 +78,7 @@ jobs:
 
   # Whether Apple still answers the way that Core expects, which can change at any time.
   apple:
-    if: ${{ !inputs.pictures }}
+    if: ${{ !inputs.pictures && !inputs.isRelease }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
