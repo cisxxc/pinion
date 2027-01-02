@@ -155,6 +155,26 @@ struct ImportView: View {
         } footer: {
             Text("This is added to what you have. An app or mod you already have is set up the way it is in this file.")
         }
+        let sources = model.newSources(in: backup), changes = model.sourceChanges(in: backup)
+        if parts.sources, !sources.isEmpty {
+            Section("New Sources") { ForEach(sources, id: \.self) { Text($0.absoluteString).font(.footnote).textSelection(.enabled) } }
+        }
+        if parts.apps, !changes.isEmpty {
+            Section {
+                Toggle("Change Where Apps Get Updates", isOn: $parts.follows)
+                ForEach(changes) { change in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(change.name)
+                        if let from = change.from { Text("Now: \(from.absoluteString)").font(.footnote).foregroundStyle(.secondary) }
+                        Text("In this file: \(change.to.absoluteString)").font(.footnote).foregroundStyle(change.isHere ? .orange : .secondary)
+                    }
+                }
+            } header: {
+                Text("Updates")
+            } footer: {
+                Text("Whoever runs a source decides what these apps become. Only turn this on if you trust every address here.")
+            }
+        }
     }
 
     @ViewBuilder private func row(_ title: LocalizedStringKey, _ count: Int?, _ isOn: Binding<Bool>) -> some View {
@@ -172,7 +192,12 @@ struct ImportView: View {
         isWorking = true
         problems = []
         Task {
-            do { opened = try await AppModel.openBackup(url, password: password.isEmpty ? nil : password) } catch { problems = [error.said] }
+            do {
+                let new = try await AppModel.openBackup(url, password: password.isEmpty ? nil : password)
+                // A backup on a new iPhone is most likely someone's own. Nothing that's here already changes without asking.
+                parts.follows = new.folder != nil && !model.sourceChanges(in: new.backup).contains(where: \.isHere)
+                opened = new
+            } catch { problems = [error.said] }
             isWorking = false
             // There's no password to try again with.
             if opened == nil, !SealedFile.isSealed(url) {

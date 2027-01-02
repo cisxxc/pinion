@@ -3,7 +3,7 @@ import Foundation
 /// Something worth knowing before an app is signed, rather than after it fails.
 public struct SigningCheck: Sendable, Equatable, Identifiable {
     public enum Kind: String, Sendable {
-        case encrypted, wrongPlatform, needsNewerOS, iPadOnly, expired, expiresSoon, otherBundleID, lostPermissions
+        case encrypted, wrongPlatform, needsNewerOS, iPadOnly, expired, expiresSoon, otherBundleID, lostPermissions, sharedLogins, otherLogins
     }
 
     public let kind: Kind
@@ -11,6 +11,10 @@ public struct SigningCheck: Sendable, Equatable, Identifiable {
     public let stopsSigning: Bool
     public let message: String
     public var id: Kind { kind }
+
+    public init(kind: Kind, stopsSigning: Bool = false, message: String) {
+        (self.kind, self.stopsSigning, self.message) = (kind, stopsSigning, message)
+    }
 
     /// - Parameters:
     ///   - expires: When the certificate stops working, if that isn't when its profile does.

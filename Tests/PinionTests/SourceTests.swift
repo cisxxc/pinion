@@ -140,6 +140,17 @@ import Testing
     }
 }
 
+@Test func tellsWhereUpdatesComeFrom() throws {
+    let here = try #require(URL(string: "https://a.example/apps.json")), elsewhere = try #require(URL(string: "https://b.example/apps.json")), file = try #require(URL(string: "https://a.example/a.ipa"))
+    func app(_ bundleID: String) -> SourceApp {
+        SourceApp(bundleID: bundleID, name: "A", screenshots: [], versions: [SourceVersion(version: "1", downloadURL: file)])
+    }
+    let one = Following(app("com.a"), version: "1", from: here)
+    #expect(one.isSameListing(as: Following(app("com.a"), version: "9", from: here)))
+    #expect(!one.isSameListing(as: Following(app("com.a"), version: "1", from: elsewhere)))
+    #expect(!one.isSameListing(as: Following(app("com.b"), version: "1", from: here)))
+}
+
 @Test func tenComesAfterNine() { #expect(VersionOrder.isNewer("0.10.0", than: "0.9") && VersionOrder.isNewer("0.10.1", than: "0.10.0")) }
 
 @Suite struct LinkTests {

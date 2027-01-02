@@ -202,7 +202,7 @@ enum SelfCheck {
                 try expect(model.library.apps.isEmpty && model.certificates.all.isEmpty, "not empty")
                 try expect((try? await AppModel.openBackup(file, password: "wrong horse")) == nil, "opened with the wrong password")
                 let opened = try await AppModel.openBackup(file, password: "correct horse")
-                let failed = await model.restore(opened, BackupParts(files: true))
+                let failed = await model.restore(opened, BackupParts(files: true, follows: true))
                 try expect(failed.isEmpty, "restoring: \(failed)")
                 await model.sources.refresh()
                 if !withFiles {

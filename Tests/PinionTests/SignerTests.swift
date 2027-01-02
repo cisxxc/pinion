@@ -302,7 +302,7 @@ struct ReadSignature {
         (details.traits, details.contents) = (nil, nil)
         #expect(details == AppDetails(
             name: "Demo", bundleID: "com.demo", version: "1.0", minimumOS: "15.0", families: [1, 2],
-            platforms: [], isEncrypted: false, extensionCount: 1, permissions: []
+            platforms: [], isEncrypted: false, extensionCount: 1, permissions: [], keychainGroups: []
         ))
         #expect(icon == Data("the big one".utf8))
     }
@@ -650,6 +650,33 @@ struct ReadSignature {
         #expect(groups("com.demo.widget", host: "com.demo", own: "org.signer") == ["TEAM.com.demo.widget", "TEAM.com.demo", "TEAM.com.shared"])
         // Its own extensions still do, when it's the one that's being signed.
         #expect(groups("org.signer.share", host: "org.signer", own: nil)?.contains("TEAM.org.signer") == true)
+    }
+
+    @Test func keepsAppsOutOfEachOthersLogins() throws {
+        let profile = try Fixture.profile(for: FakeIdentity())
+        let requested: [String: Any] = ["keychain-access-groups": ["ABCDE12345.com.Video", "com.sso", "ABCDE12345.com.demo.shared"]]
+        func groups(_ bundleID: String, host: String? = nil, _ apart: Set<String>) -> [String]? {
+            profile.entitlements(for: bundleID, requested: requested, host: host, apart: apart)["keychain-access-groups"] as? [String]
+        }
+        #expect(groups("com.demo", ["com.video", "com.sso"]) == ["TEAM.com.demo", "TEAM.com.demo.shared"])
+        #expect(groups("com.demo", ["com.video"]) == ["TEAM.com.demo", "TEAM.com.sso", "TEAM.com.demo.shared"])
+        // An app always has its own, and its extensions have that as well.
+        #expect(groups("com.demo.widget", host: "com.demo", ["com.demo", "com.demo.widget", "com.video", "com.sso"]) == ["TEAM.com.demo.widget", "TEAM.com.demo", "TEAM.com.demo.shared"])
+    }
+
+    @Test func readsKeychainGroups() {
+        #expect(ProvisioningProfile.plainGroup("ABCDE12345.com.shared") == "com.shared")
+        #expect(ProvisioningProfile.plainGroup("com.shared") == "com.shared")
+        for group in ["", "*", "ABCDE12345.*", "$(AppIdentifierPrefix)com.a", "ABCDE12345."] { #expect(ProvisioningProfile.plainGroup(group) == nil) }
+    }
+
+    @Test func neverSharesLoginsThroughAPreset() {
+        var options = SigningOptions(name: "Mine"), preset = SigningPreset(name: "Games", options: options)
+        options.sharesLogins = true
+        #expect(options.shareable.sharesLogins == nil && SigningPreset(name: "A", options: options).options.sharesLogins == nil)
+        #expect(options.using(preset, ExtraOption.allCases, hasExtensions: false).sharesLogins == true)
+        preset.options.sharesLogins = true
+        #expect(SigningOptions().using(preset, ExtraOption.allCases, hasExtensions: false).sharesLogins == nil)
     }
 
     @Test func refusesToSignAnythingElseAsItself() throws {

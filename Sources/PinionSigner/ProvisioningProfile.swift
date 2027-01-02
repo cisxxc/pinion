@@ -59,6 +59,13 @@ public struct ProvisioningProfile: Sendable {
         return identifier.firstIndex(of: ".").map { String(identifier[identifier.index(after: $0)...]) }
     }
 
+    /// A keychain group without the team in front of it, or nil if it doesn't stand for a single one.
+    static func plainGroup(_ group: String) -> String? {
+        var name = Substring(group)
+        if let first = group.split(separator: ".").first, first.count == 10, first.allSatisfy({ $0.isASCII && ($0.isUppercase || $0.isNumber) }) { name = name.dropFirst(11) }
+        return name.isEmpty || name.contains("*") || name.contains("$") ? nil : String(name)
+    }
+
     /// How closely it's made for a bundle ID: 0 is not at all, and exactly for it is the most.
     func fit(_ bundleID: String) -> Int {
         guard let identifier = entitlements["application-identifier"] as? String, let dot = identifier.firstIndex(of: ".") else { return 0 }
@@ -81,7 +88,8 @@ public struct ProvisioningProfile: Sendable {
     /// - Parameters:
     ///   - host: The bundle ID of the app that an extension is in, whose keychain it can use as well.
     ///   - own: The bundle ID of whoever is signing, whose keychain nothing else gets.
-    func entitlements(for bundleID: String, requested: [String: Any], host: String? = nil, keeping own: String? = nil) -> [String: Any] {
+    ///   - apart: Keychain groups that it doesn't get, in small letters and without a team.
+    func entitlements(for bundleID: String, requested: [String: Any], host: String? = nil, keeping own: String? = nil, apart: Set<String> = []) -> [String: Any] {
         let allowed = entitlements
         var result: [String: Any] = [:]
         for key in requested.keys {
@@ -117,9 +125,7 @@ public struct ProvisioningProfile: Sendable {
         // Ones that it shares with others from the same team, under the team that it has now.
         let team = "\(identifier.prefix { $0 != "." })."
         for group in requested["keychain-access-groups"] as? [String] ?? [] {
-            var name = Substring(group)
-            if let first = group.split(separator: ".").first, first.count == 10, first.allSatisfy({ $0.isASCII && ($0.isUppercase || $0.isNumber) }) { name = name.dropFirst(11) }
-            guard !name.isEmpty, !name.contains("*"), !name.contains("$"), !AppSigner.isSame(String(name), own), case let new = team + name, !groups.contains(new),
+            guard let name = Self.plainGroup(group), !AppSigner.isSame(name, own), !apart.contains(name.lowercased()), case let new = team + name, !groups.contains(new),
                   (allowed["keychain-access-groups"] as? [String] ?? []).contains(where: { $0 == new || $0.hasSuffix("*") && new.hasPrefix($0.dropLast()) })
             else { continue }
             groups.append(new)

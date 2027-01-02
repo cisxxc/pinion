@@ -46,8 +46,9 @@ struct SavedCertificate: Identifiable, Sendable {
     }
 
     /// - Parameter own: Pinion's own bundle ID, unless it's Pinion that's being signed.
-    func signer(keeping own: String? = nil) throws -> AppSigner {
-        try AppSigner(identity: KeychainIdentity(p12: files.p12, password: files.password), profile: profile, others: profiles.filter { $0.data != profile.data }, keeping: own)
+    ///   Keychain groups that other apps have are in `apart`.
+    func signer(keeping own: String? = nil, apart: Set<String> = []) throws -> AppSigner {
+        try AppSigner(identity: KeychainIdentity(p12: files.p12, password: files.password), profile: profile, others: profiles.filter { $0.data != profile.data }, keeping: own, apart: apart)
     }
 
     /// The one that an app with this bundle ID is signed with.

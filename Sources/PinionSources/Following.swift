@@ -44,6 +44,9 @@ public struct Following: Codable, Sendable, Equatable {
         return result
     }
 
+    /// Whether both get their updates from the same place, whichever version they're at.
+    public func isSameListing(as other: Following) -> Bool { source == other.source && bundleID == other.bundleID && name == other.name }
+
     /// The same as the version's own `id`.
     public var versionID: String { SourceVersion.id(version, build, date) }
 

@@ -17,6 +17,8 @@ public struct AppDetails: Sendable, Codable, Equatable {
     /// Missing for apps that were added before Pinion read it.
     public var traits: AppTraits?
     public var contents: AppContents?
+    /// The keychain groups it asks for, without a team. Missing for apps that were added before Pinion read them.
+    public var keychainGroups: [String]?
 
     /// - Returns: The details, and the icon as it is in the app, if there is one outside its asset catalogue.
     public static func read(from ipa: URL) throws -> (details: AppDetails, icon: Data?) {
@@ -40,6 +42,7 @@ public struct AppDetails: Sendable, Codable, Equatable {
         guard try archive.extract("\(app)/\(executable)", to: temporary) else { throw SigningError("The app's executable is missing.") }
         try MachO.thin(temporary)
         let binary = try MachO(url: temporary)
+        let entitlements = MachO.entitlements(of: temporary)
 
         let details = AppDetails(
             name: info["CFBundleDisplayName"] as? String ?? info["CFBundleName"] as? String ?? executable,
@@ -50,9 +53,10 @@ public struct AppDetails: Sendable, Codable, Equatable {
             platforms: info["CFBundleSupportedPlatforms"] as? [String] ?? [],
             isEncrypted: binary.isEncrypted,
             extensionCount: archive.entries.count { $0.path.hasPrefix("\(app)/") && $0.path.hasSuffix(".appex/Info.plist") },
-            permissions: MachO.entitlements(of: temporary).keys.sorted(),
+            permissions: entitlements.keys.sorted(),
             traits: AppTraits(info, sdk: binary.sdk),
-            contents: AppContents(info, in: archive, at: app, loads: try MachO.libraries(of: temporary).map(\.path))
+            contents: AppContents(info, in: archive, at: app, loads: try MachO.libraries(of: temporary).map(\.path)),
+            keychainGroups: (entitlements["keychain-access-groups"] as? [String] ?? []).compactMap(ProvisioningProfile.plainGroup)
         )
         return (details, try? iconEntry(info, in: archive, app).flatMap { try archive.contents(of: $0.path) })
     }
