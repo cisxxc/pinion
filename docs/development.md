@@ -34,7 +34,7 @@ KEEP=/tmp/pinion scripts/check-signature.sh   # signs an app and has Apple's cod
 scripts/check-app.sh /tmp/pinion              # runs the app in a simulator: mods, updates, and a full backup and restore
 ```
 
-GitHub runs the first of these for every push, and only publishes if it passes. Run the other two on your Mac before a release. **Actions › Check** builds the app and opens it in a simulator, without releasing anything.
+GitHub runs the first of these for every push, and only publishes if it passes. **Actions › Check** runs the other two, opens the app in a simulator, and goes from stable to this version and back, without releasing anything. Every beta has to pass it. If a job is cancelled after 15 minutes, GitHub had no Mac free: run the failed jobs again.
 
 ## Releasing
 
