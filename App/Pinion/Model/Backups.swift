@@ -66,12 +66,21 @@ struct Backup: Codable, Sendable {
     var device: String?
 }
 
+extension Backup {
+    mutating func leaveOutSecrets() {
+        (certificates, mods, library, authority, gitHubToken, account, device) = (nil, nil, nil, nil, nil, nil, nil)
+        for index in (apps ?? []).indices { apps?[index].mods = nil }
+    }
+}
+
 /// The parts that people can choose between.
 struct BackupParts: Equatable, Sendable {
     var look = true
     var sources = true
     var apps = true
     var certificates = true
+    /// The Apple Account, the pairing and so on. They're exported together with the certificates.
+    var access = true
     var mods = true
     var files = false
     /// Where apps get their updates from. Whoever runs that place decides what they become, so it's only changed if someone says so.
@@ -86,6 +95,34 @@ struct SourceChange: Identifiable {
     var to: URL
     /// It's in the library already, and isn't only waited for.
     var isHere: Bool
+}
+
+/// What a backup brings that whoever made it can use as well, or that changes what's in apps that are here already.
+struct BackupAccess: Equatable {
+    var account: String?
+    var certificates: [String] = []
+    var hasConnection = false
+    var hasToken = false
+    var replacedMods: [String] = []
+    /// Apps that are here and would get other mods.
+    var moddedApps: [String] = []
+
+    var hasAccess: Bool { account != nil || hasConnection || hasToken }
+
+    /// What it comes down to with these parts, in words.
+    func says(_ parts: BackupParts) -> [String] {
+        func list(_ names: [String]) -> String { names.formatted(.list(type: .and)) }
+        var result: [String] = []
+        if parts.access {
+            if let account { result.append(String(localized: "Signs Pinion in to \(account).")) }
+            if hasConnection { result.append(String(localized: "Uses the pairing and VPN keys in this file.")) }
+            if hasToken { result.append(String(localized: "Uses the GitHub token in this file.")) }
+        }
+        if parts.certificates, !certificates.isEmpty { result.append(String(localized: "Adds these certificates: \(list(certificates)).")) }
+        if parts.mods, !replacedMods.isEmpty { result.append(String(localized: "Replaces these mods: \(list(replacedMods)).")) }
+        if parts.apps, !moddedApps.isEmpty { result.append(String(localized: "Changes the mods in these apps: \(list(moddedApps)).")) }
+        return result
+    }
 }
 
 /// A file that's been opened, but not used yet.
@@ -200,10 +237,30 @@ extension AppModel {
             } else {
                 data = try Data(contentsOf: url)
             }
-            guard let backup = try? decoder.decode(Backup.self, from: data) else { throw SigningError(String(localized: "This file isn’t from Pinion, or it’s damaged.")) }
+            guard var backup = try? decoder.decode(Backup.self, from: data) else { throw SigningError(String(localized: "This file isn’t from Pinion, or it’s damaged.")) }
             guard backup.format <= Backup.format else { throw SigningError(String(localized: "This file is from a newer version of Pinion. Update Pinion first.")) }
+            // Pinion never puts these in a file without a password, so someone else did.
+            if folder == nil { backup.leaveOutSecrets() }
             return OpenedBackup(backup: backup, folder: folder)
         }.value
+    }
+
+    /// What someone should know before they use a backup that may not be their own. It opens every certificate, so not too often.
+    func access(in backup: Backup) -> BackupAccess {
+        var result = BackupAccess()
+        let new = (backup.account ?? [:]).filter { name, _ in
+            Self.accountItems.contains(name) && Keychain.general.read(name) == nil && (name != "pairing" || backup.device == Self.machine)
+        }
+        if let data = new["account"] { result.account = (try? JSONDecoder().decode(AccountStore.Account.self, from: data))?.email ?? String(localized: "an Apple Account") }
+        result.hasConnection = new.keys.contains { $0 != "account" }
+        result.hasToken = backup.gitHubToken != nil && GitHubAccess.token == nil
+        result.certificates = (backup.certificates ?? []).filter { !certificates.has($0.files, id: $0.id) }.compactMap { try? SavedCertificate(id: $0.id, files: $0.files).title }
+        result.replacedMods = (backup.mods ?? []).compactMap { mods.match(for: $0)?.name }
+        result.moddedApps = (backup.apps ?? []).compactMap { recipe in
+            guard let app = library.app(for: recipe), app.isPinion != true, !Set(recipe.mods ?? []).isSubset(of: app.mods ?? []) else { return nil }
+            return app.name
+        }
+        return result
     }
 
     /// The apps that a file wants to get updates from somewhere else, or from somewhere at all.
@@ -237,11 +294,15 @@ extension AppModel {
             if let notifies = look.notifies { UserDefaults.standard.set(notifies, forKey: UpdateAlerts.enabledKey) }
         }
         if parts.certificates {
+            // What new apps are signed with stays as it is, if there's something already.
+            let isFirst = certificates.all.isEmpty
             for certificate in backup.certificates ?? [] {
-                do { try certificates.restore(certificate.files, id: certificate.id, isPreferred: certificate.isPreferred) } catch {
+                do { try certificates.restore(certificate.files, id: certificate.id, isPreferred: isFirst && certificate.isPreferred) } catch {
                     problems.append(String(localized: "A certificate: \(error.said)"))
                 }
             }
+        }
+        if parts.access {
             if let authority = backup.authority { localCertificate.restore(authority) }
             for (name, data) in backup.account ?? [:] where Self.accountItems.contains(name) && Keychain.general.read(name) == nil {
                 // A pairing is for one iPhone, and another one has to make its own.

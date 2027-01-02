@@ -3498,6 +3498,58 @@
     }
    }
   },
+  "Accounts and Access": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحسابات والوصول"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Accounts und Zugang"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuentas y acceso"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comptes et accès"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アカウントとアクセス"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Contas e acesso"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Аккаунты и доступ"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "账户与访问权限"
+     }
+    }
+   }
+  },
   "Acknowledgements": {
    "extractionState": "manual",
    "localizations": {
@@ -5031,6 +5083,58 @@
      "stringUnit": {
       "state": "translated",
       "value": "地址"
+     }
+    }
+   }
+  },
+  "Adds these certificates: %@.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يضيف هذه الشهادات: %@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fügt diese Zertifikate hinzu: %@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Añade estos certificados: %@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajoute ces certificats : %@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "次の証明書を追加します：%@。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adiciona estes certificados: %@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Добавляет сертификаты: %@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "添加以下证书：%@。"
      }
     }
    }
@@ -9963,6 +10067,58 @@
     }
    }
   },
+  "Changes the mods in these apps: %@.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يغيّر التعديلات في هذه التطبيقات: %@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ändert die Mods in diesen Apps: %@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cambia los mods de estas apps: %@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Modifie les mods de ces apps : %@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "次のAppのModを変更します：%@。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Altera os mods destes apps: %@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Меняет моды в приложениях: %@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "更改以下 App 中的模组：%@。"
+     }
+    }
+   }
+  },
   "Check Every Source": {
    "extractionState": "manual",
    "localizations": {
@@ -12927,6 +13083,58 @@
      "stringUnit": {
       "state": "translated",
       "value": "设备：%lld"
+     }
+    }
+   }
+  },
+  "Did You Make This Backup?": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هل أنشأت هذه النسخة الاحتياطية بنفسك؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ist das dein eigenes Backup?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Has hecho tú esta copia de seguridad?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette sauvegarde est-elle la vôtre ?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このバックアップは自分で作成したものですか？"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Foi você que fez este backup?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Это ваша резервная копия?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "这是你自己创建的备份吗？"
      }
     }
    }
@@ -28507,6 +28715,58 @@
     }
    }
   },
+  "Only From Your Own Backup": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "من نسختك الاحتياطية فقط"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nur aus deinem eigenen Backup"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Solo de tu propia copia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seulement depuis votre propre sauvegarde"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自分のバックアップの場合のみ"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Só do seu próprio backup"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Только из своей резервной копии"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "仅限你自己的备份"
+     }
+    }
+   }
+  },
   "Only Full Screen": {
    "extractionState": "manual",
    "localizations": {
@@ -28662,6 +28922,58 @@
      "stringUnit": {
       "state": "translated",
       "value": "仅适用于 iPhone Duo。通过声明 App 为 iOS 27.1 构建来填满展开的屏幕。这也会打开 Liquid Glass，部分旧 App 会因此无法打开。"
+     }
+    }
+   }
+  },
+  "Only go on if this file is your own. With someone else’s, they could get into your apps.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تابع فقط إذا كان هذا الملف ملكك. إذا كان لشخص آخر، فقد يتمكن من الوصول إلى تطبيقاتك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mach nur weiter, wenn die Datei von dir ist. Bei einer fremden könnte jemand Zugriff auf deine Apps bekommen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sigue solo si este archivo es tuyo. Si es de otra persona, podría acceder a tus apps."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ne continuez que si ce fichier est à vous. S’il vient de quelqu’un d’autre, cette personne pourrait accéder à vos apps."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このファイルが自分のものである場合のみ続けてください。他の人のファイルだと、その人がAppにアクセスできるようになる可能性があります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Só continue se este arquivo for seu. Se for de outra pessoa, ela poderia acessar os seus apps."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Продолжайте, только если это ваш файл. С чужим файлом его автор может получить доступ к вашим приложениям."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "仅当此文件属于你自己时才继续。如果是他人的文件，对方可能会访问你的 App。"
      }
     }
    }
@@ -34072,6 +34384,58 @@
     }
    }
   },
+  "Replaces these mods: %@.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يستبدل هذه التعديلات: %@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ersetzt diese Mods: %@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sustituye estos mods: %@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remplace ces mods : %@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "次のModを置き換えます：%@。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Substitui estes mods: %@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Заменяет моды: %@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "替换以下模组：%@。"
+     }
+    }
+   }
+  },
   "Replacing keeps the apps you chose. The same file always has the same fingerprint.": {
    "extractionState": "manual",
    "localizations": {
@@ -38413,6 +38777,58 @@
      "stringUnit": {
       "state": "translated",
       "value": "新 App 的初始选项，包括 PPQ 保护。"
+     }
+    }
+   }
+  },
+  "Signs Pinion in to %@.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يسجّل دخول Pinion إلى %@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meldet Pinion bei %@ an."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inicia sesión en Pinion con %@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Connecte Pinion à %@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pinionを%@でサインインします。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inicia a sessão do Pinion em %@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выполняет вход в Pinion с аккаунтом %@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "让 Pinion 登录 %@。"
      }
     }
    }
@@ -50303,6 +50719,110 @@
     }
    }
   },
+  "Uses the GitHub token in this file.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يستخدم رمز GitHub الموجود في هذا الملف."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verwendet das GitHub-Token aus dieser Datei."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usa el token de GitHub de este archivo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Utilise le jeton GitHub de ce fichier."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このファイルのGitHubトークンを使用します。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usa o token do GitHub deste arquivo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Использует токен GitHub из этого файла."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "使用此文件中的 GitHub 令牌。"
+     }
+    }
+   }
+  },
+  "Uses the pairing and VPN keys in this file.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يستخدم الاقتران ومفاتيح VPN الموجودة في هذا الملف."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verwendet die Kopplung und die VPN-Schlüssel aus dieser Datei."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usa el enlace y las claves de VPN de este archivo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Utilise le jumelage et les clés VPN de ce fichier."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このファイルのペアリングとVPNの鍵を使用します。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usa o emparelhamento e as chaves de VPN deste arquivo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Использует сопряжение и ключи VPN из этого файла."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "使用此文件中的配对信息和 VPN 密钥。"
+     }
+    }
+   }
+  },
   "VPN Connection": {
    "extractionState": "manual",
    "localizations": {
@@ -52968,6 +53488,58 @@
      "stringUnit": {
       "state": "translated",
       "value": "你的描述文件不允许。"
+     }
+    }
+   }
+  },
+  "an Apple Account": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حساب Apple"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "einem Apple Account"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "una cuenta de Apple"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "un compte Apple"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple Account"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "uma Conta Apple"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apple"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一个 Apple 账户"
      }
     }
    }

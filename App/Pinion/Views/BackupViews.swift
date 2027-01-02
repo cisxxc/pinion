@@ -98,6 +98,8 @@ struct ImportView: View {
     @State private var isWorking = false
     @State private var problems: [String] = []
     @State private var isDone = false
+    @State private var access = BackupAccess()
+    @State private var isAsking = false
 
     var body: some View {
         NavigationStack {
@@ -126,9 +128,15 @@ struct ImportView: View {
                     if isWorking { ProgressView() } else if isDone { Button("Done", systemImage: "checkmark") { dismiss() } } else if opened == nil {
                         Button("Open", action: open).disabled(password.isEmpty)
                     } else {
-                        Button("Import", action: restore)
+                        Button("Import") { if access.says(parts).isEmpty { restore() } else { isAsking = true } }
                     }
                 }
+            }
+            .alert("Did You Make This Backup?", isPresented: $isAsking) {
+                Button("Import", action: restore)
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text(access.says(parts).joined(separator: "\n") + "\n\n" + String(localized: "Only go on if this file is your own. With someone else’s, they could get into your apps."))
             }
             .task { if opened == nil, !SealedFile.isSealed(url) { open() } }
             .onDisappear {
@@ -148,12 +156,21 @@ struct ImportView: View {
             row("Sources", backup.sources?.count, $parts.sources)
             row("App Options", backup.apps?.count, $parts.apps)
             row("Certificates", backup.certificates?.count, $parts.certificates)
+            if access.hasAccess { Toggle("Accounts and Access", isOn: $parts.access) }
             row("Mods", backup.mods?.count, $parts.mods)
             row("The Apps Themselves", backup.library?.count, $parts.files)
         } header: {
             Text("Import")
         } footer: {
             Text("This is added to what you have. An app or mod you already have is set up the way it is in this file.")
+        }
+        let says = access.says(parts)
+        if !says.isEmpty {
+            Section {
+                ForEach(says, id: \.self) { Label($0, systemImage: "exclamationmark.triangle.fill").font(.subheadline).foregroundStyle(.orange) }
+            } header: {
+                Text("Only From Your Own Backup")
+            }
         }
         let sources = model.newSources(in: backup), changes = model.sourceChanges(in: backup)
         if parts.sources, !sources.isEmpty {
@@ -196,6 +213,7 @@ struct ImportView: View {
                 let new = try await AppModel.openBackup(url, password: password.isEmpty ? nil : password)
                 // A backup on a new iPhone is most likely someone's own. Nothing that's here already changes without asking.
                 parts.follows = new.folder != nil && !model.sourceChanges(in: new.backup).contains(where: \.isHere)
+                access = model.access(in: new.backup)
                 opened = new
             } catch { problems = [error.said] }
             isWorking = false

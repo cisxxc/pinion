@@ -1,6 +1,6 @@
 //! Pairing with the iPhone that Pinion is running on, and installing apps on it the way a Mac does.
 
-use std::{net::SocketAddr, path::Path, time::Duration};
+use std::{net::{SocketAddr, UdpSocket}, path::Path, time::Duration};
 
 use base64::{Engine, prelude::BASE64_STANDARD};
 use idevice::{
@@ -42,6 +42,16 @@ pub struct Paired {
     model: String,
 }
 
+/// Whether an address is one of this iPhone's own. Only those can be used to send from, and trying doesn't send anything.
+fn is_here(mut address: SocketAddr) -> bool {
+    // An older address on a listener for both kinds looks like a newer one.
+    if let Some(old) = match address { SocketAddr::V6(new) => new.ip().to_ipv4_mapped(), _ => None } {
+        address = SocketAddr::new(old.into(), 0);
+    }
+    address.set_port(0);
+    !address.ip().is_unspecified() && !address.ip().is_multicast() && UdpSocket::bind(address).is_ok()
+}
+
 /// From iOS 27, an iPhone can pair with a computer by itself. Pinion plays the computer. Swift makes it known on the network.
 pub async fn pair(request: Pair, teller: Teller) -> Result<Paired, Problem> {
     let mut pairing = match request.pairing.and_then(|p| BASE64_STANDARD.decode(p).ok()).and_then(|p| RpPairingFile::from_bytes(&p).ok()) {
@@ -68,7 +78,12 @@ pub async fn pair(request: Pair, teller: Teller) -> Result<Paired, Problem> {
 
     stoppable(&request.id, async {
         loop {
-            let (stream, _) = listener.accept().await.map_err(|e| Problem::new("pairing", e.to_string()))?;
+            let (stream, from) = listener.accept().await.map_err(|e| Problem::new("pairing", e.to_string()))?;
+            // It's this iPhone's own Settings that pairs, so nobody else on the network has any business here.
+            if !is_here(from) {
+                teller.tell(json!({ "kind": "stranger" }));
+                continue;
+            }
             teller.tell(json!({ "kind": "connected" }));
             let mut accepting = PairableHost::new(RpPairingSocket::new_device(stream), host.clone());
             let result = accepting.accept(&mut pairing, async |pin| teller.tell(json!({ "kind": "code", "code": pin }))).await;
@@ -324,6 +339,17 @@ pub(crate) mod tests {
             "code" => code.as_mut().unwrap().1 = event["code"].as_str().map(str::to_string),
             _ => {}
         }
+    }
+
+    #[test]
+    fn knows_its_own_addresses() {
+        let is = |text: &str| is_here(text.parse().unwrap());
+        assert!(is("127.0.0.1:5000") && is("[::ffff:127.0.0.1]:5000"));
+        assert!(!is("203.0.113.5:5000") && !is("[::ffff:203.0.113.5]:5000") && !is("[2001:db8::1]:5000"));
+        assert!(!is("0.0.0.0:1") && !is("[::]:1") && !is("224.0.0.1:1"));
+        // The one that it has on the network, if it's on one. Connecting this way only looks up the route.
+        let socket = UdpSocket::bind("0.0.0.0:0").unwrap();
+        if socket.connect("203.0.113.5:9").is_ok() { assert!(is_here(socket.local_addr().unwrap())); }
     }
 
     #[test]

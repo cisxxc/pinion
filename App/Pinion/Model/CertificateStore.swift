@@ -186,9 +186,11 @@ final class CertificateStore {
         if let index = all.firstIndex(where: { $0.id == id }) { all[index] = new }
     }
 
+    func has(_ files: SavedCertificate.Files, id: UUID) -> Bool { all.contains { $0.id == id || $0.files.p12 == files.p12 && $0.files.profile == files.profile } }
+
     /// From a backup. Expired ones come back too, as they say so themselves.
     func restore(_ files: SavedCertificate.Files, id: UUID, isPreferred: Bool) throws {
-        guard !all.contains(where: { $0.id == id || $0.files.p12 == files.p12 && $0.files.profile == files.profile }) else { return }
+        guard !has(files, id: id) else { return }
         let certificate = try SavedCertificate(id: id, files: files)
         try Keychain.certificates.write(PropertyListEncoder().encode(files), id.uuidString)
         all.append(certificate)

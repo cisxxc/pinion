@@ -196,6 +196,12 @@ enum SelfCheck {
             let shared = try await model.export(BackupParts(), password: nil)
             let text = try String(contentsOf: shared, encoding: .utf8)
             try expect(!text.contains("certificates") && !text.contains("password") && text.contains("com.example.mine"), "the shared settings hold too much or too little")
+            // One that someone added things to that only belong in a file with a password.
+            guard var forged = try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any] else { throw SourceError("the shared settings aren't readable") }
+            (forged["gitHubToken"], forged["account"]) = ("token", ["account": Data("x".utf8).base64EncodedString()])
+            try JSONSerialization.data(withJSONObject: forged).write(to: shared)
+            let plain = try await AppModel.openBackup(shared, password: nil).backup
+            try expect(plain.gitHubToken == nil && plain.account == nil && plain.apps?.isEmpty == false, "a file without a password got to add access")
             for withFiles in [true, false] {
                 let file = try await model.export(BackupParts(files: withFiles), password: "correct horse")
                 model.removeMod(mod.id)
@@ -205,6 +211,7 @@ enum SelfCheck {
                 try expect(model.library.apps.isEmpty && model.certificates.all.isEmpty, "not empty")
                 try expect((try? await AppModel.openBackup(file, password: "wrong horse")) == nil, "opened with the wrong password")
                 let opened = try await AppModel.openBackup(file, password: "correct horse")
+                try expect(model.access(in: opened.backup).certificates.count == 1, "the backup doesn't say that it adds a certificate")
                 let failed = await model.restore(opened, BackupParts(files: true, follows: true))
                 try expect(failed.isEmpty, "restoring: \(failed)")
                 await model.sources.refresh()

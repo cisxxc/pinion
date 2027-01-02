@@ -147,12 +147,15 @@ final class ModStore {
         return await Task.detached { Storage.size(of: folder) }.value
     }
 
+    /// The one that a backup's would take the place of.
+    func match(for mod: SavedMod) -> SavedMod? { all.first { $0.id == mod.id || Self.isSame($0.contents, mod.contents) } }
+
     /// From a backup.
     /// - Returns: What it's known by here, as it may take the place of one that's here already.
     func restore(_ mod: SavedMod, from source: URL) throws -> UUID {
         guard FileManager.default.fileExists(atPath: source.path) else { throw SigningError(String(localized: "Its files are missing from the backup.")) }
         for item in mod.contents.items { try item.check(in: source) }
-        let id = all.first { $0.id == mod.id || Self.isSame($0.contents, mod.contents) }?.id ?? mod.id
+        let id = match(for: mod)?.id ?? mod.id
         let place = files(for: id)
         try? FileManager.default.removeItem(at: place)
         try FileManager.default.copyItem(at: source, to: place)
