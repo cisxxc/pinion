@@ -3,6 +3,8 @@
 and a stable version into source.json as well, so that people with betas get it too.
 
 usage: scripts/release.py <Pinion.ipa> <notes>      prints the tag
+
+RELEASED can have the tags of all releases that are still on GitHub, one on each line. Versions without one are left out then.
 """
 import datetime, json, os, plistlib, re, sys, zipfile
 
@@ -10,6 +12,7 @@ repository = "cisxxc/pinion"
 raw = f"https://raw.githubusercontent.com/{repository}/stable"
 folder = os.path.join(os.path.dirname(__file__), "..")
 ipa, notes = sys.argv[1:3]
+released = os.environ.get("RELEASED", "").split()
 
 with zipfile.ZipFile(ipa) as archive:
     name = next(n for n in archive.namelist() if re.fullmatch(r"Payload/[^/]+\.app/Info\.plist", n))
@@ -37,6 +40,8 @@ def add(name, title, identifier, subtitle, most):
     path = os.path.join(folder, name)
     with open(path) as file: versions = json.load(file)["apps"][0]["versions"]
     versions = [new] + [v for v in versions if v["downloadURL"] != new["downloadURL"]]
+    # Nobody can get one whose release was deleted.
+    if released: versions = [v for v in versions if v is new or v["downloadURL"].split("/")[-2] in released]
     # Whatever comes first is the newest to everyone, and a fix for the stable version can be older than a beta.
     versions = sorted(versions, key=order, reverse=True)[:most]
     source = {

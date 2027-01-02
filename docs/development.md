@@ -53,7 +53,7 @@ All betas of a version have the same number in the app as the final one, as iOS 
 
 Its log also lists text in the app that has no translation, under *pieces of text*. Translations are in `App/Shared/Localizable.xcstrings`. Text with a number of days in it needs its plural forms there too, as languages have between one and six of them.
 
-When something in `Core` changes, run **Actions › Core** with the next number, and put that and the two checksums from its log into `scripts/get-core.sh`. It's built separately because that takes minutes, and publishing shouldn't.
+When something in `Core` changes, run **Actions › Core** with the next number, and put that and the two checksums from its log into `scripts/get-core.sh`. It's built separately because that takes minutes, and publishing shouldn't. Keep the release that it makes: every build gets the core from there.
 
 ## How some of it works
 

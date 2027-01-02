@@ -21,5 +21,6 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git merge --no-edit -m "Bring in the beta" origin/beta
+          git merge --no-edit -m "Bring in the beta" origin/beta || {
+            echo "::error::stable has changes that beta doesn't. Merge stable into beta first, then run this again."; exit 1; }
           git push -q --atomic origin HEAD:stable HEAD:beta
