@@ -17,6 +17,16 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.23.0",
+          "buildVersion": "43",
+          "date": "2027-01-02T13:50:46Z",
+          "localizedDescription": "**Protection against files that grow**\n\n- Pinion asks before it unpacks an unusually large app, and shows how big it will be.\n- It checks that there's enough free space first.\n- Mods and backups have a limit on how much they can unpack to.\n\nPlease try: signing an app that unpacks to more than 2 GB, and adding your usual mods.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.23.0-beta.1/Pinion.ipa",
+          "size": 9472661,
+          "minOSVersion": "27.0",
+          "marketingVersion": "0.23.0 beta 1"
+        },
+        {
           "version": "0.22.0",
           "buildVersion": "42",
           "date": "2027-01-02T12:49:26Z",
