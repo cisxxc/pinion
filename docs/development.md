@@ -34,7 +34,7 @@ KEEP=/tmp/pinion scripts/check-signature.sh   # signs an app and has Apple's cod
 scripts/check-app.sh /tmp/pinion              # runs the app in a simulator: mods, updates, and a full backup and restore
 ```
 
-GitHub runs the first of these for every push, and only publishes if it passes. **Actions › Check** runs the other two, opens the app in a simulator, and goes from stable to this version and back, without releasing anything. Every beta has to pass it. If a job is cancelled after 15 minutes, GitHub had no Mac free: run the failed jobs again.
+GitHub runs the first of these for every push that changes Pinion, and only publishes if it passes. **Actions › Check** runs the other two, opens the app in a simulator, and goes from stable to this version and back, without releasing anything. Every beta has to pass it. It builds the app once for all of that, and keeps the stable version's build for the next time. If a job is cancelled after 15 minutes, GitHub had no Mac free: run the failed jobs again.
 
 ## Releasing
 
@@ -76,7 +76,7 @@ When something in `Core` changes, run **Actions › Core** with the next number,
 - **Comparing versions:** `RemoteApp` reads the list of files, `Info.plist` and the extensions of an IPA that's still on a server. It can't see permissions, which are in the executable, so those are compared after downloading.
 - **Source health:** a source has to fail for two days before it's mentioned, and nothing counts while there's no connection. Moves are only suggested when the server says they're permanent, or when a project on GitHub has another name now.
 - **Source library:** the suggestions are in `App/Pinion/Model/SourceLibrary.swift`. A source belongs there if it's run by the people who make its apps, has files that can be signed (not AltStore PAL packages), and doesn't unlock what an app charges for.
-- **Mods:** everything a mod uses is pointed at the app's own `Frameworks` folder. Mods that change methods get [ElleKit](https://github.com/tealbathingsuit/ellekit), which `scripts/build-ellekit.sh` builds from its source.
+- **Mods:** everything a mod uses is pointed at the app's own `Frameworks` folder. Mods that change methods get [ElleKit](https://github.com/tealbathingsuit/ellekit), which `scripts/build-ellekit.sh` builds from its source on a Mac.
 - **Widget:** the app leaves what it shows in the keychain. An extension that Pinion signs can read its app's, whatever the profile allows, unlike an app group.
 - **Backups:** AES-GCM, with a key made from the password by 600,000 rounds of PBKDF2.
 

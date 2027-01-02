@@ -21,65 +21,62 @@ on:
 permissions:
   contents: read
 
-# One after the other: GitHub has few Macs, and gives up on a job that waits for one longer than 15 minutes.
 jobs:
-  check:
-    needs: using
+  # One Mac that builds Pinion once, as waiting for Macs and building took far longer than the checks themselves.
+  # Each check has a simulator of its own with nothing on it. They all run, even if one before them fails.
+  simulator:
     if: ${{ !inputs.pictures }}
     runs-on: xcode-27
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-      - run: |
-          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
-          scripts/get-core.sh iphonesimulator
-          xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Debug -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath .build/app ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO build > build.log 2>&1 || { grep -E 'error:|BUILD' build.log | sort -u; exit 1; }
-          id=io.github.cisxxc.pinion
-          mkdir shots
-          for kind in 'iPhone 1[0-9]'; do
-            device=$(xcrun simctl list devices available | grep -E "$kind" | tail -1 | grep -oE '[0-9A-F-]{36}')
-            xcrun simctl boot "$device" && xcrun simctl bootstatus "$device" -b > /dev/null
-            xcrun simctl ui "$device" appearance dark
-            xcrun simctl install "$device" .build/app/Build/Products/Debug-iphonesimulator/Pinion.app
-            for page in about help settings; do
-              SIMCTL_CHILD_PINION_PAGE=$page xcrun simctl launch --terminate-running-process "$device" $id > /dev/null; sleep 10
-              xcrun simctl io "$device" screenshot shots/$page.png
-            done
-            process=$(SIMCTL_CHILD_PINION_PAGE=guide xcrun simctl launch --terminate-running-process "$device" $id | grep -oE '[0-9]+$')
-            sleep 15; pickers="$(xcrun simctl get_app_container "$device" $id data)/Documents/pickers.txt"
-            cat "$pickers"; echo; ! grep -q error: "$pickers"
-            xcrun simctl io "$device" screenshot "shots/${kind%% *}.png"
-            ps -p "$process" > /dev/null || { echo "error: it closed by itself"; cat ~/Library/Logs/DiagnosticReports/Pinion* | head -80; exit 1; }
-          done
-          # Small enough to be read from the log.
-          for name in iPhone about help settings; do sips -Z 1100 -s format jpeg -s formatOptions 45 shots/$name.png --out shots/$name.jpg > /dev/null; base64 < shots/$name.jpg | fold -w 3000 | sed "s/^/picture $name /"; done
-
-  # Signing with mods, updating from a source, and a full backup and restore.
-  using:
-    if: ${{ !inputs.pictures }}
-    runs-on: xcode-27
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v7
-      - run: |
-          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
-          KEEP=/tmp/pinion scripts/check-signature.sh
-          ROUNDS=2 scripts/check-app.sh /tmp/pinion
-
-  # Someone with a beta can always go back, so the stable version has to understand what this one saves.
-  switching:
-    needs: check
-    if: ${{ !inputs.pictures }}
-    runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - run: |
-          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
-          scripts/check-switching.sh
+      - name: Look at what there is
+        id: here
+        run: |
+          DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR
+          # Everything that the stable version is built from. Its update lists change more often, and aren't in there.
+          parts=$(for part in App Sources Package.swift scripts/get-core.sh scripts/simulator.sh; do git rev-parse -q --verify "origin/stable:$part" || echo "no $part"; done; xcodebuild -version)
+          echo "stable=$(echo "$parts" | shasum -a 256 | cut -c1-32)" >> "$GITHUB_OUTPUT"
+      # Only ever used for going back and forth in a simulator. What people download is always built from nothing.
+      - id: stable
+        uses: actions/cache/restore@v6
+        with:
+          path: .build/stable/Pinion.app
+          key: stable-${{ steps.here.outputs.stable }}
+      - name: Build Pinion
+        id: build
+        run: |
+          scripts/simulator.sh prepare & preparing=$!
+          scripts/simulator.sh app . .build/app
+          wait $preparing
+      - name: Build the stable version
+        if: steps.stable.outputs.cache-hit != 'true'
+        run: scripts/check-switching.sh --build-stable .build/stable/Pinion.app
+      - if: steps.stable.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .build/stable/Pinion.app
+          key: stable-${{ steps.here.outputs.stable }}
+
+      - name: Screens
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          APP=.build/app/Build/Products/Debug-iphonesimulator/Pinion.app scripts/check-screens.sh shots
+          # Small enough to be read from the log.
+          for name in guide about help settings; do sips -Z 1100 -s format jpeg -s formatOptions 45 shots/$name.png --out shots/$name.jpg > /dev/null; base64 < shots/$name.jpg | fold -w 3000 | sed "s/^/picture $name /"; done
+      - name: Signing, mods, updates and backups
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          KEEP=/tmp/pinion scripts/check-signature.sh
+          BUILT=1 ROUNDS=2 scripts/check-app.sh /tmp/pinion
+      # Someone with a beta can always go back, so the stable version has to understand what this one saves.
+      - name: Going back to stable
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: APP=.build/app/Build/Products/Debug-iphonesimulator/Pinion.app STABLE_APP=.build/stable/Pinion.app scripts/check-switching.sh
 
   pictures:
     if: inputs.pictures

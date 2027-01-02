@@ -4,6 +4,8 @@ name: Tests
 on:
   push:
     branches: [beta, stable]
+    # None of this is in Pinion. Publish runs the tests whatever has changed.
+    paths-ignore: [docs/**, website/**, design/**, README.md, source.json, beta.json]
   pull_request:
   # For trying something on a branch of its own.
   workflow_dispatch:

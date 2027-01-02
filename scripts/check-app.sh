@@ -2,34 +2,27 @@
 # Runs the app in a simulator, where it signs an app and serves it to itself over its own local
 # certificate. Only the last step is missing: simulators can't install apps from a link.
 #
-# usage: scripts/check-app.sh <folder from check-signature.sh, made with KEEP>
+# usage: [BUILT=1] scripts/check-app.sh <folder from check-signature.sh, made with KEEP>
+#        BUILT is for when simulator.sh has put the app in .build/app already.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 files=$1
 id=io.github.cisxxc.pinion
 
+# Built already, or not yet.
+app=.build/app/Build/Products/Debug-iphonesimulator/Pinion.app
+[ -n "${BUILT:-}" ] || scripts/simulator.sh app . .build/app
 # A simulator of its own, so that a test certificate is never trusted by one you use.
-read -r kind runtime <<< "$(xcrun simctl list devices available -j | python3 -c '
-import json, re, sys
-devices = json.load(sys.stdin)["devices"]
-phones = [(r, d["deviceTypeIdentifier"]) for r, l in devices.items() if "iOS-27" in r for d in l if re.fullmatch(r"iPhone \d+( Pro)?", d["name"])]
-runtime, kind = max(phones)
-print(kind, runtime)')"
-device=$(xcrun simctl create "Pinion Check" "$kind" "$runtime")
+device=$(scripts/simulator.sh new "Pinion Check")
 server=
 trap '[ -z "$server" ] || kill $server 2>/dev/null; xcrun simctl shutdown "$device" 2>/dev/null; xcrun simctl delete "$device"' EXIT
-xcrun simctl boot "$device"
-xcrun simctl bootstatus "$device" -b > /dev/null
-
-scripts/get-core.sh iphonesimulator
-xcodebuild -project App/Pinion.xcodeproj -scheme Pinion -configuration Debug -destination "id=$device" -derivedDataPath .build/app build > .build/app.log 2>&1 || { grep error: .build/app.log; exit 1; }
-xcrun simctl install "$device" .build/app/Build/Products/Debug-iphonesimulator/Pinion.app
+xcrun simctl install "$device" $app
 # The icons that Settings offers have to be in the app under the same names.
 for icon in Turbine Letter; do
-    plutil -extract "CFBundleIcons.CFBundleAlternateIcons.$icon" xml1 -o /dev/null .build/app/Build/Products/Debug-iphonesimulator/Pinion.app/Info.plist
+    plutil -extract "CFBundleIcons.CFBundleAlternateIcons.$icon" xml1 -o /dev/null $app/Info.plist
 done
 # Each of the three has to come in dark and tinted as well.
-xcrun assetutil --info .build/app/Build/Products/Debug-iphonesimulator/Pinion.app/Assets.car | python3 -c '
+xcrun assetutil --info $app/Assets.car | python3 -c '
 import json, sys
 found = {(i.get("Name"), i.get("Appearance")) for i in json.load(sys.stdin) if "Icon" in i.get("AssetType", "")}
 print("icons:", sorted(f"{n} {a}" for n, a in found))
@@ -102,7 +95,7 @@ END
 # The same ElleKit, marked as made for the simulator.
 unzip -q App/Pinion/ElleKit.zip -d $mods/ellekit
 (cd $mods/ellekit && binary=CydiaSubstrate.framework/CydiaSubstrate && xcrun vtool -set-build-version iossim 16.0 18.0 -replace -output $binary.new $binary && mv $binary.new $binary && zip -qr ../ellekit.zip .)
-cp .build/app/Build/Products/Debug-iphonesimulator/Pinion.app/FilePickerFix.bin $mods/FilePickerFix.dylib
+cp $app/FilePickerFix.bin $mods/FilePickerFix.dylib
 (cd $mods && zip -qr host.ipa Payload)
 run_host() {
     # Without the made-up certificate, as a Mac won't run anything that's signed with one.
