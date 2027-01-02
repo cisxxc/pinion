@@ -17,6 +17,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.20.1",
+          "buildVersion": "38",
+          "date": "2027-01-02T09:33:43Z",
+          "localizedDescription": "**Security update: please install this soon**\n\n- Improved checks and protections against malicious apps trying to reach the certificates and account details stored in Pinion's keychain.\n- Apps, mods and backups are checked more strictly, and damaged apps show an error instead of closing Pinion.\n- If a project changes a mod's file without giving it a new version, Pinion asks you to look first.\n- To update Pinion, use its page in Settings. It can't be added as a file and signed any more.\n\nAfter updating, sign and install your apps again, and remove any that you don't trust. Apps signed before this keep the access they had. Export a backup first.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.20.1/Pinion.ipa",
+          "size": 9365598,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "0.20.0",
           "buildVersion": "34",
           "date": "2027-01-01T12:39:14Z",
