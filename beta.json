@@ -18,6 +18,16 @@
       "versions": [
         {
           "version": "0.23.0",
+          "buildVersion": "45",
+          "date": "2027-01-02T18:54:57Z",
+          "localizedDescription": "**Safer backups and pairing**\n\n- Pinion shows what a backup would add or change, and asks if it's yours first.\n- Settings files without a password can't add accounts, certificates or mods.\n- Importing a backup doesn't change the certificate you use for new apps.\n- Only this iPhone can connect while you pair it.\n\nPlease try: pairing your iPhone again, and importing a full backup.",
+          "downloadURL": "https://github.com/cisxxc/pinion/releases/download/v0.23.0-beta.2/Pinion.ipa",
+          "size": 9500352,
+          "minOSVersion": "27.0",
+          "marketingVersion": "0.23.0 beta 2"
+        },
+        {
+          "version": "0.23.0",
           "buildVersion": "43",
           "date": "2027-01-02T13:50:46Z",
           "localizedDescription": "**Protection against files that grow**\n\n- Pinion asks before it unpacks an unusually large app, and shows how big it will be.\n- It checks that there's enough free space first.\n- Mods and backups have a limit on how much they can unpack to.\n\nPlease try: signing an app that unpacks to more than 2 GB, and adding your usual mods.",
