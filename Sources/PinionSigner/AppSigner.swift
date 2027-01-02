@@ -89,9 +89,11 @@ public struct AppSigner: Sendable {
     public let profile: ProvisioningProfile
     /// More of them for the same certificate. Each app and extension gets the one that fits it best.
     public let others: [ProvisioningProfile]
+    /// The bundle ID of the app that's doing this. Nothing else is signed as that, or gets into its keychain, where the certificates are.
+    public let own: String?
 
     /// Throws if these couldn't produce an app that opens.
-    public init(identity: any SigningIdentity, profile: ProvisioningProfile, others: [ProvisioningProfile] = [], now: Date = Date()) throws {
+    public init(identity: any SigningIdentity, profile: ProvisioningProfile, others: [ProvisioningProfile] = [], keeping own: String? = nil, now: Date = Date()) throws {
         guard profile.certificates.contains(identity.certificate.der) else {
             throw SigningError("This provisioning profile is for a different certificate.")
         }
@@ -99,10 +101,20 @@ public struct AppSigner: Sendable {
         guard profile.expires > now else { throw SigningError("The provisioning profile has expired.") }
         self.identity = identity
         self.profile = profile
+        self.own = own
         self.others = others.filter { $0.certificates.contains(identity.certificate.der) && $0.expires > now }
     }
 
     func profile(for bundleID: String) -> ProvisioningProfile { ProvisioningProfile.best(of: [profile] + others, for: bundleID) ?? profile }
+
+    /// Bundle IDs that only differ in their capitals may count as the same one.
+    static func isSame(_ bundleID: String, _ own: String?) -> Bool { own.map { bundleID.lowercased() == $0.lowercased() } ?? false }
+
+    /// Throws if an app would take the place of the one that's signing it.
+    public static func check(_ bundleID: String, keeping own: String?) throws {
+        guard isSame(bundleID, own) else { return }
+        throw SigningError("This app uses Pinion's own ID, so it could replace Pinion and read your certificates. To update Pinion itself, use its page in Settings.")
+    }
 
     /// Unpacks an IPA into `folder` and signs it there.
     /// - Parameters:
@@ -278,6 +290,7 @@ private struct Signing {
         // Limits the app to certain models, whatever it would run on.
         details["UISupportedDevices"] = nil
         let identifier = options.bundleID(for: original)
+        try AppSigner.check(identifier, keeping: signer.own)
         host = identifier
         if identifier != original {
             details["CFBundleIdentifier"] = identifier
@@ -348,6 +361,7 @@ private struct Signing {
         var loaded: [String] = []
         for mod in mods {
             for item in mod.contents.items {
+                try item.check(in: mod.files)
                 let to = (item.kind == .bundle ? app : frameworks).appendingPathComponent(item.name)
                 if files.fileExists(atPath: to.path) { try remove(to) }
                 try files.copyItem(at: mod.files.appendingPathComponent(item.name), to: to)
@@ -437,7 +451,8 @@ private struct Signing {
         signature.infoPlist = try Data(contentsOf: bundle.appendingPathComponent("Info.plist"))
         signature.resources = resources
         if ["app", "appex"].contains(bundle.pathExtension) {
-            signature.entitlements = signer.profile(for: identifier).entitlements(for: identifier, requested: requested, host: isApp ? nil : host)
+            try AppSigner.check(identifier, keeping: signer.own)
+            signature.entitlements = signer.profile(for: identifier).entitlements(for: identifier, requested: requested, host: isApp ? nil : host, keeping: signer.own)
         }
         try signature.sign(executable)
         // Some IPAs are packed without it, and iOS won't open an app that isn't executable.
@@ -497,6 +512,10 @@ private struct Signing {
             let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any]
         else {
             throw SigningError("\(bundle.lastPathComponent) doesn't have a readable Info.plist.")
+        }
+        // It's read and written, so it has to be in there.
+        if let name = plist["CFBundleExecutable"] as? String, name.split(separator: "/").contains("..") {
+            throw SigningError("\(bundle.lastPathComponent) has a name in it that isn't safe to use.")
         }
         return plist
     }

@@ -65,7 +65,8 @@ extension AppModel {
     func checkMods(ifOld: Bool = false) async {
         if ifOld { await mods.checkIfOld() } else { await mods.check() }
         var changed = false
-        for mod in mods.all where mods.updates[mod.id] != nil && mod.updatesItself != false {
+        for mod in mods.all where mod.updatesItself != false {
+            guard let file = mods.updates[mod.id], mod.origin?.isChanged(by: file) == false else { continue }
             guard (try? await updateMod(mod.id)) != nil else { continue }
             changed = changed || library.apps.contains { $0.mods?.contains(mod.id) == true && $0.awaitsInstall }
         }

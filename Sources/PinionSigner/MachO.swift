@@ -61,6 +61,7 @@ struct MachO {
         var signatureCommand: Int?
         var signature: Range<Int>?
         var linkedit: Int?
+        var linkeditStart = 0
         var linkeditEnd = 0
         var firstSection = Int.max
         var encrypted = false
@@ -84,6 +85,7 @@ struct MachO {
                 guard fileOffset <= UInt64(data.count), segmentSize <= UInt64(data.count) - fileOffset else { throw broken() }
                 if segment == "__LINKEDIT" {
                     linkedit = offset
+                    linkeditStart = Int(fileOffset)
                     linkeditEnd = Int(fileOffset + segmentSize)
                 }
                 if segment == "__TEXT" {
@@ -98,7 +100,7 @@ struct MachO {
                     let position = Int(header.u32(section + (wide ? 48 : 40)))
                     let length = wide ? Int(clamping: header.u64(section + 40)) : Int(header.u32(section + 36))
                     if position > 0 { firstSection = min(firstSection, position) }
-                    if Self.name(header, section) == "__info_plist", position + length <= data.count {
+                    if Self.name(header, section) == "__info_plist", position <= data.count, length <= data.count - position {
                         info = position..<(position + length)
                     }
                 }
@@ -129,6 +131,8 @@ struct MachO {
         embeddedInfo = info
         codeLimit = signature?.lowerBound ?? linkeditEnd.rounded(upTo: 16)
 
+        // The signature goes at the end of that segment, whose size would be less than nothing otherwise.
+        guard codeLimit >= linkeditStart else { throw broken() }
         guard codeLimit < 0xF000_0000 else { throw SigningError("\(name) is too big to sign.") }
         if signatureCommand == nil, firstSection < commandsEnd + 16 {
             throw SigningError("\(name) has no room for a signature.")

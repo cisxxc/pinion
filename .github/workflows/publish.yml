@@ -76,6 +76,8 @@ jobs:
         with:
           name: Pinion.ipa
       - run: |
+          RELEASED=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          export RELEASED
           tag=$(scripts/release.py Pinion.ipa "$NOTES")
           name=$(echo "${tag#v}" | sed 's/-beta\./ beta /')
           case "$tag" in *beta*) kind=--prerelease;; *) kind=--latest;; esac

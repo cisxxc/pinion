@@ -28,7 +28,7 @@ All of these are on GitHub, under **Actions**.
 Make it on `stable` with a version in between, such as 0.19.3, and run **Publish** from there. Then merge `stable` into `beta`, where `MARKETING_VERSION` stays the higher one.
 
 ## When something in Core changes
-`Core` is the part in Rust. Run **Core** with the next number, and put that and the two checksums from its log into `scripts/get-core.sh`.
+`Core` is the part in Rust. Run **Core** with the next number, and put that and the two checksums from its log into `scripts/get-core.sh`. Don't delete the `core-` release that `scripts/get-core.sh` uses, as nothing can be built without it.
 
 [How the parts of Pinion work](https://github.com/cisxxc/pinion/blob/stable/docs/development.md) has the rest.
 

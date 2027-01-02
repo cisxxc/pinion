@@ -213,6 +213,59 @@
     }
    }
   },
+  "%@ has a name in it that isn't safe to use.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يحتوي %@ على اسم غير آمن للاستخدام."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ enthält einen Namen, der nicht sicher ist."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ contiene un nombre que no es seguro usar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ contient un nom qui n’est pas sûr."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@には、安全に使用できない名前が含まれています。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ contém um nome que não é seguro usar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ содержит небезопасное имя."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ 包含不安全的名称。"
+     }
+    }
+   }
+  },
   "%@ has an update.": {
    "extractionState": "manual",
    "localizations": {
@@ -792,6 +845,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "%@ 只能用于越狱手机上 Apple 自己的 App。请寻找 arm64 版本。"
+     }
+    }
+   }
+  },
+  "%@ opens LiveContainer’s links too, so your certificate could go there instead. Delete it from this iPhone and from Pinion first.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يفتح %@ روابط LiveContainer أيضًا، لذا قد تصل شهادتك إليه بدلًا منه. احذفه من هذا الـ iPhone ومن Pinion أولًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ öffnet auch Links für LiveContainer, dein Zertifikat könnte also dort landen. Lösche die App zuerst von diesem iPhone und aus Pinion."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ también abre los enlaces de LiveContainer, así que tu certificado podría acabar ahí. Elimínala primero de este iPhone y de Pinion."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ ouvre aussi les liens de LiveContainer, votre certificat pourrait donc lui être envoyé. Supprimez-la d’abord de cet iPhone et de Pinion."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@もLiveContainerのリンクを開くため、証明書がそちらに渡る可能性があります。先にこのiPhoneとPinionから削除してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ também abre os links do LiveContainer, então seu certificado poderia ir para lá. Apague-o primeiro deste iPhone e do Pinion."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ тоже открывает ссылки LiveContainer, поэтому сертификат может попасть туда. Сначала удалите это приложение с iPhone и из Pinion."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ 也会打开 LiveContainer 的链接，你的证书可能会被发送给它。请先从这部 iPhone 和 Pinion 中删除它。"
      }
     }
    }
@@ -42474,6 +42580,58 @@
     }
    }
   },
+  "The project changed the file of version %@ without giving it a new number. Pinion doesn’t use changes like that by itself, so look at the project first.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "غيّر المشروع ملف الإصدار %@ دون منحه رقمًا جديدًا. لا يستخدم Pinion تغييرات كهذه تلقائيًا، لذا ألقِ نظرة على المشروع أولًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das Projekt hat die Datei von Version %@ geändert, ohne ihr eine neue Nummer zu geben. Solche Änderungen übernimmt Pinion nicht von selbst. Sieh dir zuerst das Projekt an."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El proyecto cambió el archivo de la versión %@ sin darle un número nuevo. Pinion no usa cambios así por su cuenta, así que revisa antes el proyecto."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le projet a modifié le fichier de la version %@ sans lui donner de nouveau numéro. Pinion n’utilise pas ce genre de changement de lui-même. Consultez d’abord le projet."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "プロジェクトが、番号を変えずにバージョン%@のファイルを変更しました。Pinionはこのような変更を自動では使わないため、先にプロジェクトを確認してください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O projeto mudou o arquivo da versão %@ sem dar um número novo. O Pinion não usa mudanças assim sozinho, então confira o projeto primeiro."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Проект изменил файл версии %@, не присвоив ему новый номер. Pinion не применяет такие изменения сам, поэтому сначала проверьте проект."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "该项目更改了版本 %@ 的文件，但没有更新版本号。Pinion 不会自动使用这类更改，请先查看该项目。"
+     }
+    }
+   }
+  },
   "The provisioning profile couldn't be read.": {
    "extractionState": "manual",
    "localizations": {
@@ -44696,6 +44854,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "此 App 需要 iOS %@ 或更高版本。此设备为 %@。你仍可在“更多选项”中尝试。"
+     }
+    }
+   }
+  },
+  "This app uses Pinion's own ID, so it could replace Pinion and read your certificates. To update Pinion itself, use its page in Settings.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يستخدم هذا التطبيق معرّف Pinion نفسه، لذا قد يحل محل Pinion ويقرأ شهاداتك. لتحديث Pinion نفسه، استخدم صفحته في الإعدادات."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese App benutzt die ID von Pinion und könnte deshalb Pinion ersetzen und deine Zertifikate lesen. Pinion selbst aktualisierst du auf seiner Seite in den Einstellungen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta app usa el ID de Pinion, así que podría sustituirlo y leer tus certificados. Para actualizar Pinion, usa su página en Ajustes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette app utilise l’identifiant de Pinion. Elle pourrait donc le remplacer et lire vos certificats. Pour mettre à jour Pinion, utilisez sa page dans Réglages."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このAppはPinion自身のIDを使っているため、Pinionを置き換えて証明書を読み取る可能性があります。Pinionのアップデートは、設定内のPinionのページから行ってください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este app usa o ID do próprio Pinion e poderia substituí-lo e ler seus certificados. Para atualizar o Pinion, use a página dele em Ajustes."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Это приложение использует идентификатор Pinion, поэтому может заменить его и прочитать ваши сертификаты. Чтобы обновить Pinion, откройте его страницу в настройках."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此 App 使用了 Pinion 自己的 ID，可能会取代 Pinion 并读取你的证书。要更新 Pinion，请使用设置中的 Pinion 页面。"
      }
     }
    }

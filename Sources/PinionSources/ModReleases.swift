@@ -66,6 +66,9 @@ public struct ModOrigin: Codable, Sendable, Equatable {
     /// The `key` of the file it is.
     public var key: String { "\(version)|\(date.map { "\(Int($0.timeIntervalSince1970))" } ?? "")" }
 
+    /// Whether the project changed the file of the version that's here already. Nothing says what's different then, so someone has to look.
+    public func isChanged(by file: ModFile) -> Bool { file.version == version }
+
     /// The newer file, if there is one.
     /// - Parameter skipped: The `key` of a version that's not wanted.
     public func update(in files: [ModFile], skipping skipped: String? = nil) -> ModFile? {

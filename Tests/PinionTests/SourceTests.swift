@@ -188,10 +188,14 @@ import Testing
             release("v1.3.0", ["com.a.tweak_1.3.0-1+debug_iphoneos-arm64.deb"]), release("v1.2.0", ["Tweak.dylib"], "2026-12-05T10:00:00Z"),
         ])
         #expect(origin.update(in: new)?.version == "1.3.0")
+        #expect(origin.isChanged(by: new[0]) == false)
         // One that was gone back from isn't offered again.
         #expect(origin.update(in: new, skipping: ModOrigin(owner: "a", repository: "b", new[0]).key) == nil)
         // The same version, but a newer file.
         #expect(ModOrigin(owner: "a", repository: "b", old[2]).update(in: new)?.version == "1.2.0")
+        // That one's the same version with another file.
+        let changed = ModOrigin(owner: "a", repository: "b", old[2])
+        #expect(changed.update(in: new).map(changed.isChanged) == true)
     }
 }
 

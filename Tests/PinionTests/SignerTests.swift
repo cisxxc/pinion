@@ -640,6 +640,71 @@ struct ReadSignature {
         #expect(profile.entitlements(for: "com.demo", requested: requested)["keychain-access-groups"] as? [String] == ["TEAM.com.demo", "TEAM.com.shared", "TEAM.com.other"])
     }
 
+    @Test func keepsOtherAppsOutOfItsOwnKeychain() throws {
+        let profile = try Fixture.profile(for: FakeIdentity())
+        let requested: [String: Any] = ["keychain-access-groups": ["ABCDE12345.org.signer", "org.signer", "ABCDE12345.ORG.Signer", "ABCDE12345.com.shared"]]
+        func groups(_ bundleID: String, host: String? = nil, own: String?) -> [String]? {
+            profile.entitlements(for: bundleID, requested: requested, host: host, keeping: own)["keychain-access-groups"] as? [String]
+        }
+        #expect(groups("com.demo", own: "org.signer") == ["TEAM.com.demo", "TEAM.com.shared"])
+        #expect(groups("com.demo.widget", host: "com.demo", own: "org.signer") == ["TEAM.com.demo.widget", "TEAM.com.demo", "TEAM.com.shared"])
+        // Its own extensions still do, when it's the one that's being signed.
+        #expect(groups("org.signer.share", host: "org.signer", own: nil)?.contains("TEAM.org.signer") == true)
+    }
+
+    @Test func refusesToSignAnythingElseAsItself() throws {
+        let folder = try TemporaryFolder(), identity = try FakeIdentity()
+        let ipa = try Fixture.app(in: folder), profile = try Fixture.profile(for: identity)
+        func sign(_ name: String, own: String?, _ change: (inout SigningOptions) -> Void = { _ in }) throws {
+            var options = SigningOptions()
+            change(&options)
+            _ = try AppSigner(identity: identity, profile: profile, keeping: own).sign(ipa: ipa, in: folder.url.appendingPathComponent(name), options: options)
+        }
+        try sign("other", own: "org.signer")
+        try sign("itself", own: nil)
+        #expect(throws: SigningError.self) { try sign("same", own: "com.demo") }
+        #expect(throws: SigningError.self) { try sign("capitals", own: "COM.demo") }
+        #expect(throws: SigningError.self) { try sign("renamed", own: "org.signer") { $0.bundleID = "org.signer" } }
+        // What's added for a free account can make it the same.
+        #expect(throws: SigningError.self) { try sign("suffix", own: "com.demo.team") { $0.ppqSuffix = "team" } }
+        #expect(throws: SigningError.self) { try sign("extension", own: "com.demo.widget") }
+    }
+
+    @Test func survivesImpossibleSizesInABinary() throws {
+        let folder = try TemporaryFolder()
+        // A section that says it's as long as a number can be.
+        var section = [UInt8](repeating: 0, count: 152)
+        section.set(UInt32(0x19), at: 0)
+        section.set(UInt32(152), at: 4)
+        section.set(UInt32(1), at: 64)
+        section.replaceSubrange(72..<84, with: "__info_plist".utf8)
+        section.set(UInt64.max, at: 72 + 40)
+        section.set(UInt32(0x1000), at: 72 + 48)
+        // A signature that starts before the segment it's in.
+        var signature = [UInt8](repeating: 0, count: 16)
+        signature.set(UInt32(0x1D), at: 0)
+        signature.set(UInt32(16), at: 4)
+        signature.set(UInt32(0x100), at: 8)
+        for (name, command) in [("section", section), ("signature", signature)] {
+            var file = Array(Fixture.binary())
+            let end = 32 + Int(file.u32(20))
+            file.replaceSubrange(end..<(end + command.count), with: command)
+            file.set(file.u32(16) + 1, at: 16)
+            file.set(file.u32(20) + UInt32(command.count), at: 20)
+            try folder.write(name, Data(file))
+        }
+        #expect(try MachO(url: folder.url.appendingPathComponent("section")).embeddedInfo == nil)
+        #expect(throws: SigningError.self) { try MachO(url: folder.url.appendingPathComponent("signature")) }
+    }
+
+    @Test func refusesAnExecutableOutsideTheApp() throws {
+        let folder = try TemporaryFolder(), identity = try FakeIdentity()
+        let ipa = try Fixture.app(in: folder) {
+            try $0.write("Payload/Demo.app/Info.plist", PropertyListSerialization.data(fromPropertyList: ["CFBundleIdentifier": "com.demo", "CFBundleExecutable": "../../Demo"], format: .xml, options: 0))
+        }
+        #expect(throws: SigningError.self) { try AppSigner(identity: identity, profile: Fixture.profile(for: identity)).sign(ipa: ipa, in: folder.url.appendingPathComponent("out")) }
+    }
+
     @Test func presetsReplaceEverythingButTheAppsOwn() {
         var app = SigningOptions(bundleID: "mine", removesExtensions: true)
         (app.isGame, app.ppqSuffix, app.leavesOut) = (true, "abc123", ["a"])

@@ -132,7 +132,9 @@ struct ModView: View {
             } header: {
                 Text("Updates")
             } footer: {
-                if let problem { Text(problem).foregroundStyle(.red) } else {
+                if let problem { Text(problem).foregroundStyle(.red) } else if let update = model.mods.updates[mod.id], mod.origin?.isChanged(by: update) == true {
+                    Text("The project changed the file of version \(update.version) without giving it a new number. Pinion doesn’t use changes like that by itself, so look at the project first.")
+                } else {
                     Text(mod.origin == nil ? "Gets new versions from the project’s releases." : "Apps with this mod wait to be installed again after it’s updated. Whoever runs the project decides what’s in it, so turn this off to look at each version first.")
                 }
             }
