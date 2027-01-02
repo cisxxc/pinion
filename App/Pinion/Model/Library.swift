@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import PinionBackup
 import PinionSigner
 import PinionSources
 import UIKit
@@ -111,6 +112,8 @@ final class Library {
     /// How apps that aren't here yet are to be set up, from a backup.
     private(set) var waiting: [Recipe] = []
     private let folder: URL
+    /// Whether the lists could be read. One that's locked isn't saved over.
+    private(set) var outcomes: [KeptList.Outcome] = []
 
     init() {
         folder = URL.applicationSupportDirectory.appendingPathComponent("Library")
@@ -120,10 +123,10 @@ final class Library {
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         try? url.setResourceValues(values)
-        if let data = try? Data(contentsOf: list), let saved = try? JSONDecoder().decode([LibraryApp].self, from: data) {
-            apps = saved.filter { FileManager.default.fileExists(atPath: ipa(for: $0.id).path) }
-        }
-        waiting = (try? JSONDecoder().decode([Recipe].self, from: Data(contentsOf: folder.appendingPathComponent("waiting.json")))) ?? []
+        let saved = SavedLists.read([LibraryApp].self, from: SavedLists.library), recipes = SavedLists.read([Recipe].self, from: SavedLists.waiting)
+        apps = (saved.value ?? []).filter { FileManager.default.fileExists(atPath: ipa(for: $0.id).path) }
+        waiting = recipes.value ?? []
+        outcomes = [saved.outcome, recipes.outcome]
     }
 
     /// Sets up an app the way a backup says, now or once it's added.
@@ -257,8 +260,10 @@ final class Library {
         save()
     }
 
-    private var waitingList: URL { folder.appendingPathComponent("waiting.json") }
-    private func saveWaiting() { try? JSONEncoder().encode(waiting).write(to: waitingList, options: .atomic) }
+    private func saveWaiting() {
+        guard outcomes[1] != .locked else { return }
+        try? JSONEncoder().encode(waiting).write(to: SavedLists.waiting, options: .atomic)
+    }
 
     subscript(id: UUID) -> LibraryApp? { apps.first { $0.id == id } }
     nonisolated func ipa(for id: UUID) -> URL { folder.appendingPathComponent("\(id).ipa") }
@@ -312,7 +317,6 @@ final class Library {
         try? FileManager.default.removeItem(at: previousIcon(for: id))
         update(id) { $0.previous = nil }
     }
-    private var list: URL { folder.appendingPathComponent("library.json") }
 
     /// - Parameter url: A file that's Pinion's own to move, such as a copy from the file picker.
     @discardableResult
@@ -455,6 +459,7 @@ final class Library {
     }
 
     private func save() {
-        try? JSONEncoder().encode(apps).write(to: list, options: .atomic)
+        guard outcomes[0] != .locked else { return }
+        try? JSONEncoder().encode(apps).write(to: SavedLists.library, options: .atomic)
     }
 }

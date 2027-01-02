@@ -46651,6 +46651,110 @@
     }
    }
   },
+  "This version of Pinion can’t read some of what was saved, so it went back to an earlier copy. Your latest changes may be missing.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يستطيع هذا الإصدار من Pinion قراءة بعض ما حُفظ، لذا عاد إلى نسخة أقدم. قد تكون أحدث تغييراتك مفقودة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese Version von Pinion kann einiges Gespeicherte nicht lesen und verwendet deshalb eine frühere Kopie. Deine letzten Änderungen fehlen vielleicht."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta versión de Pinion no puede leer parte de lo guardado, así que ha vuelto a una copia anterior. Puede que falten tus últimos cambios."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette version de Pinion ne peut pas lire une partie de ce qui a été enregistré et a repris une copie antérieure. Vos dernières modifications peuvent manquer."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このバージョンのPinionでは保存された内容の一部を読み取れないため、以前のコピーに戻しました。最近の変更が失われている可能性があります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta versão do Pinion não consegue ler parte do que foi salvo e voltou para uma cópia anterior. Suas últimas mudanças podem estar faltando."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Эта версия Pinion не может прочитать часть сохранённого и вернулась к более ранней копии. Последние изменения могут отсутствовать."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此版本的 Pinion 无法读取部分已保存的内容，因此恢复到了较早的副本。你最近的更改可能会丢失。"
+     }
+    }
+   }
+  },
+  "This version of Pinion can’t read some of what was saved, such as your library or mods. Nothing was deleted. Update Pinion to the version you had, or import a backup.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يستطيع هذا الإصدار من Pinion قراءة بعض ما حُفظ، مثل مكتبتك أو تعديلاتك. لم يُحذف شيء. حدّث Pinion إلى الإصدار الذي كان لديك، أو استورد نسخة احتياطية."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese Version von Pinion kann einiges Gespeicherte nicht lesen, zum Beispiel deine Mediathek oder Mods. Es wurde nichts gelöscht. Aktualisiere Pinion auf die Version, die du hattest, oder importiere ein Backup."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta versión de Pinion no puede leer parte de lo guardado, como tu biblioteca o tus mods. No se ha eliminado nada. Actualiza Pinion a la versión que tenías o importa una copia de seguridad."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette version de Pinion ne peut pas lire une partie de ce qui a été enregistré, comme votre bibliothèque ou vos mods. Rien n’a été supprimé. Mettez Pinion à jour vers la version que vous aviez ou importez une sauvegarde."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このバージョンのPinionでは、ライブラリやModなど、保存された内容の一部を読み取れません。何も削除されていません。以前のバージョンにアップデートするか、バックアップを読み込んでください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta versão do Pinion não consegue ler parte do que foi salvo, como sua biblioteca ou seus mods. Nada foi apagado. Atualize o Pinion para a versão que você tinha ou importe um backup."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Эта версия Pinion не может прочитать часть сохранённого, например библиотеку или моды. Ничего не удалено. Обновите Pinion до прежней версии или импортируйте резервную копию."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此版本的 Pinion 无法读取部分已保存的内容，例如你的资料库或模组。没有删除任何内容。请将 Pinion 更新到你之前的版本，或导入备份。"
+     }
+    }
+   }
+  },
   "This won’t have a provisioning file, so it may not install anywhere else. Turn off Remove Provisioning File under More Options to share it.": {
    "extractionState": "manual",
    "localizations": {

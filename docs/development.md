@@ -49,6 +49,10 @@ There are two branches, and where **Publish** is run from decides who gets the r
 
 New work goes to `beta`, with the next version in `MARKETING_VERSION`. Every run there makes the next beta of it. When it's good, **Actions › Promote** brings `beta` into `stable`, and **Publish** from `stable` releases it to everyone. A fix that can't wait goes to `stable` with a version in between, and then into `beta` as well, where `MARKETING_VERSION` stays the higher one. Both sources are only ever changed on `stable`, so leave them alone on `beta`.
 
+**Going back.** A beta's version is always higher than the stable one's, and a fix for `stable` stays below the beta's, or Pinion wouldn't offer the way back. **Publish** refuses anything else. After a stable version it brings `stable` into `beta`, and raises the version there if it was the same.
+
+**What's saved.** The stable version reads what a beta has saved, so only ever add fields, and make them optional. Never rename one, take one away or change what kind it is. Set new ones in `writeSaved` in `SelfCheck.swift` too: **Check** saves one of everything with this version, and opens that with the stable one. If a list can't be read after all, Pinion keeps the file, and goes back to the copy it made when the version changed (`SavedLists.swift`).
+
 All betas of a version have the same number in the app as the final one, as iOS only takes numbers there. The build number tells them apart, and is the number of the **Publish** run.
 
 Its log also lists text in the app that has no translation, under *pieces of text*. Translations are in `App/Shared/Localizable.xcstrings`. Text with a number of days in it needs its plural forms there too, as languages have between one and six of them.

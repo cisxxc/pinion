@@ -44,6 +44,19 @@ jobs:
           # Small enough to be read from the log.
           for name in iPhone about help settings; do sips -Z 1100 -s format jpeg -s formatOptions 45 shots/$name.png --out shots/$name.jpg > /dev/null; base64 < shots/$name.jpg | fold -w 3000 | sed "s/^/picture $name /"; done
 
+  # Someone with a beta can always go back, so the stable version has to understand what this one saves.
+  switching:
+    if: ${{ !inputs.pictures }}
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: |
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          scripts/check-switching.sh
+
   pictures:
     if: inputs.pictures
     runs-on: xcode-27

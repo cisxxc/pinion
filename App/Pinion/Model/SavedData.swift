@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import PinionBackup
 import PinionSigner
 
 /// What apps had saved before they were removed to make room for others.
@@ -12,11 +13,15 @@ final class SavedDataStore {
 
     private(set) var all: [UUID: Saved] = [:]
     private let folder = URL.applicationSupportDirectory.appendingPathComponent("Saved Data")
-    private var list: URL { folder.appendingPathComponent("saved.json") }
+    /// Whether the list could be read. One that's locked isn't saved over.
+    private(set) var outcome = KeptList.Outcome.fine
 
     init() {
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        all = (try? JSONDecoder().decode([UUID: Saved].self, from: Data(contentsOf: list))) ?? [:]
+        let saved = SavedLists.read([UUID: Saved].self, from: SavedLists.data)
+        (all, outcome) = (saved.value ?? [:], saved.outcome)
+        // Without the list there's no telling what's whole, and it may be all that's left of what an app had.
+        guard outcome == .fine else { return }
         // Whatever was being copied when Pinion last closed isn't whole.
         for name in (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? [] where name != "saved.json" && UUID(uuidString: name).map({ all[$0] == nil }) ?? true {
             try? FileManager.default.removeItem(at: folder.appendingPathComponent(name))
@@ -36,7 +41,10 @@ final class SavedDataStore {
         save()
     }
 
-    private func save() { try? JSONEncoder().encode(all).write(to: list, options: .atomic) }
+    private func save() {
+        guard outcome != .locked else { return }
+        try? JSONEncoder().encode(all).write(to: SavedLists.data, options: .atomic)
+    }
 }
 
 extension AppModel {

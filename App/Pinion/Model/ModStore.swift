@@ -2,6 +2,7 @@ import CryptoKit
 import Foundation
 import MachO
 import Observation
+import PinionBackup
 import PinionSigner
 import PinionSources
 
@@ -44,13 +45,14 @@ final class ModStore {
 
     init() {
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        if let data = try? Data(contentsOf: list), let saved = try? JSONDecoder().decode([SavedMod].self, from: data) {
-            all = saved.filter { FileManager.default.fileExists(atPath: files(for: $0.id).path) }
-        }
+        let saved = SavedLists.read([SavedMod].self, from: SavedLists.mods)
+        outcome = saved.outcome
+        all = (saved.value ?? []).filter { FileManager.default.fileExists(atPath: files(for: $0.id).path) }
     }
 
     subscript(id: UUID) -> SavedMod? { all.first { $0.id == id } }
-    private var list: URL { folder.appendingPathComponent("mods.json") }
+    /// Whether the list could be read. One that's locked isn't saved over.
+    private(set) var outcome = KeptList.Outcome.fine
     private func files(for id: UUID) -> URL { folder.appendingPathComponent(id.uuidString) }
     private func previousFiles(for id: UUID) -> URL { folder.appendingPathComponent("\(id.uuidString)-previous") }
 
@@ -168,7 +170,10 @@ final class ModStore {
         try? FileManager.default.removeItem(at: previousFiles(for: id))
     }
 
-    private func save() { try? JSONEncoder().encode(all).write(to: list, options: .atomic) }
+    private func save() {
+        guard outcome != .locked else { return }
+        try? JSONEncoder().encode(all).write(to: SavedLists.mods, options: .atomic)
+    }
 
     private static func isSame(_ one: Mod.Contents, _ two: Mod.Contents) -> Bool {
         if one.packageID != nil || two.packageID != nil { return one.packageID == two.packageID }
