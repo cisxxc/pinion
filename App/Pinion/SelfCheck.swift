@@ -5,6 +5,7 @@ import PinionInstall
 import PinionSigner
 import PinionSources
 import UniformTypeIdentifiers
+import UserNotifications
 
 /// Signs and serves an app without asking iOS to install it, which is as far as a simulator can go.
 /// scripts/check-app.sh runs this, and puts the files it needs in the app's Documents folder.
@@ -169,9 +170,14 @@ enum SelfCheck {
             try expect(update.version.version == "2.0", "the wrong update")
             // Pinion does the same check when it opens, and counts what it finds as seen.
             UserDefaults.standard.removeObject(forKey: UpdateAlerts.knownKey)
+            // A new simulator doesn't allow any, and nobody is there to tap Allow. These don't ask.
+            _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .provisional])
+            let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+            let isAllowed = status == .authorized || status == .provisional
+            if !isAllowed { print("self-check notifications: not allowed here, so not checked") }
             let first = await model.alerts.tell(model.updates, isSeen: false)
             let second = await model.alerts.tell(model.updates, isSeen: false)
-            try expect(first && !second, "told \(first), then \(second)")
+            try expect(first == isAllowed && !second, "told \(first), then \(second), with notifications at \(status.rawValue)")
 
             model.sheet = nil
             model.update(update)

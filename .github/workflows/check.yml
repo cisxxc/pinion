@@ -21,8 +21,10 @@ on:
 permissions:
   contents: read
 
+# One after the other: GitHub has few Macs, and gives up on a job that waits for one longer than 15 minutes.
 jobs:
   check:
+    needs: using
     if: ${{ !inputs.pictures }}
     runs-on: xcode-27
     timeout-minutes: 20
@@ -67,6 +69,7 @@ jobs:
 
   # Someone with a beta can always go back, so the stable version has to understand what this one saves.
   switching:
+    needs: check
     if: ${{ !inputs.pictures }}
     runs-on: xcode-27
     timeout-minutes: 30

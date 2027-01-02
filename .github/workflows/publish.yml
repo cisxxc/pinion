@@ -64,6 +64,7 @@ jobs:
 
   # A stable version has been through this as a beta. An urgent fix can't wait for it.
   check:
+    needs: [test, build]
     if: github.ref_name == 'beta'
     uses: ./.github/workflows/check.yml
     with:
