@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import PinionBackup
 import PinionSigner
 import PinionSources
 import UIKit
@@ -101,6 +102,7 @@ final class AppModel {
     }
     var newCertificate = NewCertificate()
     var problem: String?
+    @ObservationIgnored private var hasToldUnreadable = false
 
     var needsSetup: Bool { certificates.all.isEmpty || !localCertificate.isTrusted && !usesLink(certificates.preferred) }
 
@@ -303,12 +305,22 @@ final class AppModel {
             // An account gets the right one when it's needed, so the ones that are here don't say much.
             app.details, with: certificate.flatMap { accounts.owns($0) ? nil : $0.profile(for: bundleID) }, options: options, expires: certificate?.expires(for: bundleID),
             osVersion: UIDevice.current.systemVersion, isPad: UIDevice.current.userInterfaceIdiom == .pad
-        ).filter { $0.kind != .otherBundleID || !fixes }
+        ).filter { $0.kind != .otherBundleID || !fixes } + loginChecks(app, options: options)
+    }
+
+    private func loginChecks(_ app: LibraryApp, options: SigningOptions) -> [SigningCheck] {
+        let (shared, kept) = library.sharers(of: app)
+        var result: [SigningCheck] = []
+        if !kept.isEmpty { result.append(.init(kind: .otherLogins, message: String(localized: "This app asks for the saved logins of \(kept.formatted(.list(type: .and))). Pinion doesn’t allow that. Only go on if you trust where it’s from."))) }
+        if !shared.isEmpty, options.sharesLogins != true { result.append(.init(kind: .sharedLogins, message: String(localized: "This app asks for logins that it would share with \(shared.formatted(.list(type: .and))). It doesn’t get them unless you turn on Shared Logins under More Options."))) }
+        return result
     }
 
     /// Everything that signing an app takes, or why it can't be signed.
     typealias Ready = (app: LibraryApp, options: SigningOptions, certificate: SavedCertificate, icon: CustomIcon?, mods: [Mod])
     func prepare(_ id: UUID) async throws -> Ready {
+        // Or it wouldn't be known what to keep it away from.
+        await library.readGroups()
         guard let app = library[id] else { throw SigningError(String(localized: "The app was removed from the library.")) }
         guard var certificate = certificates[app.certificateID] ?? certificates.preferred else { throw SigningError(String(localized: "Add a certificate in Settings first.")) }
         if let problem = checks(app, options: app.options, with: certificate).first(where: \.stopsSigning) { throw SigningError(translated(problem.message)) }
@@ -374,6 +386,8 @@ final class AppModel {
     /// Also back to an older one, after trying betas.
     func updateOwn() {
         guard let listing = own.listing, let version = own.version ?? own.older, ownDownload?.isActive != true else { return }
+        // An older one may not understand all of it.
+        if own.version == nil { SavedLists.take() }
         download(listing, version, from: OwnUpdate.address.url, replacing: ownApp?.id)
     }
 
@@ -448,6 +462,18 @@ final class AppModel {
         sheet = .signing(app, installs: !app.needsLook && !isOtherPinion(app, with: certificates[app.certificateID] ?? certificates.preferred) && (app.lastInstall != nil || app.id == ownApp?.id))
     }
 
+    /// Says so once if what was saved couldn't be read, which can happen after going back to an older version.
+    private func tellUnreadable() {
+        guard !hasToldUnreadable else { return }
+        hasToldUnreadable = true
+        let outcomes = library.outcomes + [mods.outcome, saved.outcome]
+        if outcomes.contains(.broken(isRecovered: false)) {
+            problem = String(localized: "This version of Pinion can’t read some of what was saved, such as your library or mods. Nothing was deleted. Update Pinion to the version you had, or import a backup.")
+        } else if outcomes.contains(.broken(isRecovered: true)) {
+            problem = String(localized: "This version of Pinion can’t read some of what was saved, so it went back to an earlier copy. Your latest changes may be missing.")
+        }
+    }
+
     func becameActive() async {
         takeShared()
         Keychain.gather()
@@ -456,6 +482,7 @@ final class AppModel {
         link.load()
         localCertificate.check()
         tellInterrupted()
+        tellUnreadable()
         // In time for the VPN, if it's turned on together with Pinion. It doesn't matter here if it isn't.
         if needsLink, !installer.isBusy {
             Task {

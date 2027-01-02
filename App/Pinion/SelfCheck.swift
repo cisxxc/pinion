@@ -1,5 +1,6 @@
 #if DEBUG
 import Foundation
+import PinionBackup
 import PinionInstall
 import PinionSigner
 import PinionSources
@@ -30,6 +31,8 @@ enum SelfCheck {
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("--self-check") { await run() }
         if arguments.contains("--sources-check") { await checkSources(model) }
+        if arguments.contains("--saved-write") { await writeSaved(model) }
+        if arguments.contains("--saved-read") { finish(saved(model)) }
         if arguments.contains("--demo") { await showDemo(model, arguments.last ?? "") }
     }
 
@@ -202,7 +205,7 @@ enum SelfCheck {
                 try expect(model.library.apps.isEmpty && model.certificates.all.isEmpty, "not empty")
                 try expect((try? await AppModel.openBackup(file, password: "wrong horse")) == nil, "opened with the wrong password")
                 let opened = try await AppModel.openBackup(file, password: "correct horse")
-                let failed = await model.restore(opened, BackupParts(files: true))
+                let failed = await model.restore(opened, BackupParts(files: true, follows: true))
                 try expect(failed.isEmpty, "restoring: \(failed)")
                 await model.sources.refresh()
                 if !withFiles {
@@ -238,6 +241,52 @@ enum SelfCheck {
             finish("SOURCES PASSED")
         } catch {
             finish("SOURCES FAILED: \(error.localizedDescription)")
+        }
+    }
+
+    // MARK: Going from one version to another
+
+    /// What scripts/check-switching.sh compares.
+    @MainActor
+    private static func saved(_ model: AppModel) -> String {
+        let isFine = (model.library.outcomes + [model.mods.outcome]).allSatisfy { $0 == .fine }
+        let apps = model.library.apps.map { "\($0.options.name ?? "?") from \($0.following?.name ?? "?") with \($0.mods?.count ?? 0)" }
+        return "SAVED \(isFine ? "fine" : "BROKEN") apps: \(apps) mods: \(model.mods.all.map(\.name)) waiting: \(model.library.waiting.count)"
+    }
+
+    /// Saves one of everything. Whatever a version adds to these has to be set here as well, or nothing shows that older ones can do without it.
+    @MainActor
+    private static func writeSaved(_ model: AppModel) async {
+        do {
+            let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            model.library.apps.forEach { model.library.remove($0.id) }
+            model.mods.all.forEach { model.mods.remove($0.id) }
+            model.library.waiting.forEach(model.library.forget)
+
+            let place = folder.appendingPathComponent("mod")
+            try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
+            try Data("x".utf8).write(to: place.appendingPathComponent("A.dylib"))
+            let mod = SavedMod(id: UUID(), contents: .init(name: "Mod", items: [.init(name: "A.dylib", kind: .library)]), fileName: "A.dylib", fingerprint: "1", added: .now, updatesItself: false)
+            let modID = try model.mods.restore(mod, from: place)
+
+            let json = #"{"name":"A","bundleID":"com.example.saved","version":"1.0","families":[1],"platforms":[],"isEncrypted":false,"extensionCount":0,"permissions":[],"keychainGroups":["com.example.shared"]}"#
+            let app = LibraryApp(id: UUID(), details: try JSONDecoder().decode(AppDetails.self, from: Data(json.utf8)), size: 1, added: .now)
+            try Data("x".utf8).write(to: folder.appendingPathComponent("\(app.id).ipa"))
+            try model.library.restore(app, from: folder)
+            model.library.update(app.id) {
+                $0.options.name = "Kept"
+                ($0.options.sharesLogins, $0.options.ppqSuffix, $0.options.usesGlass, $0.options.leavesOut) = (true, "abc", false, ["A.framework"])
+                $0.following = Following(file: URL(filePath: "/a"), name: "Source")
+                ($0.mods, $0.isMuted, $0.isPinned, $0.group, $0.isPinion) = ([modID], true, true, "Group", false)
+                $0.previous = .init(details: app.details, size: 1, following: nil, isPinion: false)
+            }
+            guard var recipe = model.library[app.id]?.recipe else { throw SourceError("the app wasn't kept") }
+            (recipe.id, recipe.bundleID) = (UUID(), "com.example.waiting")
+            model.library.use(recipe)
+            finish(saved(model))
+        } catch {
+            finish("SAVED FAILED: \(error.localizedDescription)")
         }
     }
 

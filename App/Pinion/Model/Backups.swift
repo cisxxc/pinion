@@ -74,6 +74,18 @@ struct BackupParts: Equatable, Sendable {
     var certificates = true
     var mods = true
     var files = false
+    /// Where apps get their updates from. Whoever runs that place decides what they become, so it's only changed if someone says so.
+    var follows = false
+}
+
+/// An app that would get its updates from somewhere else after an import.
+struct SourceChange: Identifiable {
+    var id: UUID
+    var name: String
+    var from: URL?
+    var to: URL
+    /// It's in the library already, and isn't only waited for.
+    var isHere: Bool
 }
 
 /// A file that's been opened, but not used yet.
@@ -192,6 +204,19 @@ extension AppModel {
         }.value
     }
 
+    /// The apps that a file wants to get updates from somewhere else, or from somewhere at all.
+    func sourceChanges(in backup: Backup) -> [SourceChange] {
+        (backup.apps ?? []).compactMap { recipe in
+            guard let new = recipe.following, !OwnUpdate.isOwn(new.source) else { return nil }
+            let app = library.app(for: recipe)
+            guard app?.isPinion != true, app?.following.map({ $0.isSameListing(as: new) }) != true else { return nil }
+            return SourceChange(id: recipe.id, name: app?.name ?? recipe.name, from: app?.following?.source, to: new.source, isHere: app != nil)
+        }
+    }
+
+    /// The addresses in a file that aren't here yet.
+    func newSources(in backup: Backup) -> [URL] { (backup.sources ?? []).compactMap { SourceAddress($0)?.url }.filter { sources[$0] == nil } }
+
     /// Adds what's in a backup to what's here. Nothing that's here is removed.
     /// - Returns: What couldn't be restored.
     func restore(_ opened: OpenedBackup, _ parts: BackupParts) async -> [String] {
@@ -239,7 +264,12 @@ extension AppModel {
         if parts.apps {
             for var recipe in backup.apps ?? [] {
                 recipe.mods = recipe.mods?.compactMap { modIDs[$0] ?? (mods[$0] == nil ? nil : $0) }
-                if parts.files, let folder = opened.folder, let app = backup.library?.first(where: { $0.id == recipe.id }), library[recipe.id] == nil {
+                if let old = library.app(for: recipe)?.following, recipe.following?.isSameListing(as: old) == true {
+                    // It knows best which version it is.
+                    recipe.following = nil
+                } else if !parts.follows { recipe.following = nil }
+                if parts.files, let folder = opened.folder, var app = backup.library?.first(where: { $0.id == recipe.id }), library[recipe.id] == nil {
+                    if !parts.follows { app.following = nil }
                     do { try library.restore(app, from: folder.appendingPathComponent("apps")) } catch { problems.append("\(recipe.name): \(error.said)") }
                 }
                 library.use(recipe)

@@ -89,7 +89,10 @@ struct SigningSheet: View {
             }
             .safeAreaInset(edge: .bottom) { action.padding(.horizontal, 20).padding(.bottom, 8) }
         }
-        .task { await model.library.readTraits(app.id) }
+        .task {
+            await model.library.readTraits(app.id)
+            await model.library.readGroups()
+        }
         .task { if installs, canInstall, step == nil { install() } }
         // Kept as they're changed, so that closing this can't undo what was changed elsewhere.
         .onChange(of: options) { model.library.update(app.id) { $0.options = options } }
@@ -318,7 +321,7 @@ struct SigningSheet: View {
             }
             let extra = extraOptions
             if !extra.isEmpty {
-                NavigationLink { MoreOptionsView(app: current.details, available: extra, options: $options) } label: {
+                NavigationLink { MoreOptionsView(app: current.details, available: extra, sharers: model.library.sharers(of: current).shared, options: $options) } label: {
                     let count = extra.count(where: options.isChanged)
                     LabeledContent("More Options") { if count > 0 { Text("\(count) changed") } }
                 }

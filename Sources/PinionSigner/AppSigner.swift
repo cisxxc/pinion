@@ -43,6 +43,8 @@ public struct SigningOptions: Sendable, Codable, Equatable {
     public var modsExtensions: Bool?
     /// Libraries and extensions to leave out, by where they are in the app.
     public var leavesOut: [String]?
+    /// Lets it into keychain groups that other apps use as well. Someone has to choose this for each app, so it's never in a preset.
+    public var sharesLogins: Bool?
 
     public static func newSuffix() -> String {
         let letters = "abcdefghijklmnopqrstuvwxyz"
@@ -91,9 +93,11 @@ public struct AppSigner: Sendable {
     public let others: [ProvisioningProfile]
     /// The bundle ID of the app that's doing this. Nothing else is signed as that, or gets into its keychain, where the certificates are.
     public let own: String?
+    /// Keychain groups of other apps, which aren't given to this one. In small letters and without a team.
+    public let apart: Set<String>
 
     /// Throws if these couldn't produce an app that opens.
-    public init(identity: any SigningIdentity, profile: ProvisioningProfile, others: [ProvisioningProfile] = [], keeping own: String? = nil, now: Date = Date()) throws {
+    public init(identity: any SigningIdentity, profile: ProvisioningProfile, others: [ProvisioningProfile] = [], keeping own: String? = nil, apart: Set<String> = [], now: Date = Date()) throws {
         guard profile.certificates.contains(identity.certificate.der) else {
             throw SigningError("This provisioning profile is for a different certificate.")
         }
@@ -102,6 +106,7 @@ public struct AppSigner: Sendable {
         self.identity = identity
         self.profile = profile
         self.own = own
+        self.apart = apart
         self.others = others.filter { $0.certificates.contains(identity.certificate.der) && $0.expires > now }
     }
 
@@ -452,7 +457,7 @@ private struct Signing {
         signature.resources = resources
         if ["app", "appex"].contains(bundle.pathExtension) {
             try AppSigner.check(identifier, keeping: signer.own)
-            signature.entitlements = signer.profile(for: identifier).entitlements(for: identifier, requested: requested, host: isApp ? nil : host, keeping: signer.own)
+            signature.entitlements = signer.profile(for: identifier).entitlements(for: identifier, requested: requested, host: isApp ? nil : host, keeping: signer.own, apart: signer.apart)
         }
         try signature.sign(executable)
         // Some IPAs are packed without it, and iOS won't open an app that isn't executable.

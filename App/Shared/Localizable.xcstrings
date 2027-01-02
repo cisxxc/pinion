@@ -9647,6 +9647,58 @@
     }
    }
   },
+  "Change Where Apps Get Updates": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تغيير مصدر تحديثات التطبيقات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Update-Quellen der Apps ändern"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cambiar de dónde se actualizan las apps"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Changer l’origine des mises à jour"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appのアップデート元を変更"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mudar de onde os apps são atualizados"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Изменить источник обновлений"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "更改 App 的更新来源"
+     }
+    }
+   }
+  },
   "Changed versions of well-known apps, by independent developers. They can break the original app’s terms, so think about which account you sign in with.": {
    "extractionState": "manual",
    "localizations": {
@@ -19664,6 +19716,58 @@
     }
    }
   },
+  "In this file: %@": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "في هذا الملف: %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In dieser Datei: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En este archivo: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dans ce fichier : %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このファイル: %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neste arquivo: %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В этом файле: %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此文件中：%@"
+     }
+    }
+   }
+  },
   "Include": {
    "extractionState": "manual",
    "localizations": {
@@ -22681,6 +22785,58 @@
      "stringUnit": {
       "state": "translated",
       "value": "让 App 以屏幕支持的最高流畅度绘制。主要用于游戏，更耗电。"
+     }
+    }
+   }
+  },
+  "Lets this app read and change logins that it shares with %@. Only for apps from the same developer that you trust.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يتيح لهذا التطبيق قراءة وتغيير بيانات تسجيل الدخول التي يشاركها مع %@. للتطبيقات التي تثق بها من المطوّر نفسه فقط."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lässt diese App Anmeldedaten lesen und ändern, die sie mit %@ teilt. Nur für Apps desselben Entwicklers, denen du vertraust."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Permite que esta app lea y cambie los inicios de sesión que comparte con %@. Solo para apps del mismo desarrollador en las que confíes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Permet à cette app de lire et de modifier les identifiants qu’elle partage avec %@. Uniquement pour des apps du même développeur en qui vous avez confiance."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このAppが%@と共有するログイン情報を読み取り、変更できるようにします。信頼できる同じデベロッパのAppにのみ使ってください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Permite que este app leia e altere os logins que compartilha com %@. Só para apps do mesmo desenvolvedor em que você confia."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Позволяет приложению читать и менять данные для входа, общие с %@. Только для приложений одного разработчика, которым вы доверяете."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "允许此 App 读取和更改与 %@ 共享的登录信息。仅适用于你信任的同一开发者的 App。"
      }
     }
    }
@@ -25918,6 +26074,58 @@
     }
    }
   },
+  "New Sources": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مصادر جديدة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neue Quellen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fuentes nuevas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nouvelles sources"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新しいソース"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Novas fontes"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Новые источники"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "新软件源"
+     }
+    }
+   }
+  },
   "New apps are signed with the one that’s ticked.": {
    "extractionState": "manual",
    "localizations": {
@@ -26709,6 +26917,58 @@
      "stringUnit": {
       "state": "translated",
       "value": "没有可续期的 App。"
+     }
+    }
+   }
+  },
+  "None of your other apps use the same ones right now.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يستخدمها أي من تطبيقاتك الأخرى حاليًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Im Moment benutzt keine deiner anderen Apps dieselben."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ahora mismo ninguna de tus otras apps usa los mismos."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aucune de vos autres apps n’utilise les mêmes pour le moment."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "現在、同じものを使っているほかのAppはありません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nenhum dos seus outros apps usa os mesmos no momento."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сейчас другие ваши приложения их не используют."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的其他 App 目前都没有使用相同的登录信息。"
      }
     }
    }
@@ -27557,6 +27817,58 @@
      "stringUnit": {
       "state": "translated",
       "value": "通知我"
+     }
+    }
+   }
+  },
+  "Now: %@": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الآن: %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jetzt: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ahora: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Actuellement : %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "現在: %@"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Agora: %@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сейчас: %@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "当前：%@"
      }
     }
    }
@@ -36037,6 +36349,58 @@
      "stringUnit": {
       "state": "translated",
       "value": "共享 App 群组"
+     }
+    }
+   }
+  },
+  "Shared Logins": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تسجيلات الدخول المشتركة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Geteilte Anmeldedaten"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inicios de sesión compartidos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Identifiants partagés"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "共有ログイン情報"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Logins compartilhados"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Общие данные для входа"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "共享登录信息"
      }
     }
    }
@@ -44593,6 +44957,110 @@
     }
    }
   },
+  "This app asks for logins that it would share with %@. It doesn’t get them unless you turn on Shared Logins under More Options.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يطلب هذا التطبيق بيانات تسجيل دخول يشاركها مع %@. لن يحصل عليها إلا إذا شغّلت «تسجيلات الدخول المشتركة» ضمن خيارات أخرى."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese App fragt nach Anmeldedaten, die sie mit %@ teilen würde. Sie bekommt sie nur, wenn du unter „Weitere Optionen“ die Option „Geteilte Anmeldedaten“ einschaltest."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta app pide inicios de sesión que compartiría con %@. No los obtiene a menos que actives Inicios de sesión compartidos en Más opciones."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette app demande des identifiants qu’elle partagerait avec %@. Elle ne les obtient que si vous activez Identifiants partagés dans Plus d’options."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このAppは%@と共有するログイン情報を要求しています。「その他のオプション」で「共有ログイン情報」をオンにしない限り、取得できません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este app pede logins que compartilharia com %@. Ele só os recebe se você ativar Logins compartilhados em Mais opções."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Это приложение запрашивает данные для входа, общие с %@. Оно получит их, только если включить «Общие данные для входа» в разделе «Ещё параметры»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此 App 请求与 %@ 共享的登录信息。除非你在“更多选项”中打开“共享登录信息”，否则它无法获得。"
+     }
+    }
+   }
+  },
+  "This app asks for the saved logins of %@. Pinion doesn’t allow that. Only go on if you trust where it’s from.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يطلب هذا التطبيق بيانات تسجيل الدخول المحفوظة في %@. لا يسمح Pinion بذلك. تابع فقط إذا كنت تثق بمصدره."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese App fragt nach den gespeicherten Anmeldedaten von %@. Pinion erlaubt das nicht. Mach nur weiter, wenn du ihrer Herkunft vertraust."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta app pide los inicios de sesión guardados de %@. Pinion no lo permite. Sigue solo si confías en su procedencia."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette app demande les identifiants enregistrés de %@. Pinion ne le permet pas. Ne continuez que si vous faites confiance à sa provenance."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このAppは%@の保存済みログイン情報を要求しています。Pinionはこれを許可しません。入手元を信頼できる場合のみ続けてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este app pede os logins salvos de %@. O Pinion não permite isso. Só continue se confiar na origem dele."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Это приложение запрашивает сохранённые данные для входа: %@. Pinion этого не разрешает. Продолжайте, только если доверяете источнику."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此 App 请求访问 %@ 保存的登录信息。Pinion 不允许这样做。仅在信任其来源时继续。"
+     }
+    }
+   }
+  },
   "This app is only made for iPad. You can try it anyway under More Options.": {
    "extractionState": "manual",
    "localizations": {
@@ -46179,6 +46647,110 @@
      "stringUnit": {
       "state": "translated",
       "value": "此软件源没有列出 App。"
+     }
+    }
+   }
+  },
+  "This version of Pinion can’t read some of what was saved, so it went back to an earlier copy. Your latest changes may be missing.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يستطيع هذا الإصدار من Pinion قراءة بعض ما حُفظ، لذا عاد إلى نسخة أقدم. قد تكون أحدث تغييراتك مفقودة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese Version von Pinion kann einiges Gespeicherte nicht lesen und verwendet deshalb eine frühere Kopie. Deine letzten Änderungen fehlen vielleicht."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta versión de Pinion no puede leer parte de lo guardado, así que ha vuelto a una copia anterior. Puede que falten tus últimos cambios."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette version de Pinion ne peut pas lire une partie de ce qui a été enregistré et a repris une copie antérieure. Vos dernières modifications peuvent manquer."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このバージョンのPinionでは保存された内容の一部を読み取れないため、以前のコピーに戻しました。最近の変更が失われている可能性があります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta versão do Pinion não consegue ler parte do que foi salvo e voltou para uma cópia anterior. Suas últimas mudanças podem estar faltando."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Эта версия Pinion не может прочитать часть сохранённого и вернулась к более ранней копии. Последние изменения могут отсутствовать."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此版本的 Pinion 无法读取部分已保存的内容，因此恢复到了较早的副本。你最近的更改可能会丢失。"
+     }
+    }
+   }
+  },
+  "This version of Pinion can’t read some of what was saved, such as your library or mods. Nothing was deleted. Update Pinion to the version you had, or import a backup.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يستطيع هذا الإصدار من Pinion قراءة بعض ما حُفظ، مثل مكتبتك أو تعديلاتك. لم يُحذف شيء. حدّث Pinion إلى الإصدار الذي كان لديك، أو استورد نسخة احتياطية."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese Version von Pinion kann einiges Gespeicherte nicht lesen, zum Beispiel deine Mediathek oder Mods. Es wurde nichts gelöscht. Aktualisiere Pinion auf die Version, die du hattest, oder importiere ein Backup."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta versión de Pinion no puede leer parte de lo guardado, como tu biblioteca o tus mods. No se ha eliminado nada. Actualiza Pinion a la versión que tenías o importa una copia de seguridad."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette version de Pinion ne peut pas lire une partie de ce qui a été enregistré, comme votre bibliothèque ou vos mods. Rien n’a été supprimé. Mettez Pinion à jour vers la version que vous aviez ou importez une sauvegarde."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このバージョンのPinionでは、ライブラリやModなど、保存された内容の一部を読み取れません。何も削除されていません。以前のバージョンにアップデートするか、バックアップを読み込んでください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta versão do Pinion não consegue ler parte do que foi salvo, como sua biblioteca ou seus mods. Nada foi apagado. Atualize o Pinion para a versão que você tinha ou importe um backup."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Эта версия Pinion не может прочитать часть сохранённого, например библиотеку или моды. Ничего не удалено. Обновите Pinion до прежней версии или импортируйте резервную копию."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此版本的 Pinion 无法读取部分已保存的内容，例如你的资料库或模组。没有删除任何内容。请将 Pinion 更新到你之前的版本，或导入备份。"
      }
     }
    }
@@ -50843,6 +51415,58 @@
      "stringUnit": {
       "state": "translated",
       "value": "询问 VPN 时，选择 **Pinion**。"
+     }
+    }
+   }
+  },
+  "Whoever runs a source decides what these apps become. Only turn this on if you trust every address here.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "من يدير المصدر يقرر ما ستصبح عليه هذه التطبيقات. شغّل هذا فقط إذا كنت تثق بكل عنوان هنا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wer eine Quelle betreibt, entscheidet, was aus diesen Apps wird. Schalte das nur ein, wenn du jeder Adresse hier vertraust."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quien gestiona una fuente decide en qué se convierten estas apps. Actívalo solo si confías en todas las direcciones."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La personne qui gère une source décide de ce que deviennent ces apps. N’activez ceci que si vous faites confiance à chaque adresse."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ソースの運営者が、これらのAppの中身を決めます。ここにあるすべてのアドレスを信頼できる場合のみオンにしてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quem mantém uma fonte decide no que esses apps se transformam. Só ative se confiar em todos os endereços."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Владелец источника решает, чем станут эти приложения. Включайте, только если доверяете всем адресам."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "软件源的运营者决定这些 App 会变成什么。仅在信任此处所有地址时打开。"
      }
     }
    }

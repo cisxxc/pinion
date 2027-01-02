@@ -34,7 +34,7 @@ KEEP=/tmp/pinion scripts/check-signature.sh   # signs an app and has Apple's cod
 scripts/check-app.sh /tmp/pinion              # runs the app in a simulator: mods, updates, and a full backup and restore
 ```
 
-GitHub only runs the first of these, and only publishes if it passes. Run the other two on your Mac before a release. **Actions › Check** builds the app and opens it in a simulator, without releasing anything.
+GitHub runs the first of these for every push, and only publishes if it passes. Run the other two on your Mac before a release. **Actions › Check** builds the app and opens it in a simulator, without releasing anything.
 
 ## Releasing
 
@@ -48,6 +48,12 @@ There are two branches, and where **Publish** is run from decides who gets the r
 | `stable` | A stable version | `source.json` and `beta.json` |
 
 New work goes to `beta`, with the next version in `MARKETING_VERSION`. Every run there makes the next beta of it. When it's good, **Actions › Promote** brings `beta` into `stable`, and **Publish** from `stable` releases it to everyone. A fix that can't wait goes to `stable` with a version in between, and then into `beta` as well, where `MARKETING_VERSION` stays the higher one. Both sources are only ever changed on `stable`, so leave them alone on `beta`.
+
+**Going back.** A beta's version is always higher than the stable one's, and a fix for `stable` stays below the beta's, or Pinion wouldn't offer the way back. **Publish** refuses anything else. After a stable version it brings `stable` into `beta`, and raises the version there if it was the same.
+
+**What's saved.** The stable version reads what a beta has saved, so only ever add fields, and make them optional. Never rename one, take one away or change what kind it is. Set new ones in `writeSaved` in `SelfCheck.swift` too: **Check** saves one of everything with this version, and opens that with the stable one. If a list can't be read after all, Pinion keeps the file, and goes back to the copy it made when the version changed (`SavedLists.swift`).
+
+**A bad version.** Run **Actions › Withdraw** from `stable` with its tag, such as `v0.22.0`. It's taken off both sources, so nobody else is offered it, but whoever has it keeps it. Then publish a fix with a higher version.
 
 All betas of a version have the same number in the app as the final one, as iOS only takes numbers there. The build number tells them apart, and is the number of the **Publish** run.
 

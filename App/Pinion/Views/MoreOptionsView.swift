@@ -5,6 +5,8 @@ import SwiftUI
 struct MoreOptionsView: View {
     let app: AppDetails
     let available: [ExtraOption]
+    /// The apps that it would share logins with.
+    let sharers: [String]
     @Binding var options: SigningOptions
     @State private var presets = SigningDefaults.presets
     @State private var isNaming = false
@@ -31,6 +33,13 @@ struct MoreOptionsView: View {
                 }
             } footer: {
                 Text("Shows another version than the app’s own. A high one can stop the App Store from offering to replace it.")
+            }
+            if !sharers.isEmpty || options.sharesLogins == true {
+                Section { toggle("Shared Logins", \.sharesLogins) } footer: {
+                    if sharers.isEmpty { Text("None of your other apps use the same ones right now.") } else {
+                        Text("Lets this app read and change logins that it shares with \(sharers.formatted(.list(type: .and))). Only for apps from the same developer that you trust.")
+                    }
+                }
             }
             ForEach(available) { option in
                 Section { control(option) } footer: { Text(about(option)) }

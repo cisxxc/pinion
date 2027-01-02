@@ -1,0 +1,23 @@
+name: Tests
+
+# Every change to either branch, so that a mistake is found right away and not when it's published.
+on:
+  push:
+    branches: [beta, stable]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get install -qqy zlib1g-dev libbz2-dev > /dev/null
+      - run: swift test

@@ -88,14 +88,14 @@ extension SigningOptions {
     /// Without what only makes sense for one app.
     public var shareable: SigningOptions {
         var result = self
-        (result.bundleID, result.name, result.ppqSuffix, result.version, result.leavesOut) = (nil, nil, nil, nil, nil)
+        (result.bundleID, result.name, result.ppqSuffix, result.version, result.leavesOut, result.sharesLogins) = (nil, nil, nil, nil, nil, nil)
         return result
     }
 
     /// These options with a preset's in place of all the ones that a preset can have.
     public func using(_ preset: SigningPreset, _ available: [ExtraOption], hasExtensions: Bool) -> SigningOptions {
         var own = SigningOptions(bundleID: bundleID, name: name)
-        (own.ppqSuffix, own.version, own.leavesOut) = (ppqSuffix, version, leavesOut)
+        (own.ppqSuffix, own.version, own.leavesOut, own.sharesLogins) = (ppqSuffix, version, leavesOut, sharesLogins)
         return own.applying(preset.options, available, hasExtensions: hasExtensions)
     }
 

@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import PinionBackup
 import PinionSigner
 import PinionSources
 import UIKit
@@ -84,10 +85,12 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     }
 
     mutating func use(_ recipe: Recipe) {
+        // That's for whoever has the app to say, and not for a file.
+        let sharesLogins = options.sharesLogins
         options = recipe.options
+        options.sharesLogins = sharesLogins
         certificateID = recipe.certificateID
-        if isPinion != true { following = recipe.following ?? following }
-        skipped = recipe.skipped
+        if isPinion != true, let new = recipe.following { (following, skipped) = (new, recipe.skipped) }
         isMuted = recipe.isMuted
         // Whatever goes into Pinion can read all that it keeps.
         if isPinion != true { mods = recipe.mods }
@@ -109,6 +112,8 @@ final class Library {
     /// How apps that aren't here yet are to be set up, from a backup.
     private(set) var waiting: [Recipe] = []
     private let folder: URL
+    /// Whether the lists could be read. One that's locked isn't saved over.
+    private(set) var outcomes: [KeptList.Outcome] = []
 
     init() {
         folder = URL.applicationSupportDirectory.appendingPathComponent("Library")
@@ -118,15 +123,15 @@ final class Library {
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         try? url.setResourceValues(values)
-        if let data = try? Data(contentsOf: list), let saved = try? JSONDecoder().decode([LibraryApp].self, from: data) {
-            apps = saved.filter { FileManager.default.fileExists(atPath: ipa(for: $0.id).path) }
-        }
-        waiting = (try? JSONDecoder().decode([Recipe].self, from: Data(contentsOf: folder.appendingPathComponent("waiting.json")))) ?? []
+        let saved = SavedLists.read([LibraryApp].self, from: SavedLists.library), recipes = SavedLists.read([Recipe].self, from: SavedLists.waiting)
+        apps = (saved.value ?? []).filter { FileManager.default.fileExists(atPath: ipa(for: $0.id).path) }
+        waiting = recipes.value ?? []
+        outcomes = [saved.outcome, recipes.outcome]
     }
 
     /// Sets up an app the way a backup says, now or once it's added.
     func use(_ recipe: Recipe) {
-        if let app = self[recipe.id] ?? (recipe.copyOf == nil ? original(recipe.bundleID) : nil) {
+        if let app = app(for: recipe) {
             update(app.id) { $0.use(recipe) }
             if let icon = recipe.icon { try? setIcon(icon, for: app.id) }
             makeWaitingCopies(of: app.id, was: recipe.id)
@@ -138,6 +143,9 @@ final class Library {
             saveWaiting()
         }
     }
+
+    /// The one that's here already and would be set up by it.
+    func app(for recipe: Recipe) -> LibraryApp? { self[recipe.id] ?? (recipe.copyOf == nil ? original(recipe.bundleID) : nil) }
 
     /// The first app with this identifier that isn't a copy.
     private func original(_ bundleID: String) -> LibraryApp? { apps.first { $0.details.bundleID == bundleID && !isCopy($0) } }
@@ -194,11 +202,46 @@ final class Library {
 
     /// Fills in what earlier versions of Pinion didn't read from an app.
     func readTraits(_ id: UUID) async {
-        guard let app = self[id], app.details.traits == nil || app.details.contents == nil else { return }
+        guard let app = self[id], app.details.traits == nil || app.details.contents == nil || app.details.keychainGroups == nil else { return }
         let file = ipa(for: id)
         let details = await Task.detached(priority: .userInitiated) { try? AppDetails.read(from: file).details }.value
         guard let details, self[id]?.details.version == app.details.version else { return }
-        update(id) { ($0.details.traits, $0.details.contents) = (details.traits, details.contents) }
+        update(id) { ($0.details.traits, $0.details.contents, $0.details.keychainGroups) = (details.traits, details.contents, details.keychainGroups) }
+    }
+
+    // MARK: Logins
+
+    /// Reads which keychain groups each app asks for, where that isn't known yet.
+    func readGroups() async {
+        for app in apps where app.details.keychainGroups == nil { await readTraits(app.id) }
+    }
+
+    /// Other apps, without other versions and copies of the same one: those are meant to be alike.
+    private func others(than app: LibraryApp) -> [LibraryApp] { apps.filter { $0.id != app.id && $0.details.bundleID.lowercased() != app.details.bundleID.lowercased() } }
+
+    /// What other apps are known by. Each keeps its logins under that, and nothing else has any business there.
+    private func ownGroups(of app: LibraryApp) -> Set<String> {
+        Set([app.details.bundleID, app.options.bundleID(for: app.details.bundleID), app.lastInstall?.bundleID].compactMap { $0?.lowercased() })
+    }
+
+    /// The keychain groups that an app doesn't get.
+    func groups(apartFrom app: LibraryApp) -> Set<String> {
+        // Its own source says what Pinion gets.
+        guard app.isPinion != true else { return [] }
+        let others = others(than: app)
+        var result = others.reduce(into: Set<String>()) { $0.formUnion(ownGroups(of: $1)) }
+        if app.options.sharesLogins != true { for other in others { result.formUnion((other.details.keychainGroups ?? []).map { $0.lowercased() }) } }
+        return result
+    }
+
+    /// The names of the apps whose logins it asks for: ones that it can share if that's chosen, and ones that it never gets.
+    func sharers(of app: LibraryApp) -> (shared: [String], kept: [String]) {
+        let wanted = Set((app.details.keychainGroups ?? []).map { $0.lowercased() })
+        guard app.isPinion != true, !wanted.isEmpty else { return ([], []) }
+        let others = others(than: app)
+        func names(_ isOne: (LibraryApp) -> Bool) -> [String] { Set(others.filter(isOne).map(\.name)).sorted() }
+        let kept = others.reduce(into: Set<String>()) { $0.formUnion(ownGroups(of: $1)) }
+        return (names { !wanted.subtracting(kept).isDisjoint(with: ($0.details.keychainGroups ?? []).map { $0.lowercased() }) }, names { !wanted.isDisjoint(with: ownGroups(of: $0)) })
     }
 
     func forget(_ recipe: Recipe) {
@@ -212,13 +255,15 @@ final class Library {
         try? FileManager.default.copyItem(at: folder.appendingPathComponent("\(app.id).png"), to: icon(for: app.id))
         var app = app
         // Backups don't have these. The icon comes with the recipe.
-        (app.previous, app.iconChosen, app.isPinion) = (nil, nil, nil)
+        (app.previous, app.iconChosen, app.isPinion, app.options.sharesLogins) = (nil, nil, nil, nil)
         apps.append(app)
         save()
     }
 
-    private var waitingList: URL { folder.appendingPathComponent("waiting.json") }
-    private func saveWaiting() { try? JSONEncoder().encode(waiting).write(to: waitingList, options: .atomic) }
+    private func saveWaiting() {
+        guard outcomes[1] != .locked else { return }
+        try? JSONEncoder().encode(waiting).write(to: SavedLists.waiting, options: .atomic)
+    }
 
     subscript(id: UUID) -> LibraryApp? { apps.first { $0.id == id } }
     nonisolated func ipa(for id: UUID) -> URL { folder.appendingPathComponent("\(id).ipa") }
@@ -272,7 +317,6 @@ final class Library {
         try? FileManager.default.removeItem(at: previousIcon(for: id))
         update(id) { $0.previous = nil }
     }
-    private var list: URL { folder.appendingPathComponent("library.json") }
 
     /// - Parameter url: A file that's Pinion's own to move, such as a copy from the file picker.
     @discardableResult
@@ -289,6 +333,7 @@ final class Library {
         // Another version of something that's here already is most likely wanted the same way.
         if let earlier = apps.filter({ $0.details.bundleID == details.bundleID && !isCopy($0) }).max(by: { $0.added < $1.added }) {
             app.options = earlier.options
+            app.options.sharesLogins = nil
             app.certificateID = earlier.certificateID
             app.mods = earlier.mods
             app.fixesFilePicker = earlier.fixesFilePicker
@@ -414,6 +459,7 @@ final class Library {
     }
 
     private func save() {
-        try? JSONEncoder().encode(apps).write(to: list, options: .atomic)
+        guard outcomes[0] != .locked else { return }
+        try? JSONEncoder().encode(apps).write(to: SavedLists.library, options: .atomic)
     }
 }

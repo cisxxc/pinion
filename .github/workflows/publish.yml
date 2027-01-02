@@ -21,10 +21,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - name: Is the version new?
+        with:
+          fetch-depth: 0
+      - name: Does the version fit?
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          scripts/check-version.py "$GITHUB_REF_NAME"
           version=$(grep -m1 -oE 'MARKETING_VERSION = [0-9.]+' App/Pinion.xcodeproj/project.pbxproj | cut -d' ' -f3)
           ! gh release view "v$version" > /dev/null 2>&1 || { echo "::error::$version is out already. Change MARKETING_VERSION first."; exit 1; }
       - run: sudo apt-get install -qqy zlib1g-dev libbz2-dev > /dev/null
@@ -59,8 +62,17 @@ jobs:
           archive: false
           retention-days: 3
 
+  # A stable version has been through this as a beta. An urgent fix can't wait for it.
+  check:
+    if: github.ref_name == 'beta'
+    uses: ./.github/workflows/check.yml
+    with:
+      isRelease: true
+
   publish:
-    needs: [test, build]
+    needs: [test, build, check]
+    # Skipping the check is fine on stable, and failing it isn't anywhere.
+    if: ${{ !cancelled() && needs.test.result == 'success' && needs.build.result == 'success' && (needs.check.result == 'success' || github.ref_name == 'stable' && needs.check.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -72,6 +84,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: stable
+          fetch-depth: 0
       - uses: actions/download-artifact@v8
         with:
           name: Pinion.ipa
@@ -86,3 +99,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add source.json beta.json && git commit -qm "Add $name to the sources" 
           git push -q origin HEAD:stable
+          # It's out by now, so this isn't worth failing for.
+          [ "$GITHUB_REF_NAME" != stable ] || scripts/next-beta.sh || echo "::warning::Beta isn't ready for what's next. Merge stable into beta, and raise MARKETING_VERSION there."

@@ -1,0 +1,35 @@
+name: Withdraw
+
+# Takes a version that turned out to be bad off the lists, so that nobody else is offered it. Whoever has it already keeps it until
+# there's a newer one. Run this from stable.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release to withdraw, such as v0.22.0 or v0.22.0-beta.2
+        required: true
+
+permissions:
+  contents: write
+
+concurrency: publish
+
+jobs:
+  withdraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: stable
+      - run: |
+          scripts/withdraw.py "$TAG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Withdraw ${TAG#v}"
+          git push -q origin HEAD:stable
+          # So that it isn't what GitHub shows as the latest either.
+          gh release edit "$TAG" --prerelease --title "Pinion $(echo "${TAG#v}" | sed 's/-beta\./ beta /') (withdrawn)"
