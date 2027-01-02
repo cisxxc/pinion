@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import PinionArchive
 import PinionBackup
 import PinionSigner
 import PinionSources
@@ -57,6 +58,11 @@ struct LibraryApp: Identifiable, Codable, Sendable, Equatable {
     var group: String?
     /// Pinion downloaded it from its own source just now. `following` can't tell, as backups and settings files have that as well.
     var isPinion: Bool?
+    /// Someone said that it's fine for it to unpack to this much.
+    var allowedSize: Int?
+
+    /// What it unpacks to, if that's so much that someone has to say it's fine first.
+    var asksForSize: Int? { details.unpackedSize.flatMap { UnpackSize.needsAsking($0, file: size, allowed: allowedSize) ? $0 : nil } }
 
     /// What `AppSigner` has to keep this app away from.
     var keptFrom: String? { isPinion == true ? nil : Bundle.main.bundleIdentifier }
@@ -177,6 +183,7 @@ final class Library {
         copy.following = app.following
         copy.skipped = app.skipped
         copy.group = app.group
+        copy.allowedSize = app.allowedSize
         if let recipe {
             copy.use(recipe)
             if let icon = recipe.icon, (try? icon.write(to: chosenIcon(for: new))) != nil { copy.iconChosen = .now }
@@ -207,6 +214,16 @@ final class Library {
         let details = await Task.detached(priority: .userInitiated) { try? AppDetails.read(from: file).details }.value
         guard let details, self[id]?.details.version == app.details.version else { return }
         update(id) { ($0.details.traits, $0.details.contents, $0.details.keychainGroups) = (details.traits, details.contents, details.keychainGroups) }
+        update(id) { $0.details.unpackedSize = details.unpackedSize }
+    }
+
+    /// Finds out what an app unpacks to, where that isn't known yet. It only takes the list of what's in it.
+    func readSize(_ id: UUID) async {
+        guard let app = self[id], app.details.unpackedSize == nil else { return }
+        let file = ipa(for: id)
+        let size = await Task.detached(priority: .userInitiated) { try? ZipReader(url: file).unpackedSize }.value
+        guard let size, self[id]?.details == app.details else { return }
+        update(id) { $0.details.unpackedSize = size }
     }
 
     // MARK: Logins
@@ -256,6 +273,7 @@ final class Library {
         var app = app
         // Backups don't have these. The icon comes with the recipe.
         (app.previous, app.iconChosen, app.isPinion, app.options.sharesLogins) = (nil, nil, nil, nil)
+        app.allowedSize = nil
         apps.append(app)
         save()
     }

@@ -110,7 +110,8 @@ final class Installer {
             let own = app.keptFrom, apart = library.groups(apartFrom: app)
             let signed = try await Task.detached(priority: .userInitiated) {
                 try certificate.signer(keeping: own, apart: apart).sign(
-                    ipa: ipa, in: folder, options: options, icon: icon, mods: mods, hooks: Bundle.main.url(forResource: "ElleKit", withExtension: "zip")
+                    ipa: ipa, in: folder, options: options, icon: icon, mods: mods, hooks: Bundle.main.url(forResource: "ElleKit", withExtension: "zip"),
+                    allowed: app.allowedSize
                 )
             }.value
             guard run == self.run else { throw CancellationError() }

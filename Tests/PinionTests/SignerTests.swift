@@ -299,7 +299,8 @@ struct ReadSignature {
         #expect(details.traits?.hasGlass == nil)
         #expect(details.contents?.extensions.map(\.path) == ["PlugIns/W.appex"])
         #expect(details.contents?.libraries.map(\.path) == ["Frameworks/Kit.framework", "Frameworks/Loose.dylib"])
-        (details.traits, details.contents) = (nil, nil)
+        #expect(details.unpackedSize ?? 0 > 0)
+        (details.traits, details.contents, details.unpackedSize) = (nil, nil, nil)
         #expect(details == AppDetails(
             name: "Demo", bundleID: "com.demo", version: "1.0", minimumOS: "15.0", families: [1, 2],
             platforms: [], isEncrypted: false, extensionCount: 1, permissions: [], keychainGroups: []

@@ -17,6 +17,10 @@ public struct ZipReader: Sendable {
     }
 
     public let entries: [Entry]
+    /// What all of it takes up once it's unpacked, going by what the archive says. No file gets to be bigger than it says,
+    /// and an empty one takes up space as well, so it can't be more than this.
+    public let unpackedSize: Int
+    public var fileSize: Int { data.count }
     private let data: Data
 
     public init(url: URL) throws {
@@ -26,12 +30,19 @@ public struct ZipReader: Sendable {
     init(data: Data) throws {
         self.data = data
         entries = try Self.readDirectory(data)
+        unpackedSize = entries.reduce(0) { total, entry in
+            let size = entry.method == 0 ? max(entry.size, entry.compressedSize) : entry.size
+            return min(total + (size / 4096 + 1) * 4096, 1 << 60)
+        }
     }
 
     /// Unpacks everything into `folder`, which should be empty.
+    /// - Parameter limit: Nothing is unpacked if it would be more than this.
     /// - Returns: The digest of each file, by its path in the archive.
     @discardableResult
-    public func extract(to folder: URL) throws -> [String: FileDigest] {
+    public func extract(to folder: URL, limit: Int = UnpackSize.mod) throws -> [String: FileDigest] {
+        guard unpackedSize <= limit else { throw UnpackSize.tooBig }
+        try UnpackSize.checkSpace(for: unpackedSize, in: folder)
         let files = FileManager.default
         try files.createDirectory(at: folder, withIntermediateDirectories: true)
 
@@ -85,6 +96,8 @@ public struct ZipReader: Sendable {
     /// Unpacks a single file. Returns whether there was one.
     public func extract(_ path: String, to url: URL) throws -> Bool {
         guard let entry = entries.first(where: { $0.path == path && !$0.isDirectory && !$0.isLink }) else { return false }
+        guard max(entry.size, entry.compressedSize) <= UnpackSize.mod else { throw UnpackSize.tooBig }
+        try UnpackSize.checkSpace(for: max(entry.size, entry.compressedSize), in: url)
         _ = try extract(entry, to: url)
         return true
     }

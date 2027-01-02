@@ -372,6 +372,58 @@
     }
    }
   },
+  "%@ is a %@ file that unpacks to %@. If you expected a large app, tap Continue. If you didn’t, check where it’s from first, as a damaged or harmful file can fill up your iPhone.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ ملف حجمه %2$@ ويصبح %3$@ بعد فك ضغطه. إذا كنت تتوقع تطبيقًا كبيرًا، فاضغط على متابعة. وإلا فتحقق من مصدره أولًا، فقد يملأ ملف تالف أو ضار مساحة iPhone."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ ist eine %2$@ große Datei und wird entpackt %3$@ groß. Wenn du eine große App erwartet hast, tippe auf „Weiter“. Wenn nicht, prüfe zuerst, woher sie kommt, denn eine beschädigte oder schädliche Datei kann dein iPhone füllen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ es un archivo de %2$@ que ocupa %3$@ al descomprimirse. Si esperabas una app grande, toca Continuar. Si no, comprueba antes de dónde viene, porque un archivo dañado o malicioso puede llenar tu iPhone."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ est un fichier de %2$@ qui occupe %3$@ une fois décompressé. Si vous vous attendiez à une app volumineuse, touchez Continuer. Sinon, vérifiez d’abord sa provenance, car un fichier endommagé ou malveillant peut remplir votre iPhone."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@は%2$@のファイルですが、展開すると%3$@になります。大きなAppだとわかっている場合は「続ける」をタップしてください。そうでない場合は、先に入手元を確認してください。破損したファイルや有害なファイルは、iPhoneの空き容量を使い切ることがあります。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ é um arquivo de %2$@ que ocupa %3$@ depois de descompactado. Se você esperava um app grande, toque em Continuar. Se não, verifique antes de onde ele veio, pois um arquivo danificado ou malicioso pode encher o seu iPhone."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ — файл размером %2$@, который после распаковки займёт %3$@. Если вы ожидали большое приложение, нажмите «Продолжить». Если нет, сначала проверьте, откуда оно: повреждённый или вредоносный файл может заполнить всю память iPhone."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 是一个 %2$@ 的文件，解压后为 %3$@。如果你知道这是大型 App，请轻点“继续”。否则请先检查其来源，因为损坏或有害的文件可能会占满 iPhone 的空间。"
+     }
+    }
+   }
+  },
   "%@ is available": {
    "extractionState": "manual",
    "localizations": {
@@ -7152,6 +7204,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "资料库中从此处获取更新的 App：%lld 个"
+     }
+    }
+   }
+  },
+  "Apps over 4 GB aren't supported yet.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التطبيقات التي يزيد حجمها على 4 غيغابايت غير مدعومة بعد."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps über 4 GB werden noch nicht unterstützt."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Las apps de más de 4 GB aún no son compatibles."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les apps de plus de 4 Go ne sont pas encore prises en charge."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4 GBを超えるAppにはまだ対応していません。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apps com mais de 4 GB ainda não são compatíveis."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Приложения больше 4 ГБ пока не поддерживаются."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "尚不支持超过 4 GB 的 App。"
      }
     }
    }
@@ -22043,6 +22148,58 @@
      "stringUnit": {
       "state": "translated",
       "value": "语言"
+     }
+    }
+   }
+  },
+  "Large App": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تطبيق كبير"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Große App"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "App grande"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "App volumineuse"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "大容量のApp"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "App grande"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Большое приложение"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "大型 App"
      }
     }
    }
@@ -45644,6 +45801,59 @@
     }
    }
   },
+  "This file unpacks to more than Pinion can handle.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حجم هذا الملف بعد فك ضغطه أكبر مما يمكن لـ Pinion التعامل معه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese Datei ist entpackt größer, als Pinion verarbeiten kann."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al descomprimirse, este archivo es más grande de lo que Pinion puede manejar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Une fois décompressé, ce fichier est trop volumineux pour Pinion."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このファイルは展開するとPinionで扱えるサイズを超えます。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Depois de descompactado, este arquivo é maior do que o Pinion consegue processar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "После распаковки этот файл слишком велик для Pinion."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此文件解压后超出了 Pinion 的处理能力。"
+     }
+    }
+   }
+  },
   "This iPhone already has three apps from a free account. Remove one, or put this one in LiveContainer.": {
    "extractionState": "manual",
    "localizations": {
@@ -46647,6 +46857,58 @@
      "stringUnit": {
       "state": "translated",
       "value": "此软件源没有列出 App。"
+     }
+    }
+   }
+  },
+  "This unpacks to %@, which is a lot. Open it in the library to go on.": {
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يصبح حجمه %@ بعد فك ضغطه، وهذا كبير. افتحه في المكتبة للمتابعة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entpackt ist das %@ groß, und das ist viel. Öffne es in der Mediathek, um fortzufahren."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ocupa %@ al descomprimirse, y eso es mucho. Ábrelo en la biblioteca para continuar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Une fois décompressé, cela occupe %@, ce qui est beaucoup. Ouvrez-le dans la bibliothèque pour continuer."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "展開すると%@になり、かなり大きなサイズです。続けるにはライブラリで開いてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ocupa %@ depois de descompactado, o que é muito. Abra-o na biblioteca para continuar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "После распаковки это займёт %@, а это много. Чтобы продолжить, откройте его в медиатеке."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "解压后为 %@，体积很大。请在资料库中打开它以继续。"
      }
     }
    }
@@ -48712,6 +48974,59 @@
      "stringUnit": {
       "state": "translated",
       "value": "解锁后轻点**“打开”**，然后重新打开 Pinion。"
+     }
+    }
+   }
+  },
+  "Unpacking this takes %@, and only %@ is free. Free up some space first.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يتطلب فك الضغط %1$@، والمساحة المتوفرة %2$@ فقط. وفّر بعض المساحة أولًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zum Entpacken werden %1$@ gebraucht, und nur %2$@ sind frei. Schaffe zuerst etwas Platz."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para descomprimirlo hacen falta %1$@ y solo hay %2$@ libres. Libera espacio primero."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La décompression demande %1$@, et seuls %2$@ sont libres. Libérez d’abord de l’espace."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "展開には%1$@必要ですが、空き容量は%2$@しかありません。先に空き容量を増やしてください。"
+     }
+    },
+    "pt-BR": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para descompactar são necessários %1$@, e só há %2$@ livres. Libere espaço primeiro."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Для распаковки нужно %1$@, а свободно только %2$@. Сначала освободите место."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "解压需要 %1$@，但只有 %2$@ 可用空间。请先腾出一些空间。"
      }
     }
    }

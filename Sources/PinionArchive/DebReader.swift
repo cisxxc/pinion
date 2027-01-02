@@ -8,6 +8,8 @@ public struct DebReader: Sendable {
     /// What it says about itself, such as `Package`, `Name` and `Version`.
     public let fields: [String: String]
     private let files: Data
+    /// What its files take up once they're unpacked.
+    public let unpackedSize: Int
 
     public init(url: URL) throws { try self.init(Data(contentsOf: url, options: .alwaysMapped)) }
 
@@ -39,6 +41,9 @@ public struct DebReader: Sendable {
             return try Self.unpack(data, kind: (file as NSString).pathExtension)
         }
         files = try part("data.tar")
+        var total = 0
+        try TarReader.read(files) { entry, content in if entry.kind == .file { total += (content.count / 4096 + 1) * 4096 } }
+        unpackedSize = total
 
         var fields: [String: String] = [:]
         try TarReader.read(part("control.tar")) { entry, content in
@@ -57,7 +62,9 @@ public struct DebReader: Sendable {
     }
 
     /// Unpacks its files into `folder`. Newer packages keep everything under `/var/jb`, which is left out.
-    public func extract(to folder: URL) throws {
+    public func extract(to folder: URL, limit: Int = UnpackSize.mod) throws {
+        guard unpackedSize <= limit else { throw UnpackSize.tooBig }
+        try UnpackSize.checkSpace(for: unpackedSize, in: folder)
         try TarReader.read(files) { entry, content in
             var path = entry.path
             if path.hasPrefix("var/jb/") { path.removeFirst(7) }
@@ -84,7 +91,8 @@ public struct DebReader: Sendable {
     }
 
     private static let damaged = ArchiveError("This .deb file is damaged.")
-    private static let limit = 1 << 30
+    /// It's all in memory, and iOS closes an app that takes too much of that.
+    static let limit = 1 << 29
 
     private static func gzip(_ data: Data) throws -> Data {
         var stream = z_stream()
@@ -145,11 +153,12 @@ public struct DebReader: Sendable {
             var place = 0
             while true {
                 var given = 0, taken = 0
-                let isDone = try step(UnsafeRawBufferPointer(rebasing: all[place...]), buffer, &given, &taken)
+                let isDone = try step(UnsafeRawBufferPointer(rebasing: all[place..<min(all.count, place + 1 << 30)]), buffer, &given, &taken)
                 place += given
                 result.append(contentsOf: buffer[..<taken])
                 if isDone { return }
-                guard given > 0 || taken > 0, result.count <= limit else { throw damaged }
+                guard result.count <= limit else { throw UnpackSize.tooBig }
+                guard given > 0 || taken > 0 else { throw damaged }
             }
         }
         return result

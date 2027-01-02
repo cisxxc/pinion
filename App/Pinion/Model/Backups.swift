@@ -187,7 +187,9 @@ extension AppModel {
                 let zip = place.appendingPathComponent("contents.zip")
                 do {
                     try SealedFile.open(url, to: zip, password: password)
-                    _ = try ZipReader(url: zip).extract(to: place.appendingPathComponent("contents"))
+                    let archive = try ZipReader(url: zip)
+                    // Pinion doesn't compress them, so one that grows a lot isn't from here.
+                    try archive.extract(to: place.appendingPathComponent("contents"), limit: max(UnpackSize.usual, archive.fileSize * 2))
                     try FileManager.default.removeItem(at: zip)
                     data = try Data(contentsOf: place.appendingPathComponent("contents/backup.json"))
                 } catch {

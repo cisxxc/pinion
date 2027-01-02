@@ -53,11 +53,11 @@ private final class Decoder {
     private var lc = 0, literalMask = 0, positionMask = 0
 
     /// More than any mod needs, so a damaged file can't use up all the memory.
-    private static let limit = 1 << 30
+    private static let limit = DebReader.limit
 
     init(_ input: UnsafeBufferPointer<UInt8>) {
         self.input = input
-        capacity = max(1 << 16, input.count * 4)
+        capacity = min(max(1 << 16, input.count * 4), Self.limit)
         output = malloc(capacity)!.assumingMemoryBound(to: UInt8.self)
         probabilities = .allocate(capacity: tableSize)
         probabilities.initialize(repeating: 1024, count: tableSize)
@@ -68,16 +68,18 @@ private final class Decoder {
         probabilities.deallocate()
     }
 
+    /// Hands over what there is, as a copy would take twice the memory.
     func takeOutput() -> Data {
-        Data(bytes: output, count: count)
+        defer { (output, capacity, count) = (malloc(1)!.assumingMemoryBound(to: UInt8.self), 1, 0) }
+        return Data(bytesNoCopy: output, count: count, deallocator: .free)
     }
 
     private var damaged: ArchiveError { ArchiveError("The compressed data is damaged.") }
 
     private func room(for more: Int) throws {
         guard count + more > capacity else { return }
-        guard count + more <= Self.limit else { throw ArchiveError("This file unpacks to more than Pinion can handle.") }
-        capacity = max(capacity * 2, count + more)
+        guard count + more <= Self.limit else { throw UnpackSize.tooBig }
+        capacity = min(max(capacity * 2, count + more), Self.limit)
         guard let larger = realloc(output, capacity) else { throw ArchiveError("There isn't enough memory to unpack this file.") }
         output = larger.assumingMemoryBound(to: UInt8.self)
     }

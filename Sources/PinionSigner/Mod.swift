@@ -121,6 +121,8 @@ extension Mod {
         private var items: [Item] = []
         private var apps: Set<String> = []
         private var fields: [String: String] = [:]
+        /// How much more it may unpack to, with everything that's inside of each other.
+        private var left = UnpackSize.mod
 
         init(work: URL, folder: URL, fallbackName: String) {
             self.work = work
@@ -134,12 +136,15 @@ extension Mod {
             case "deb":
                 let deb = try DebReader(url: url)
                 let place = work.appendingPathComponent(UUID().uuidString)
-                try deb.extract(to: place)
+                try deb.extract(to: place, limit: left)
+                left -= deb.unpackedSize
                 if fields.isEmpty { fields = deb.fields }
                 try takePackage(place)
             case "zip":
                 let place = work.appendingPathComponent(UUID().uuidString)
-                _ = try ZipReader(url: url).extract(to: place)
+                let archive = try ZipReader(url: url)
+                try archive.extract(to: place, limit: left)
+                left -= archive.unpackedSize
                 try takeEverything(place)
             default: throw SigningError("\(url.lastPathComponent) isn't a mod. Choose a .dylib, .deb or .zip file.")
             }

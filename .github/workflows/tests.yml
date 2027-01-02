@@ -5,6 +5,8 @@ on:
   push:
     branches: [beta, stable]
   pull_request:
+  # For trying something on a branch of its own.
+  workflow_dispatch:
 
 permissions:
   contents: read

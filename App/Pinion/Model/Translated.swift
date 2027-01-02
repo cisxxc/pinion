@@ -28,6 +28,8 @@ private func lookUp(_ text: String) -> String {
 }
 
 private let templates = [
+    "This unpacks to %@, which is a lot. Open it in the library to go on.",
+    "Unpacking this takes %@, and only %@ is free. Free up some space first.",
     "%@ doesn't have a readable Info.plist.",
     "%@ is still encrypted by the App Store, so it can't be signed.",
     "%@ has a name in it that isn't safe to use.",

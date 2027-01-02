@@ -63,7 +63,8 @@ public final class RemoteApp {
             name: info["CFBundleDisplayName"] as? String ?? info["CFBundleName"] as? String ?? bundleID, bundleID: bundleID,
             version: info["CFBundleShortVersionString"] as? String ?? info["CFBundleVersion"] as? String ?? "1.0",
             minimumOS: info["MinimumOSVersion"] as? String, families: [], platforms: [], isEncrypted: false,
-            extensionCount: extensions.count, permissions: [], traits: nil, contents: AppContents(info, in: archive, at: app, loads: [])
+            extensionCount: extensions.count, permissions: [], traits: nil, contents: AppContents(info, in: archive, at: app, loads: []),
+            unpackedSize: archive.unpackedSize
         )
     }
 

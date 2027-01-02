@@ -3,7 +3,7 @@ import Foundation
 /// Something worth knowing before an app is signed, rather than after it fails.
 public struct SigningCheck: Sendable, Equatable, Identifiable {
     public enum Kind: String, Sendable {
-        case encrypted, wrongPlatform, needsNewerOS, iPadOnly, expired, expiresSoon, otherBundleID, lostPermissions, sharedLogins, otherLogins
+        case encrypted, wrongPlatform, needsNewerOS, iPadOnly, expired, expiresSoon, otherBundleID, lostPermissions, sharedLogins, otherLogins, tooBig
     }
 
     public let kind: Kind

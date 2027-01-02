@@ -1,4 +1,5 @@
 import PhotosUI
+import PinionArchive
 import PinionSigner
 import PinionSources
 import SwiftUI
@@ -17,6 +18,9 @@ struct SigningSheet: View {
     @State private var exported: URL?
     @State private var isExporting = false
     @State private var exportProblem: String?
+    private enum Wanted { case install, export }
+    /// What someone was about to do with an app that unpacks to a lot.
+    @State private var asking: Wanted?
 
     /// Whether to go ahead as soon as it opens.
     private let installs: Bool
@@ -88,10 +92,23 @@ struct SigningSheet: View {
                 }
             }
             .safeAreaInset(edge: .bottom) { action.padding(.horizontal, 20).padding(.bottom, 8) }
+            .alert("Large App", isPresented: Binding(get: { asking != nil }, set: { if !$0 { asking = nil } }), presenting: asking) { wanted in
+                Button("Continue") {
+                    model.library.update(app.id) { $0.allowedSize = $0.details.unpackedSize }
+                    switch wanted {
+                    case .install: install()
+                    case .export: export()
+                    }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: { _ in
+                Text("\(app.name) is a \(UnpackSize.text(current.size)) file that unpacks to \(UnpackSize.text(current.details.unpackedSize ?? 0)). If you expected a large app, tap Continue. If you didn’t, check where it’s from first, as a damaged or harmful file can fill up your iPhone.")
+            }
         }
         .task {
             await model.library.readTraits(app.id)
             await model.library.readGroups()
+            await model.library.readSize(app.id)
         }
         .task { if installs, canInstall, step == nil { install() } }
         // Kept as they're changed, so that closing this can't undo what was changed elsewhere.
@@ -178,13 +195,7 @@ struct SigningSheet: View {
             } else if isExporting {
                 Label { Text("Making the file") } icon: { ProgressView() }
             } else {
-                Button("Export Signed IPA", systemImage: "shippingbox") {
-                    isExporting = true
-                    Task {
-                        do { exported = try await model.exportSigned(app.id) } catch { exportProblem = error.said }
-                        isExporting = false
-                    }
-                }
+                Button("Export Signed IPA", systemImage: "shippingbox", action: export)
                 .disabled(certificate == nil || checks.contains(where: \.stopsSigning))
             }
         } footer: {
@@ -196,6 +207,16 @@ struct SigningSheet: View {
         }
         .onChange(of: options) { exported = nil }
         .onChange(of: certificateID) { exported = nil }
+    }
+
+    private func export() {
+        Task {
+            await model.library.readSize(app.id)
+            guard current.asksForSize == nil else { return asking = .export }
+            isExporting = true
+            do { exported = try await model.exportSigned(app.id) } catch { exportProblem = error.said }
+            isExporting = false
+        }
     }
 
     // MARK: Copies
@@ -482,6 +503,8 @@ struct SigningSheet: View {
 
     private func install() {
         Task {
+            await model.library.readSize(app.id)
+            guard current.asksForSize == nil else { return asking = .install }
             if model.needsWiFi(app.id), await !WiFi.confirm() { return }
             do { try await model.install(app.id) } catch { model.problem = error.said }
         }

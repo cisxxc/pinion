@@ -14,10 +14,13 @@ extension AppModel {
             let folder = files.temporaryDirectory.appendingPathComponent("Signing-\(UUID().uuidString)")
             defer { try? files.removeItem(at: folder.appendingPathComponent("app")) }
             let signed = try certificate.signer(keeping: own, apart: apart).sign(
-                ipa: ipa, in: folder.appendingPathComponent("app"), options: options, icon: icon, mods: mods, hooks: Bundle.main.url(forResource: "ElleKit", withExtension: "zip")
+                ipa: ipa, in: folder.appendingPathComponent("app"), options: options, icon: icon, mods: mods, hooks: Bundle.main.url(forResource: "ElleKit", withExtension: "zip"),
+                allowed: app.allowedSize
             )
             let result = folder.appendingPathComponent("\(name).ipa")
-            try StoredPackage(folder: signed.folder, digests: signed.digests).write(to: result)
+            let package = try StoredPackage(folder: signed.folder, digests: signed.digests)
+            try UnpackSize.checkSpace(for: package.size, in: folder)
+            try package.write(to: result)
             return result
         }.value
     }

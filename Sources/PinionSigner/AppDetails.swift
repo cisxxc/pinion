@@ -19,6 +19,8 @@ public struct AppDetails: Sendable, Codable, Equatable {
     public var contents: AppContents?
     /// The keychain groups it asks for, without a team. Missing for apps that were added before Pinion read them.
     public var keychainGroups: [String]?
+    /// What all of it takes up once it's unpacked. Missing for apps that were added before Pinion read it.
+    public var unpackedSize: Int?
 
     /// - Returns: The details, and the icon as it is in the app, if there is one outside its asset catalogue.
     public static func read(from ipa: URL) throws -> (details: AppDetails, icon: Data?) {
@@ -56,7 +58,8 @@ public struct AppDetails: Sendable, Codable, Equatable {
             permissions: entitlements.keys.sorted(),
             traits: AppTraits(info, sdk: binary.sdk),
             contents: AppContents(info, in: archive, at: app, loads: try MachO.libraries(of: temporary).map(\.path)),
-            keychainGroups: (entitlements["keychain-access-groups"] as? [String] ?? []).compactMap(ProvisioningProfile.plainGroup)
+            keychainGroups: (entitlements["keychain-access-groups"] as? [String] ?? []).compactMap(ProvisioningProfile.plainGroup),
+            unpackedSize: archive.unpackedSize
         )
         return (details, try? iconEntry(info, in: archive, app).flatMap { try archive.contents(of: $0.path) })
     }

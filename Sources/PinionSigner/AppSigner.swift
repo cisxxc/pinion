@@ -126,10 +126,16 @@ public struct AppSigner: Sendable {
     ///   - icon: What to show on the Home Screen instead of the app's own icon.
     ///   - mods: What to add to the app. Of files with the same name, the last one counts.
     ///   - hooks: A zip with the `CydiaSubstrate.framework` to add for mods that need it.
-    public func sign(ipa: URL, in folder: URL, options: SigningOptions = .init(), icon: CustomIcon? = nil, mods: [Mod] = [], hooks: URL? = nil, date: Date = Date()) throws -> SignedApp {
+    ///   - allowed: How much it may unpack to, if someone said that it's fine for it to be more than usual.
+    public func sign(ipa: URL, in folder: URL, options: SigningOptions = .init(), icon: CustomIcon? = nil, mods: [Mod] = [], hooks: URL? = nil, allowed: Int? = nil, date: Date = Date()) throws -> SignedApp {
         let clock = ContinuousClock()
         var digests: [String: FileDigest] = [:]
-        let unpacking = try clock.measure { digests = try ZipReader(url: ipa).extract(to: folder) }
+        let archive = try ZipReader(url: ipa)
+        // The file itself has the last word, whatever was known about it before.
+        guard !UnpackSize.needsAsking(archive.unpackedSize, file: archive.fileSize, allowed: allowed) else {
+            throw SigningError("This unpacks to \(UnpackSize.text(archive.unpackedSize)), which is a lot. Open it in the library to go on.")
+        }
+        let unpacking = try clock.measure { digests = try archive.extract(to: folder, limit: .max) }
 
         // Anything beside the app isn't part of it, and iOS doesn't want it back.
         let files = FileManager.default

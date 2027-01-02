@@ -54,6 +54,11 @@ final class InstallQueue {
         }
         while !isStopped, let id = items.first(where: { $0.state == .waiting })?.id {
             set(id, .active)
+            await model.library.readSize(id)
+            if let size = model.library[id]?.asksForSize {
+                set(id, .held(model.tooLarge(size)))
+                continue
+            }
             if let app = model.library[id], app.needsLook {
                 let privacy = app.changes?.privacy ?? [], trackers = app.changes?.trackers ?? []
                 set(id, .held(privacy.isEmpty

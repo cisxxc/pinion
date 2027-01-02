@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import PinionArchive
 import PinionBackup
 import PinionSigner
 import PinionSources
@@ -305,7 +306,13 @@ final class AppModel {
             // An account gets the right one when it's needed, so the ones that are here don't say much.
             app.details, with: certificate.flatMap { accounts.owns($0) ? nil : $0.profile(for: bundleID) }, options: options, expires: certificate?.expires(for: bundleID),
             osVersion: UIDevice.current.systemVersion, isPad: UIDevice.current.userInterfaceIdiom == .pad
-        ).filter { $0.kind != .otherBundleID || !fixes } + loginChecks(app, options: options)
+        ).filter { $0.kind != .otherBundleID || !fixes } + loginChecks(app, options: options) + sizeChecks(app, options: options, with: certificate)
+    }
+
+    /// iOS gets apps as a file that can't be bigger than this, unless it goes straight to the iPhone.
+    private func sizeChecks(_ app: LibraryApp, options: SigningOptions, with certificate: SavedCertificate?) -> [SigningCheck] {
+        guard certificate != nil, !usesLink(certificate), !options.removesExtensions, options.leavesOut?.isEmpty != false, let size = app.details.unpackedSize, size > 0xFFFF_FFFF else { return [] }
+        return [.init(kind: .tooBig, stopsSigning: true, message: "Apps over 4 GB aren't supported yet.")]
     }
 
     private func loginChecks(_ app: LibraryApp, options: SigningOptions) -> [SigningCheck] {
@@ -321,7 +328,11 @@ final class AppModel {
     func prepare(_ id: UUID) async throws -> Ready {
         // Or it wouldn't be known what to keep it away from.
         await library.readGroups()
+        await library.readSize(id)
         guard let app = library[id] else { throw SigningError(String(localized: "The app was removed from the library.")) }
+        // Before Apple is asked for anything, and before the app that's there now makes way for it.
+        if let size = app.asksForSize { throw SigningError(tooLarge(size)) }
+        try UnpackSize.checkSpace(for: app.details.unpackedSize ?? 0, in: FileManager.default.temporaryDirectory)
         guard var certificate = certificates[app.certificateID] ?? certificates.preferred else { throw SigningError(String(localized: "Add a certificate in Settings first.")) }
         if let problem = checks(app, options: app.options, with: certificate).first(where: \.stopsSigning) { throw SigningError(translated(problem.message)) }
         var icon: CustomIcon?
@@ -337,6 +348,8 @@ final class AppModel {
         }
         return (app, options, certificate, icon, try modsToSign(app, with: certificate))
     }
+
+    func tooLarge(_ size: Int) -> String { String(localized: "This unpacks to \(UnpackSize.text(size)), which is a lot. Open it in the library to go on.") }
 
     /// Signs an app the way it's set up, and asks iOS to install it.
     func install(_ id: UUID) async throws {

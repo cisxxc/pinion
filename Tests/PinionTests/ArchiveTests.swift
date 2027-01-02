@@ -92,6 +92,46 @@ import Testing
         #expect(throws: ArchiveError.self) { try ZipReader(data: data.prefix(40)) }
         #expect(throws: ArchiveError.self) { try ZipReader(data: Data()) }
     }
+
+    /// 100,000 zeros, which pack very well, in an archive that says they're as many as this.
+    private func zeros(saying size: UInt32) -> Data {
+        var data = Data(base64Encoded: "UEsDBBQAAAAIAAAAAAB9lRHUcgAAAKCGAQADAAAAYmln7cExAQAAAMKg9U9tDQ+gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgFcDUEsBAhQAFAAAAAgAAAAAAH2VEdRyAAAAoIYBAAMAAAAAAAAAAAAAAAAAAAAAAGJpZ1BLBQYAAAAAAQABADEAAACTAAAAAAA=")!
+        withUnsafeBytes(of: size.littleEndian) { data.replaceSubrange(171..<175, with: $0) }
+        return data
+    }
+
+    @Test func doesNotUnpackMoreThanItsTold() throws {
+        let output = try TemporaryFolder()
+        func out() -> URL { output.url.appendingPathComponent(UUID().uuidString) }
+        let honest = try ZipReader(data: zeros(saying: 100_000))
+        #expect(honest.unpackedSize >= 100_000 && honest.unpackedSize < 110_000)
+        #expect(try honest.extract(to: out())["big"]?.size == 100_000)
+        let place = out()
+        #expect(throws: UnpackSize.tooBig) { try honest.extract(to: place, limit: 50_000) }
+        #expect(!FileManager.default.fileExists(atPath: place.path))
+
+        // One that says it's more than anyone has room for, and one that says it's less than it is.
+        let large = try ZipReader(data: zeros(saying: 3_000_000_000))
+        #expect(throws: UnpackSize.tooBig) { try large.extract(to: out()) }
+        #expect(throws: UnpackSize.tooBig) { try large.extract("big", to: out()) }
+        let liar = try ZipReader(data: zeros(saying: 10)), file = out()
+        #expect(throws: ArchiveError.self) { try liar.extract("big", to: file) }
+        #expect(try Data(contentsOf: file).count <= 10)
+    }
+
+    @Test func asksBeforeUnpackingALot() throws {
+        #expect(!UnpackSize.needsAsking(1_900_000_000, file: 900_000_000))
+        #expect(UnpackSize.needsAsking(2_100_000_000, file: 1_500_000_000))
+        // Not that much, but far more than an app grows.
+        #expect(UnpackSize.needsAsking(900_000_000, file: 3_000_000))
+        #expect(!UnpackSize.needsAsking(90_000_000, file: 1_000_000))
+        // Once it's fine, a slightly bigger update is as well.
+        #expect(!UnpackSize.needsAsking(3_000_000_000, file: 1, allowed: 3_000_000_000))
+        #expect(!UnpackSize.needsAsking(3_500_000_000, file: 1, allowed: 3_000_000_000))
+        #expect(UnpackSize.needsAsking(4_000_000_000, file: 1, allowed: 3_000_000_000))
+        #expect(throws: ArchiveError.self) { try UnpackSize.checkSpace(for: 1 << 58, in: URL(fileURLWithPath: "/tmp/not/there")) }
+        try UnpackSize.checkSpace(for: 1000, in: URL(fileURLWithPath: "/tmp/not/there"))
+    }
 }
 
 final class TemporaryFolder {
